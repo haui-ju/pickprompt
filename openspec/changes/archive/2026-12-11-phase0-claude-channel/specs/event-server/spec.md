@@ -1,0 +1,64 @@
+# Spec Delta
+
+## Purpose
+Servidor local que recibe eventos de una entrada externa, los pone en cola con identificador, guarda las respuestas del agente y expone el estado del canal y sus métricas, sin salir de localhost.
+
+## ADDED Requirements
+
+### Requirement: Recepción de eventos con identificador
+El servidor MUST aceptar un evento de tipo `prompt` por HTTP, validar su forma, asignarle un identificador único y un instante de creación, y devolver ese identificador al emisor.
+
+#### Scenario: Evento válido
+- **WHEN** se envía un `POST /events` con un `prompt` de texto y un token válido
+- **THEN** el servidor responde 201 con el identificador del evento y lo deja en estado `pending`
+
+#### Scenario: Evento inválido
+- **WHEN** se envía un `POST /events` sin `prompt` o con un tipo distinto de texto
+- **THEN** el servidor responde 400 con el motivo y no encola nada
+
+### Requirement: Consulta del resultado de un evento
+El servidor MUST permitir consultar un evento por identificador y devolver su estado (`pending`, `delivered`, `done`, `error`, `answer`), su respuesta si existe y los instantes de creación, entrega y respuesta.
+
+#### Scenario: Evento respondido
+- **WHEN** el agente respondió al evento y se consulta `GET /events/{id}`
+- **THEN** el servidor devuelve el estado, el mensaje y los tres instantes
+
+#### Scenario: Evento inexistente
+- **WHEN** se consulta un identificador que no existe
+- **THEN** el servidor responde 404
+
+### Requirement: Acceso protegido por token y solo local
+El servidor MUST escuchar solo en `127.0.0.1` y MUST rechazar con 401 toda petición sin el token de la sesión. El token se genera al arrancar y se guarda en `.pickprompt/session.json`.
+
+#### Scenario: Petición sin token
+- **WHEN** llega cualquier petición sin el encabezado de token
+- **THEN** el servidor responde 401 y no procesa la petición
+
+#### Scenario: Origen no local
+- **WHEN** se intenta conectar desde una interfaz distinta de `127.0.0.1`
+- **THEN** el servidor no acepta la conexión
+
+### Requirement: Estado del canal
+El servidor MUST exponer si hay un agente escuchando y cuántos eventos están pendientes, y MUST NOT emitir telemetría ni abrir conexiones hacia fuera de la máquina.
+
+#### Scenario: Sin agente
+- **WHEN** nadie ha conectado `poll` y se consulta `GET /health`
+- **THEN** la respuesta indica `agentConnected: false`
+
+#### Scenario: Con agente
+- **WHEN** un `poll` está conectado y se consulta `GET /health`
+- **THEN** la respuesta indica `agentConnected: true` y el número de eventos pendientes
+
+### Requirement: Métricas del ciclo
+El servidor MUST calcular, por evento y en agregado, la latencia entre creación y entrega, entre entrega y respuesta y de ida y vuelta, y MUST contar los eventos sin entregar o sin respuesta.
+
+#### Scenario: Consulta de métricas
+- **WHEN** se consulta `GET /stats` tras varios eventos respondidos
+- **THEN** la respuesta incluye mediana y máximo de cada latencia y el número de eventos perdidos
+
+### Requirement: Eventos sin respuesta
+El servidor MUST marcar como `error` con motivo `timeout` un evento entregado que no recibe respuesta en el plazo configurado (60 s por defecto).
+
+#### Scenario: Agente que no responde
+- **WHEN** un evento entregado supera el plazo sin respuesta
+- **THEN** el servidor lo marca `error` con motivo `timeout` y la consulta del evento lo refleja
