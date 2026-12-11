@@ -1,0 +1,108 @@
+# pickprompt — soluciones y plan
+
+Picker visual solo para desarrollo: eliges un elemento de la página, escribes qué cambiar y el prompt llega a tu sesión de Claude Code con el contexto exacto (archivo, línea, estilos, captura). Claude edita y HMR lo muestra al instante.
+
+Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (MIT), tomando solo las ideas.
+
+## Problemas de la herramienta anterior y su solución
+
+| Problema observado | Solución en pickprompt |
+| --- | --- |
+| Todo prompt se trata como "generar 3 variantes"; las preguntas y cambios puntuales se quedan en "Generating…" | Modo por defecto: **edición directa**. Un prompt, una edición, sin variantes ni wrappers |
+| Steer escondido como campo pequeño | Pick y prompt son el flujo principal; no hay modos que elegir |
+| El agente ignora las reglas del proyecto (degradó un `h1` a `h2`) | La skill `/pickprompt` obliga a leer las reglas del proyecto antes de editar y devuelve el contexto del elemento |
+| Token distinto en cada sesión: `layout.tsx` queda siempre modificado en git | Línea inyectada **fija**; el token se negocia al conectar, solo para orígenes `localhost` |
+| `live.js` de 14.000 líneas cargado en cada página | Loader <1 KB; el overlay se descarga solo al activarlo |
+| UI estirada o clonada tras Pick; hace falta F5 | Sin wrappers ni mutación del DOM de la app: el overlay vive en Shadow DOM |
+| La barra tapa el footer de la página | Barra movible y con posición recordada |
+| Dependencia de un proyecto ajeno con 19.000 líneas de live | Repo propio, ~1.000 líneas, sin dependencias de framework |
+
+## Presupuesto de rendimiento
+
+| Regla | Cómo se cumple |
+| --- | --- |
+| Carga inicial casi nula | Loader `<script async>` de <1 KB gzip |
+| Overlay bajo demanda | Se descarga al primer atajo de teclado o clic, no al abrir la página |
+| Cero trabajo en reposo | Sin `MutationObserver`, sin polling, sin listeners globales hasta activar Pick |
+| Costo solo al apuntar | Un único `requestAnimationFrame` durante el hover |
+| Captura solo al enviar | `modern-screenshot` se importa de forma dinámica |
+| Aislado | Shadow DOM: sin relayout ni choque de estilos |
+| Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
+
+Metas medibles (Playwright): loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps.
+
+## Estructura del repo
+
+| Paquete | Contenido |
+| --- | --- |
+| `packages/overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
+| `packages/server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
+| `packages/source` | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
+| `packages/cli` | `init`, `remove`, `check`, `install-skill` |
+| `skill/` | `SKILL.md` de `/pickprompt`: reglas del agente y comando de Monitor |
+| `examples/` | App Next de prueba para validar de punta a punta |
+| `docs/` | README, protocolo de eventos, guía de instalación |
+
+## Stack
+
+| Pieza | Elección | Por qué |
+| --- | --- | --- |
+| Lenguaje | TypeScript | Tipos compartidos entre overlay, servidor y CLI |
+| Monorepo | pnpm workspaces | Igual que Rupert; instalación rápida y estricta |
+| Build | tsup (esbuild) | ESM, CJS y bundle del overlay sin configuración |
+| Overlay UI | Preact + Shadow DOM | ~4 KB; estilo aislado; sin depender de React |
+| Estilos del overlay | CSS propio con variables | Control total del look; retemable con los tokens de cada proyecto |
+| Servidor | `node:http` + `ws` | Sin framework pesado; tiempo real con el overlay |
+| Poll para Claude | Script Node, un JSON por línea | Lo que `Monitor` entiende |
+| Captura | `modern-screenshot` | Funciona en el navegador sin extensión |
+| Fuente en React | Fibra de React (`_debugSource`) + `data-*` opcional | Archivo y línea exactos en desarrollo; referencia: react-grab (MIT) |
+| Fuente de respaldo | Búsqueda por clases y texto | Cubre Vue, Svelte o HTML simple |
+| Validación de eventos | Zod | Un solo esquema para el protocolo |
+| CLI | `cac` | Ligero |
+| Tests | Vitest (unitarios) + Playwright (E2E y rendimiento) | Cubren el ciclo completo y el presupuesto de rendimiento |
+| Lint y formato | ESLint + Prettier | Estándar |
+| Publicación | Changesets + GitHub Actions | Instalable desde GitHub hoy; npm cuando madure |
+| Licencia | MIT | Reutilizable en cualquier proyecto |
+
+## Instalación en un proyecto (Rupert u otro)
+
+Por prompt, dentro del proyecto, en Claude Code:
+
+> Instala pickprompt desde github.com/haui-ju/pickprompt en este proyecto y déjalo listo.
+
+Por terminal:
+
+```bash
+pnpm add -D github:haui-ju/pickprompt
+pnpm pickprompt init
+```
+
+`init` detecta el framework, inserta una sola línea solo en desarrollo y copia la skill `/pickprompt` a `.claude/skills/`. Línea resultante (Next, `layout.tsx`):
+
+```tsx
+{isDevelopment && <script async src="http://localhost:4300/pp.js" />}
+```
+
+Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto es configurable en `.pickprompt/config.json` (uno por proyecto, para tener varios abiertos a la vez). `pnpm pickprompt remove` lo deshace por completo.
+
+## Flujo de uso
+
+1. `pnpm dev` y, en una sesión de Claude, `/pickprompt`.
+2. En el navegador: atajo de teclado, Pick, prompt.
+3. La sesión recibe el evento con selector, archivo, línea, estilos y captura; edita; HMR lo muestra.
+4. El overlay recibe "hecho", la respuesta a una pregunta o el error.
+
+## MVPs
+
+| MVP | Nombre | Qué se entrega | Cómo se valida |
+| --- | --- | --- | --- |
+| 1 | Núcleo | Servidor local, poll de una línea JSON, overlay con Pick y resaltado, barra de prompt. `init` y `remove` básicos. El prompt llega a Claude con selector, archivo y línea | En `examples/`: Pick sobre un elemento y el evento aparece en una sesión con `Monitor` |
+| 2 | Ciclo completo | Edición directa, respuesta de vuelta al overlay (hecho, pregunta, error), skill `/pickprompt` con las reglas del proyecto, `check`, instalación desde GitHub, token negociado y línea fija | Instalarlo en Rupert: Pick, prompt, edición, HMR y `layout.tsx` sin cambios en git |
+| 3 | Contexto rico | Captura de pantalla del elemento, anotaciones (pines y dibujo), estilos computados, resolver de fuente para Vue y Svelte, edición de texto en el sitio | Prompt con captura y anotación llega completo; el resolver acierta archivo y línea en React, Vue y Svelte |
+| 4 | v1.0 | Temas y variables de look (preset Rupert), modo "copiar prompt" para otros agentes, presupuesto de rendimiento en CI, E2E completos, documentación, publicación en npm | Playwright verde con las metas de rendimiento; instalación limpia en un segundo proyecto |
+
+## Pendientes por decidir
+
+- Atajo de teclado por defecto para activar Pick.
+- Si las anotaciones guardan historial entre sesiones.
+- Puerto por defecto y estrategia de colisión cuando hay varios proyectos abiertos.
