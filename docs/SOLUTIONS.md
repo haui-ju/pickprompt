@@ -33,7 +33,16 @@ Metas medibles (Playwright): loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de lon
 
 ## Estructura del repo
 
-| Paquete | Contenido |
+| Carpeta | Contenido |
+| --- | --- |
+| `docs/` | Documentación de diseño y planificación (este documento, `FEATURES.md`, `ROADMAP.md`, `BENCHMARK.md`) |
+| `project/` | Código del proyecto (monorepo pnpm) |
+| `openspec/` | Specs y changes de OpenSpec |
+| `.claude/` | Skills de Claude Code del proyecto |
+
+Dentro de `project/`:
+
+| Ruta | Contenido |
 | --- | --- |
 | `packages/overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
 | `packages/server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
@@ -41,7 +50,6 @@ Metas medibles (Playwright): loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de lon
 | `packages/cli` | `init`, `remove`, `check`, `install-skill` |
 | `skill/` | `SKILL.md` de `/pickprompt`: reglas del agente y comando de Monitor |
 | `examples/` | App Next de prueba para validar de punta a punta |
-| `docs/` | README, protocolo de eventos, guía de instalación |
 
 ## Stack
 
@@ -99,7 +107,7 @@ Detalle de cada característica en [FEATURES.md](FEATURES.md). Justificación de
 | Fase | Nombre | Qué se entrega | Cómo se valida |
 | --- | --- | --- | --- |
 | 0 | **Comunicación con Claude** (alto riesgo) | Proyecto mínimo instalable de forma manual y por prompt. Servidor local, overlay mínimo, poll para `Monitor`, comando `reply` y skill mínima. El mensaje enviado desde el navegador llega a la sesión de Claude, Claude responde y el overlay reacciona a esa respuesta. Registro de hallazgos de 9 riesgos | Demo en Rupert de punta a punta, latencia medida y veredicto de cada riesgo. Si hay un riesgo bloqueante, se evalúa un canal alternativo antes de seguir |
-| 1 | **Núcleo** | Servidor y poll endurecidos, loader <1 KB, Pick con resaltado eficiente, resolver de ruta y componente propio con doble estrategia de fuente, atajo propio, cero telemetría y sin banners, `init` por framework y `remove` | En `examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería |
+| 1 | **Núcleo** | Servidor y poll endurecidos, loader <1 KB, Pick con resaltado eficiente, resolver de ruta y componente propio con doble estrategia de fuente, atajo propio, cero telemetría y sin banners, `init` por framework y `remove` | En `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería |
 | 2 | **Ciclo completo y experiencia de uso** | Edición directa con el contexto completo, respuesta de vuelta, velo de carga y estados rojo y verde sobre el componente, barra movible con Ctrl + clic y posición recordada, skill que lee las reglas del proyecto, línea fija sin token, puerto por proyecto, `check` y criterios de calidad | Instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git |
 | 3 | **Multi-pick y adjuntos** | Varios picks en borrador y envío único con todos los cambios (ahorra tokens), estado por pick, adjuntar archivos, captura de pantalla, estilos computados y modos de detalle intercambiables | Tres picks enviados juntos, resueltos en una pasada, cada uno con su estado |
 | 4 | **Más formas de capturar contexto** | Selección de texto y de área, pausa de animaciones, logs opcionales filtrados por prefijo, copiar como markdown, archivo de atajos y preset de look de Rupert | Un prompt con área, animación congelada y logs filtrados llega completo; el markdown sirve en otra herramienta |

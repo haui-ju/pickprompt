@@ -1,0 +1,151 @@
+# pickprompt — roadmap
+
+Una fase a la vez; cada una termina con su criterio de salida cumplido antes de empezar la siguiente. Las características (`F{fase}.{n}`) están descritas en [FEATURES.md](FEATURES.md). Cada fase se trabaja como uno o más changes de OpenSpec; los nombres sugeridos van en cada sección.
+
+## Vista general
+
+| Fase | Nombre | Objetivo en una frase | Depende de | Riesgo | Características |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.12 |
+| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.14 |
+| 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.17 |
+| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.11 |
+| 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
+| 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.7 |
+
+Después de la v1: reglas de medición, replay de sesión y consola y red completas (backlog en FEATURES.md).
+
+---
+
+## Fase 0 — Comunicación con Claude
+
+**Por qué va primero:** todo el proyecto depende de que el canal con Claude sea fiable. Si falla, se cambia de enfoque antes de invertir en lo demás.
+
+**Qué se construye:** lo mínimo instalable (manual y por prompt) para que el ciclo completo funcione: overlay mínimo, servidor local, poll para `Monitor`, comando `pickprompt reply`, skill mínima y respuesta visible en la página.
+
+| Bloque | Resultado |
+| --- | --- |
+| Esqueleto | Monorepo pnpm con `server`, `overlay`, `cli` y `skill`, que compila e instala desde GitHub (F0.1) |
+| Servidor | HTTP y WebSocket con cola de eventos con identificador (F0.2) |
+| Navegador | Overlay con Pick básico, caja de texto y envío (F0.3) |
+| Hacia Claude | Poll de una línea JSON para `Monitor`, con re-armado automático (F0.4) |
+| Desde Claude | `pickprompt reply <id> <estado> <mensaje>` (F0.5) |
+| De vuelta al usuario | El overlay muestra la respuesta y marca el elemento en verde o rojo (F0.6) |
+| Contrato | Skill `/pickprompt` mínima: por cada evento, Claude responde con `reply` (F0.7) |
+| Instalación | Manual (`pnpm add -D` + `init`) y por prompt (F0.8, F0.9) |
+| Observabilidad | Detección de agente conectado y medición de latencia y pérdidas (F0.10, F0.11) |
+| Cierre | Registro de hallazgos con el veredicto de R1 a R9 (F0.12) |
+
+**Criterio de salida**
+- Demo en Rupert de punta a punta: instalar por prompt, `/pickprompt`, Pick, escribir "di hola", Claude responde y el overlay muestra la respuesta y marca el elemento.
+- Latencia de ida y vuelta medida y cero eventos perdidos en la prueba.
+- Los nueve riesgos con veredicto: resuelto, mitigado o bloqueante.
+
+**Si algo bloquea:** se detiene el plan y se evalúa un canal alternativo (por ejemplo un servidor MCP local en vez de `Monitor`) antes de la fase 1.
+
+**Changes de OpenSpec sugeridos**
+1. `fase0-esqueleto-y-servidor`
+2. `fase0-overlay-y-pick-minimo`
+3. `fase0-canal-con-claude` (poll, `reply`, skill, respuesta visible)
+4. `fase0-instalacion-y-hallazgos`
+
+---
+
+## Fase 1 — Núcleo
+
+**Qué se construye:** endurece lo de la fase 0 y agrega lo que hace que Claude reciba el contexto correcto.
+
+| Bloque | Resultado |
+| --- | --- |
+| Robustez | Servidor con reconexión y cola con identificadores (F1.1); poll que no se queda mudo (F1.2) |
+| Rendimiento | Loader menor a 1 KB y overlay bajo demanda (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
+| Aislamiento | Overlay en Shadow DOM (F1.4) |
+| Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
+| Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
+| Higiene | Atajo propio (F1.10); cero telemetría (F1.11); sin banners (F1.12) |
+| Instalación | `init` por framework y `remove` (F1.13, F1.14) |
+
+**Criterio de salida:** en `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería. Pruebas con React 18 y React 19.
+
+**Changes sugeridos:** `fase1-servidor-y-poll-robustos`, `fase1-overlay-y-pick`, `fase1-resolver-de-fuente`, `fase1-init-y-remove`.
+
+---
+
+## Fase 2 — Ciclo completo y experiencia
+
+**Qué se construye:** el flujo completo para el uso diario y la experiencia visual.
+
+| Bloque | Resultado |
+| --- | --- |
+| Ciclo | Canal con contexto completo (F2.1, F2.3); edición directa (F2.2); respuesta en la barra (F2.4) |
+| Estados visuales | Velo de carga, rojo de error y verde de éxito sobre el componente (F2.5, F2.6, F2.7) |
+| Barra | Mover con Ctrl + clic y posición recordada (F2.8, F2.9) |
+| Agente | Skill `/pickprompt` completa y lectura de reglas del proyecto (F2.10, F2.11) |
+| Instalación y seguridad | Línea fija sin token, token negociado, puerto por proyecto (F2.12, F2.13, F2.14); `check` (F2.15); instalación desde GitHub (F2.16) |
+| Calidad | Criterios de Frontman como aceptación (F2.17) |
+
+**Criterio de salida:** instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git. Aquí ya reemplaza a Impeccable en el trabajo diario.
+
+**Changes sugeridos:** `fase2-contexto-y-edicion-directa`, `fase2-estados-visuales`, `fase2-barra-movible`, `fase2-skill-y-reglas`, `fase2-instalacion-segura-y-check`.
+
+---
+
+## Fase 3 — Multi-pick y adjuntos
+
+**Qué se construye:** varios cambios en un solo envío para ahorrar tokens, y más contexto por pick.
+
+| Bloque | Resultado |
+| --- | --- |
+| Multi-pick | Varios picks numerados, cada uno con su instrucción (F3.1, F3.2) |
+| Borrador y envío | Lista en borrador editable y un envío único con todos los cambios (F3.3, F3.4) |
+| Estado | Indicador por pick tras el envío; combinación de cambios sobre el mismo elemento (F3.5, F3.6) |
+| Adjuntos | Archivos e imágenes, y captura de pantalla del elemento (F3.7, F3.8) |
+| Contexto técnico | Estilos computados (F3.9) y modos de detalle intercambiables (F3.10, F3.11) |
+
+**Criterio de salida:** tres picks enviados juntos y resueltos en una pasada, cada uno con su estado; un prompt con captura adjunta llega completo.
+
+**Changes sugeridos:** `fase3-multi-pick-y-envio-unico`, `fase3-adjuntos-y-captura`, `fase3-estilos-y-modos-de-detalle`.
+
+---
+
+## Fase 4 — Más formas de capturar contexto
+
+| Bloque | Resultado |
+| --- | --- |
+| Selección | Texto y área, para feedback de espaciado (F4.1, F4.2) |
+| Animaciones | Pausar para anotar un fotograma (F4.3) |
+| Logs | Check para adjuntar logs, filtrados por prefijo que elige el usuario (F4.4, F4.5) |
+| Salida | Copiar como markdown (F4.6) |
+| Personalización | Archivo de atajos, preset de look de Rupert y temas por variables CSS (F4.7, F4.8, F4.9) |
+
+**Criterio de salida:** un prompt con área, animación congelada y logs filtrados llega completo; el markdown copiado sirve en otra herramienta.
+
+**Changes sugeridos:** `fase4-seleccion-de-area-y-texto`, `fase4-animaciones-y-logs`, `fase4-markdown-atajos-y-temas`.
+
+---
+
+## Fase 5 — v1.0
+
+| Bloque | Resultado |
+| --- | --- |
+| Agentes | Modo puente: otros agentes leen el poll; Claude sigue siendo el principal (F5.1) |
+| Extensibilidad | Primitivos reutilizables, opcional (F5.2) |
+| Calidad | Presupuesto de rendimiento en CI (F5.3); E2E con Playwright (F5.4) |
+| Publicación | Documentación (F5.5); npm con Changesets y GitHub Actions (F5.6) |
+| Verificación | Instalación limpia en un segundo proyecto (F5.7) |
+
+**Criterio de salida:** Playwright verde con las metas de rendimiento (loader menor a 1 KB gzip, overlay cercano a 15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
+
+**Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`.
+
+---
+
+## Reglas para avanzar
+
+| Regla | Detalle |
+| --- | --- |
+| Una fase a la vez | No se empieza la siguiente sin cumplir el criterio de salida de la anterior |
+| Un change por bloque | Cada change cita los IDs de `FEATURES.md` que implementa y lo que queda fuera |
+| Sin funciones nuevas fuera de la lista | Lo que no esté en `FEATURES.md` se agrega primero allí |
+| Medir, no suponer | El rendimiento y la latencia se verifican con pruebas, no a ojo |
+| Git lo maneja el usuario | Claude no hace commits ni push |

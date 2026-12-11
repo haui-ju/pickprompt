@@ -23,7 +23,7 @@ El plan arranca con una **Fase 0** de alto riesgo y sigue con 5 MVPs. Cada carac
 
 | ID | Característica | Qué hace |
 | --- | --- | --- |
-| F0.1 | Esqueleto mínimo del repo | Monorepo pnpm con los paquetes `server`, `overlay`, `cli` y `skill`, que compilan y se instalan desde GitHub |
+| F0.1 | Esqueleto mínimo del repo | Monorepo pnpm en `project/` con los paquetes `server`, `overlay`, `cli` y la skill, que compilan y se instalan desde GitHub |
 | F0.2 | Servidor local mínimo | Proceso Node con HTTP y WebSocket que recibe eventos del navegador, los pone en cola con un identificador y acepta respuestas |
 | F0.3 | Overlay mínimo | Script inyectado con un botón que activa Pick básico (clic sobre un elemento: etiqueta y selector), una caja de texto y un botón enviar |
 | F0.4 | Poll para Claude | Script que imprime un evento por línea en JSON para que la herramienta `Monitor` de Claude lo reciba, y se re-arma solo al expirar |
@@ -146,7 +146,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
 | F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
 | F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps |
-| F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `examples/` |
+| F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | Paquete publicado con Changesets y GitHub Actions |
 | F5.7 | Instalación limpia en un segundo proyecto | Verificación de que funciona fuera de Rupert |
