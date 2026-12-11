@@ -89,23 +89,25 @@ Fecha: 2026-12-11. Estrellas, licencias y fechas de GitHub consultadas el mismo 
 
 ## Extracto: qué implementar después (priorizado)
 
+La columna "Dónde encaja" usa la numeración final de [FEATURES.md](FEATURES.md): Fase 0 (comunicación con Claude) y MVPs 1 a 5.
+
 | # | Idea | Origen | Dónde encaja |
 | --- | --- | --- | --- |
 | 1 | Resolver el **componente propio más cercano**, saltándose marcos de librerías (Radix, MUI, etc.), y devolver siempre `archivo:línea` del código del proyecto | react-grab #358, #267 | MVP 1 |
-| 2 | Fibra de React por tiempo de ejecución con **doble estrategia** (`_debugSource` y `_debugStack`/source maps) y respaldo por búsqueda en código; pruebas por versión de React | React #29092, react-grab #417, click-to-component | MVP 1 y 3 |
+| 2 | Fibra de React por tiempo de ejecución con **doble estrategia** (`_debugSource` y `_debugStack`/source maps) y respaldo por búsqueda en código; pruebas por versión de React | React #29092, react-grab #417, click-to-component | Fase 0 y MVP 1 |
 | 3 | **Cero telemetría** y cero llamadas externas; solo `localhost`. Sin banners en consola (un solo `console.info` opcional) | react-grab #632, #638 | MVP 1 |
 | 4 | Atajo propio (no secuestrar ⌘C); configurable | react-grab #525 | MVP 1 |
-| 5 | Canal directo al agente (no portapapeles), con respuesta de vuelta al overlay | Agentation MCP de dos vías | MVP 2 |
+| 5 | Canal directo al agente (no portapapeles), con respuesta de vuelta al overlay | Agentation MCP de dos vías | Fase 0 y MVP 2 |
 | 6 | La skill obliga a leer `CLAUDE.md`, `AGENTS.md` y reglas del proyecto antes de editar | Modeinspect | MVP 2 |
 | 7 | Captura de pantalla del elemento adjunta al prompt | Cursor, react-grab #439 | MVP 3 |
-| 8 | **Selección múltiple** acumulada en un solo prompt y selección de texto o de área | react-grab #317, Agentation | MVP 3 |
+| 8 | **Selección múltiple** acumulada en un solo prompt y selección de texto o de área | react-grab #317, Agentation | MVP 3 (múltiple) y MVP 4 (texto y área) |
 | 9 | Niveles de detalle en la salida: Compacto, Estándar, Forense (estilos computados) | Agentation | MVP 3 |
-| 10 | Pausar animaciones para anotar un fotograma concreto | Agentation | MVP 3 |
+| 10 | Pausar animaciones para anotar un fotograma concreto | Agentation | MVP 4 |
 | 11 | Respaldo "copiar como markdown" cuando no hay agente conectado | Vibe Annotations | MVP 4 |
 | 12 | Posición de la barra configurable y recordada | react-grab #550 | MVP 2 |
-| 13 | Exponer el motor de selección como **primitivos** reutilizables (`pickprompt/primitives`) para construir otros looks | react-grab primitives | MVP 4 |
-| 14 | Modo puente: un overlay, varios agentes (cualquiera que lea el poll) | Stagewise | MVP 4 |
-| 15 | Complementar con consola y red del navegador (por MCP o integrado) | Chrome DevTools MCP, Frontman | Después de v1 |
+| 13 | Exponer el motor de selección como **primitivos** reutilizables (`pickprompt/primitives`) para construir otros looks | react-grab primitives | MVP 5 |
+| 14 | Modo puente: un overlay, varios agentes (cualquiera que lea el poll) | Stagewise | MVP 5 |
+| 15 | Complementar con consola y red del navegador (por MCP o integrado) | Chrome DevTools MCP, Frontman | MVP 4 (logs con prefijo) y después de v1 |
 | 16 | Replay de sesión: lista de prompts enviados y archivos tocados | Readout | Después de v1 |
 | 17 | Lista de comprobación de calidad de Frontman como criterios de aceptación: ¿reproduce el estado de la vista?, ¿identifica el elemento correcto?, ¿inspecciona estilos?, ¿mapea a código mantenible?, ¿puede un revisor verificarlo? | Frontman | Criterios de MVP 2 y 4 |
 

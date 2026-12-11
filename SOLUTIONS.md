@@ -87,19 +87,25 @@ Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto es
 
 ## Flujo de uso
 
-1. `pnpm dev` y, en una sesión de Claude, `/pickprompt`.
+1. `pnpm dev` y, en una sesión de Claude, `/pickprompt` (arranca la escucha con `Monitor`).
 2. En el navegador: atajo de teclado, Pick, prompt.
 3. La sesión recibe el evento con selector, archivo, línea, estilos y captura; edita; HMR lo muestra.
-4. El overlay recibe "hecho", la respuesta a una pregunta o el error.
+4. Claude responde con `pickprompt reply`; el overlay recibe "hecho", la respuesta a una pregunta o el error y lo muestra sobre el elemento.
 
-## MVPs
+## Fases y MVPs
 
-| MVP | Nombre | Qué se entrega | Cómo se valida |
+Detalle de cada característica en [FEATURES.md](FEATURES.md). Justificación de lo que se toma y se descarta en [BENCHMARK.md](BENCHMARK.md).
+
+| Fase | Nombre | Qué se entrega | Cómo se valida |
 | --- | --- | --- | --- |
-| 1 | Núcleo | Servidor local, poll de una línea JSON, overlay con Pick y resaltado, barra de prompt. `init` y `remove` básicos. El prompt llega a Claude con selector, archivo y línea | En `examples/`: Pick sobre un elemento y el evento aparece en una sesión con `Monitor` |
-| 2 | Ciclo completo | Edición directa, respuesta de vuelta al overlay (hecho, pregunta, error), skill `/pickprompt` con las reglas del proyecto, `check`, instalación desde GitHub, token negociado y línea fija | Instalarlo en Rupert: Pick, prompt, edición, HMR y `layout.tsx` sin cambios en git |
-| 3 | Contexto rico | Captura de pantalla del elemento, anotaciones (pines y dibujo), estilos computados, resolver de fuente para Vue y Svelte, edición de texto en el sitio | Prompt con captura y anotación llega completo; el resolver acierta archivo y línea en React, Vue y Svelte |
-| 4 | v1.0 | Temas y variables de look (preset Rupert), modo "copiar prompt" para otros agentes, presupuesto de rendimiento en CI, E2E completos, documentación, publicación en npm | Playwright verde con las metas de rendimiento; instalación limpia en un segundo proyecto |
+| 0 | **Comunicación con Claude** (alto riesgo) | Proyecto mínimo instalable de forma manual y por prompt. Servidor local, overlay mínimo, poll para `Monitor`, comando `reply` y skill mínima. El mensaje enviado desde el navegador llega a la sesión de Claude, Claude responde y el overlay reacciona a esa respuesta. Registro de hallazgos de 9 riesgos | Demo en Rupert de punta a punta, latencia medida y veredicto de cada riesgo. Si hay un riesgo bloqueante, se evalúa un canal alternativo antes de seguir |
+| 1 | **Núcleo** | Servidor y poll endurecidos, loader <1 KB, Pick con resaltado eficiente, resolver de ruta y componente propio con doble estrategia de fuente, atajo propio, cero telemetría y sin banners, `init` por framework y `remove` | En `examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería |
+| 2 | **Ciclo completo y experiencia de uso** | Edición directa con el contexto completo, respuesta de vuelta, velo de carga y estados rojo y verde sobre el componente, barra movible con Ctrl + clic y posición recordada, skill que lee las reglas del proyecto, línea fija sin token, puerto por proyecto, `check` y criterios de calidad | Instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git |
+| 3 | **Multi-pick y adjuntos** | Varios picks en borrador y envío único con todos los cambios (ahorra tokens), estado por pick, adjuntar archivos, captura de pantalla, estilos computados y modos de detalle intercambiables | Tres picks enviados juntos, resueltos en una pasada, cada uno con su estado |
+| 4 | **Más formas de capturar contexto** | Selección de texto y de área, pausa de animaciones, logs opcionales filtrados por prefijo, copiar como markdown, archivo de atajos y preset de look de Rupert | Un prompt con área, animación congelada y logs filtrados llega completo; el markdown sirve en otra herramienta |
+| 5 | **v1.0** | Modo puente (varios agentes; el primero es Claude), primitivos reutilizables, presupuesto de rendimiento en CI, E2E con Playwright, documentación y publicación en npm | Playwright verde con las metas de rendimiento; instalación limpia en un segundo proyecto |
+
+Backlog posterior: reglas de medición (regla, escuadra y transportador), replay de sesión y consola y red completas.
 
 ## Pendientes por decidir
 

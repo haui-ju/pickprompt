@@ -1,0 +1,183 @@
+# pickprompt — características por MVP
+
+El plan arranca con una **Fase 0** de alto riesgo y sigue con 5 MVPs. Cada característica lleva un identificador (`F{fase}.{n}`) y una descripción de lo que hace. Decisiones basadas en [BENCHMARK.md](BENCHMARK.md) y en el plan de [SOLUTIONS.md](SOLUTIONS.md).
+
+## Principios que aplican a todos los MVPs
+
+| Principio | Qué significa |
+| --- | --- |
+| Solo desarrollo | Nada se carga ni se ejecuta en producción |
+| Rápido y ligero | Loader <1 KB; el overlay se descarga bajo demanda; cero trabajo en reposo |
+| Solo localhost | Ninguna llamada a servicios externos y cero telemetría |
+| Cero ruido | Sin banners ni avisos en la consola |
+| Aislado | El overlay vive en Shadow DOM y no altera el DOM ni los estilos de la app |
+| Claude primero | Los prompts llegan a la sesión de Claude Code que esté escuchando |
+
+---
+
+## Fase 0 — Comunicación con Claude (alto riesgo)
+
+**Objetivo:** construir lo mínimo para validar la parte de la que depende todo el proyecto: que un mensaje escrito en el navegador llegue a una sesión de Claude Code, que Claude responda, y que el sistema escuche esa respuesta y haga algo visible con ella. No se busca calidad visual ni funciones extra; se busca certeza de que la comunicación funciona y es confiable.
+
+**Se instala de dos formas** (manual y por prompt) para validar también la instalación.
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| F0.1 | Esqueleto mínimo del repo | Monorepo pnpm con los paquetes `server`, `overlay`, `cli` y `skill`, que compilan y se instalan desde GitHub |
+| F0.2 | Servidor local mínimo | Proceso Node con HTTP y WebSocket que recibe eventos del navegador, los pone en cola con un identificador y acepta respuestas |
+| F0.3 | Overlay mínimo | Script inyectado con un botón que activa Pick básico (clic sobre un elemento: etiqueta y selector), una caja de texto y un botón enviar |
+| F0.4 | Poll para Claude | Script que imprime un evento por línea en JSON para que la herramienta `Monitor` de Claude lo reciba, y se re-arma solo al expirar |
+| F0.5 | Comando de respuesta | `pickprompt reply <id> <estado> <mensaje>`: lo ejecuta Claude para devolver al servidor "hecho", "error" o una respuesta de texto |
+| F0.6 | Respuesta visible en el overlay | El overlay recibe la respuesta en vivo y reacciona: muestra el mensaje y marca el elemento en verde o rojo unos segundos. Prueba que el sistema escucha lo que Claude responde |
+| F0.7 | Skill `/pickprompt` mínima | Arranca el `Monitor` con el poll y fija el contrato: por cada evento recibido, Claude responde siempre con `reply` |
+| F0.8 | Instalación manual | `pnpm add -D github:haui-ju/pickprompt` y `pnpm pickprompt init`, que inserta una línea en el layout solo en desarrollo |
+| F0.9 | Instalación por prompt | Texto de prompt que Claude ejecuta para instalar y dejar listo el proyecto sin pasos manuales |
+| F0.10 | Detección de agente conectado | El servidor sabe si hay una sesión de Claude escuchando (latido) y el overlay avisa "sin agente conectado" cuando no la hay |
+| F0.11 | Medición del ciclo | Registro de latencia de ida y vuelta (navegador, Claude, navegador) y de eventos perdidos |
+| F0.12 | Registro de hallazgos | Documento con el veredicto de cada riesgo de la tabla siguiente |
+
+### Riesgos que la fase 0 debe despejar
+
+| # | Riesgo | Qué se verifica |
+| --- | --- | --- |
+| R1 | Entrega por `Monitor` | Cada línea del poll llega a la sesión sin perder eventos y con latencia aceptable |
+| R2 | Re-armado del poll | Al expirar el `Monitor`, se re-arma sin perder los eventos en cola |
+| R3 | Fiabilidad de la respuesta | Claude cumple el contrato y llama a `reply` en cada evento |
+| R4 | Varias sesiones o ninguna | Qué pasa con dos sesiones escuchando el mismo proyecto o con ninguna |
+| R5 | Permisos | El poll y `reply` se ejecutan sin pedir permiso en cada evento |
+| R6 | Seguridad y navegador | Orígenes `localhost`, token y CORS entre la app y el servidor |
+| R7 | CSP de la app | La política de seguridad de la app no bloquea el script ni la conexión |
+| R8 | Reconexión | Si el servidor reinicia o el WebSocket cae, el overlay y el poll se recuperan |
+| R9 | Instalación por prompt | Claude instala correctamente en Rupert y en un proyecto distinto |
+
+### Criterio de salida
+
+Demostración de punta a punta en Rupert: instalar por prompt, ejecutar `/pickprompt`, hacer Pick, escribir "di hola", ver que Claude responde con `reply` y que el overlay muestra la respuesta y marca el elemento. Los nueve riesgos con veredicto (resuelto, mitigado o bloqueante) y la latencia medida.
+
+**Decisión de continuar:** si algún riesgo es bloqueante se detiene el plan y se evalúa un canal alternativo (por ejemplo un servidor MCP local en lugar de `Monitor`) antes de empezar el MVP 1.
+
+---
+
+## MVP 1 — Núcleo
+
+Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolver de fuente.
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| F1.1 | Servidor endurecido | Reconexión automática del overlay, cola con identificadores y soporte para varias pestañas del navegador a la vez |
+| F1.2 | Poll endurecido | Re-armado automático, descubrimiento del servidor y manejo claro de errores para que `Monitor` no se quede mudo |
+| F1.3 | Loader optimizado | Script <1 KB, `async`, que no bloquea el render y descarga el overlay solo al activarlo |
+| F1.4 | Overlay en Shadow DOM | Interfaz del picker aislada: no choca con Tailwind, MUI ni los estilos de la app |
+| F1.5 | Modo Pick | Al activarlo, el cursor resalta el elemento bajo el puntero con su etiqueta |
+| F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; sin observadores ni listeners globales en reposo |
+| F1.7 | Barra de prompt | Campo de texto junto al elemento seleccionado para escribir qué cambiar y enviarlo |
+| F1.8 | Resolver ruta y componente propio | Del elemento llega al archivo y línea del **componente del proyecto más cercano**, saltando marcos de librerías (Radix, MUI, etc.) |
+| F1.9 | Doble estrategia de fuente | Usa los dos mecanismos internos de React (`_debugSource` y `_debugStack`) y, si fallan, busca clases y texto en el código |
+| F1.10 | Atajo propio de activación | Tecla dedicada que enciende y apaga Pick; no usa ⌘C ni Ctrl+C |
+| F1.11 | Cero telemetría | Sin envío de datos ni de rutas a ningún servicio externo |
+| F1.12 | Sin banners | No imprime mensajes de arranque ni avisos de versión en la consola |
+| F1.13 | `init` por framework | Detecta Next, Vite y otros, e inserta una sola línea, solo en desarrollo, en el archivo correcto (la fase 0 solo cubre Rupert) |
+| F1.14 | `remove` | Quita esa línea y deja el proyecto como estaba |
+
+---
+
+## MVP 2 — Ciclo completo y experiencia de uso
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| F2.1 | Canal directo al agente | El prompt llega a la sesión de Claude que ejecutó `/pickprompt`, sin copiar ni pegar (la base se valida en la fase 0; aquí se completa con el contexto del F2.3) |
+| F2.2 | Edición directa | Un prompt equivale a una edición del código; sin variantes ni envoltorios en el DOM |
+| F2.3 | Contexto enviado en cada prompt | Selector, ruta, componente propio, archivo y línea, y el texto del usuario |
+| F2.4 | Respuesta de vuelta al overlay | La barra muestra "hecho", la respuesta de Claude si fue una pregunta, o el error |
+| F2.5 | Velo de carga sobre el componente | Mientras Claude trabaja, el elemento seleccionado muestra un fondo con animación de carga |
+| F2.6 | Estado de error en rojo | Si falla, el elemento se tiñe de rojo unos segundos y la barra explica el motivo |
+| F2.7 | Estado de éxito en verde | Al terminar bien, el elemento se tiñe de verde unos segundos y desaparece |
+| F2.8 | Mover la barra con Ctrl + clic | Arrastras la barra con Ctrl + clic para que no estorbe |
+| F2.9 | Posición recordada | La barra reaparece donde la dejaste, por proyecto |
+| F2.10 | Skill `/pickprompt` | Comando para Claude Code que arranca la escucha y define cómo trabaja el agente |
+| F2.11 | Lectura de reglas del proyecto | La skill obliga a leer `CLAUDE.md` y `.claude/rules/` antes de editar |
+| F2.12 | Línea de instalación fija | La línea inyectada no cambia entre sesiones; el layout no queda modificado en git |
+| F2.13 | Token negociado al conectar | El overlay obtiene su credencial al conectarse, y solo desde orígenes `localhost` |
+| F2.14 | Puerto configurable por proyecto | Cada proyecto usa su puerto (`.pickprompt/config.json`) para tener varios abiertos a la vez |
+| F2.15 | `check` | Verifica la instalación y falla si detecta el script en un build de producción |
+| F2.16 | Instalación desde GitHub | `pnpm add -D github:haui-ju/pickprompt` más `init`, o pidiéndoselo a Claude con un prompt |
+| F2.17 | Criterios de calidad de Frontman | Lista de cinco preguntas para decir que el ciclo funciona: reproduce el estado, identifica el elemento, inspecciona estilos, mapea a código mantenible, un revisor puede verificarlo |
+
+---
+
+## MVP 3 — Multi-pick y adjuntos
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| F3.1 | Multi-pick | Puedes hacer Pick en varios lugares de la página dentro de la misma sesión |
+| F3.2 | Picks numerados con su propia instrucción | "Pick 1: editar X", "Pick 2: editar Y"; cada uno lleva su texto |
+| F3.3 | Lista de picks en borrador | Los picks se acumulan en la barra sin enviarse; puedes editar, reordenar o quitar cada uno antes de enviar |
+| F3.4 | Envío único | Un botón "Enviar" manda todos los picks juntos en **un solo evento**, para que Claude lea el contexto del proyecto una vez y se gasten menos tokens |
+| F3.5 | Estado por pick | Tras el envío, cada pick muestra su propio indicador (pendiente, en curso, hecho o error) según lo que Claude va reportando |
+| F3.6 | Picks sobre el mismo elemento | Como Claude recibe todos juntos, ve el conjunto y puede combinar cambios que tocan el mismo elemento en una sola edición |
+| F3.7 | Adjuntar archivos | Puedes adjuntar archivos e imágenes a un prompt |
+| F3.8 | Captura de pantalla del elemento | Opción para adjuntar una imagen de lo seleccionado, cargada solo al pedirla |
+| F3.9 | Estilos computados | Envía los valores reales aplicados por el navegador (color, padding, tamaño de fuente, etc.) |
+| F3.10 | Modos de detalle | **Compacto** (selector y nota), **Estándar** (más contexto del componente) y **Forense** (todos los estilos) |
+| F3.11 | Cambio de modo al vuelo | Intercalas entre los modos desde la barra sin salir de Pick |
+
+---
+
+## MVP 4 — Más formas de capturar contexto
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| F4.1 | Selección de texto | Seleccionas una parte de un texto y el prompt se refiere solo a esa parte |
+| F4.2 | Selección de área | Arrastras un rectángulo sobre la página para dar feedback de espaciado entre elementos |
+| F4.3 | Pausar animaciones | Congela transiciones y animaciones CSS para señalar un fotograma concreto |
+| F4.4 | Logs opcionales | Un check habilita adjuntar logs de consola al prompt |
+| F4.5 | Filtro de logs por prefijo | Solo se envían los logs que empiezan con el prefijo que elijas; el usuario decide qué sale |
+| F4.6 | Copiar como markdown | Botón opcional que copia el contexto como markdown para pegarlo en otra herramienta |
+| F4.7 | Archivo de atajos | Archivo de configuración para definir los atajos de teclado |
+| F4.8 | Preset de look de Rupert | Variables de CSS y tema con los tokens `rpx-*` para que el overlay luzca como el producto |
+| F4.9 | Look retemable | Cualquier proyecto puede definir su propio tema mediante variables CSS |
+
+---
+
+## MVP 5 — v1.0
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
+| F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
+| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps |
+| F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `examples/` |
+| F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
+| F5.6 | Publicación en npm | Paquete publicado con Changesets y GitHub Actions |
+| F5.7 | Instalación limpia en un segundo proyecto | Verificación de que funciona fuera de Rupert |
+
+---
+
+## Backlog posterior a la v1
+
+| ID | Característica | Qué hace |
+| --- | --- | --- |
+| FB.1 | Reglas de medición | Regla larga, escuadra y transportador para medir distancias, ángulos y alineaciones sobre la interfaz |
+| FB.2 | Replay de sesión | Línea de tiempo con los prompts enviados y los archivos que Claude tocó. Marcada como idea; sin compromiso de entrega |
+| FB.3 | Consola y red completas | Enviar errores de consola y peticiones fallidas al agente, más allá del filtro por prefijo del MVP 4 |
+| FB.4 | Plugin de bundler opcional | Mejora de precisión al compilar, nunca como base. Baja prioridad |
+
+---
+
+## Descartado
+
+| Idea | Motivo |
+| --- | --- |
+| Plugin de bundler como base | Se rompe con cada bundler nuevo |
+| Depender solo de `_debugSource` | React 19 lo retiró |
+| Copiar código de Agentation o Stagewise | Licencias que impiden reutilizarlo |
+| Login, cuenta o telemetría | Contradice "solo localhost" |
+| Convertirse en IDE o agente propio | Nuestro agente ya es Claude |
+| Recortar contexto sin opción | Se resuelve con los modos de detalle (F3.10) |
+| Extensión de Chrome | La línea inyectada basta |
+
+## Decisiones tomadas
+
+| Tema | Decisión | Motivo |
+| --- | --- | --- |
+| Envío del multi-pick (F3.3 a F3.6) | Un solo envío con N cambios | Ahorra tokens: Claude lee el contexto y las reglas del proyecto una vez y ve todos los cambios juntos |
