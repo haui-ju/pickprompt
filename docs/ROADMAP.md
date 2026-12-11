@@ -43,11 +43,30 @@ Después de la v1: reglas de medición, replay de sesión y consola y red comple
 
 **Si algo bloquea:** se detiene el plan y se evalúa un canal alternativo (por ejemplo un servidor MCP local en vez de `Monitor`) antes de la fase 1.
 
-**Changes de OpenSpec sugeridos**
-1. `fase0-esqueleto-y-servidor`
-2. `fase0-overlay-y-pick-minimo`
-3. `fase0-canal-con-claude` (poll, `reply`, skill, respuesta visible)
-4. `fase0-instalacion-y-hallazgos`
+**Changes de OpenSpec (3, en este orden)**
+
+| # | Change | Características | Riesgos | Se prueba con |
+| --- | --- | --- | --- | --- |
+| 1 | `phase0-claude-channel` | F0.1, F0.2, F0.4, F0.5, F0.7, F0.10 (servidor), F0.11 | R1–R5 | `curl` simulando eventos, sin navegador |
+| 2 | `phase0-overlay-roundtrip` | F0.3, F0.6, F0.10 (aviso en overlay) | R6–R8 | El navegador en `project/examples/` |
+| 3 | `phase0-install-and-findings` | F0.8, F0.9, F0.12 | R9 | Instalación en Rupert y en un segundo proyecto |
+
+El change 1 es una puerta de decisión: si el canal con Claude falla, se evalúa el canal alternativo antes de seguir. Cada change anota su parte en `docs/PHASE0-FINDINGS.md` y el último la consolida.
+
+---
+
+## Deuda técnica conocida de la fase 0
+
+La fase 0 se construyó para validar el canal, no para cumplir todas las reglas de `.claude/rules/code-quality.md`. Antes de añadir funciones a la fase 1 se hace un change de limpieza (`phase1-code-cleanup`):
+
+| Tema | Estado actual | Ajuste |
+| --- | --- | --- |
+| Servidor HTTP | `node:http` con enrutado a mano | Migrar a Hono con `@hono/node-server`, usando su helper de SSE |
+| Barrels | `packages/server/src/index.ts` solo re-exporta | Eliminarlo; subpaths en `exports` de `package.json` |
+| Organización | Archivos sueltos en `src/` | Carpetas por responsabilidad (`queue/`, `session/`, `routes/`, `commands/`) |
+| Duplicación | Formas de respuesta y helpers de prueba repetidos | Extraer una sola vez cada una |
+| Cola | Clase propia con estados | Se mantiene propia (ver la tabla de decisiones de las reglas); revisar si `EventEmitter` simplifica el empuje a `poll` |
+| Utilidades | `session` y `queue` leen el reloj y el disco directamente | Inyectarlos para que sean cajas negras |
 
 ---
 

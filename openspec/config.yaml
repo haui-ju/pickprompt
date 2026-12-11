@@ -32,6 +32,9 @@ context: |
   Zod for event validation, cac for the CLI, Vitest for unit tests, Playwright for E2E and performance budgets,
   ESLint + Prettier, Changesets for releases.
 
+  Code quality: follow .claude/rules/code-quality.md (no comments, no barrels, no duplication, black-box utilities,
+  prefer proven libraries over custom code, justify custom code in design.md).
+
   Git: the user handles all git operations (commits, branches, push, PRs). Never run them.
 
 rules:

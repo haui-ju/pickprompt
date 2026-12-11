@@ -1,0 +1,19 @@
+{
+  "name": "@pickprompt/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "pickprompt": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@pickprompt/server": "workspace:*",
+    "cac": "7.1.1",
+    "zod": "4.6.7"
+  }
+}
