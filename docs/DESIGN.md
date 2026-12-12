@@ -1,0 +1,94 @@
+# pickprompt — diseño
+
+Este documento manda sobre el aspecto del panel. Los valores salen de la maqueta aprobada, [design/mockup.html](design/mockup.html), que queda como referencia visual. En el código viven como variables CSS en `project/ui/src/theme/`.
+
+## Principios
+
+| Principio | Qué significa |
+| --- | --- |
+| Neutro primero | Negro y blanco; el color solo marca lo principal y el estado |
+| Suave | Esquinas redondeadas, sombras amplias y transiciones cortas |
+| Aislado | Todo vive en Shadow DOM: ni hereda ni modifica los estilos de la app |
+| Ligero | Sin librerías de estilos ni de iconos; el panel no pasa de 15 KB gzip |
+
+## Color
+
+El tema sigue al sistema. `data-theme="light"` o `"dark"` en el anfitrión lo fuerza (F1.28).
+
+| Variable | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--pp-bg` | `#ffffff` | `#0a0a0a` | Fondo de etiquetas |
+| `--pp-surface` | `#ffffff` | `#111111` | Paneles |
+| `--pp-raised` | `#f4f4f5` | `#1a1a1a` | Campos, botones activos, código |
+| `--pp-border` | `#e4e4e7` | `#2a2a2a` | Bordes y separadores |
+| `--pp-text` | `#0a0a0a` | `#ededed` | Texto |
+| `--pp-muted` | `#71717a` | `#8f8f8f` | Texto secundario |
+| `--pp-accent` | `#7c3aed` | `#a78bfa` | Selección, foco, bordes activos |
+| `--pp-soft` | violeta al 10 % | violeta al 12 % | Fondo de lo seleccionado |
+| `--pp-glow` | violeta al 28 % | violeta al 35 % | Halo de lo principal |
+
+**Degradado principal** (`--pp-grad`), igual en los dos temas, a 135°: `#3b82f6` 0 %, `#7c3aed` 36 %, `#d946ef` 68 %, `#fb7185` 100 %.
+
+**Estados:** correcto `#22c55e`, aviso `#f59e0b`, error `#ef4444`.
+
+### Contraste
+
+| Combinación | Contraste |
+| --- | --- |
+| Texto sobre panel | 19,8 claro, 16,1 oscuro |
+| Texto secundario sobre panel | 4,8 claro, 5,8 oscuro |
+| Acento sobre panel | 5,7 claro, 6,9 oscuro |
+| Blanco sobre azul, violeta, fucsia, rosa | 3,7 · 5,7 · 3,5 · 2,7 |
+
+Sobre el degradado van **iconos** centrados, no texto pequeño: en sus extremos el blanco no llega a 4,5.
+
+## Tipografía
+
+| Uso | Valor |
+| --- | --- |
+| Texto | `13px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif` |
+| Código, rutas, selectores | `11px` o `12px`, `ui-monospace, monospace` |
+| Título de panel | `15px`, peso 700 |
+| Título de sección | `11px`, peso 600, color secundario |
+
+## Espaciado, radios y sombras
+
+| Elemento | Valor |
+| --- | --- |
+| Escala de espaciado | 4, 6, 8, 12, 14, 16 px |
+| Radio de teclas y chips | 6 a 7 px |
+| Radio de botones y campos | 8 a 10 px |
+| Radio de paneles | 14 a 18 px |
+| Botón de icono | 32 × 32 px |
+| Sombra de panel, claro | `0 16px 40px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.08)` |
+| Sombra de panel, oscuro | `0 16px 40px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35)` |
+
+## Movimiento
+
+| Caso | Valor |
+| --- | --- |
+| Entrada de un panel | 220 ms, `cubic-bezier(.2,.9,.3,1.2)`, desde 6 px abajo y escala .97 |
+| Cambio de fondo o color | 180 ms |
+| Resaltado de elemento | 120 ms `ease-out` |
+
+Con `prefers-reduced-motion` no hay animaciones.
+
+## Iconos y logo
+
+- Iconos en línea, `viewBox 0 0 24 24`, trazo 1,7, extremos redondeados, `currentColor`.
+- Los tipos de plantilla usan solo diez: `edit`, `ask`, `style`, `text`, `a11y`, `bug`, `layout`, `data`, `speed`, `insert`.
+- El logo es [design/logo.svg](design/logo.svg), un cursor haciendo clic. No se recolorea. A menos de 22 px las marcas del clic casi desaparecen.
+
+## Componentes
+
+| Componente | Para qué | Reglas |
+| --- | --- | --- |
+| Panel | Contenedor flotante | Superficie, borde, sombra y entrada animada |
+| Botón | Acción con texto | Borde; activo con borde de acento y fondo suave |
+| Botón de icono | Acción principal o de barra | Siempre con nombre accesible y tooltip |
+| Campo | Escribir al agente | Varias líneas, máximo 128 px y luego scroll; `Enter` envía, `Shift + Enter` salta de línea |
+| Aviso | Estado que requiere atención | Color del estado sobre fondo suave |
+
+## Estados del panel
+
+Sin agente (ámbar), servidor apagado (rojo), enviado, trabajando (con actividad y segundos), hecho (verde), respuesta, error (rojo). Los de aprobación pendiente, interrumpido y en cola están dibujados en la maqueta y llegan con sus características.

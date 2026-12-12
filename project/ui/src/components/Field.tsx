@@ -1,0 +1,43 @@
+import { useLayoutEffect, useRef } from 'preact/hooks';
+
+export const FIELD_MAX_HEIGHT = 128;
+
+export interface FieldProps {
+  value: string;
+  placeholder: string;
+  onChange: (value: string) => void;
+  onSubmit: () => void;
+}
+
+export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) => {
+  const area = useRef<HTMLTextAreaElement>(null);
+
+  useLayoutEffect(() => {
+    const element = area.current;
+    if (!element) return;
+    element.style.height = 'auto';
+    const border = element.offsetHeight - element.clientHeight;
+    const height = element.scrollHeight + border;
+    element.style.height = `${Math.min(height, FIELD_MAX_HEIGHT)}px`;
+    element.style.overflowY = height > FIELD_MAX_HEIGHT ? 'auto' : 'hidden';
+  }, [value]);
+
+  const submitOnEnter = (event: KeyboardEvent) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    onSubmit();
+  };
+
+  return (
+    <textarea
+      ref={area}
+      class="field"
+      rows={1}
+      aria-label={placeholder}
+      placeholder={placeholder}
+      value={value}
+      onKeyDown={submitOnEnter}
+      onInput={event => onChange((event.target as HTMLTextAreaElement).value)}
+    />
+  );
+};

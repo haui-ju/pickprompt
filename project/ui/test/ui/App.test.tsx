@@ -30,7 +30,7 @@ const pickButton = async () => {
 const sendPrompt = async (text = 'cambia el color') => {
   fireEvent.input(screen.getByPlaceholderText('¿Qué quieres cambiar?'), { target: { value: text } });
   await act(async () => {
-    fireEvent.click(screen.getByText('Enviar'));
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
   });
 };
 
@@ -63,7 +63,7 @@ describe('App', () => {
     mount();
     await pickButton();
     fireEvent.input(screen.getByPlaceholderText('¿Qué quieres cambiar?'), { target: { value: '   ' } });
-    fireEvent.click(screen.getByText('Enviar'));
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
     expect(sendEvent).not.toHaveBeenCalled();
   });
 

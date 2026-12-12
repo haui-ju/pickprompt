@@ -3,6 +3,12 @@ import type { ReplyStatus } from '@pickprompt/common/replyStatus';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
+import { Button } from '../components/Button';
+import { Field } from '../components/Field';
+import { IconButton } from '../components/IconButton';
+import { Logo } from '../components/Logo';
+import { Notice } from '../components/Notice';
+import { Panel } from '../components/Panel';
 import type { Connection } from '../connection/Connection';
 import { recoverInflight } from '../connection/recoverInflight';
 import { buildSelector } from '../pick/buildSelector';
@@ -102,31 +108,24 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
 
   return (
     <>
-      <div class="panel">
-        {agentConnected === false && <div class="warning">Sin agente conectado</div>}
+      <Panel>
+        {agentConnected === false && <Notice tone="warn">Sin agente conectado</Notice>}
         <div class="row">
-          <button class={picking ? 'active' : ''} onClick={togglePick}>
+          <Button active={picking} onClick={togglePick}>
+            <Logo />
             {picking ? 'Cancelar Pick' : 'Pick'}
-          </button>
+          </Button>
           {target && <span class="target">{`<${target.tag}> ${target.selector}`}</span>}
         </div>
         {target && (
-          <>
-            <textarea
-              placeholder="¿Qué quieres cambiar?"
-              value={text}
-              onInput={event => setText((event.target as HTMLTextAreaElement).value)}
-            />
-            <div class="row">
-              <button onClick={send} disabled={!text.trim()}>
-                Enviar
-              </button>
-            </div>
-          </>
+          <div class="row compose">
+            <Field value={text} placeholder="¿Qué quieres cambiar?" onChange={setText} onSubmit={send} />
+            <IconButton icon="send" label="Enviar" onClick={send} disabled={!text.trim()} />
+          </div>
         )}
         {live && <LiveActivity live={live} />}
         {result && <div class={`status ${result.status}`}>{result.message}</div>}
-      </div>
+      </Panel>
       {mark && <div class={`mark ${mark.status}`} style={mark.rect} />}
     </>
   );

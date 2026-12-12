@@ -43,6 +43,7 @@ La app se levanta aparte con `pnpm dev`. Después: Pick, clic en un elemento, es
 | [SOLUTIONS.md](docs/SOLUTIONS.md) | Problemas que resuelve, rendimiento, estructura, stack, instalación y fases |
 | [ROADMAP.md](docs/ROADMAP.md) | Fases, objetivos, criterios de salida y changes de OpenSpec sugeridos |
 | [FEATURES.md](docs/FEATURES.md) | Todas las características, numeradas por fase y MVP |
+| [DESIGN.md](docs/DESIGN.md) | Colores, tipografía, componentes y estados del panel |
 | [BENCHMARK.md](docs/BENCHMARK.md) | Soluciones similares, lo bueno y lo malo, y qué tomar |
 
 ## Licencia
