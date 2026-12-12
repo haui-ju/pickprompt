@@ -20,6 +20,14 @@ Prueba previa: los hooks declarados en la skill se disparan en la sesión, no de
 
 **D3. La actividad renueva el plazo del pedido**, para que una respuesta larga no expire a los 60 s mientras Claude sigue trabajando.
 
+**D4. Margen de 5 s tras la respuesta.** El hook arranca un proceso, así que su texto puede llegar después de `reply`.
+
+## Resultado de la prueba (2026-12-12, Claude Code 2.1.345 en el editor)
+
+- Actividad: funciona. Claude suele leer con `Bash`, por eso se incluye con su descripción.
+- Texto: `MessageDisplay` se dispara y el texto llega al panel. Falta confirmar si aparece por tandas.
+- Se ve como Markdown sin formato: lo resuelve F2.27.
+
 ## Risks / Trade-offs
 
 - [El hook llega desordenado] → El texto lleva su índice y el panel lo ordena.

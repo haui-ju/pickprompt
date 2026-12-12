@@ -31,8 +31,11 @@ export class EventQueue {
     return [...this.events.values()].filter(event => event.state === 'pending');
   }
 
-  delivered() {
-    return [...this.events.values()].filter(event => event.state === 'delivered');
+  awaitingActivity(now: number, graceMs: number) {
+    const events = [...this.events.values()];
+    const working = events.filter(event => event.state === 'delivered');
+    if (working.length) return working;
+    return events.filter(event => event.repliedAt !== undefined && now - event.repliedAt <= graceMs);
   }
 
   markDelivered(id: string, now: number) {
