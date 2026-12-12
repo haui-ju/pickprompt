@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsup",
+    "gallery": "tsup --config tsup.gallery.config.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },

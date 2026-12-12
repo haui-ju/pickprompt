@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import { Button } from '../components/Button';
 import { Field } from '../components/Field';
-import { IconButton } from '../components/IconButton';
+import { Highlight, type Rect } from '../components/Highlight';
+import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { Notice } from '../components/Notice';
 import { Panel } from '../components/Panel';
+import { Tooltip } from '../components/Tooltip';
 import type { Connection } from '../connection/Connection';
 import { recoverInflight } from '../connection/recoverInflight';
 import { buildSelector } from '../pick/buildSelector';
@@ -27,13 +29,15 @@ export interface AppProps {
 
 interface Mark {
   status: ReplyStatus;
-  rect: { top: number; left: number; width: number; height: number };
+  rect: Rect;
 }
 
 interface Result {
   status: ReplyStatus | 'sent' | 'sending' | 'failed';
   message: string;
 }
+
+const MARK_STATE = { done: 'done', answer: 'done', error: 'error' } as const;
 
 const REPLY_LABEL: Record<ReplyStatus, string> = { done: 'Hecho', answer: 'Respuesta', error: 'Error' };
 
@@ -46,12 +50,13 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
   const [mark, setMark] = useState<Mark>();
   const [live, setLive] = useState<Live>();
   const inflight = useRef(new Map<string, Element>());
+  const earlyReplies = useRef(new Map<string, { status: ReplyStatus; message?: string }>());
   const picked = useRef<Element | undefined>(undefined);
   const stopPick = useRef<(() => void) | undefined>(undefined);
 
   const showReply = (id: string, status: ReplyStatus, message = '') => {
     const element = inflight.current.get(id);
-    if (!element) return;
+    if (!element) return earlyReplies.current.set(id, { status, message });
     inflight.current.delete(id);
     setResult({ status, message: `${REPLY_LABEL[status]}: ${message}`.trim() });
     setLive(current => current && { ...current, endedAt: Date.now() });
@@ -101,6 +106,10 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
       setLive({ startedAt: Date.now(), steps: [] });
       setResult({ status: 'sent', message: 'Enviado, esperando a Claude…' });
       setText('');
+      const early = earlyReplies.current.get(id);
+      if (!early) return;
+      earlyReplies.current.delete(id);
+      showReply(id, early.status, early.message);
     } catch {
       setResult({ status: 'failed', message: 'No se pudo enviar al servidor' });
     }
@@ -120,13 +129,24 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
         {target && (
           <div class="row compose">
             <Field value={text} placeholder="¿Qué quieres cambiar?" onChange={setText} onSubmit={send} />
-            <IconButton icon="send" label="Enviar" onClick={send} disabled={!text.trim()} />
+            <Tooltip text="Enviar">
+              <Button
+                size="icon"
+                variant="solid"
+                tone="brand"
+                aria-label="Enviar"
+                onClick={send}
+                disabled={!text.trim()}
+              >
+                <Icon name="send" />
+              </Button>
+            </Tooltip>
           </div>
         )}
         {live && <LiveActivity live={live} />}
         {result && <div class={`status ${result.status}`}>{result.message}</div>}
       </Panel>
-      {mark && <div class={`mark ${mark.status}`} style={mark.rect} />}
+      {mark && <Highlight rect={mark.rect} state={MARK_STATE[mark.status]} />}
     </>
   );
 };

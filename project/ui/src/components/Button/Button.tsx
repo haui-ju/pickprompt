@@ -1,21 +1,35 @@
-import type { ComponentChildren } from 'preact';
+import type { ButtonHTMLAttributes, ComponentChildren } from 'preact';
 
-import { VARIANTS, type Tone, type Variant } from '../common';
+import { lookClass, type Tone, type Variant } from '../common';
 
-export interface ButtonProps {
-  children: ComponentChildren;
-  onClick: () => void;
-  variant?: Variant;
-  tone?: Tone;
-  active?: boolean;
-}
+type NativeProps = Omit<ButtonHTMLAttributes, 'size' | 'class' | 'children'>;
 
-export const Button = ({ children, onClick, variant = 'outline', tone = 'neutral', active }: ButtonProps) => {
-  const look = active
-    ? `${VARIANTS.style['soft-outline']} ${VARIANTS.tone.brand.className}`
-    : `${VARIANTS.style[variant]} ${VARIANTS.tone[tone].className}`;
+type SizeProps = { size?: 'default' } | { size: 'icon'; 'aria-label': string };
+
+export type ButtonProps = NativeProps &
+  SizeProps & {
+    children: ComponentChildren;
+    variant?: Variant;
+    tone?: Tone;
+    active?: boolean;
+  };
+
+export const Button = ({
+  children,
+  variant = 'outline',
+  tone = 'neutral',
+  size = 'default',
+  active,
+  ...native
+}: ButtonProps) => {
+  const sizeClass = size === 'icon' ? ' button-icon' : '';
   return (
-    <button type="button" class={`button ${look}`} aria-pressed={active} onClick={onClick}>
+    <button
+      type="button"
+      {...native}
+      class={`button${sizeClass} ${lookClass(variant, tone, active)}`}
+      aria-pressed={active}
+    >
       {children}
     </button>
   );

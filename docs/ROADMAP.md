@@ -91,6 +91,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | 2a | `phase1-ui-mockup` | F1.26 | Archivado |
 | — | `phase1-live-activity` | F2.29, adelantada | Archivado |
 | 2b | `phase1-design-system` | F1.27 | Archivado |
+| 2c | `phase1-ui-components` | F1.27 (ampliada) | Aplicado |
 | 3 | `phase1-source-resolver` | F1.8, F1.9 | Pendiente |
 | 3b | `phase1-ask-interface` | F2.25, F2.26, F2.27 | Pendiente |
 | 4 | `phase1-config-origins-and-init` | F1.14, F1.15, F1.22, F1.23, F1.28 | Pendiente |

@@ -15,6 +15,7 @@ export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) =>
   useLayoutEffect(() => {
     const element = area.current;
     if (!element) return;
+    element.style.maxHeight = `${FIELD_MAX_HEIGHT}px`;
     element.style.height = 'auto';
     const border = element.offsetHeight - element.clientHeight;
     const height = element.scrollHeight + border;
@@ -31,7 +32,7 @@ export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) =>
   return (
     <textarea
       ref={area}
-      class="field"
+      class="control field"
       rows={1}
       aria-label={placeholder}
       placeholder={placeholder}

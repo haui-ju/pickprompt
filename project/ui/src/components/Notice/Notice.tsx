@@ -1,10 +1,16 @@
 import type { ComponentChildren } from 'preact';
 
-import { VARIANTS, type Tone } from '../common';
+import { lookClass, VARIANTS, type Tone, type Variant } from '../common';
 import { Icon } from '../Icon';
 
-export const Notice = ({ tone, children }: { tone: Tone; children: ComponentChildren }) => (
-  <div class={`notice ${VARIANTS.style['soft-outline']} ${VARIANTS.tone[tone].className}`} role="status">
+export interface NoticeProps {
+  tone: Tone;
+  children: ComponentChildren;
+  variant?: Variant;
+}
+
+export const Notice = ({ tone, children, variant = 'soft-outline' }: NoticeProps) => (
+  <div class={`notice ${lookClass(variant, tone)}`} role="status">
     <Icon name={VARIANTS.tone[tone].icon} />
     <span>{children}</span>
   </div>

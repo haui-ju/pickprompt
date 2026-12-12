@@ -1,0 +1,38 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.checkbox input:checked {
+  border-color: transparent;
+  background: var(--pickprompt-tone-solid);
+}
+
+.checkbox.tone-brand input:checked {
+  background: var(--pickprompt-gradient);
+}
+
+.checkbox input:checked::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  margin-bottom: 2px;
+  border: solid var(--pickprompt-tone-on-solid);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}

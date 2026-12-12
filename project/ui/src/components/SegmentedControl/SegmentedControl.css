@@ -1,0 +1,35 @@
+.segmented {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--pickprompt-raised);
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: var(--pickprompt-muted);
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment:has(:checked) {
+  background: var(--pickprompt-surface);
+  color: var(--pickprompt-tone-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.segment:has(:focus-visible) {
+  outline: 2px solid var(--pickprompt-tone);
+}

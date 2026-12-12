@@ -1,0 +1,6 @@
+.empty-state {
+  margin: 0;
+  padding: 28px 0;
+  color: var(--pickprompt-muted);
+  text-align: center;
+}

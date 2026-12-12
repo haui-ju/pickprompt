@@ -1,0 +1,27 @@
+.collapsible {
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 9px;
+}
+
+.collapsible summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  color: var(--pickprompt-muted);
+  font-size: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.collapsible summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible:not([open]) summary .icon {
+  rotate: -90deg;
+}
+
+.collapsible-body {
+  padding: 0 10px 8px;
+}

@@ -1,0 +1,14 @@
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--pickprompt-muted);
+  font-family: var(--pickprompt-font-mono);
+}
+
+.code-block pre {
+  margin: 0;
+  font: 12px/1.7 var(--pickprompt-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

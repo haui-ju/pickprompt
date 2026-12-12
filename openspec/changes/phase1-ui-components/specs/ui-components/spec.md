@@ -1,0 +1,79 @@
+# Spec Delta
+
+## Purpose
+
+Piezas reutilizables con las que se montan las pantallas del overlay: cómo se ven según su tono y variante, cómo responden al teclado y al ratón, y qué nombre ofrecen a un lector de pantalla.
+
+## ADDED Requirements
+
+### Requirement: Tonos y variantes comunes
+Los componentes con color MUST usar los mismos tonos (`neutral`, `brand`, `info`, `success`, `warning`, `error`) y variantes (`solid`, `soft`, `outline`, `soft-outline`, `ghost`), y MUST poder combinarlos libremente.
+
+#### Scenario: Combinación de tono y variante
+- **WHEN** un componente se usa con un tono y una variante
+- **THEN** muestra el color del tono pintado según la variante
+
+#### Scenario: Texto legible
+- **WHEN** el texto usa el color de un tono sobre su fondo suave, o blanco sobre su color puro
+- **THEN** el contraste es de al menos 4,5 en los temas claro y oscuro
+
+### Requirement: Botones
+Un botón MUST ejecutar su acción con ratón y teclado, MUST NOT anunciarse como interruptor salvo que tenga estado activo, y si solo contiene un icono MUST tener un nombre accesible.
+
+#### Scenario: Botón de acción
+- **WHEN** el botón no tiene estado activo
+- **THEN** no se anuncia como interruptor
+
+#### Scenario: Botón desactivado
+- **WHEN** se pulsa un botón desactivado
+- **THEN** no ocurre nada
+
+### Requirement: Entradas de formulario
+Los campos, casillas y selectores MUST poder usarse solo con teclado y MUST informar de su valor a un lector de pantalla.
+
+#### Scenario: Selector de una opción
+- **WHEN** el usuario pulsa las flechas en un selector de una opción
+- **THEN** cambia la opción elegida y solo una queda marcada
+
+#### Scenario: Selector de varias opciones
+- **WHEN** el usuario marca dos opciones en el desplegable
+- **THEN** ambas quedan elegidas y el desplegable sigue abierto
+
+### Requirement: Cierre de cajas flotantes
+Un desplegable o un diálogo abierto MUST cerrarse con `Esc` y al hacer clic fuera, y MUST devolver el foco a quien lo abrió. Cerrado, MUST NOT dejar oyentes activos.
+
+#### Scenario: Clic fuera dentro del Shadow DOM
+- **WHEN** el usuario hace clic fuera de la caja abierta
+- **THEN** la caja se cierra
+
+#### Scenario: Clic dentro
+- **WHEN** el usuario hace clic dentro de la caja
+- **THEN** la caja sigue abierta
+
+### Requirement: Texto de ayuda
+Un tooltip MUST aparecer al pasar el cursor y al enfocar con teclado el elemento que envuelve.
+
+#### Scenario: Foco con teclado
+- **WHEN** el elemento envuelto recibe el foco
+- **THEN** el texto de ayuda es visible
+
+### Requirement: Capa sobre un elemento
+La capa de resaltado MUST dibujarse sobre el rectángulo indicado en sus estados (al pasar, cargando, hecho, error e insertar) y MUST NOT interceptar el ratón.
+
+#### Scenario: Clic a través de la capa
+- **WHEN** el usuario hace clic donde hay una capa
+- **THEN** el clic llega al elemento de debajo
+
+### Requirement: Copiar código
+Un bloque de código MUST permitir copiar su contenido completo y MUST confirmar que se copió.
+
+#### Scenario: Copiar
+- **WHEN** el usuario pulsa copiar
+- **THEN** el portapapeles contiene el código y el botón lo confirma
+
+### Requirement: Movimiento reducido
+Con `prefers-reduced-motion`, los componentes MUST NOT animar.
+
+#### Scenario: Indicador de carga
+- **WHEN** el sistema pide reducir el movimiento
+- **THEN** el indicador y la capa de carga quedan quietos

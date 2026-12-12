@@ -1,0 +1,51 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: var(--pickprompt-surface);
+  color: var(--pickprompt-text);
+  font: 13px/1.5 var(--pickprompt-font);
+}
+
+.gallery h2 {
+  margin: 0 0 8px;
+  color: var(--pickprompt-muted);
+  font-size: 11px;
+}
+
+.gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, max-content);
+  gap: 8px;
+  width: 100%;
+}
+
+.gallery-frame {
+  position: relative;
+  width: 360px;
+  height: 130px;
+  transform: translateZ(0);
+}
+
+.gallery-target {
+  width: 190px;
+  height: 80px;
+}
+
+.gallery-under {
+  position: absolute;
+  top: 30px;
+  left: 10px;
+  width: 170px;
+  height: 40px;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 8px;
+}

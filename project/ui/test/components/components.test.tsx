@@ -2,7 +2,6 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Button } from '../../src/components/Button';
-import { IconButton } from '../../src/components/IconButton';
 import { Logo } from '../../src/components/Logo';
 import { Notice } from '../../src/components/Notice';
 import { Panel } from '../../src/components/Panel';
@@ -21,15 +20,6 @@ describe('componentes', () => {
     fireEvent.click(button);
     expect(onClick).toHaveBeenCalled();
     expect(button.getAttribute('aria-pressed')).toBe('true');
-  });
-
-  it('IconButton tiene nombre accesible y tooltip, y deshabilitado no responde', () => {
-    const onClick = vi.fn();
-    render(<IconButton icon="send" label="Enviar" disabled onClick={onClick} />);
-    const button = screen.getByRole('button', { name: 'Enviar' });
-    button.click();
-    expect(onClick).not.toHaveBeenCalled();
-    expect(button.getAttribute('data-tip')).toBe('Enviar');
   });
 
   it('Button combina variante y tono, y solo es interruptor si recibe active', () => {

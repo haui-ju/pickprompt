@@ -1,0 +1,21 @@
+.table {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 10px;
+  border-spacing: 0;
+}
+
+.table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--pickprompt-border);
+}
+
+.table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}

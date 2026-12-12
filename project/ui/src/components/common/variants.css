@@ -72,16 +72,16 @@
   border-color: var(--pickprompt-tone-border);
 }
 
-button.variant-solid:hover {
+button.variant-solid:hover:not(:disabled) {
   filter: brightness(1.1);
 }
 
-button.variant-outline:hover,
-button.variant-ghost:hover {
+button.variant-outline:hover:not(:disabled),
+button.variant-ghost:hover:not(:disabled) {
   background: var(--pickprompt-tone-soft);
 }
 
-button.variant-soft:hover,
-button.variant-soft-outline:hover {
+button.variant-soft:hover:not(:disabled),
+button.variant-soft-outline:hover:not(:disabled) {
   background: var(--pickprompt-tone-soft-strong);
 }

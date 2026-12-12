@@ -3,11 +3,31 @@
   align-items: center;
   gap: 7px;
   height: 32px;
-  padding: 0 12px 0 8px;
+  padding: 0 12px;
   border-radius: 9px;
   white-space: nowrap;
   transition:
     background 0.18s,
     border-color 0.18s,
     filter 0.18s;
+}
+
+.button:not(.button-icon) > :first-child:is(.icon, .logo-box) {
+  margin-left: -4px;
+}
+
+.button-icon {
+  flex: none;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+
+.button.variant-solid.tone-brand {
+  box-shadow: 0 4px 16px var(--pickprompt-glow);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  box-shadow: none;
 }

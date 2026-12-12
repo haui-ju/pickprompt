@@ -1,0 +1,17 @@
+.control {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  line-height: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--pickprompt-border);
+  background: var(--pickprompt-raised);
+  color: inherit;
+  font: inherit;
+  outline: 0;
+}
+
+.control:focus {
+  border-color: var(--pickprompt-accent);
+  box-shadow: 0 0 0 3px var(--pickprompt-accent-soft);
+}

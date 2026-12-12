@@ -1,0 +1,48 @@
+.highlight {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  border: 2px solid var(--pickprompt-tone);
+  border-radius: 8px;
+}
+
+.highlight-hover {
+  border-width: 1.5px;
+  background: var(--pickprompt-tone-soft);
+  transition: all 0.12s ease-out;
+}
+
+.highlight-loading {
+  border-width: 1.5px;
+  background: linear-gradient(100deg, transparent 30%, var(--pickprompt-glow) 50%, transparent 70%) 0 0 / 220% 100%;
+  animation: sweep 1.3s linear infinite;
+}
+
+.highlight-done,
+.highlight-error {
+  background: color-mix(in srgb, var(--pickprompt-tone) 14%, transparent);
+}
+
+.highlight-insert {
+  border-style: dashed;
+  background: var(--pickprompt-tone-soft);
+}
+
+.highlight-label {
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 6px);
+  padding: 2px 8px;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 7px;
+  background: var(--pickprompt-bg);
+  color: var(--pickprompt-text);
+  font: 11px/1.5 var(--pickprompt-font-mono);
+  white-space: nowrap;
+}
+
+@keyframes sweep {
+  to {
+    background-position: -220% 0;
+  }
+}

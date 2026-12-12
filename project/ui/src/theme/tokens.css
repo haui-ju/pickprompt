@@ -25,7 +25,6 @@
   --pickprompt-success: #22c55e;
   --pickprompt-success-text: light-dark(#166534, #4ade80);
   --pickprompt-success-solid: #15803d;
-  --pickprompt-success-soft: rgba(34, 197, 94, 0.14);
 
   --pickprompt-warning: #f59e0b;
   --pickprompt-warning-text: light-dark(#92400e, #fbbf24);
@@ -34,7 +33,6 @@
   --pickprompt-error: #ef4444;
   --pickprompt-error-text: light-dark(#b91c1c, #f87171);
   --pickprompt-error-solid: #b91c1c;
-  --pickprompt-error-soft: rgba(239, 68, 68, 0.14);
 
   --pickprompt-brand-text: light-dark(#6d28d9, #c4b5fd);
   --pickprompt-brand-solid: linear-gradient(135deg, #2563eb 0%, #7c3aed 36%, #c026d3 68%, #e11d48 100%);

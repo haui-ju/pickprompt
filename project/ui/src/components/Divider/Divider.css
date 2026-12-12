@@ -1,0 +1,16 @@
+.divider {
+  flex: none;
+  margin: 0;
+  border: 0;
+  background: var(--pickprompt-border);
+}
+
+.divider-horizontal {
+  align-self: stretch;
+  height: 1px;
+}
+
+.divider-vertical {
+  width: 1px;
+  height: 20px;
+}

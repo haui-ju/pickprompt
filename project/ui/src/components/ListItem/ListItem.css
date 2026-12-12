@@ -1,0 +1,25 @@
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+button.list-item:hover {
+  background: var(--pickprompt-raised);
+}
+
+.list-item-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.list-item-text small {
+  display: block;
+  color: var(--pickprompt-muted);
+  font-size: 11px;
+}

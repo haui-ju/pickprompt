@@ -101,15 +101,40 @@ Con `prefers-reduced-motion` no hay animaciones.
 
 ## Componentes
 
-Cada componente es una carpeta en `project/ui/src/components/` con su código, su CSS y un `index.ts` que exporta ambos.
+Cada componente es una carpeta en `project/ui/src/components/` con su código, su CSS y un `index.ts` que exporta ambos. El CSS entra en el bundle cuando una pantalla lo usa, añadiéndolo a `ui/styles.ts`. Lo común está en `components/common/`: tonos y variantes, `surface` (cajas flotantes), `control` (entradas) y el cierre con `Esc` y clic fuera.
+
+Para verlos todos en claro y oscuro: `pnpm --filter @pickprompt/ui gallery` y abrir `project/ui/gallery/index.html`.
 
 | Componente | Para qué | Reglas |
 | --- | --- | --- |
-| Panel | Contenedor flotante | Superficie, borde, sombra y entrada animada |
-| Botón | Acción con texto | Borde; activo con borde de acento y fondo suave |
-| Botón de icono | Acción principal o de barra | Siempre con nombre accesible y tooltip |
-| Campo | Escribir al agente | Varias líneas, máximo 128 px y luego scroll; `Enter` envía, `Shift + Enter` salta de línea |
-| Aviso | Estado que requiere atención | Color del estado sobre fondo suave |
+| `Button` | Acción | Con `size="icon"` exige `aria-label`; `active` lo convierte en interruptor |
+| `SegmentedControl` | Una opción entre varias | Radios nativos: se cambia con las flechas |
+| `Field` | Varias líneas | Máximo 128 px y luego scroll; `Enter` envía, `Shift + Enter` salta de línea |
+| `TextInput` | Una línea | Necesita nombre |
+| `Checkbox` | Marcar | Casilla nativa |
+| `MultiSelect` | Varias opciones | No se cierra al marcar |
+| `Panel` | Caja flotante principal | Esquina inferior derecha |
+| `Card` | Caja con borde | Cabecera opcional |
+| `Modal` | Diálogo | Retiene el foco y lo devuelve al cerrar |
+| `Popover` | Caja junto a su botón | Arriba o abajo; no esquiva los bordes de la ventana |
+| `Collapsible` | Plegable | `details` nativo |
+| `Notice` | Aviso dentro de un panel | Icono según el tono |
+| `Toast` | Aviso flotante | Acciones y cierre opcionales |
+| `Tooltip` | Texto de ayuda | Al pasar el cursor y al enfocar |
+| `Spinner` | Espera | Con nombre accesible |
+| `Highlight` | Capa sobre un elemento | `hover`, `loading`, `done`, `error`, `insert`; no intercepta el ratón |
+| `Chip` | Etiqueta o filtro | No es un botón; para pulsarlo se envuelve |
+| `Badge` | Dato sobre otra cosa | Diminuto |
+| `StatusDot` | Estado | Con nombre accesible |
+| `Pin` | Número sobre un elemento | Lleno o vacío |
+| `Kbd` | Tecla | — |
+| `ListItem` | Fila | Es un botón solo si tiene acción |
+| `CodeBlock` | Código | Copia y lo confirma |
+| `Table` | Tabla | Última columna a la derecha |
+| `EmptyState` | Sin resultados | — |
+| `Divider` | Separador | Horizontal o vertical |
+| `Icon` | Icono en línea | Nombres en `icons/iconPaths.ts` |
+| `Logo` | El logo | No se recolorea |
 
 ## Estados del panel
 

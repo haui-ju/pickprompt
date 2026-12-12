@@ -1,0 +1,14 @@
+.pin {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50% 50% 50% 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pin.pin-empty {
+  border: 1.5px dashed var(--pickprompt-tone);
+  background: var(--pickprompt-bg);
+}

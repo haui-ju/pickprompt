@@ -77,9 +77,9 @@ describe('App', () => {
 
   it.each([
     ['done', 'Hecho: listo', 'done'],
-    ['answer', 'Respuesta: es azul', 'answer'],
+    ['answer', 'Respuesta: es azul', 'done'],
     ['error', 'Error: no pude', 'error'],
-  ])('muestra la respuesta %s y marca el elemento y la marca expira', async (status, label, markClass) => {
+  ])('muestra la respuesta %s y marca el elemento y la marca expira', async (status, label, markState) => {
     mount();
     await pickButton();
     await sendPrompt();
@@ -87,9 +87,9 @@ describe('App', () => {
     act(() => handler({ type: 'reply', id: 'evt-1', status: status as 'done', message }));
     expect(screen.getByText(label)).toBeTruthy();
     expect(document.body.innerHTML).toContain('id="host"');
-    expect(screen.getByText(label).className).toContain(markClass);
-    expect(document.querySelector('.mark.' + markClass)).toBeTruthy();
-    await vi.waitFor(() => expect(document.querySelector('.mark')).toBeNull());
+    expect(screen.getByText(label).className).toContain(status);
+    expect(document.querySelector('.highlight-' + markState)).toBeTruthy();
+    await vi.waitFor(() => expect(document.querySelector('.highlight')).toBeNull());
   });
 
   it('no cambia atributos ni estilos del elemento al marcarlo', async () => {
@@ -108,6 +108,18 @@ describe('App', () => {
     expect(screen.getByText('Sin agente conectado')).toBeTruthy();
     act(() => handler({ type: 'agent', connected: true }));
     expect(screen.queryByText('Sin agente conectado')).toBeNull();
+  });
+
+  it('muestra la respuesta aunque llegue antes que el identificador del envío', async () => {
+    sendEvent.mockImplementation(async () => {
+      handler({ type: 'reply', id: 'evt-1', status: 'done', message: 'al instante' });
+      return 'evt-1';
+    });
+    mount();
+    await pickButton();
+    await sendPrompt();
+    expect(screen.getByText('Hecho: al instante')).toBeTruthy();
+    expect(document.querySelector('.highlight-done')).toBeTruthy();
   });
 
   it('al reconectar recupera el resultado de un evento en vuelo', async () => {

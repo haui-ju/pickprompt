@@ -1,7 +1,17 @@
+* {
+  box-sizing: border-box;
+}
+
 button {
+  border: 0;
+  background: none;
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {
