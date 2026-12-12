@@ -35,7 +35,7 @@ El plan arranca con una **Fase 0** de alto riesgo y sigue con 5 MVPs. Cada carac
 | F0.10 | Detección de agente conectado | El servidor sabe si hay una sesión de Claude escuchando (latido) y el overlay avisa "sin agente conectado" cuando no la hay |
 | F0.11 | Medición del ciclo | Registro de latencia de ida y vuelta (navegador, Claude, navegador) y de eventos perdidos |
 | F0.12 | Registro de hallazgos | Documento con el veredicto de cada riesgo de la tabla siguiente |
-| F0.13 | Skill con subcomandos | `npx skills add haui-ju/pickprompt --skill pickprompt` instala la skill; `/pickprompt init` instala el paquete y prepara el proyecto, `/pickprompt` escucha y `/pickprompt stop` detiene la escucha |
+| F0.13 | Skill con subcomandos | `npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code` instala la skill; `/pickprompt` muestra los subcomandos, `init` prepara el proyecto, `live` levanta el servidor y escucha, y `stop` apaga lo que levantó `live` |
 
 ### Riesgos que la fase 0 debe despejar
 

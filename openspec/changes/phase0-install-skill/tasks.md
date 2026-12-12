@@ -12,6 +12,8 @@
 - [ ] 3.2 Escribir `references/init.md`, con la detección y confirmación de la raíz. Verificación: evaluado sobre una copia limpia de una app Next, deja el paquete instalado y el layout y `.gitignore` correctos, y un argumento desconocido solo muestra la tabla; sin raíz o con varias, pregunta antes de actuar.
 - [x] 3.3 Comprobar `npx skills add` sobre el repo local. Verificación: instala la skill con sus archivos de referencia en una carpeta temporal.
 
+- [x] 3.4 Cambiar los subcomandos a tabla sin argumento, `live` y `stop`, con `references/live.md` y `stop.md`. Verificación: el servidor arrancado en segundo plano responde y deja de responder al detener la tarea; la skill se instala con sus 4 archivos.
+
 ## 4. Verificación desde GitHub
 
-- [ ] 4.1 Con el commit y push hechos por el usuario, ejecutar `npx skills add haui-ju/pickprompt --skill pickprompt` y `/pickprompt init` en `temp-pruebas-pickpropmt`. Verificación: instalación completa sin pasos manuales, lista para la tarea 4.5 de `phase0-overlay-roundtrip`.
+- [ ] 4.1 Con el commit y push hechos por el usuario, ejecutar `npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code`, `/pickprompt init`, `live` y `stop` en `temp-pruebas-pickpropmt`. Verificación: instalación completa sin pasos manuales, lista para la tarea 4.5 de `phase0-overlay-roundtrip`.

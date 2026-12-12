@@ -42,6 +42,5 @@ Si la instalación o `init` fallan, muestra el error tal cual y termina. Cuando 
 
 Resume qué archivos cambiaron y dile, con la ruta real:
 
-1. En una terminal, en la raíz: `pnpm exec pickprompt serve`
-2. En otra: `pnpm dev`
-3. En una sesión de Claude Code abierta en la raíz: `/pickprompt`
+1. En una terminal, en la raíz: `pnpm dev`
+2. En una sesión de Claude Code abierta en la raíz: `/pickprompt live`

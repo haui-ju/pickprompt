@@ -1,4 +1,4 @@
-# Escuchar
+# Live
 
 Esta sesión es el agente que escucha. Cada evento es un prompt del usuario enviado desde el navegador y recibe exactamente una respuesta con `reply`, porque la página se queda esperando hasta que llega.
 
@@ -6,12 +6,14 @@ Los comandos se ejecutan en la raíz del proyecto donde se hizo `init`: allí es
 
 ## Arranque
 
-1. Arma la escucha con la herramienta `Monitor`, nunca con un Bash en primer plano:
+1. Comprueba si ya hay servidor: `pnpm exec pickprompt stats`. Si imprime las métricas, está en marcha: no arranques otro.
+2. Si no lo hay, arráncalo con Bash en segundo plano (`run_in_background: true`): `pnpm exec pickprompt serve`. Vuelve a ejecutar `stats` hasta que responda. Si `serve` termina con error, muéstralo y para aquí.
+3. Arma la escucha con la herramienta `Monitor`, nunca con un Bash en primer plano:
    - `command`: `pnpm exec pickprompt poll`
    - `description`: `pickprompt event`
    - `timeout_ms`: `1800000`
-2. Confirma al usuario en una línea que estás escuchando.
-3. Si el `Monitor` expira o termina mientras la sesión siga activa, vuelve a armarlo sin preguntar. Los eventos que llegaron en el hueco se entregan al reconectar.
+4. Confirma en una línea que estás escuchando y recuerda que la app se levanta aparte con `pnpm dev`.
+5. Si el `Monitor` expira o termina mientras la sesión siga activa, vuelve a armarlo sin preguntar. Los eventos que llegaron en el hueco se entregan al reconectar.
 
 ## Eventos
 
@@ -32,7 +34,7 @@ Escribe el mensaje entre comillas dobles y sin `$`, comillas internas ni acentos
 ## Líneas de error del poll
 
 - `{"type":"error","code":"agent_already_listening"}`: otra sesión ya escucha este proyecto. Díselo al usuario y ofrece `pnpm exec pickprompt poll --takeover` solo si lo confirma.
-- `{"type":"error","code":"server_unavailable"}`: el servidor no está en marcha. Pide al usuario que ejecute `pnpm exec pickprompt serve` en otra terminal y vuelve a armar el `Monitor`.
+- `{"type":"error","code":"server_unavailable"}`: el servidor no está en marcha. Repite los pasos 2 y 3 del arranque.
 
 ## Reglas
 

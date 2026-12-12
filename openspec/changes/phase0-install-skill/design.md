@@ -33,9 +33,11 @@ La línea no cambia entre sesiones; el puerto por proyecto es F2.14.
 `project/skills/pickprompt/` es lo que se distribuye; `.claude/skills/` queda para desarrollar este repo (OpenSpec y skill-creator). `project/skill/SKILL.md` se mueve a la nueva carpeta y se elimina la copia `.claude/skills/pickprompt/`, para tener una sola fuente. La skill se prueba en la app de prueba, no aquí.
 
 **D6. Una skill con subcomandos y carga progresiva.**
-`SKILL.md` tiene la tabla y el enrutado; `references/init.md` y `references/listen.md` se leen solo cuando tocan. Alternativa: dos skills (`pickprompt` y `pickprompt-install`), descartada porque obliga a recordar dos nombres. `allowed-tools` sigue limitado a `poll` y `reply`, así que `init` pide permiso antes de instalar. Se mantiene `disable-model-invocation: true`.
+`SKILL.md` tiene la tabla y el enrutado; `references/init.md`, `live.md` y `stop.md` se leen solo cuando tocan. Sin argumento solo se muestra la tabla. `live` arranca `serve` como tarea en segundo plano de la sesión, así que se apaga con ella y `stop` sabe si el servidor es suyo. Alternativa: dos skills (`pickprompt` y `pickprompt-install`), descartada porque obliga a recordar dos nombres. `allowed-tools` se limita a `serve`, `stats`, `poll` y `reply`, así que `init` pide permiso antes de instalar. Se mantiene `disable-model-invocation: true`.
 
 ## Risks / Trade-offs
+
+- [`npx skills add` puede instalar solo en `.agents/skills/`, que Claude Code no lee] → La orden documentada lleva `-a claude-code`.
 
 - [`prepare` falla en una dependencia de git] → Es la primera tarea; se prueba antes de construir lo demás.
 - [`npx skills add` lista también las skills de desarrollo de `.claude/skills`] → Se verifica, y la orden documentada usa `--skill pickprompt`.
