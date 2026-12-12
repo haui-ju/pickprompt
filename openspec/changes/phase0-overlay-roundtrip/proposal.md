@@ -28,6 +28,6 @@ Fuera de alcance: loader de menos de 1 KB y carga bajo demanda, resaltado eficie
 
 ## Impact
 
-- Código nuevo en `project/packages/overlay` y `project/examples/basic`; cambios en `project/packages/server` (WebSocket, CORS, negociación, entrega del bundle).
+- Código nuevo en `project/overlay` y `project/examples/basic`; cambios en `project/server` (WebSocket, CORS, negociación, entrega del bundle).
 - Dependencias nuevas: `ws`, `preact`, y `playwright` para la verificación en navegador.
 - Riesgos que despeja: R6, R7 y R8 de `docs/FEATURES.md`; mide la latencia de ida y vuelta real.

@@ -8,7 +8,7 @@
 
 ## 2. Overlay: esqueleto y conexión (F0.3, R8)
 
-- [x] 2.1 Crear `project/packages/overlay` con Preact, Shadow DOM y build `tsup` a un solo archivo. Verificación: el build genera `overlay.js` y el overlay se monta sin modificar el DOM de la página.
+- [x] 2.1 Crear `project/overlay` con Preact, Shadow DOM y build `tsup` a un solo archivo. Verificación: el build genera `overlay.js` y el overlay se monta sin modificar el DOM de la página.
 - [x] 2.2 Implementar el módulo de conexión: handshake, WebSocket y reconexión con espera creciente de 0,5 s a 8 s con renegociación del token. Verificación: pruebas aisladas con reloj simulado de la secuencia de esperas y de la renegociación.
 - [x] 2.3 Implementar la recuperación de eventos en vuelo tras reconectar (consulta por `GET /events/{id}`, error "servidor reiniciado" si ya no existe). Verificación: pruebas aisladas de ambos casos.
 

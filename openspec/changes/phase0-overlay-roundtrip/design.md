@@ -20,7 +20,7 @@ Restricciones de `openspec/config.yaml`: solo localhost, cero telemetría, sin b
 
 ## Decisions
 
-**D1. Overlay en `project/packages/overlay` con Preact y Shadow DOM, empaquetado con `tsup` en un solo archivo.**
+**D1. Overlay en `project/overlay` con Preact y Shadow DOM, empaquetado con `tsup` en un solo archivo.**
 Alternativas: JavaScript sin librería (más código de render a mano) y React (descartado por la restricción del proyecto). Preact pesa unos 4 KB y el estado de la barra (Pick, texto, enviando, respuesta, sin agente) es lo bastante grande para justificarlo.
 
 **D2. El servidor sirve el bundle en `GET /overlay.js`, sin token.**
@@ -51,7 +51,7 @@ Se arma con `id` si existe y, si no, con la cadena de etiqueta y `:nth-child` ha
 `project/examples/basic/` es una página estática con botones, servida con un servidor estático mínimo, y una variante con `Content-Security-Policy` estricta (`script-src` y `connect-src` solo `'self'` y `http://localhost:4300`). Playwright ejecuta el ciclo completo con un oyente simulado (`poll` y `reply` por la CLI) y mide el tiempo desde el clic en enviar hasta que aparece la respuesta.
 
 **D11. Estructura.**
-`project/packages/overlay/src/` con carpetas por responsabilidad (`ui/`, `pick/`, `connection/`) y `project/packages/server/src/` con `routes/handshake`, `cors` y `overlaySocket`, un símbolo principal por archivo y sin barrels.
+`project/overlay/src/` con carpetas por responsabilidad (`ui/`, `pick/`, `connection/`) y `project/server/src/` con `routes/handshake`, `cors` y `overlaySocket`, un símbolo principal por archivo y sin barrels.
 
 ## Risks / Trade-offs
 
