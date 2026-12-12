@@ -87,8 +87,9 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.20 | Limpiar el historial | Desde `history`, en lenguaje normal ("borra lo de más de 10 días", "borra todo"): dice cuántos se borrarán, pide confirmación y lo hace un comando del CLI. También se puede borrar la carpeta a mano |
 | F1.21 | Sin límite de tiempo | Un prompt no expira mientras Claude siga escuchando; sustituye al límite de 60 s de la fase 0 y no es configurable. Si la escucha se pierde y no vuelve, o el servidor se apaga, el prompt queda como `interrupted` |
 | F1.22 | Origen de la app | El servidor (puerto 4300) solo entrega el token y acepta peticiones del navegador desde la lista `origins` de `config.yaml`. La decisión es del usuario: `http://localhost:*` permite cualquier puerto local y `*` permite cualquier origen, incluidas webs de internet; con `*` activo, `serve` avisa al arrancar. Si la app usa otro, el aviso dice cuál añadir |
-| F1.23 | `init` con formulario | `/pickprompt init` pregunta en un formulario (o en una tabla si no lo hay) la raíz del proyecto y el origen de la app. Detecta el puerto del script `dev` y lo propone; si no puede, lo pide. Guarda la respuesta en `origins` |
+| F1.23 | `init` con formulario | `/pickprompt init` pregunta en un formulario (o en una tabla si no lo hay) la raíz del proyecto y el origen de la app. Detecta el puerto del script `dev` y lo propone; si no puede, lo pide. Guarda la respuesta en `origins`. No continúa sin un "sí" explícito |
 | F1.24 | Cualquier gestor de paquetes | Detecta pnpm, npm, yarn o bun por el `packageManager` y el lockfile, y la skill usa sus comandos. Instalar no exige tener pnpm |
+| F1.25 | Publicación en npm con versión fija | El paquete se publica ya compilado, con versión y hash de integridad: se instala sin compilar ni autorizar scripts, y la skill instala una versión concreta. Sustituye a F5.6 |
 
 ---
 
@@ -160,7 +161,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps |
 | F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
-| F5.6 | Publicación en npm | Paquete publicado con Changesets y GitHub Actions |
+| F5.6 | Publicación en npm | Adelantada al MVP 1 como F1.25; aquí queda automatizarla con Changesets y GitHub Actions |
 | F5.7 | Instalación limpia en un segundo proyecto | Verificación de que funciona fuera de Rupert |
 
 ---

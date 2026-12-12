@@ -130,3 +130,15 @@ R1 a R5 resueltos. El canal funciona: se continúa con el change 2 (`phase0-over
 - `npx skills add` sin `-a claude-code` puede dejar la skill solo en `.agents/skills/`, que Claude Code no reconoce como comando. La orden documentada lleva `-a claude-code`.
 - `project/examples/` está fuera de git por decisión del usuario: las pruebas de navegador de R6 a R8 solo existen en local.
 - R9 (instalación por prompt) sigue pendiente para el change 3; Rupert queda aplazado.
+
+## Aviso de seguridad de `npx skills add` (2026-12-12)
+
+El instalador muestra una auditoría de Snyk con riesgo medio y tres puntos:
+
+| Aviso | Qué señala | Cómo se resuelve |
+| --- | --- | --- |
+| W011 | Quien llegue al servidor local puede enviar instrucciones al agente | F1.22, orígenes permitidos. Debe estar antes de que Claude edite código |
+| W012 | Se instala y ejecuta código de GitHub sin fijar versión | F1.25, publicación en npm con versión fija |
+| W013 | La instalación cambia la configuración del proyecto | Es lo esperado; `init` pide confirmación obligatoria |
+
+En una instalación por prompt, Claude se saltó la confirmación de la raíz; se endureció `init.md`.

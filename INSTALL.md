@@ -20,6 +20,6 @@ Si te piden instalar pickprompt en un proyecto:
 
 1. Comprueba que es una app Next con App Router que usa pnpm, lo único soportado por ahora. Si no lo es, explica el motivo y no cambies nada.
 2. Desde la raíz de la app, instala la skill: `npx -y skills add haui-ju/pickprompt --skill pickprompt -a claude-code -y`. Si los permisos de la sesión bloquean este comando, no lo intentes de otra forma: pide al usuario que lo ejecute y sigue cuando lo haya hecho.
-3. Lee `.claude/skills/pickprompt/references/init.md` y sigue sus pasos, incluida la confirmación de la raíz. Lee el archivo: la skill recién instalada puede no estar disponible como comando hasta abrir otra sesión.
+3. Lee `.claude/skills/pickprompt/references/init.md` y sigue sus pasos. Su primer paso, preguntar y esperar el "sí" del usuario, es obligatorio aunque te haya pedido instalar. Lee el archivo: la skill recién instalada puede no estar disponible como comando hasta abrir otra sesión.
 4. Si el proyecto ya tenía `pickprompt`, instálalo de nuevo igualmente: puede ser una versión antigua.
 5. No hagas commits ni push.

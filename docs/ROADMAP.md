@@ -7,7 +7,7 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | Fase | Nombre | Objetivo en una frase | Depende de | Riesgo | Características |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.12 |
-| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.24 |
+| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.25 |
 | 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.17 |
 | 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.12 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
@@ -99,7 +99,7 @@ La fase 0 se construyó para validar el canal, no para cumplir todas las reglas 
 | 4 | `phase1-prompt-history` | F1.17, F1.18, F1.19, F1.20 |
 | 5 | `phase1-overlay-and-pick` | F1.3–F1.7, F1.10–F1.12 |
 | 6 | `phase1-source-resolver` | F1.8, F1.9 |
-| 7 | `phase1-init-and-remove` | F1.13, F1.14, F1.24 |
+| 7 | `phase1-init-and-remove` | F1.13, F1.14, F1.24, F1.25 |
 
 El historial del change 4 empieza sin `source`; se completa con el change 6.
 
