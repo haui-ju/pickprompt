@@ -4,6 +4,8 @@ Esta sesión es el agente que escucha. Cada evento es un prompt del usuario envi
 
 Los comandos se ejecutan en la raíz del proyecto donde se hizo `init`: allí está `.pickprompt/`, que es como `poll` y `reply` encuentran el servidor.
 
+Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo con otros: los permisos de la skill solo reconocen el comando exacto, y con un prefijo el usuario tendría que aprobar cada respuesta. Si la sesión no está en la raíz, haz un `cd` aparte antes de empezar.
+
 ## Arranque
 
 1. Comprueba si ya hay servidor: `pnpm exec pickprompt stats`. Si imprime las métricas, está en marcha: no arranques otro.

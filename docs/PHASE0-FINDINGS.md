@@ -14,7 +14,9 @@ Cada change de la fase 0 anota aquí lo que midió. El último (`phase0-install-
 | R6 | Seguridad y navegador | Resuelto, con límite aceptado | Token solo para orígenes locales |
 | R7 | CSP de la app | Resuelto | Ciclo completo con CSP estricta |
 | R8 | Reconexión | Resuelto | Recuperación en 1,3 s tras reiniciar el servidor |
-| R9 | Instalación por prompt | Pendiente | Falta la prueba en la app Next de prueba |
+| R9 | Instalación por prompt | Resuelto, con límites | Con una frase instaló skill y paquete en la app de prueba, pidió confirmación y el ciclo posterior funcionó |
+
+**Decisión:** se continúa con el MVP 1.
 
 **Latencia:** 6,6 s de mediana de ida y vuelta con 20 eventos y 6,9 s con un envío desde el navegador; el canal sin el modelo tarda unos 49 ms.
 
@@ -142,3 +144,24 @@ El instalador muestra una auditoría de Snyk con riesgo medio y tres puntos:
 | W013 | La instalación cambia la configuración del proyecto | Es lo esperado; `init` pide confirmación obligatoria |
 
 En una instalación por prompt, Claude se saltó la confirmación de la raíz; se endureció `init.md`.
+
+## Change 3 — `phase0-install-and-findings` (2026-12-12)
+
+### Instalación por prompt (R9)
+
+- Frase usada: "Instala pickprompt desde github.com/haui-ju/pickprompt en este proyecto y déjalo listo."
+- Claude leyó `INSTALL.md`, instaló la skill y el paquete en el último commit y ejecutó `init`. `tsc` y, en una pasada anterior, `pnpm build` sin errores.
+- Después, `/pickprompt live`, un "hola" desde la página con su respuesta y `/pickprompt stop`: el servidor dejó de responder.
+
+### Límites observados
+
+- La app de prueba no partió de cero: `pickprompt` ya era dependencia.
+- Las sesiones estaban en modo automático. En una pasada, ese modo bloqueó `npx skills add` y Claude pidió al usuario ejecutarlo; en las siguientes no lo bloqueó.
+- En una pasada Claude omitió la confirmación; se endureció `init.md` y después preguntó.
+- `live` antepuso `cd` a los comandos, que así no coinciden con `allowed-tools`. Se corrigió `live.md`, sin volver a probarlo. R5 con la skill instalada en otro proyecto queda sin verificar fuera del modo automático.
+- Solo Next con App Router y pnpm. Rupert queda aplazado.
+
+### Decisión de la fase 0
+
+Los nueve riesgos tienen veredicto y ninguno bloquea. Se continúa con el MVP 1, sin plan B.
+

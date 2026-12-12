@@ -6,8 +6,8 @@
 ## 2. Verificación en la app de prueba (R9)
 
 - [x] 2.1 Con el commit y push hechos y `temp-pruebas-pickpropmt` restaurada sin pickprompt, pegar el prompt en una sesión nueva. Verificación: se cumple el escenario "Proyecto sin pickprompt" sin pasos manuales.
-- [ ] 2.2 En una sesión nueva, `/pickprompt live`, un envío "di hola" desde el navegador y `/pickprompt stop`. Verificación: respuesta y marca visibles, y `stats` sin eventos perdidos.
+- [x] 2.2 En una sesión nueva, `/pickprompt live`, un envío "di hola" desde el navegador y `/pickprompt stop`. Verificación: respuesta y marca visibles, y `stats` sin eventos perdidos.
 
 ## 3. Cierre de la fase 0 (F0.12)
 
-- [ ] 3.1 Consolidar `docs/PHASE0-FINDINGS.md` con una tabla de R1 a R9 (veredicto y evidencia), la latencia, los límites aceptados y la decisión de continuar. Verificación: los nueve riesgos tienen veredicto y evidencia.
+- [x] 3.1 Consolidar `docs/PHASE0-FINDINGS.md` con una tabla de R1 a R9 (veredicto y evidencia), la latencia, los límites aceptados y la decisión de continuar. Verificación: los nueve riesgos tienen veredicto y evidencia.
