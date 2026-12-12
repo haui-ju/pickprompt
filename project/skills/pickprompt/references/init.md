@@ -10,20 +10,22 @@ Busca apps Next a partir de la carpeta actual, sin entrar en `node_modules`: un 
 
 Si la app usa npm, yarn o bun (mira el lockfile), dilo y termina: por ahora solo se soporta pnpm.
 
-Pregunta con `AskUserQuestion` (si no la tienes, con una tabla) mostrando lo que vas a hacer:
+Pregunta con `AskUserQuestion` (si no la tienes, con una tabla). La pregunta tiene que leerse de un vistazo: solo lo que el usuario puede decidir. Nada de listas de archivos, avisos ni explicaciones; lo que cambió se cuenta al terminar.
 
-| Dato | Qué mostrar |
+| Campo | Contenido |
 | --- | --- |
-| Raíz del proyecto | La detectada; si hay varias, todas; si no hay ninguna, pide la ruta |
-| Archivos que cambiarán | El layout, `.gitignore`, `package.json`, el lockfile y `pnpm-workspace.yaml` |
-| Qué se instala | `pickprompt` desde `github:haui-ju/pickprompt`, permitiendo su script de compilación |
+| Pregunta | `¿Instalo pickprompt en este proyecto?` |
+| Opción 1 | `Sí (Recomendado)`, con la ruta detectada como descripción |
+| Opción 2 | `No`, con la descripción `No se cambia nada` |
 
-Termina tu turno en la pregunta y espera. Pregunta siempre, aunque haya una sola app y el usuario haya dicho "este proyecto" o "instálalo": pedir la instalación no es confirmar estos datos, y esta es su ocasión de frenarla.
+Para indicar otra ruta, el usuario usa la opción libre del formulario. Si hay varias apps, haz una opción por app con su ruta, más `No`. Si no hay ninguna, pide la ruta.
+
+Termina tu turno en la pregunta y espera. Pregunta siempre, aunque haya una sola app y el usuario haya dicho "este proyecto" o "instálalo": esta es su ocasión de frenar o corregir la carpeta.
 
 | Respuesta | Qué hacer |
 | --- | --- |
-| Confirma | Sigue con el paso 2 |
-| Corrige la ruta | Vuelve a mostrar los datos y pregunta otra vez |
+| Sí | Sigue con el paso 2 |
+| Otra ruta | Úsala y vuelve a preguntar con ella |
 | No, duda o no contesta | No continúes ni cambies nada |
 
 ## 2. Instalar

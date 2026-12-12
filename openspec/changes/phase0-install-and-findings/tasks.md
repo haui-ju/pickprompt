@@ -5,7 +5,7 @@
 
 ## 2. Verificación en la app de prueba (R9)
 
-- [ ] 2.1 Con el commit y push hechos y `temp-pruebas-pickpropmt` restaurada sin pickprompt, pegar el prompt en una sesión nueva. Verificación: se cumple el escenario "Proyecto sin pickprompt" sin pasos manuales.
+- [x] 2.1 Con el commit y push hechos y `temp-pruebas-pickpropmt` restaurada sin pickprompt, pegar el prompt en una sesión nueva. Verificación: se cumple el escenario "Proyecto sin pickprompt" sin pasos manuales.
 - [ ] 2.2 En una sesión nueva, `/pickprompt live`, un envío "di hola" desde el navegador y `/pickprompt stop`. Verificación: respuesta y marca visibles, y `stats` sin eventos perdidos.
 
 ## 3. Cierre de la fase 0 (F0.12)

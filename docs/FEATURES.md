@@ -77,19 +77,12 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.10 | Atajo propio de activación | Tecla dedicada que enciende y apaga Pick; no usa ⌘C ni Ctrl+C |
 | F1.11 | Cero telemetría | Sin envío de datos ni de rutas a ningún servicio externo |
 | F1.12 | Sin banners | No imprime mensajes de arranque ni avisos de versión en la consola |
-| F1.13 | `init` por framework | Detecta HTML plano, React con Vite, Next, Svelte, Angular y apps dentro de un monorepo (Turborepo), e inserta la carga del overlay solo en desarrollo en el archivo correcto. Si no reconoce el proyecto, muestra la línea y cómo añadirla a mano |
 | F1.14 | `remove` | Quita esa línea y deja el proyecto como estaba |
 | F1.15 | Preferencias del usuario | `.pickprompt/config.yaml` con las preferencias del proyecto (puerto, entrega de pendientes, retención); sustituye a `config.json`. `history.retentionDays` es nulo por defecto: el historial no se borra nunca; con un número, el servidor borra lo más antiguo al arrancar y una vez al día mientras está en marcha |
 | F1.16 | Entrega de pendientes configurable | `deliverQueued`, desactivado por defecto: sin oyente, el envío se rechaza con "sin agente conectado" en lugar de ejecutarse más tarde. Un margen corto cubre el re-armado de la escucha |
-| F1.17 | Historial de prompts | El servidor guarda una carpeta por prompt en `.pickprompt/history/<fecha>/<hora>-<id>/` con `entry.json` (los datos, única fuente) y `entry.md` (la vista para leer, generada desde el JSON), que incluyen prompt, enlace de la página (sin parámetros), ruta, etiqueta, selector, texto visible del elemento, estado, fecha y hora con segundos, tiempo de respuesta y, si es un reintento, el id original. Los rechazados y fallidos también quedan. No guarda HTML, parámetros de la URL, cookies ni valores de formularios. Cada pick guarda además `source`, el archivo y línea donde vive el elemento (F1.8), y la entrada lista aparte los archivos modificados. Al arrancar, el servidor marca como `interrupted` las entradas que quedaron a medias |
-| F1.18 | Detalle aportado por Claude | `reply` admite datos breves que se añaden al historial: resumen, motivo del fallo y una tabla de archivo cambiado y qué cambió en él, sin gastar tokens de más. No se registran tokens consumidos |
-| F1.19 | Consultar el historial | `/pickprompt history` es el único subcomando del historial. Sin nada más muestra una tabla de lo que se puede pedir, con ejemplos; con una frase en lenguaje normal ("cuándo cambié el botón Deploy", "los que fallaron", "los últimos") busca en los archivos sin leerlos todos |
-| F1.20 | Limpiar el historial | Desde `history`, en lenguaje normal ("borra lo de más de 10 días", "borra todo"): dice cuántos se borrarán, pide confirmación y lo hace un comando del CLI. También se puede borrar la carpeta a mano |
 | F1.21 | Sin límite de tiempo | Un prompt no expira mientras Claude siga escuchando; sustituye al límite de 60 s de la fase 0 y no es configurable. Si la escucha se pierde y no vuelve, o el servidor se apaga, el prompt queda como `interrupted` |
 | F1.22 | Origen de la app | El servidor (puerto 4300) solo entrega el token y acepta peticiones del navegador desde la lista `origins` de `config.yaml`. La decisión es del usuario: `http://localhost:*` permite cualquier puerto local y `*` permite cualquier origen, incluidas webs de internet; con `*` activo, `serve` avisa al arrancar. Si la app usa otro, el aviso dice cuál añadir |
-| F1.23 | `init` con formulario | `/pickprompt init` pregunta en un formulario (o en una tabla si no lo hay) la raíz del proyecto y el origen de la app. Detecta el puerto del script `dev` y lo propone; si no puede, lo pide. Guarda la respuesta en `origins`. No continúa sin un "sí" explícito |
-| F1.24 | Cualquier gestor de paquetes | Detecta pnpm, npm, yarn o bun por el `packageManager` y el lockfile, y la skill usa sus comandos. Instalar no exige tener pnpm |
-| F1.25 | Publicación en npm con versión fija | El paquete se publica ya compilado, con versión y hash de integridad: se instala sin compilar ni autorizar scripts, y la skill instala una versión concreta. Sustituye a F5.6 |
+| F1.23 | `init` con formulario | `/pickprompt init` pregunta en un formulario (o una tabla si no lo hay), en este orden y con una opción recomendada: gestor de paquetes (solo pnpm hasta F5.9), raíz de la app donde va el script, dirección o direcciones de la app (van a `origins`), puerto de pickprompt (4300, o el siguiente libre si está ocupado) y condición de desarrollo. La última es obligatoria: recomienda la propia del framework (`NODE_ENV`, `import.meta.env.DEV`…), permite indicar otra variable con su valor o dejar que el usuario inserte la línea él mismo. No lee archivos `.env` y nunca carga en producción. No continúa sin respuesta |
 
 ---
 
@@ -110,10 +103,14 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.11 | Lectura de reglas del proyecto | La skill obliga a leer `CLAUDE.md` y `.claude/rules/` antes de editar |
 | F2.12 | Línea de instalación fija | La línea inyectada no cambia entre sesiones; el layout no queda modificado en git |
 | F2.13 | Token negociado al conectar | El overlay obtiene su credencial al conectarse, y solo desde los orígenes permitidos (F1.22) |
-| F2.14 | Puerto configurable por proyecto | Cada proyecto usa su puerto (`port` en `config.yaml`, F1.15) para tener varios abiertos a la vez, y la línea inyectada lo refleja |
+| F2.14 | Puerto configurable por proyecto | Adelantada al MVP 1 dentro de F1.23: cada proyecto usa su puerto (`port` en `config.yaml`) y la línea inyectada lo refleja |
 | F2.15 | `check` | Verifica la instalación y falla si detecta el script en un build de producción |
 | F2.16 | Instalación desde GitHub | `pnpm add -D github:haui-ju/pickprompt` más `init`, o pidiéndoselo a Claude con un prompt |
 | F2.17 | Criterios de calidad de Frontman | Lista de cinco preguntas para decir que el ciclo funciona: reproduce el estado, identifica el elemento, inspecciona estilos, mapea a código mantenible, un revisor puede verificarlo |
+| F2.18 | Historial de prompts | El servidor guarda una carpeta por prompt en `.pickprompt/history/<fecha>/<hora>-<id>/` con `entry.json` (los datos, única fuente) y `entry.md` (la vista para leer, generada desde el JSON), que incluyen prompt, enlace de la página (sin parámetros), ruta, etiqueta, selector, texto visible del elemento, estado, fecha y hora con segundos, tiempo de respuesta y, si es un reintento, el id original. Los rechazados y fallidos también quedan. No guarda HTML, parámetros de la URL, cookies ni valores de formularios. Cada pick guarda además `source`, el archivo y línea donde vive el elemento (F1.8), y la entrada lista aparte los archivos modificados. Al arrancar, el servidor marca como `interrupted` las entradas que quedaron a medias |
+| F2.19 | Detalle aportado por Claude | `reply` admite datos breves que se añaden al historial: resumen, motivo del fallo y una tabla de archivo cambiado y qué cambió en él, sin gastar tokens de más. No se registran tokens consumidos |
+| F2.20 | Consultar el historial | `/pickprompt history` es el único subcomando del historial. Sin nada más muestra una tabla de lo que se puede pedir, con ejemplos; con una frase en lenguaje normal ("cuándo cambié el botón Deploy", "los que fallaron", "los últimos") busca en los archivos sin leerlos todos |
+| F2.21 | Limpiar el historial | Desde `history`, en lenguaje normal ("borra lo de más de 10 días", "borra todo"): dice cuántos se borrarán, pide confirmación y lo hace un comando del CLI. También se puede borrar la carpeta a mano |
 
 ---
 
@@ -161,8 +158,10 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps |
 | F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
-| F5.6 | Publicación en npm | Adelantada al MVP 1 como F1.25; aquí queda automatizarla con Changesets y GitHub Actions |
+| F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |
 | F5.7 | Instalación limpia en un segundo proyecto | Verificación de que funciona fuera de Rupert |
+| F5.8 | `init` por framework | Detecta HTML plano, React con Vite, Next, Svelte, Angular y apps dentro de un monorepo (Turborepo), e inserta la carga del overlay solo en desarrollo en el archivo correcto. Si no reconoce el proyecto, muestra la línea y cómo añadirla a mano |
+| F5.9 | Cualquier gestor de paquetes | Detecta pnpm, npm, yarn o bun por el `packageManager` y el lockfile, y la skill usa sus comandos. Instalar no exige tener pnpm (con F5.6) |
 
 ---
 

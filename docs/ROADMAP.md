@@ -7,11 +7,11 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | Fase | Nombre | Objetivo en una frase | Depende de | Riesgo | Características |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.12 |
-| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.25 |
-| 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.17 |
+| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.23 |
+| 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.21 |
 | 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.12 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
-| 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.7 |
+| 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.9 |
 
 Después de la v1: reglas de medición, replay de sesión y consola y red completas (backlog en FEATURES.md).
 
@@ -83,9 +83,8 @@ La fase 0 se construyó para validar el canal, no para cumplir todas las reglas 
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
 | Higiene | Atajo propio (F1.10); cero telemetría (F1.11); sin banners (F1.12) |
-| Instalación | `init` por framework y `remove` (F1.13, F1.14); `init` con formulario (F1.23) |
+| Instalación | `remove` (F1.14); `init` con formulario y puerto (F1.23) |
 | Preferencias y seguridad | `config.yaml` (F1.15); entrega de pendientes apagada por defecto (F1.16); sin límite de tiempo (F1.21); orígenes permitidos (F1.22) |
-| Historial | Carpeta por prompt (F1.17), detalle que aporta Claude (F1.18), consultar y limpiar con `/pickprompt history` (F1.19, F1.20) |
 
 **Criterio de salida:** en `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería. Pruebas con React 18 y React 19.
 
@@ -96,12 +95,8 @@ La fase 0 se construyó para validar el canal, no para cumplir todas las reglas 
 | 1 | `phase1-code-cleanup` | Ajustes de la fase 0 a las reglas de código |
 | 2 | `phase1-config-and-origins` | F1.15, F1.22, F1.23 |
 | 3 | `phase1-robust-server-and-poll` | F1.1, F1.2, F1.16, F1.21 |
-| 4 | `phase1-prompt-history` | F1.17, F1.18, F1.19, F1.20 |
-| 5 | `phase1-overlay-and-pick` | F1.3–F1.7, F1.10–F1.12 |
-| 6 | `phase1-source-resolver` | F1.8, F1.9 |
-| 7 | `phase1-init-and-remove` | F1.13, F1.14, F1.24, F1.25 |
-
-El historial del change 4 empieza sin `source`; se completa con el change 6.
+| 4 | `phase1-overlay-and-pick` | F1.3–F1.7, F1.10–F1.12 |
+| 5 | `phase1-source-resolver-and-remove` | F1.8, F1.9, F1.14 |
 
 ---
 
@@ -117,10 +112,11 @@ El historial del change 4 empieza sin `source`; se completa con el change 6.
 | Agente | Skill `/pickprompt` completa y lectura de reglas del proyecto (F2.10, F2.11) |
 | Instalación y seguridad | Línea fija sin token, token negociado, puerto por proyecto (F2.12, F2.13, F2.14); `check` (F2.15); instalación desde GitHub (F2.16) |
 | Calidad | Criterios de Frontman como aceptación (F2.17) |
+| Historial | Carpeta por prompt (F2.18), detalle que aporta Claude (F2.19), consultar y limpiar con `/pickprompt history` (F2.20, F2.21) |
 
 **Criterio de salida:** instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git. Aquí ya reemplaza a Impeccable en el trabajo diario.
 
-**Changes sugeridos:** `fase2-contexto-y-edicion-directa`, `fase2-estados-visuales`, `fase2-barra-movible`, `fase2-skill-y-reglas`, `fase2-instalacion-segura-y-check`.
+**Changes sugeridos:** `fase2-contexto-y-edicion-directa`, `fase2-estados-visuales`, `fase2-barra-movible`, `fase2-skill-y-reglas`, `fase2-instalacion-segura-y-check`, `fase2-historial-de-prompts`.
 
 ---
 
@@ -167,11 +163,12 @@ El historial del change 4 empieza sin `source`; se completa con el change 6.
 | Extensibilidad | Primitivos reutilizables, opcional (F5.2) |
 | Calidad | Presupuesto de rendimiento en CI (F5.3); E2E con Playwright (F5.4) |
 | Publicación | Documentación (F5.5); npm con Changesets y GitHub Actions (F5.6) |
+| Alcance | `init` para otros frameworks y cualquier gestor de paquetes (F5.8, F5.9) |
 | Verificación | Instalación limpia en un segundo proyecto (F5.7) |
 
 **Criterio de salida:** Playwright verde con las metas de rendimiento (loader menor a 1 KB gzip, overlay cercano a 15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
 
-**Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`.
+**Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`, `fase5-frameworks-y-gestores`.
 
 ---
 
