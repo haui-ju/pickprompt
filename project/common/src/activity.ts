@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-export const activitySchema = z.object({
-  kind: z.enum(['tool', 'text']),
-  text: z.string().max(8000),
-  messageId: z.string().optional(),
-  index: z.number().int().optional(),
-});
+export const activitySchema = z.object({ text: z.string().max(500) });
 
 export type Activity = z.infer<typeof activitySchema>;

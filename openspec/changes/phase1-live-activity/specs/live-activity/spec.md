@@ -24,9 +24,16 @@ El comando de actividad MUST terminar sin error y sin escribir en la salida, aun
 - **THEN** el comando termina con código 0 y sin salida
 
 ### Requirement: Registro de los hooks
-El comando de actividad MUST anotar cada ejecución en `.pickprompt/hooks.log` con la hora, el hook, la herramienta o el tamaño de la tanda y el resultado, y MUST NOT guardar el texto ni el contenido de archivos.
+El comando de actividad MUST anotar cada ejecución en `.pickprompt/hooks.log` con la hora, el hook, la herramienta y el resultado, y MUST NOT guardar el texto ni el contenido de archivos.
 
 #### Scenario: Comprobar que los hooks se disparan
-- **WHEN** Claude usa una herramienta o escribe mientras la skill está activa
+- **WHEN** Claude usa una herramienta mientras la skill está activa
 - **THEN** queda una línea en el registro
+
+### Requirement: Respuesta de varias líneas
+La respuesta a una pregunta MUST poder enviarse completa en un solo `reply`, con varias líneas, y el panel MUST conservar sus saltos de línea. El sistema MUST NOT enviar al panel el texto del chat de Claude.
+
+#### Scenario: Pregunta sobre la interfaz
+- **WHEN** el usuario pregunta algo desde el panel
+- **THEN** recibe la explicación completa como respuesta, sin mensajes ajenos del chat
 

@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { text } from 'node:stream/consumers';
 
 import { cac } from 'cac';
 
@@ -24,7 +25,11 @@ cli
 
 cli
   .command('reply <id> <status> [...message]', 'Responde a un evento: done, error o answer')
-  .action((id, status, message) => reply(cwd, id, status, message.join(' ') || undefined));
+  .option('--stdin', 'Lee el mensaje de la entrada estándar, para respuestas de varias líneas')
+  .action(async (id, status, message, options) => {
+    const body = options.stdin ? await text(process.stdin) : message.join(' ');
+    await reply(cwd, id, status, body.trim() || undefined);
+  });
 
 cli.command('stats', 'Muestra las métricas del ciclo').action(async () => {
   console.log(JSON.stringify(await stats(cwd), null, 2));

@@ -14,11 +14,6 @@ hooks:
         - type: command
           command: pnpm exec pickprompt activity
           async: true
-  MessageDisplay:
-    - hooks:
-        - type: command
-          command: pnpm exec pickprompt activity
-          async: true
 ---
 
 # pickprompt

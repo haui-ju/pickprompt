@@ -12,11 +12,6 @@ export const LiveActivity = ({ live }: { live: Live }) => {
   }, [live.endedAt]);
 
   const seconds = Math.max(0, Math.round(((live.endedAt ?? now) - live.startedAt) / 1000));
-  const text = Object.keys(live.parts)
-    .sort()
-    .map(key => live.parts[key])
-    .join('');
-
   return (
     <div class="live">
       <strong>{live.endedAt ? `Tardó ${seconds}s` : `Claude está trabajando ${seconds}s`}</strong>
@@ -25,7 +20,6 @@ export const LiveActivity = ({ live }: { live: Live }) => {
           <li>{step}</li>
         ))}
       </ul>
-      {text && <pre>{text}</pre>}
     </div>
   );
 };

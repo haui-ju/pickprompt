@@ -16,19 +16,19 @@ Prueba previa: los hooks declarados en la skill se disparan en la sesión, no de
 
 **D1. Hooks en el frontmatter de la skill.** No se toca la configuración del usuario y solo afectan a la conversación que escucha.
 
-**D2. Un solo comando para los dos hooks**, que lee el JSON de la entrada estándar y nunca falla.
+**D2. Un comando para el hook**, que lee el JSON de la entrada estándar y nunca falla.
 
 **D3. La actividad renueva el plazo del pedido**, para que una respuesta larga no expire a los 60 s mientras Claude sigue trabajando.
 
-**D4. Margen de 5 s tras la respuesta.** El hook arranca un proceso, así que su texto puede llegar después de `reply`.
+**D4. La respuesta viaja solo por `reply`.** Sin margen tras la respuesta ni texto del chat.
 
 ## Resultado de la prueba (2026-12-12, Claude Code 2.1.345 en el editor)
 
-- Actividad: funciona. Claude suele leer con `Bash`, por eso se incluye con su descripción.
-- Texto: `MessageDisplay` se dispara y el texto llega al panel. Falta confirmar si aparece por tandas.
-- Se ve como Markdown sin formato: lo resuelve F2.27.
+- Actividad: funciona.
+- Texto en vivo: `MessageDisplay` entrega cada mensaje en una sola tanda al terminar (2664 letras de golpe). Se quita: no aporta, colaba charla del chat y duplicaba la respuesta.
+
+Confirmado por el usuario en su app, en modo automático. Fuera de ese modo `reply` pide aprobación (ver la corrección de R5 en `docs/PHASE0-FINDINGS.md`).
 
 ## Risks / Trade-offs
 
-- [El hook llega desordenado] → El texto lleva su índice y el panel lo ordena.
-- [Se cuela otro texto del chat] → Solo se envía mientras hay un pedido pendiente.
+- [El comando con `--stdin` pide permiso] → Empieza igual que el ya autorizado; se comprueba en la app de prueba.

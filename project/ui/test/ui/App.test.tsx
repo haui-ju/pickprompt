@@ -128,12 +128,13 @@ describe('App', () => {
     await vi.waitFor(() => expect(screen.getByText('Error: Servidor reiniciado')).toBeTruthy());
   });
 
-  it('muestra el texto que llega justo después de la respuesta', async () => {
+  it('muestra la actividad mientras espera y la respuesta de varias líneas', async () => {
     mount();
     await pickButton();
     await sendPrompt();
-    act(() => handler({ type: 'reply', id: 'evt-1', status: 'answer', message: 'listo' }));
-    act(() => handler({ type: 'activity', id: 'evt-1', kind: 'text', text: 'texto tardío' }));
-    expect(screen.getByText('texto tardío')).toBeTruthy();
+    act(() => handler({ type: 'activity', id: 'evt-1', text: 'Leyendo app/page.tsx' }));
+    expect(screen.getByText('Leyendo app/page.tsx')).toBeTruthy();
+    act(() => handler({ type: 'reply', id: 'evt-1', status: 'answer', message: 'línea uno\nlínea dos' }));
+    expect(document.querySelector('.status')?.textContent).toBe('Respuesta: línea uno\nlínea dos');
   });
 });

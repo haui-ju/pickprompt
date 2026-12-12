@@ -175,21 +175,11 @@ describe('actividad de Claude', () => {
   it('solo llega al panel mientras hay un pedido entregado sin responder', async () => {
     const { messages } = openSocket(server.token);
     await waitFor(() => messages.length === 1);
-    await post('/agent/activity', { kind: 'tool', text: 'sin pedido' });
+    await post('/agent/activity', { text: 'sin pedido' });
     const { id } = await (await post('/events', { prompt: 'hola' })).json();
     await post(`/agent/ack/${id}`, {});
-    expect((await post('/agent/activity', { kind: 'tool', text: 'Leyendo a.ts' })).status).toBe(204);
+    expect((await post('/agent/activity', { text: 'Leyendo a.ts' })).status).toBe(204);
     await waitFor(() => messages.length === 2);
-    expect(messages[1]).toEqual({ type: 'activity', id, kind: 'tool', text: 'Leyendo a.ts' });
-  });
-
-  it('acepta el texto que llega justo después de la respuesta', async () => {
-    const { messages } = openSocket(server.token);
-    await waitFor(() => messages.length === 1);
-    const { id } = await (await post('/events', { prompt: 'hola' })).json();
-    await post(`/events/${id}/reply`, { status: 'answer', message: 'listo' });
-    await post('/agent/activity', { kind: 'text', text: 'tarde', messageId: 'm', index: 0 });
-    await waitFor(() => messages.length === 3);
-    expect(messages[2]).toEqual({ type: 'activity', id, kind: 'text', text: 'tarde', messageId: 'm', index: 0 });
+    expect(messages[1]).toEqual({ type: 'activity', id, text: 'Leyendo a.ts' });
   });
 });

@@ -15,9 +15,6 @@ const hookSchema = z.object({
       description: z.string().optional(),
     })
     .optional(),
-  delta: z.string().optional(),
-  message_id: z.string().optional(),
-  index: z.number().optional(),
 });
 
 const VERBS: Record<string, string> = {
@@ -31,16 +28,13 @@ const VERBS: Record<string, string> = {
 export const toActivity = (input: unknown): { cwd: string; activity: Activity } | undefined => {
   const hook = hookSchema.safeParse(input).data;
   if (!hook) return undefined;
-  const { cwd, delta, message_id: messageId, index, tool_name: tool = '' } = hook;
-  if (hook.hook_event_name === 'MessageDisplay') {
-    return delta ? { cwd, activity: { kind: 'text', text: delta, messageId, index } } : undefined;
-  }
+  const { cwd, tool_name: tool = '' } = hook;
   if (tool === 'Bash') {
     const { command = '', description } = hook.tool_input ?? {};
     if (command.includes('pickprompt') || !description) return undefined;
-    return { cwd, activity: { kind: 'tool', text: description } };
+    return { cwd, activity: { text: description } };
   }
   const file = hook.tool_input?.file_path;
   const target = file ? relative(cwd, file) : `"${hook.tool_input?.pattern ?? ''}"`;
-  return VERBS[tool] ? { cwd, activity: { kind: 'tool', text: `${VERBS[tool]} ${target}` } } : undefined;
+  return VERBS[tool] ? { cwd, activity: { text: `${VERBS[tool]} ${target}` } } : undefined;
 };

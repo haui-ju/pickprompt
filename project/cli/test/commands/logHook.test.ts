@@ -15,10 +15,10 @@ beforeEach(() => {
 
 afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 
-it('anota el hook sin guardar el texto', () => {
+it('anota el hook y su resultado sin guardar lo que recibe', () => {
   mkdirSync(join(cwd, '.pickprompt'));
-  logHook(cwd, { hook_event_name: 'MessageDisplay', delta: 'secreto', index: 2, final: false }, 'enviado');
-  expect(readFileSync(log(), 'utf8')).toContain('MessageDisplay tanda=2 final=false letras=7 -> enviado');
+  logHook(cwd, { hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'secreto' } }, 'enviado');
+  expect(readFileSync(log(), 'utf8')).toContain('PreToolUse Bash -> enviado');
   expect(readFileSync(log(), 'utf8')).not.toContain('secreto');
 });
 

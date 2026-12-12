@@ -7,5 +7,5 @@
 ## 2. Prueba real
 
 - [x] 2.1 En una sesión interactiva, preguntar desde el panel. Verificación: se anota si aparecen la actividad y el texto por tandas.
-- [x] 2.2 Mostrar el texto que llega hasta 5 s después de la respuesta. Verificación: pruebas en servidor y panel.
 - [x] 2.3 Registro de ejecuciones de los hooks en `.pickprompt/hooks.log`. Verificación: pruebas en verde.
+- [x] 2.4 Quitar el texto en vivo y enviar la respuesta completa con `reply --stdin`. Verificación: pruebas en verde y, en la app de prueba, una pregunta muestra la explicación completa sin pedir permiso.

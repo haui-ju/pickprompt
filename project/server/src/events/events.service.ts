@@ -7,8 +7,6 @@ import type { UiService } from '../ui/ui.service';
 import type { EventQueue } from './EventQueue';
 import { QueueError } from './QueueError';
 
-const LATE_ACTIVITY_MS = 5000;
-
 export class EventsService {
   constructor(
     private readonly queue: EventQueue,
@@ -40,7 +38,7 @@ export class EventsService {
   }
 
   report(activity: Activity) {
-    this.queue.awaitingActivity(this.now(), LATE_ACTIVITY_MS).forEach(event => {
+    this.queue.delivered().forEach(event => {
       event.activeAt = this.now();
       this.ui.announceActivity(event.id, activity);
     });

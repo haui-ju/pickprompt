@@ -8,7 +8,7 @@ const hook = (extra: object) => ({ hook_event_name: 'PreToolUse', cwd: '/app', .
 describe('toActivity', () => {
   it('describe una lectura con la ruta relativa y sin contenido', () => {
     const input = hook({ tool_name: 'Read', tool_input: { file_path: '/app/lib/pricing.ts' } });
-    expect(toActivity(input)?.activity).toEqual({ kind: 'tool', text: 'Leyendo lib/pricing.ts' });
+    expect(toActivity(input)?.activity).toEqual({ text: 'Leyendo lib/pricing.ts' });
   });
 
   it('describe una búsqueda por su patrón', () => {
@@ -24,11 +24,6 @@ describe('toActivity', () => {
   it('no muestra los comandos de pickprompt', () => {
     const input = hook({ tool_name: 'Bash', tool_input: { command: 'pnpm exec pickprompt reply', description: 'x' } });
     expect(toActivity(input)).toBeUndefined();
-  });
-
-  it('pasa el texto de MessageDisplay con su índice', () => {
-    const input = { hook_event_name: 'MessageDisplay', cwd: '/app', delta: 'Hola', message_id: 'm', index: 1 };
-    expect(toActivity(input)?.activity).toEqual({ kind: 'text', text: 'Hola', messageId: 'm', index: 1 });
   });
 
   it('ignora herramientas sin descripción y entradas inválidas', () => {

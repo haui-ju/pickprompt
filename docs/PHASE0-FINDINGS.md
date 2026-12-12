@@ -10,7 +10,7 @@ Cada change de la fase 0 anota aquí lo que midió. El último (`phase0-install-
 | R2 | Re-armado del poll | Resuelto | Los eventos acumulados sin oyente llegan al reconectar |
 | R3 | Fiabilidad de la respuesta | Resuelto | Una sesión nueva respondió 20 de 20 |
 | R4 | Varias sesiones o ninguna | Resuelto | Rechazo del segundo oyente y `--takeover` |
-| R5 | Permisos | Resuelto | 0 solicitudes en 20 eventos |
+| R5 | Permisos | Reabierto | Fuera del modo automático `reply` pide aprobación; ver la corrección al final |
 | R6 | Seguridad y navegador | Resuelto, con límite aceptado | Token solo para orígenes locales |
 | R7 | CSP de la app | Resuelto | Ciclo completo con CSP estricta |
 | R8 | Reconexión | Resuelto | Recuperación en 1,3 s tras reiniciar el servidor |
@@ -165,3 +165,11 @@ En una instalación por prompt, Claude se saltó la confirmación de la raíz; s
 
 Los nueve riesgos tienen veredicto y ninguno bloquea. Se continúa con el MVP 1, sin plan B.
 
+
+## Corrección de R5 (2026-12-12)
+
+R5 se dio por resuelto con sesiones que, en las pruebas con la app, estaban en modo automático. En una sesión nueva con permisos normales, los dos `pickprompt reply` pidieron aprobación y la página terminó en `timeout`.
+
+Causa: los permisos de `allowed-tools` de una skill se retiran al terminar el turno que la invocó, y cada evento del navegador se atiende en un turno posterior. La documentación indica que para toda la sesión hacen falta reglas en la configuración de permisos.
+
+Veredicto de R5: **no resuelto fuera del modo automático**.
