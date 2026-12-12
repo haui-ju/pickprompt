@@ -16,6 +16,16 @@ describe('toActivity', () => {
     expect(toActivity(input)?.activity.text).toBe('Buscando "rates"');
   });
 
+  it('de un comando muestra su descripción y nunca el comando', () => {
+    const input = hook({ tool_name: 'Bash', tool_input: { command: 'cat .env', description: 'Lee la configuración' } });
+    expect(toActivity(input)?.activity.text).toBe('Lee la configuración');
+  });
+
+  it('no muestra los comandos de pickprompt', () => {
+    const input = hook({ tool_name: 'Bash', tool_input: { command: 'pnpm exec pickprompt reply', description: 'x' } });
+    expect(toActivity(input)).toBeUndefined();
+  });
+
   it('pasa el texto de MessageDisplay con su índice', () => {
     const input = { hook_event_name: 'MessageDisplay', cwd: '/app', delta: 'Hola', message_id: 'm', index: 1 };
     expect(toActivity(input)?.activity).toEqual({ kind: 'text', text: 'Hola', messageId: 'm', index: 1 });

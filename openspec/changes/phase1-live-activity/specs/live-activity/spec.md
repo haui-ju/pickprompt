@@ -6,7 +6,7 @@ Mostrar en el panel qué hace Claude mientras atiende un pedido, sin gastar toke
 ## ADDED Requirements
 
 ### Requirement: Actividad mientras hay un pedido
-El sistema MUST mostrar en el panel las lecturas, búsquedas y ediciones de Claude mientras haya un pedido sin responder, enviando la acción y el nombre del archivo o el patrón, y MUST NOT enviar el contenido de los archivos.
+El sistema MUST mostrar en el panel las lecturas, búsquedas y ediciones de Claude mientras haya un pedido sin responder, enviando la acción y el nombre del archivo o el patrón, o la descripción en el caso de un comando, y MUST NOT enviar el contenido de los archivos.
 
 #### Scenario: Claude lee un archivo
 - **WHEN** Claude lee un archivo mientras atiende un pedido

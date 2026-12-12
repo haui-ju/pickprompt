@@ -7,7 +7,14 @@ const hookSchema = z.object({
   hook_event_name: z.string(),
   cwd: z.string(),
   tool_name: z.string().optional(),
-  tool_input: z.object({ file_path: z.string().optional(), pattern: z.string().optional() }).optional(),
+  tool_input: z
+    .object({
+      file_path: z.string().optional(),
+      pattern: z.string().optional(),
+      command: z.string().optional(),
+      description: z.string().optional(),
+    })
+    .optional(),
   delta: z.string().optional(),
   message_id: z.string().optional(),
   index: z.number().optional(),
@@ -27,6 +34,11 @@ export const toActivity = (input: unknown): { cwd: string; activity: Activity } 
   const { cwd, delta, message_id: messageId, index, tool_name: tool = '' } = hook;
   if (hook.hook_event_name === 'MessageDisplay') {
     return delta ? { cwd, activity: { kind: 'text', text: delta, messageId, index } } : undefined;
+  }
+  if (tool === 'Bash') {
+    const { command = '', description } = hook.tool_input ?? {};
+    if (command.includes('pickprompt') || !description) return undefined;
+    return { cwd, activity: { kind: 'tool', text: description } };
   }
   const file = hook.tool_input?.file_path;
   const target = file ? relative(cwd, file) : `"${hook.tool_input?.pattern ?? ''}"`;
