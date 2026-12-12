@@ -20,6 +20,7 @@ Fuera de alcance: `remove` y `check`, otros frameworks distintos de Next con App
 - `install-skill`: skill `pickprompt` distribuible con `npx skills add`, con sus subcomandos.
 
 ### Modified Capabilities
+- `claude-skill`: la escucha arranca con `/pickprompt live` y se preautorizan también `serve` y `stats`.
 
 ## Impact
 

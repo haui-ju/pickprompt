@@ -25,8 +25,8 @@
 - [x] 4.2 Escribir la prueba de Playwright del ciclo completo con oyente simulado: Pick, envío, respuesta y marca verde. Verificación: la prueba pasa y registra el tiempo desde el clic en enviar hasta ver la respuesta.
 - [x] 4.3 Ejecutar la misma prueba con la página de CSP estricta (R7). Verificación: pasa, o queda anotada la directiva mínima necesaria.
 - [x] 4.4 Provocar el reinicio del servidor y la caída del WebSocket con el overlay abierto (R8). Verificación: el overlay recupera la conexión y el estado del agente sin recargar, y el evento en vuelo termina en error con su motivo.
-- [ ] 4.5 Probar con una sesión real de Claude que ejecute `/pickprompt`: un clic en el navegador, la respuesta de Claude y la marca visible. Verificación: ciclo completo con latencia medida desde el navegador.
+- [x] 4.5 Probar con una sesión real de Claude que ejecute `/pickprompt`: un clic en el navegador, la respuesta de Claude y la marca visible. Verificación: ciclo completo con latencia medida desde el navegador.
 
 ## 5. Hallazgos (F0.12 parcial)
 
-- [ ] 5.1 Añadir a `docs/PHASE0-FINDINGS.md` la sección del change 2 con veredicto y evidencia de R6, R7 y R8, la latencia desde el navegador, el tamaño del bundle y los límites aceptados. Verificación: cada riesgo tiene veredicto y evidencia.
+- [x] 5.1 Añadir a `docs/PHASE0-FINDINGS.md` la sección del change 2 con veredicto y evidencia de R6, R7 y R8, la latencia desde el navegador, el tamaño del bundle y los límites aceptados. Verificación: cada riesgo tiene veredicto y evidencia.
