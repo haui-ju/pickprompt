@@ -72,7 +72,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.5 | Modo Pick | Al activarlo, el cursor resalta el elemento bajo el puntero con su etiqueta |
 | F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; sin observadores ni listeners globales en reposo |
 | F1.7 | Barra de prompt | Campo de texto junto al elemento seleccionado para escribir qué cambiar y enviarlo. Todo campo que escribe al agente es de varias líneas: crece hasta un alto máximo y luego tiene scroll; `Enter` envía y `Shift + Enter` salta de línea |
-| F1.8 | Resolver ruta y componente propio | Del elemento llega al archivo y línea del **componente del proyecto más cercano**, saltando marcos de librerías (Radix, MUI, etc.) |
+| F1.8 | Resolver ruta y componente propio | Del elemento llega al archivo y línea del **componente del proyecto más cercano**, saltando marcos de librerías (Radix, MUI, etc.). Va detrás de una interfaz de adaptadores que detectan solos qué framework hay en cada elemento, sin configurarlo; el resultado indica su precisión. En la fase 1 solo existe el de React |
 | F1.9 | Doble estrategia de fuente | Usa los dos mecanismos internos de React (`_debugSource` y `_debugStack`) y, si fallan, busca clases y texto en el código |
 | F1.10 | Atajos de teclado | `Alt + P` enciende y apaga Pick; no usa ⌘C ni Ctrl+C. Cada acción y su atajo se definen en `.pickprompt/shortcuts.yaml` |
 | F1.11 | Cero telemetría | Sin envío de datos ni de rutas a ningún servicio externo |
@@ -174,8 +174,10 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |
 | F5.7 | Instalación limpia en un segundo proyecto | Verificación de que funciona fuera de Rupert |
-| F5.8 | `init` por framework | Detecta HTML plano, React con Vite, Next, Svelte, Angular y apps dentro de un monorepo (Turborepo), e inserta la carga del overlay solo en desarrollo en el archivo correcto. Si no reconoce el proyecto, muestra la línea y cómo añadirla a mano |
+| F5.8 | `init` por framework | Detecta HTML plano, React con Vite, Next, Vue, Nuxt, Svelte, Angular y apps dentro de un monorepo (Turborepo), e inserta la carga del overlay solo en desarrollo en el archivo correcto. Si no reconoce el proyecto, muestra la línea y cómo añadirla a mano |
 | F5.9 | Cualquier gestor de paquetes | Detecta pnpm, npm, yarn o bun por el `packageManager` y el lockfile, y la skill usa sus comandos. Instalar no exige tener pnpm (con F5.6) |
+| F5.10 | Adaptadores de fuente por framework | Vue y Nuxt, Svelte y Angular resuelven archivo y componente tras la misma interfaz que React (F1.8). Lo que no da archivo ni línea cae en la búsqueda por texto y clases |
+| F5.11 | Marcado opcional al compilar | Plugin que el usuario puede añadir a su compilador para escribir archivo y línea en cada elemento; si está, se usa antes que cualquier adaptador y da la posición exacta. Solo en desarrollo |
 
 ---
 

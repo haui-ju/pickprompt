@@ -91,7 +91,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | 2a | `phase1-ui-mockup` | F1.26 | Archivado |
 | — | `phase1-live-activity` | F2.29, adelantada | Archivado |
 | 2b | `phase1-design-system` | F1.27 | Archivado |
-| 2c | `phase1-ui-components` | F1.27 (ampliada) | Aplicado |
+| 2c | `phase1-ui-components` | F1.27 (ampliada) | Archivado |
 | 3 | `phase1-source-resolver` | F1.8, F1.9 | Pendiente |
 | 3b | `phase1-ask-interface` | F2.25, F2.26, F2.27 | Pendiente |
 | 4 | `phase1-config-origins-and-init` | F1.14, F1.15, F1.22, F1.23, F1.28 | Pendiente |
@@ -170,11 +170,12 @@ El change 3 empieza con una prueba corta en Next, con componentes de servidor y 
 | Calidad | Presupuesto de rendimiento en CI (F5.3); E2E con Playwright (F5.4) |
 | Publicación | Documentación (F5.5); npm con Changesets y GitHub Actions (F5.6) |
 | Alcance | `init` para otros frameworks y cualquier gestor de paquetes (F5.8, F5.9) |
+| Fuente | Adaptadores para Vue, Nuxt, Svelte y Angular (F5.10); marcado opcional al compilar (F5.11) |
 | Verificación | Instalación limpia en un segundo proyecto (F5.7) |
 
 **Criterio de salida:** Playwright verde con las metas de rendimiento (loader menor a 1 KB gzip, overlay cercano a 15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
 
-**Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`, `fase5-frameworks-y-gestores`.
+**Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`, `fase5-frameworks-y-gestores`, `fase5-adaptadores-de-fuente`.
 
 ---
 
