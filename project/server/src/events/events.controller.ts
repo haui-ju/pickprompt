@@ -1,0 +1,32 @@
+import { ERROR_CODES } from '@pickprompt/common/errorCodes';
+import { newEventSchema } from '@pickprompt/common/newEventSchema';
+import { replySchema } from '@pickprompt/common/replySchema';
+import type { Context, Hono } from 'hono';
+
+import type { EventsService } from './events.service';
+
+const readBody = (c: Context) => c.req.json().catch(() => undefined);
+
+export const eventsController = (app: Hono, events: EventsService) => {
+  app.post('/events', async c => {
+    const parsed = newEventSchema.safeParse(await readBody(c));
+    if (!parsed.success) return c.json({ code: ERROR_CODES.invalid, issues: parsed.error.issues }, 400);
+    return c.json({ id: events.create(parsed.data).id }, 201);
+  });
+
+  app.get('/events/:id', c => {
+    const event = events.find(c.req.param('id'));
+    if (!event) return c.json({ code: ERROR_CODES.notFound }, 404);
+    return c.json(event);
+  });
+
+  app.post('/events/:id/reply', async c => {
+    const id = c.req.param('id');
+    if (!events.find(id)) return c.json({ code: ERROR_CODES.notFound }, 404);
+    const parsed = replySchema.safeParse(await readBody(c));
+    if (!parsed.success) return c.json({ code: ERROR_CODES.invalid, issues: parsed.error.issues }, 400);
+    const replied = events.reply(id, parsed.data);
+    if (!replied) return c.json({ code: ERROR_CODES.alreadyAnswered }, 409);
+    return c.json(replied);
+  });
+};

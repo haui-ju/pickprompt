@@ -1,5 +1,6 @@
 packages:
-  - cli
+  - common
   - server
-  - overlay
+  - cli
+  - ui
   - examples/*

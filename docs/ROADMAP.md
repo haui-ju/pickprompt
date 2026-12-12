@@ -58,16 +58,7 @@ El change 1 es una puerta de decisión: si el canal con Claude falla, se evalúa
 
 ## Deuda técnica conocida de la fase 0
 
-La fase 0 se construyó para validar el canal, no para cumplir todas las reglas de `.claude/rules/code-quality.md`. Antes de añadir funciones a la fase 1 se hace un change de limpieza (`phase1-code-cleanup`):
-
-| Tema | Estado actual | Ajuste |
-| --- | --- | --- |
-| Servidor HTTP | `node:http` con enrutado a mano | Migrar a Hono con `@hono/node-server`, usando su helper de SSE |
-| Barrels | `server/src/index.ts` solo re-exporta | Eliminarlo; subpaths en `exports` de `package.json` |
-| Organización | Archivos sueltos en `src/` | Carpetas por responsabilidad (`queue/`, `session/`, `routes/`, `commands/`) |
-| Duplicación | Formas de respuesta y helpers de prueba repetidos | Extraer una sola vez cada una |
-| Cola | Clase propia con estados | Se mantiene propia (ver la tabla de decisiones de las reglas); revisar si `EventEmitter` simplifica el empuje a `poll` |
-| Utilidades | `session` y `queue` leen el reloj y el disco directamente | Inyectarlos para que sean cajas negras |
+Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `project/common`, controladores y servicios, carpetas por responsabilidad, validación con Zod en los bordes y lint con oxlint y Prettier. "Sin comentarios" y "un símbolo por archivo" no tienen regla automática y se revisan a mano.
 
 ---
 

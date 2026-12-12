@@ -1,29 +1,18 @@
 import { resolve } from 'node:path';
 
-import { startServer } from '@pickprompt/server';
 import { cac } from 'cac';
 
-import { CliError } from './client';
+import { CliError } from './client/CliError';
+import { poll } from './commands/poll';
+import { reply } from './commands/reply';
+import { serve } from './commands/serve';
+import { stats } from './commands/stats';
 import { init } from './init/init';
-import { poll } from './poll';
-import { reply } from './reply';
-import { stats } from './stats';
 
 const cwd = process.cwd();
 const cli = cac('pickprompt');
 
-cli.command('serve', 'Arranca el servidor local').action(async () => {
-  const server = await startServer({ cwd }).catch(error => {
-    if (error.code === 'EADDRINUSE') {
-      throw new CliError('El puerto está en uso. Cámbialo en .pickprompt/config.json');
-    }
-    throw error;
-  });
-  console.log(`pickprompt escuchando en http://127.0.0.1:${server.port}`);
-  const stop = () => server.close().then(() => process.exit(0));
-  process.on('SIGINT', stop);
-  process.on('SIGTERM', stop);
-});
+cli.command('serve', 'Arranca el servidor local').action(() => serve(cwd));
 
 cli
   .command('poll', 'Imprime un evento por línea para Monitor')

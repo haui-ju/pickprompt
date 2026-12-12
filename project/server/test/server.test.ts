@@ -4,7 +4,8 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { readSession, startServer } from '../src/index';
+import { readSession } from '../src/session/readSession';
+import { startServer } from '../src/startServer';
 
 let cwd: string;
 let server: Awaited<ReturnType<typeof startServer>>;

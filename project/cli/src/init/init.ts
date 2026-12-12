@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { CliError } from '../client';
+import { CliError } from '../client/CliError';
 import { ignoreSessionDir } from './ignoreSessionDir';
 import { insertOverlayTag, OVERLAY_TAG } from './insertOverlayTag';
 

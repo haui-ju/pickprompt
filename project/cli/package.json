@@ -12,8 +12,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "@pickprompt/common": "workspace:*",
     "@pickprompt/server": "workspace:*",
     "cac": "7.1.1",
+    "hono": "5.0.1",
     "ws": "8.23.2",
     "zod": "4.6.7"
   }

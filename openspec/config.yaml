@@ -30,9 +30,9 @@ context: |
 
   Stack: TypeScript, pnpm workspaces, tsup, Preact + Shadow DOM for the overlay, Hono (@hono/node-server) + ws for the server (phase 0 still uses node:http),
   Zod for event validation, cac for the CLI, Vitest for unit tests, Playwright for E2E and performance budgets,
-  ESLint + Prettier, Changesets for releases.
+  oxlint + Prettier, Changesets for releases.
 
-  Code quality: follow .claude/rules/code-quality.md (no comments, no barrels, no duplication, black-box utilities,
+  Code quality: follow .claude/rules/code-quality.md (no comments, server modules as controller + service, no duplication, black-box utilities,
   prefer proven libraries over custom code, justify custom code in design.md).
 
   Git: the user handles all git operations (commits, branches, push, PRs). Never run them.

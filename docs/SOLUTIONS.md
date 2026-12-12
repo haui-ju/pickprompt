@@ -44,7 +44,8 @@ Dentro de `project/`:
 
 | Ruta | Contenido |
 | --- | --- |
-| `overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
+| `ui` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
+| `common` | Lo que comparten los paquetes: esquemas, tipos y códigos |
 | `server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
 | `source` (fase 1) | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
 | `cli` | `serve`, `poll`, `reply`, `stats`, `init`; más adelante `remove` y `check` |
@@ -70,7 +71,7 @@ Dentro de `project/`:
 | Validación de eventos | Zod | Un solo esquema para el protocolo |
 | CLI | `cac` | Ligero |
 | Tests | Vitest (unitarios) + Playwright (E2E y rendimiento) | Cubren el ciclo completo y el presupuesto de rendimiento |
-| Lint y formato | ESLint + Prettier | Estándar |
+| Lint y formato | oxlint + Prettier | `typescript-eslint` no admite TypeScript 7 |
 | Publicación | Changesets + GitHub Actions | Instalable desde GitHub hoy; npm cuando madure |
 | Licencia | MIT | Reutilizable en cualquier proyecto |
 

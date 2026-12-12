@@ -1,6 +1,8 @@
+import { TOKEN_HEADER } from '@pickprompt/common/tokenHeader';
+
 export const corsHeaders = (origin: string) => ({
   'access-control-allow-origin': origin,
-  'access-control-allow-headers': 'content-type, x-pickprompt-token',
+  'access-control-allow-headers': `content-type, ${TOKEN_HEADER}`,
   'access-control-allow-methods': 'GET, POST, OPTIONS',
   vary: 'Origin',
 });

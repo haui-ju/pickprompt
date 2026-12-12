@@ -6,22 +6,33 @@ Aplican a todo el código de `project/`. Si una regla estorba, se avisa al usuar
 
 - No hay comentarios en el código: ni `//`, ni `/* */`, ni código comentado, ni TODOs.
 - El código se explica con nombres claros y funciones pequeñas.
-- Únicas líneas permitidas: directivas de herramientas (`// @ts-expect-error`, `// eslint-disable…`) y solo cuando no hay alternativa.
+- Únicas líneas permitidas: directivas de herramientas (`// @ts-expect-error`, `// oxlint-disable…`) y solo cuando no hay alternativa.
 - La documentación va en `docs/` y en un JSDoc breve sobre la API pública de cada paquete, nunca en el cuerpo del código.
 
-## 2. Sin barrels
+## 2. Archivos `index.ts`
 
-- Prohibidos los `index.ts` que solo re-exportan.
-- Se importa desde el archivo que define el símbolo.
-- Cada paquete expone su API pública mediante subpaths en `exports` de `package.json`, no con un barril único.
-- Un `index.ts` solo existe si tiene código propio (por ejemplo, el punto de entrada de un binario).
+- Están permitidos, sin ser obligatorios.
+- Cada paquete expone su API pública mediante subpaths en `exports` de `package.json`.
+- Antes de crear un `index.ts` que solo re-exporta, valorar si aporta algo frente a importar el archivo que define el símbolo.
 
 ## 3. Organización
 
-- Carpetas por responsabilidad (`routes/`, `queue/`, `session/`, `commands/`…), no archivos sueltos acumulados.
+- Carpetas por responsabilidad, no archivos sueltos acumulados.
 - Un símbolo principal por archivo, con el nombre del archivo igual al del símbolo.
 - Los tests viven junto a lo que prueban o en `test/` con la misma estructura de carpetas.
 - No se crean carpetas `utils/` ni `helpers/` genéricas: cada utilidad va en la carpeta de su responsabilidad.
+- `project/common/` es la única carpeta compartida y solo admite lo que usan dos o más paquetes.
+
+### Servidor: controlador y servicio
+
+Como en NestJS, sin decoradores ni contenedor de dependencias. Cada módulo es una carpeta:
+
+| Archivo | Qué hace | Qué no hace |
+| --- | --- | --- |
+| `<modulo>.controller.ts` | Registra las rutas, valida la entrada y traduce el resultado a códigos HTTP | Lógica de negocio |
+| `<modulo>.service.ts` | Lógica de negocio; recibe sus dependencias por el constructor | Saber de HTTP o de Hono |
+
+Estos dos nombres son la excepción a la regla del nombre de archivo. Un módulo sin lógica propia puede tener solo controlador.
 
 ## 4. Cero duplicación
 

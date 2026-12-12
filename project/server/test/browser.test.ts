@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
 
-import { startServer } from '../src/index';
+import { startServer } from '../src/startServer';
 
 const LOCAL = 'http://localhost:3000';
 let cwd: string;
@@ -105,7 +105,10 @@ describe('rutas con y sin token', () => {
       expect((await fetch(`${base()}${path}`, { method })).status, `${method} ${path}`).toBe(401);
     }
     for (const [method, path] of open) {
-      expect((await fetch(`${base()}${path}`, { method, headers: { origin: LOCAL } })).status, `${method} ${path}`).not.toBe(401);
+      expect(
+        (await fetch(`${base()}${path}`, { method, headers: { origin: LOCAL } })).status,
+        `${method} ${path}`,
+      ).not.toBe(401);
     }
   });
 });
@@ -151,8 +154,14 @@ describe('WebSocket /overlay/socket', () => {
     const { messages } = openSocket(server.token);
     await waitFor(() => messages.length === 1);
     const headers = { 'x-pickprompt-token': server.token, 'content-type': 'application/json' };
-    const { id } = await (await fetch(`${base()}/events`, { method: 'POST', headers, body: JSON.stringify({ prompt: 'hola' }) })).json();
-    await fetch(`${base()}/events/${id}/reply`, { method: 'POST', headers, body: JSON.stringify({ status: 'done', message: 'listo' }) });
+    const { id } = await (
+      await fetch(`${base()}/events`, { method: 'POST', headers, body: JSON.stringify({ prompt: 'hola' }) })
+    ).json();
+    await fetch(`${base()}/events/${id}/reply`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ status: 'done', message: 'listo' }),
+    });
     await waitFor(() => messages.length === 2);
     expect(messages[1]).toEqual({ type: 'reply', id, status: 'done', message: 'listo' });
   });

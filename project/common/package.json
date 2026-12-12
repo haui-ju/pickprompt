@@ -1,0 +1,24 @@
+{
+  "name": "@pickprompt/common",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./errorCodes": "./src/errorCodes.ts",
+    "./newEventSchema": "./src/newEventSchema.ts",
+    "./overlaySocketPath": "./src/overlaySocketPath.ts",
+    "./pickedElement": "./src/pickedElement.ts",
+    "./promptEvent": "./src/promptEvent.ts",
+    "./replySchema": "./src/replySchema.ts",
+    "./replyStatus": "./src/replyStatus.ts",
+    "./serverMessage": "./src/serverMessage.ts",
+    "./tokenHeader": "./src/tokenHeader.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
