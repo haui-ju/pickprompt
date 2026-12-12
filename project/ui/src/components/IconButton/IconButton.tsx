@@ -1,5 +1,5 @@
-import type { IconName } from '../icons/iconPaths';
-import { Icon } from './Icon';
+import type { IconName } from '../../icons/iconPaths';
+import { Icon } from '../Icon';
 
 export interface IconButtonProps {
   icon: IconName;

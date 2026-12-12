@@ -1,0 +1,87 @@
+.tone-neutral {
+  --pickprompt-tone: var(--pickprompt-text);
+  --pickprompt-tone-text: var(--pickprompt-text);
+  --pickprompt-tone-solid: var(--pickprompt-text);
+  --pickprompt-tone-on-solid: var(--pickprompt-surface);
+}
+
+.tone-brand {
+  --pickprompt-tone: var(--pickprompt-violet);
+  --pickprompt-tone-text: var(--pickprompt-brand-text);
+  --pickprompt-tone-solid: var(--pickprompt-brand-solid);
+  --pickprompt-tone-on-solid: var(--pickprompt-on-gradient);
+}
+
+.tone-info {
+  --pickprompt-tone: var(--pickprompt-info);
+  --pickprompt-tone-text: var(--pickprompt-info-text);
+  --pickprompt-tone-solid: var(--pickprompt-info-solid);
+  --pickprompt-tone-on-solid: var(--pickprompt-on-gradient);
+}
+
+.tone-success {
+  --pickprompt-tone: var(--pickprompt-success);
+  --pickprompt-tone-text: var(--pickprompt-success-text);
+  --pickprompt-tone-solid: var(--pickprompt-success-solid);
+  --pickprompt-tone-on-solid: var(--pickprompt-on-gradient);
+}
+
+.tone-warning {
+  --pickprompt-tone: var(--pickprompt-warning);
+  --pickprompt-tone-text: var(--pickprompt-warning-text);
+  --pickprompt-tone-solid: var(--pickprompt-warning-solid);
+  --pickprompt-tone-on-solid: var(--pickprompt-on-gradient);
+}
+
+.tone-error {
+  --pickprompt-tone: var(--pickprompt-error);
+  --pickprompt-tone-text: var(--pickprompt-error-text);
+  --pickprompt-tone-solid: var(--pickprompt-error-solid);
+  --pickprompt-tone-on-solid: var(--pickprompt-on-gradient);
+}
+
+[class*='tone-'] {
+  --pickprompt-tone-soft: color-mix(in srgb, var(--pickprompt-tone) 10%, transparent);
+  --pickprompt-tone-soft-strong: color-mix(in srgb, var(--pickprompt-tone) 20%, transparent);
+  --pickprompt-tone-border: color-mix(in srgb, var(--pickprompt-tone) 45%, transparent);
+}
+
+.tone-neutral {
+  --pickprompt-tone-border: var(--pickprompt-border);
+}
+
+[class*='variant-'] {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pickprompt-tone-text);
+}
+
+.variant-solid {
+  background: var(--pickprompt-tone-solid);
+  color: var(--pickprompt-tone-on-solid);
+  background-origin: border-box;
+}
+
+.variant-soft,
+.variant-soft-outline {
+  background: var(--pickprompt-tone-soft);
+}
+
+.variant-outline,
+.variant-soft-outline {
+  border-color: var(--pickprompt-tone-border);
+}
+
+button.variant-solid:hover {
+  filter: brightness(1.1);
+}
+
+button.variant-outline:hover,
+button.variant-ghost:hover {
+  background: var(--pickprompt-tone-soft);
+}
+
+button.variant-soft:hover,
+button.variant-soft-outline:hover {
+  background: var(--pickprompt-tone-soft-strong);
+}

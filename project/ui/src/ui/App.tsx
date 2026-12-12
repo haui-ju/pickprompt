@@ -109,7 +109,7 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
   return (
     <>
       <Panel>
-        {agentConnected === false && <Notice tone="warn">Sin agente conectado</Notice>}
+        {agentConnected === false && <Notice tone="warning">Sin agente conectado</Notice>}
         <div class="row">
           <Button active={picking} onClick={togglePick}>
             <Logo />

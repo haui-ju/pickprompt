@@ -3,26 +3,17 @@
   gap: 8px;
   align-items: center;
 }
+
 .row.compose {
   align-items: flex-end;
 }
+
 .target {
   font: 11px/1.4 var(--pickprompt-font-mono);
   word-break: break-all;
   color: var(--pickprompt-muted);
 }
-.live {
-  border-top: 1px solid var(--pickprompt-border);
-  padding-top: 8px;
-  font-size: 12px;
-}
-.live ul {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  color: var(--pickprompt-muted);
-  font: 12px/1.6 var(--pickprompt-font-mono);
-}
+
 .status {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -32,18 +23,21 @@
   scrollbar-gutter: stable;
   color: var(--pickprompt-muted);
 }
+
 .status.done,
 .status.answer {
   color: var(--pickprompt-text);
-  border-left: 3px solid var(--pickprompt-ok);
+  border-left: 3px solid var(--pickprompt-success);
   padding-left: 8px;
 }
+
 .status.error,
 .status.failed {
   color: var(--pickprompt-text);
   border-left: 3px solid var(--pickprompt-error);
   padding-left: 8px;
 }
+
 .mark {
   position: fixed;
   z-index: 2147483646;
@@ -52,11 +46,13 @@
   border: 2px solid;
   border-radius: 8px;
 }
+
 .mark.done,
 .mark.answer {
-  border-color: var(--pickprompt-ok);
-  background: var(--pickprompt-ok-soft);
+  border-color: var(--pickprompt-success);
+  background: var(--pickprompt-success-soft);
 }
+
 .mark.error {
   border-color: var(--pickprompt-error);
   background: var(--pickprompt-error-soft);

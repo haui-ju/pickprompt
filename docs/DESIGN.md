@@ -29,7 +29,27 @@ El tema sigue al sistema. `data-theme="light"` o `"dark"` en el anfitrión lo fu
 
 **Degradado principal** (`--pickprompt-gradient`), igual en los dos temas, a 135°: `#3b82f6` 0 %, `#7c3aed` 36 %, `#d946ef` 68 %, `#fb7185` 100 %.
 
-**Estados:** correcto `--pickprompt-ok` `#22c55e`, aviso `--pickprompt-warn` `#f59e0b`, error `--pickprompt-error` `#ef4444`. El fondo del resaltado usa `--pickprompt-ok-soft` y `--pickprompt-error-soft`, al 14 %.
+### Tonos y variantes
+
+Se definen una vez en `components/common/` y se combinan libremente. El **tono** elige el color y la **variante** cómo se pinta.
+
+| Tono | Uso |
+| --- | --- |
+| `neutral` | Lo que no destaca |
+| `brand` | Acción principal; en `solid` usa un degradado más oscuro que se puede leer |
+| `info`, `success`, `warning`, `error` | Estados |
+
+| Variante | Fondo | Borde | Texto |
+| --- | --- | --- | --- |
+| `solid` | Color puro | No | Contrario al fondo |
+| `soft` | Color al 10 % | No | Del tono |
+| `outline` | Ninguno | Color al 45 % | Del tono |
+| `soft-outline` | Color al 10 % | Color al 45 % | Del tono |
+| `ghost` | Ninguno | No | Del tono |
+
+En `neutral`, el borde es `--pickprompt-border`. Al pasar el cursor, `soft` sube al 20 %. Para otra opacidad se usa `color-mix` con `--pickprompt-tone`, sin escribir colores nuevos.
+
+**Estados:** correcto `--pickprompt-success` `#22c55e`, aviso `--pickprompt-warning` `#f59e0b`, error `--pickprompt-error` `#ef4444`. El fondo del resaltado usa `--pickprompt-success-soft` y `--pickprompt-error-soft`, al 14 %.
 
 ### Contraste
 
@@ -80,6 +100,8 @@ Con `prefers-reduced-motion` no hay animaciones.
 - El logo es [design/logo.svg](design/logo.svg), un cursor haciendo clic. No se recolorea. A menos de 22 px las marcas del clic casi desaparecen.
 
 ## Componentes
+
+Cada componente es una carpeta en `project/ui/src/components/` con su código, su CSS y un `index.ts` que exporta ambos.
 
 | Componente | Para qué | Reglas |
 | --- | --- | --- |

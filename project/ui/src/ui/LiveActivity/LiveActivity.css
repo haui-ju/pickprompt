@@ -1,0 +1,13 @@
+.live {
+  border-top: 1px solid var(--pickprompt-border);
+  padding-top: 8px;
+  font-size: 12px;
+}
+
+.live ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--pickprompt-muted);
+  font: 12px/1.6 var(--pickprompt-font-mono);
+}

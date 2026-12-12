@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 
-import type { Live } from './addActivity';
+import type { Live } from '../addActivity';
 
 export const LiveActivity = ({ live }: { live: Live }) => {
   const [now, setNow] = useState(Date.now());

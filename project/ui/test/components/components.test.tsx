@@ -32,10 +32,21 @@ describe('componentes', () => {
     expect(button.getAttribute('data-tip')).toBe('Enviar');
   });
 
+  it('Button combina variante y tono, y solo es interruptor si recibe active', () => {
+    render(
+      <Button variant="soft" tone="error" onClick={() => undefined}>
+        Borrar
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Borrar' });
+    expect(button.className).toBe('button variant-soft tone-error');
+    expect(button.hasAttribute('aria-pressed')).toBe(false);
+  });
+
   it('Notice y Panel muestran su contenido', () => {
     render(
       <Panel>
-        <Notice tone="warn">Sin agente conectado</Notice>
+        <Notice tone="warning">Sin agente conectado</Notice>
       </Panel>,
     );
     expect(screen.getByRole('status').textContent).toBe('Sin agente conectado');
