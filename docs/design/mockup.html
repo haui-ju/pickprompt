@@ -4,19 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>pickprompt · maqueta</title>
+<link rel="icon" href="logo.svg" />
 <style>
 :root[data-theme="dark"] {
   --pp-bg: #0a0a0a; --pp-surface: #111111; --pp-raised: #1a1a1a; --pp-border: #2a2a2a;
   --pp-text: #ededed; --pp-muted: #8f8f8f; --pp-shadow: 0 16px 40px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35);
-  --pp-grad: linear-gradient(135deg, #3b1d8f 0%, #6d28d9 45%, #a855f7 100%); --pp-on-grad: #ffffff;
+  --pp-grad: linear-gradient(135deg, #3b82f6 0%, #7c3aed 36%, #d946ef 68%, #fb7185 100%); --pp-on-grad: #ffffff;
   --pp-accent: #a78bfa; --pp-glow: rgba(139,92,246,.35); --pp-soft: rgba(139,92,246,.12);
   --app-bg: #0f1115; --app-card: #171a21; --app-text: #e7e9ee; --app-muted: #9aa3b2; --app-line: #262b36;
 }
 :root[data-theme="light"] {
   --pp-bg: #ffffff; --pp-surface: #ffffff; --pp-raised: #f4f4f5; --pp-border: #e4e4e7;
   --pp-text: #0a0a0a; --pp-muted: #71717a; --pp-shadow: 0 16px 40px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.08);
-  --pp-grad: linear-gradient(135deg, #84cc16 0%, #a3e635 55%, #d9f99d 100%); --pp-on-grad: #1a2e05;
-  --pp-accent: #4d7c0f; --pp-glow: rgba(132,204,22,.38); --pp-soft: rgba(163,230,53,.18);
+  --pp-grad: linear-gradient(135deg, #3b82f6 0%, #7c3aed 36%, #d946ef 68%, #fb7185 100%); --pp-on-grad: #ffffff;
+  --pp-accent: #7c3aed; --pp-glow: rgba(124,58,237,.28); --pp-soft: rgba(124,58,237,.1);
   --app-bg: #fafaf7; --app-card: #ffffff; --app-text: #20242c; --app-muted: #6b7280; --app-line: #e7e5df;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -58,20 +59,26 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .launcher.dragging, .dock.dragging .grip { cursor: grabbing; }
 .dock, .tray, .launcher { -webkit-user-select: none; user-select: none; }
 body.moving, body.moving * { -webkit-user-select: none !important; user-select: none !important; cursor: grabbing !important; }
-.dock { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 16px; touch-action: none; }
+.dock { width: max-content; white-space: nowrap; position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 16px; touch-action: none; }
 .grip { padding: 6px 4px; color: var(--pp-muted); cursor: grab; }
-.logo { width: 30px; height: 30px; border-radius: 9px; background: var(--pp-grad); display: grid; place-items: center; color: var(--pp-on-grad); font-weight: 700; margin-right: 4px; }
+.logo { width: 22px; height: 22px; display: block; }
+.tool.pick { padding-left: 6px; }
+.tool.active { background: var(--pp-soft); color: var(--pp-text); box-shadow: inset 0 0 0 1px var(--pp-accent); }
 .tool { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border-radius: 9px; color: var(--pp-muted); transition: background .18s, color .18s; position: relative; }
 .tool:hover { background: var(--pp-raised); color: var(--pp-text); }
 .tool.on { background: var(--pp-grad); color: var(--pp-on-grad); box-shadow: 0 4px 16px var(--pp-glow); }
 .tool[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: 42px; left: 50%; translate: -50% 0; white-space: nowrap; background: var(--pp-raised); border: 1px solid var(--pp-border); color: var(--pp-text); border-radius: 7px; padding: 3px 8px; font-size: 12px; }
-kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border-radius: 5px; padding: 0 5px; opacity: .7; }
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 20px; padding: 0 6px; border: 1px solid currentColor; border-radius: 6px; font: 11px/1 ui-monospace, monospace; white-space: nowrap; opacity: .7; }
 .divider { width: 1px; height: 20px; background: var(--pp-border); margin: 0 4px; }
 .status { display: flex; align-items: center; gap: 6px; padding: 0 8px; color: var(--pp-muted); font-size: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+.dot.down { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.18); }
+.queue { font-size: 11px; color: var(--pp-accent); background: var(--pp-soft); border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+.toast code { display: block; margin-top: 8px; padding: 6px 9px; border-radius: 8px; background: var(--pp-raised); font: 12px ui-monospace, monospace; overflow-wrap: anywhere; }
 .dot.off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
 
-.launcher { touch-action: none; user-select: none; cursor: grab; position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; width: 46px; height: 46px; border-radius: 50%; background: var(--pp-grad); color: var(--pp-on-grad); font-weight: 700; box-shadow: 0 8px 24px var(--pp-glow); }
+.launcher { touch-action: none; user-select: none; cursor: grab; position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--pp-surface); border: 1px solid var(--pp-border); box-shadow: 0 8px 24px var(--pp-glow), var(--pp-shadow); }
+.launcher img { width: 30px; height: 30px; pointer-events: none; }
 
 .highlight { position: fixed; z-index: 20; pointer-events: none; border: 1.5px solid var(--pp-accent); background: var(--pp-soft); border-radius: 8px; transition: all .12s ease-out; }
 .tag { position: absolute; left: -1px; top: -26px; display: flex; gap: 8px; white-space: nowrap; background: var(--pp-bg); border: 1px solid var(--pp-border); color: var(--pp-text); border-radius: 7px; padding: 2px 8px; font: 11px ui-monospace, monospace; }
@@ -82,10 +89,12 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .chip { font: 11px ui-monospace, monospace; border: 1px solid var(--pp-accent); color: var(--pp-accent); background: var(--pp-soft); border-radius: 7px; padding: 4px 7px; white-space: nowrap; }
 .composer textarea { display: block; width: 100%; background: none; border: 0; outline: 0; padding: 8px 8px 6px; }
 .composer .row { padding: 2px 2px 0; }
-.positions { display: flex; gap: 4px; padding: 3px; margin-bottom: 2px; background: var(--pp-raised); border-radius: 9px; }
-.positions button { flex: 1; padding: 3px 0; border-radius: 7px; font-size: 12px; color: var(--pp-muted); }
+.positions { display: flex; gap: 1px; padding: 2px; background: var(--pp-raised); border-radius: 9px; }
+.positions button { position: relative; display: grid; place-items: center; width: 27px; height: 25px; border-radius: 7px; color: var(--pp-muted); }
+.positions button:hover { color: var(--pp-text); }
 .positions button.on { background: var(--pp-surface); color: var(--pp-accent); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
-.slot { position: fixed; z-index: 24; pointer-events: none; border: 2px dashed var(--pp-accent); background: var(--pp-soft); border-radius: 6px; display: grid; place-items: center; color: var(--pp-accent); font-size: 11px; }
+.positions button:hover::after { content: attr(data-tip); position: absolute; bottom: 31px; left: 50%; translate: -50% 0; z-index: 2; white-space: nowrap; background: var(--pp-raised); border: 1px solid var(--pp-border); color: var(--pp-text); border-radius: 7px; padding: 2px 8px; font-size: 12px; }
+.slot { position: fixed; z-index: 24; pointer-events: none; border: 2px dashed var(--pp-accent); background: var(--pp-soft); border-radius: 6px; }
 .choices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .choice { display: flex; align-items: center; gap: 8px; text-align: left; border: 1px solid var(--pp-border); border-radius: 10px; padding: 8px 10px; }
 .choice:hover { background: var(--pp-raised); }
@@ -250,7 +259,8 @@ textarea[data-grow] { resize: none; line-height: 20px; max-height: 128px; overfl
 .kind i { position: absolute; right: 0; bottom: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; border: 1px solid var(--pp-surface); }
 .no-results { color: var(--pp-muted); text-align: center; padding: 28px 0; }
 .shortcuts { padding: 8px 14px 14px; }
-.shortcuts div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--pp-border); }
+.shortcuts kbd { min-width: 58px; height: 24px; font-size: 12px; }
+.shortcuts div { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--pp-border); }
 </style>
 </head>
 <body>
@@ -269,6 +279,10 @@ textarea[data-grow] { resize: none; line-height: 20px; max-height: 128px; overfl
   <button data-demo="askback">Pide un dato</button>
   <button data-demo="error">Error</button>
   <button data-demo="noagent">Sin agente</button>
+  <button data-demo="down">Servidor apagado</button>
+  <button data-demo="approval">Espera aprobación</button>
+  <button data-demo="interrupted">Interrumpido</button>
+  <button data-demo="queued">En cola</button>
   <button data-demo="origin">Origen no permitido</button>
   <span class="sep"></span>
   <button class="later" data-demo="multi">Multi-pick · más adelante</button>
@@ -298,7 +312,7 @@ textarea[data-grow] { resize: none; line-height: 20px; max-height: 128px; overfl
 const I = {
   grip: '<svg viewBox="0 0 24 24"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01" stroke-width="3"/></svg>',
   pick: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
-  multi: '<svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2M10 3h1M15 3h1M19 3a2 2 0 0 1 2 2M3 10v1M3 15v1M21 9v1M5 21a2 2 0 0 1-2-2M9 21h1"/><path d="M12 12l9 3.500-3.800 1.700L15.500 21Z"/></svg>',
+  multi: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
   history: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
   eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
   keys: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
@@ -338,9 +352,17 @@ const TEMPLATES = [
 const iconOf = name => TYPE_ICONS[TEMPLATES.find(t => t.name === name)?.icon] || TYPE_ICONS.edit;
 const TYPES = TEMPLATES.map(t => [t.name, iconOf(t.name)]);
 const pp = document.getElementById('pp');
+const glyph = path => `<svg viewBox="0 0 24 24">${path}</svg>`;
+const POSITIONS = [
+  ['Arriba', glyph('<path d="M4 4h16"/><rect x="6" y="9" width="12" height="11" rx="2"/>')],
+  ['Abajo', glyph('<rect x="6" y="4" width="12" height="11" rx="2"/><path d="M4 20h16"/>')],
+  ['Izquierda', glyph('<path d="M4 4v16"/><rect x="9" y="6" width="11" height="12" rx="2"/>')],
+  ['Derecha', glyph('<rect x="4" y="6" width="11" height="12" rx="2"/><path d="M20 4v16"/>')],
+  ['Centro', glyph('<rect x="3" y="3" width="18" height="18" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>')],
+];
 const STEPS = ['Lista los archivos de la página', 'Leyendo components/SuiteCard.tsx', 'Buscando "rates"', 'Leyendo lib/pricing.ts'];
 const app = document.querySelector('.app');
-const state = { position: 'Después', type: 'Normal', multi: false, picking: false, target: null, editing: null, picks: [], pinsHidden: false, listOpen: false };
+const state = { position: null, type: 'Normal', multi: false, picking: false, target: null, editing: null, picks: [], pinsHidden: false, listOpen: false };
 let dockAt = null;
 let hoverTimer;
 const $ = selector => pp.querySelector(selector);
@@ -422,11 +444,10 @@ function draggable(node, handle) {
     addEventListener('pointercancel', end);
   };
 }
-function renderDock(connected = true) {
+function renderDock(connected = true, down = false, queued = 0) {
   clear('dock', 'launcher');
   const dock = add(`<div class="dock panel enter">
-    <span class="grip" title="Arrastra para mover">${I.grip}</span><span class="logo">P</span>
-    <button class="tool ${state.picking && !state.multi ? 'on' : ''}" data-act="pick">${I.pick}Pick <kbd>Alt P</kbd></button>
+    <span class="grip" title="Arrastra para mover">${I.grip}</span><button class="tool pick ${state.picking && !state.multi ? 'active' : ''}" data-act="pick"><img class="logo" src="logo.svg" alt="" draggable="false" />Pick <kbd>Alt P</kbd></button>
     <button class="tool ${state.multi ? 'on' : ''}" data-act="multi" data-tip="Multi-pick · más adelante">${I.multi}</button>
     <span class="divider"></span>
     <button class="tool" data-act="history" data-tip="Historial · más adelante">${I.history}</button>
@@ -434,7 +455,7 @@ function renderDock(connected = true) {
     <button class="tool" data-act="shortcuts" data-tip="Atajos">${I.keys}</button>
     <button class="tool" data-act="theme" data-tip="Tema claro u oscuro">${I.theme}</button>
     <span class="divider"></span>
-    <span class="status"><i class="dot ${connected ? '' : 'off'}"></i>${connected ? 'Claude' : 'Sin agente'}</span>
+    <span class="status"><i class="dot ${down ? 'down' : connected ? '' : 'off'}"></i>${down ? 'Servidor apagado' : connected ? 'Claude' : 'Sin agente'}${queued ? `<b class="queue">${queued} en cola</b>` : ''}</span>
     <button class="tool" data-act="idle" data-tip="Minimizar">${I.close}</button>
   </div>`);
   if (dockAt) dockAt = moveTo(dock, dockAt);
@@ -443,7 +464,7 @@ function renderDock(connected = true) {
 function launcher() {
   reset();
   clear('dock', 'launcher');
-  const button = add('<button class="launcher enter" title="Arrastra para mover · doble clic para hacer Pick (Alt+P)">P</button>');
+  const button = add('<button class="launcher enter" title="Arrastra para mover · doble clic para hacer Pick (Alt+P)"><img src="logo.svg" alt="pickprompt" draggable="false" /></button>');
   if (dockAt) dockAt = moveTo(button, dockAt);
   draggable(button, button);
   button.ondblclick = () => startPick();
@@ -481,11 +502,10 @@ function composer(node, value = '', index = null) {
   clear('slot');
   if (type === 'Insertar') {
     input.placeholder = '¿Qué quieres insertar?';
-    const options = ['Antes', 'Dentro', 'Después'].map(name => `<button class="${name === state.position ? 'on' : ''}" data-position="${name}">${name}</button>`).join('');
-    box.insertBefore(el(`<div class="positions">${options}</div>`), box.firstElementChild);
+    const options = POSITIONS.map(([name, icon]) => `<button class="${name === state.position ? 'on' : ''}" data-position="${name}" data-tip="${name}" aria-label="${name}" aria-pressed="${name === state.position}">${icon}</button>`).join('');
+    box.querySelector('.row .chip').after(el(`<div class="positions" role="group" aria-label="Posición (opcional)">${options}</div>`));
     slot(node);
   }
-  autosize(input, () => (pick ? actions.savepick() : input.value.trim() && send()), () => { near(box, node); clearSlot(box); });
   near(box, node);
   clearSlot(box);
   input.oninput = () => {
@@ -499,14 +519,17 @@ function composer(node, value = '', index = null) {
 }
 function slot(node) {
   clear('slot');
+  if (!state.position) return;
   const r = node.getBoundingClientRect();
   const areas = {
-    Antes: { left: r.left, top: r.top - 22, width: r.width, height: 18 },
-    Después: { left: r.left, top: r.bottom + 4, width: r.width, height: 18 },
-    Dentro: { left: r.left + 6, top: r.bottom - 24, width: r.width - 12, height: 18 },
+    Arriba: { left: r.left, top: r.top - 22, width: r.width, height: 18 },
+    Abajo: { left: r.left, top: r.bottom + 4, width: r.width, height: 18 },
+    Izquierda: { left: r.left - 22, top: r.top, width: 18, height: r.height },
+    Derecha: { left: r.right + 4, top: r.top, width: 18, height: r.height },
+    Centro: { left: r.left + r.width / 4, top: r.top + r.height / 2 - 10, width: r.width / 2, height: 20 },
   };
   const area = areas[state.position];
-  const line = add('<div class="slot">aquí</div>');
+  const line = add('<div class="slot"></div>');
   Object.assign(line.style, { left: area.left + 'px', top: area.top + 'px', width: area.width + 'px', height: area.height + 'px' });
 }
 function clearSlot(box) {
@@ -630,6 +653,32 @@ function answer(node) {
 }
 function failed(node) { mark(node, 'bad'); toast(node, `<h4 class="bad-text">${I.alert}No se pudo</h4><p>No encontré dónde se valida este campo.</p><div class="actions"><button class="ghost" data-act="close">Cerrar</button><button class="primary" data-act="reply">Reintentar</button></div>`); }
 function noAgent() { reset(); renderDock(false); const node = app.querySelector('.hero .btn'); toast(node, `<h4 class="warn-text">${I.alert}Sin agente conectado</h4><p>Escribe <b>/pickprompt live</b> en Claude Code. Tu mensaje no se ha enviado.</p>`); }
+function approval() {
+  reset(); renderDock();
+  const node = app.querySelector('.hero .btn');
+  state.target = node;
+  place(add('<div class="veil"></div>'), node);
+  toast(node, `<h4 class="warn-text">${I.alert}Claude espera tu aprobación</h4><p>Respóndele en tu editor para que continúe.</p><code>Editar next.config.ts</code>`);
+}
+function serverDown() {
+  reset(); renderDock(false, true);
+  toast(app.querySelector('.hero .btn'), `<h4 class="bad-text">${I.alert}Servidor apagado</h4><p>Escribe <b>/pickprompt live</b> en Claude Code. Se reconecta solo.</p>`);
+}
+function interrupted() {
+  reset(); renderDock(false);
+  const node = app.querySelector('.hero .btn');
+  state.target = node;
+  highlight(node);
+  toast(node, `<h4 class="warn-text">${I.alert}Pedido interrumpido</h4><p>Claude se cerró antes de terminar: “Que diga Reservar hoy”.</p><div class="actions"><button class="ghost" data-act="close">Descartar</button><button class="primary" data-act="retry">Reintentar</button></div>`);
+}
+function queuedDemo() {
+  reset(); renderDock(true, false, 1);
+  const first = app.querySelector('.hero .btn');
+  const second = app.querySelector('.card');
+  place(add('<div class="veil"></div>'), first);
+  highlight(second);
+  toast(second, `<h4>${I.history}En cola</h4><p>Claude está con “Reservar ahora”. Este pedido sigue en cuanto termine.</p><div class="actions"><button class="ghost" data-act="close">Quitar de la cola</button></div>`);
+}
 function originBlocked() { reset(); renderDock(false); toast(app.querySelector('h1'), `<h4 class="warn-text">${I.alert}Origen no permitido</h4><p>Agrega <b>http://localhost:3001</b> a <b>origins</b> en .pickprompt/config.yaml.</p><div class="actions"><button class="ghost" data-act="close">Entendido</button></div>`); }
 function pins() {
   const scroll = $('.draft ol')?.scrollTop || 0;
@@ -751,6 +800,7 @@ const actions = {
   types: () => types(),
   savepick: () => { clear('composer', 'grid', 'highlight'); state.editing = null; pins(); },
   list: () => { state.listOpen = !state.listOpen; clear('composer', 'grid', 'highlight'); pins(); },
+  retry: () => sending(app.querySelector('.hero .btn')),
   followup: () => toast(state.target, `<h4>${I.ask}Enviado</h4><p>Claude responde en este mismo panel.</p>`),
   pins: () => { state.pinsHidden = !state.pinsHidden; renderDock(); pins(); },
   close: () => { reset(); renderDock(); },
@@ -768,10 +818,10 @@ const demos = {
   sending: () => sending(app.querySelector('.hero .btn')),
   done: () => { reset(); renderDock(); done(app.querySelector('.hero .btn')); },
   answer: () => { reset(); renderDock(); state.target = app.querySelector('.card .price'); answer(state.target); },
-  insert: () => { reset(); renderDock(); state.type = 'Insertar'; const n = app.querySelector('.card'); highlight(n); composer(n, 'Muestra el descuento de temporada'); },
+  insert: () => { reset(); renderDock(); state.type = 'Insertar'; state.position = 'Abajo'; const n = app.querySelector('.card'); highlight(n); composer(n, 'Muestra el descuento de temporada'); },
   askback: () => { reset(); renderDock(); state.target = app.querySelector('.card'); askBack(state.target); },
   error: () => { reset(); renderDock(); state.target = app.querySelector('.signup input'); failed(state.target); },
-  noagent: noAgent, origin: originBlocked, multi: demoMulti,
+  noagent: noAgent, down: serverDown, approval, interrupted, queued: queuedDemo, origin: originBlocked, multi: demoMulti,
   history: () => { reset(); renderDock(); history(); },
   confirm: () => { reset(); renderDock(); confirmClean(); },
   shortcuts: () => { reset(); renderDock(); shortcuts(); },
@@ -802,7 +852,7 @@ document.addEventListener('click', event => {
   if (picktype) { clear('composer', 'grid'); return types(Number(picktype.dataset.picktype)); }
   const position = event.target.closest('[data-position]');
   if (position) {
-    state.position = position.dataset.position;
+    state.position = state.position === position.dataset.position ? null : position.dataset.position;
     return composer(state.target, $('.composer textarea').value, state.editing);
   }
   const choice = event.target.closest('[data-choice]');

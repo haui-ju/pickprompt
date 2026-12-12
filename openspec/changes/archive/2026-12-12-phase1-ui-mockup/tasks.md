@@ -6,4 +6,4 @@
 
 - [x] 2.1 Completar los estados: reposo, resaltado, barra con selector de tipo, enviando, hecho, respuesta, error y sin agente, en claro y oscuro. Verificación: cada estado se puede ver desde los controles.
 - [x] 2.2 Añadir las vistas de multi-pick e historial marcadas como "más adelante". Verificación: se ven sin confundirse con lo que habrá en el MVP 1.
-- [ ] 2.3 Ajustar según los comentarios del usuario. Verificación: el usuario la aprueba explícitamente.
+- [x] 2.3 Ajustar según los comentarios del usuario. Verificación: el usuario la aprueba explícitamente.

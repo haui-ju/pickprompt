@@ -60,7 +60,7 @@ Dentro de `project/`:
 | Monorepo | pnpm workspaces | Igual que Rupert; instalación rápida y estricta |
 | Build | tsup (esbuild) | ESM, CJS y bundle del overlay sin configuración |
 | Overlay UI | Preact + Shadow DOM | ~4 KB; estilo aislado; sin depender de React |
-| Estilos del overlay | CSS propio con variables; tema oscuro morado y claro verde limón | Control total del look; retemable con los tokens de cada proyecto |
+| Estilos del overlay | CSS propio con variables; tema claro y oscuro con el mismo degradado de azul, violeta, fucsia y rosa | Control total del look; retemable con los tokens de cada proyecto |
 | Servidor | Hono con `@hono/node-server` + `ws`, en módulos de controlador y servicio | Ligero y con helper de SSE; tiempo real con el panel |
 | Poll para Claude | Script Node, un JSON por línea | Lo que `Monitor` entiende |
 | Actividad en vivo | Hook `PreToolUse` declarado en la skill | Se ve qué hace Claude sin gastar tokens |

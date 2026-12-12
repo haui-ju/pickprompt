@@ -27,7 +27,7 @@ CSS propio con variables para color, espacio y radio, que en el 2b pasan a `DESI
 Una barra fuera de la app simulada cambia de estado, de dirección visual y de tema.
 
 **D5. Dirección elegida por el usuario, sin comparar tres.**
-Barra central movible y popups flotantes como Impeccable, suavidad de Agentation, resaltado con componente y archivo como React Grab y pines numerados. Paleta negro y blanco tipo Vercel; el degradado solo marca lo primario: morado espacial en oscuro, verde naturaleza en claro. Las referencias son ideas de aspecto, no código: Agentation tiene licencia que impide copiarlo, y React Grab no se añade como dependencia. Los pines son elementos posicionados, sin librería.
+Barra central movible y popups flotantes como Impeccable, suavidad de Agentation, resaltado con componente y archivo como React Grab y pines numerados. Paleta negro y blanco tipo Vercel; el degradado solo marca lo primario y es el mismo en los dos temas: azul, violeta, fucsia y rosa. Las referencias son ideas de aspecto, no código: Agentation tiene licencia que impide copiarlo, y React Grab no se añade como dependencia. Los pines son elementos posicionados, sin librería.
 
 ## Risks / Trade-offs
 

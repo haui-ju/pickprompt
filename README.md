@@ -1,4 +1,8 @@
-# pickprompt
+<p align="center">
+  <img src="docs/design/logo.svg" alt="Logo de pickprompt" width="112" />
+</p>
+
+<h1 align="center">pickprompt</h1>
 
 Picker visual para desarrollo: eliges un elemento de la página, escribes qué cambiar y el prompt llega a tu sesión de Claude Code, que edita el código y responde. La respuesta se muestra en la propia página. Todo ocurre en `localhost`, sin telemetría.
 
