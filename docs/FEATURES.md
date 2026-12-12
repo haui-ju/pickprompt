@@ -74,15 +74,17 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.7 | Barra de prompt | Campo de texto junto al elemento seleccionado para escribir qué cambiar y enviarlo |
 | F1.8 | Resolver ruta y componente propio | Del elemento llega al archivo y línea del **componente del proyecto más cercano**, saltando marcos de librerías (Radix, MUI, etc.) |
 | F1.9 | Doble estrategia de fuente | Usa los dos mecanismos internos de React (`_debugSource` y `_debugStack`) y, si fallan, busca clases y texto en el código |
-| F1.10 | Atajo propio de activación | Tecla dedicada que enciende y apaga Pick; no usa ⌘C ni Ctrl+C |
+| F1.10 | Atajos de teclado | `Alt + P` enciende y apaga Pick; no usa ⌘C ni Ctrl+C. Cada acción y su atajo se definen en `.pickprompt/shortcuts.yaml` |
 | F1.11 | Cero telemetría | Sin envío de datos ni de rutas a ningún servicio externo |
 | F1.12 | Sin banners | No imprime mensajes de arranque ni avisos de versión en la consola |
 | F1.14 | `remove` | Quita esa línea y deja el proyecto como estaba |
-| F1.15 | Preferencias del usuario | `.pickprompt/config.yaml` con las preferencias del proyecto (puerto, entrega de pendientes, retención); sustituye a `config.json`. `history.retentionDays` es nulo por defecto: el historial no se borra nunca; con un número, el servidor borra lo más antiguo al arrancar y una vez al día mientras está en marcha |
+| F1.15 | Preferencias del usuario | `.pickprompt/config.yaml` con las preferencias del proyecto (puerto, entrega de pendientes); sustituye a `config.json` |
 | F1.16 | Entrega de pendientes configurable | `deliverQueued`, desactivado por defecto: sin oyente, el envío se rechaza con "sin agente conectado" en lugar de ejecutarse más tarde. Un margen corto cubre el re-armado de la escucha |
 | F1.21 | Sin límite de tiempo | Un prompt no expira mientras Claude siga escuchando; sustituye al límite de 60 s de la fase 0 y no es configurable. Si la escucha se pierde y no vuelve, o el servidor se apaga, el prompt queda como `interrupted` |
 | F1.22 | Origen de la app | El servidor (puerto 4300) solo entrega el token y acepta peticiones del navegador desde la lista `origins` de `config.yaml`. La decisión es del usuario: `http://localhost:*` permite cualquier puerto local y `*` permite cualquier origen, incluidas webs de internet; con `*` activo, `serve` avisa al arrancar. Si la app usa otro, el aviso dice cuál añadir |
-| F1.23 | `init` con formulario | `/pickprompt init` pregunta en un formulario (o una tabla si no lo hay), en este orden y con una opción recomendada: gestor de paquetes (solo pnpm hasta F5.9), raíz de la app donde va el script, dirección o direcciones de la app (van a `origins`), puerto de pickprompt (4300, o el siguiente libre si está ocupado) y condición de desarrollo. La última es obligatoria: recomienda la propia del framework (`NODE_ENV`, `import.meta.env.DEV`…), permite indicar otra variable con su valor o dejar que el usuario inserte la línea él mismo. No lee archivos `.env` y nunca carga en producción. No continúa sin respuesta |
+| F1.23 | `init` con formulario | `/pickprompt init` pregunta en un formulario (o una tabla si no lo hay), en este orden y con una opción recomendada: raíz de la app donde va el script, dirección o direcciones de la app (van a `origins`), puerto de pickprompt (4300, o el siguiente libre si está ocupado) y condición de desarrollo. La última es obligatoria: recomienda la propia del framework (`NODE_ENV`, `import.meta.env.DEV`…), permite indicar otra variable con su valor o dejar que el usuario inserte la línea él mismo. No lee archivos `.env` y nunca carga en producción. No continúa sin respuesta. La pregunta del gestor de paquetes llega con F5.9 |
+| F1.26 | Maqueta de la interfaz | Página HTML sin lógica que muestra cómo se verá pickprompt (botón, resaltado, barra de prompt, respuestas y estados) y, marcados como "más adelante", el multi-pick y el historial. Se ajusta con el usuario hasta que la aprueba |
+| F1.27 | Sistema de diseño | `docs/DESIGN.md` con colores, tipografía y espaciados, y los componentes reutilizables del overlay (botón, campo, panel, aviso), sacados de la maqueta aprobada |
 
 ---
 
@@ -110,7 +112,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.18 | Historial de prompts | El servidor guarda una carpeta por prompt en `.pickprompt/history/<fecha>/<hora>-<id>/` con `entry.json` (los datos, única fuente) y `entry.md` (la vista para leer, generada desde el JSON), que incluyen prompt, enlace de la página (sin parámetros), ruta, etiqueta, selector, texto visible del elemento, estado, fecha y hora con segundos, tiempo de respuesta y, si es un reintento, el id original. Los rechazados y fallidos también quedan. No guarda HTML, parámetros de la URL, cookies ni valores de formularios. Cada pick guarda además `source`, el archivo y línea donde vive el elemento (F1.8), y la entrada lista aparte los archivos modificados. Al arrancar, el servidor marca como `interrupted` las entradas que quedaron a medias |
 | F2.19 | Detalle aportado por Claude | `reply` admite datos breves que se añaden al historial: resumen, motivo del fallo y una tabla de archivo cambiado y qué cambió en él, sin gastar tokens de más. No se registran tokens consumidos |
 | F2.20 | Consultar el historial | `/pickprompt history` es el único subcomando del historial. Sin nada más muestra una tabla de lo que se puede pedir, con ejemplos; con una frase en lenguaje normal ("cuándo cambié el botón Deploy", "los que fallaron", "los últimos") busca en los archivos sin leerlos todos |
-| F2.21 | Limpiar el historial | Desde `history`, en lenguaje normal ("borra lo de más de 10 días", "borra todo"): dice cuántos se borrarán, pide confirmación y lo hace un comando del CLI. También se puede borrar la carpeta a mano |
+| F2.21 | Limpiar el historial | Desde `history`, en lenguaje normal ("borra lo de más de 10 días", "borra todo"): dice cuántos se borrarán, pide confirmación y lo hace un comando del CLI. También se puede borrar la carpeta a mano. `history.retentionDays` en `config.yaml` es nulo por defecto (nunca se borra); con un número, el servidor borra lo más antiguo al arrancar y una vez al día |
 
 ---
 
@@ -143,7 +145,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F4.4 | Logs opcionales | Un check habilita adjuntar logs de consola al prompt |
 | F4.5 | Filtro de logs por prefijo | Solo se envían los logs que empiezan con el prefijo que elijas; el usuario decide qué sale |
 | F4.6 | Copiar como markdown | Botón opcional que copia el contexto como markdown para pegarlo en otra herramienta |
-| F4.7 | Archivo de atajos | Archivo de configuración para definir los atajos de teclado |
+| F4.7 | Editor de atajos | Los atajos ya se configuran en `shortcuts.yaml` (F1.10); aquí se pueden cambiar desde la interfaz |
 | F4.8 | Preset de look de Rupert | Variables de CSS y tema con los tokens `rpx-*` para que el overlay luzca como el producto |
 | F4.9 | Look retemable | Cualquier proyecto puede definir su propio tema mediante variables CSS |
 

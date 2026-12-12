@@ -7,7 +7,7 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | Fase | Nombre | Objetivo en una frase | Depende de | Riesgo | Características |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.12 |
-| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.23 |
+| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.27 |
 | 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.21 |
 | 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.12 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
@@ -82,21 +82,26 @@ La fase 0 se construyó para validar el canal, no para cumplir todas las reglas 
 | Aislamiento | Overlay en Shadow DOM (F1.4) |
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
-| Higiene | Atajo propio (F1.10); cero telemetría (F1.11); sin banners (F1.12) |
+| Higiene | Atajos configurables, `Alt + P` para Pick (F1.10); cero telemetría (F1.11); sin banners (F1.12) |
+| Diseño | Maqueta HTML aprobada (F1.26); `DESIGN.md` y componentes (F1.27) |
 | Instalación | `remove` (F1.14); `init` con formulario y puerto (F1.23) |
 | Preferencias y seguridad | `config.yaml` (F1.15); entrega de pendientes apagada por defecto (F1.16); sin límite de tiempo (F1.21); orígenes permitidos (F1.22) |
 
-**Criterio de salida:** en `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería. Pruebas con React 18 y React 19.
+**Criterio de salida:** en apps de prueba locales, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería. Pruebas con React 18 y React 19.
 
 **Changes sugeridos, en este orden:**
 
 | # | Change | Características |
 | --- | --- | --- |
 | 1 | `phase1-code-cleanup` | Ajustes de la fase 0 a las reglas de código |
-| 2 | `phase1-config-and-origins` | F1.15, F1.22, F1.23 |
-| 3 | `phase1-robust-server-and-poll` | F1.1, F1.2, F1.16, F1.21 |
-| 4 | `phase1-overlay-and-pick` | F1.3–F1.7, F1.10–F1.12 |
-| 5 | `phase1-source-resolver-and-remove` | F1.8, F1.9, F1.14 |
+| 2a | `phase1-ui-mockup` | F1.26 |
+| 2b | `phase1-design-system` | F1.27 |
+| 3 | `phase1-source-resolver` | F1.8, F1.9 |
+| 4 | `phase1-config-origins-and-init` | F1.14, F1.15, F1.22, F1.23 |
+| 5 | `phase1-delivery-rules` | F1.1, F1.2, F1.16, F1.21 |
+| 6 | `phase1-loader-and-pick` | F1.3–F1.7, F1.10–F1.12 |
+
+El change 3 empieza con una prueba corta en Next, con componentes de servidor y de cliente, porque es lo más incierto de la fase. Puede hacerse mientras se revisa la maqueta.
 
 ---
 
