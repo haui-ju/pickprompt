@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./activity": "./src/activity.ts",
     "./errorCodes": "./src/errorCodes.ts",
     "./newEventSchema": "./src/newEventSchema.ts",
     "./overlaySocketPath": "./src/overlaySocketPath.ts",

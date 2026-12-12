@@ -118,6 +118,9 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.24 | Selector de tipo en la interfaz | La barra de prompt muestra los tipos que encuentre en la carpeta, con el de por defecto ya marcado; añadir un archivo añade una opción |
 | F2.25 | Preguntar sobre la interfaz | Con el tipo Preguntar, Claude responde sin modificar nada y con estructura: qué es, de dónde sale el dato (endpoint, archivo), cómo se calcula y los archivos implicados. Se muestra en un panel en el que se puede seguir preguntando |
 | F2.26 | Abrir en el editor | Cada archivo de una respuesta es un enlace que abre el editor en esa línea. Lo hace el servidor, solo para rutas dentro del proyecto |
+| F2.27 | Formato de las respuestas | La respuesta llega completa al final y se pinta con componentes propios: títulos, listas, tablas y código con botón de copiar. Sin librerías de Markdown pesadas ni diagramas |
+| F2.28 | Modelo por plantilla | Una plantilla puede indicar `model`; ese pedido se delega a un subagente con ese modelo. Sin `model` responde la sesión, que es lo más rápido |
+| F2.29 | Actividad en vivo | Mientras Claude trabaja, el panel muestra qué está leyendo, buscando o editando y el tiempo transcurrido, mediante hooks declarados en la skill y sin gastar tokens. Solo en la conversación que escucha |
 
 ---
 

@@ -7,6 +7,18 @@ description: >-
 argument-hint: '[init|live|stop]'
 allowed-tools: Bash(pnpm exec pickprompt serve), Bash(pnpm exec pickprompt stats), Bash(pnpm exec pickprompt poll*), Bash(pnpm exec pickprompt reply*)
 disable-model-invocation: true
+hooks:
+  PreToolUse:
+    - matcher: 'Read|Grep|Glob|Edit|Write'
+      hooks:
+        - type: command
+          command: pnpm exec pickprompt activity
+          async: true
+  MessageDisplay:
+    - hooks:
+        - type: command
+          command: pnpm exec pickprompt activity
+          async: true
 ---
 
 # pickprompt

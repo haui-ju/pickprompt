@@ -13,5 +13,6 @@ export interface PromptEvent {
   reason?: string;
   createdAt: number;
   deliveredAt?: number;
+  activeAt?: number;
   repliedAt?: number;
 }

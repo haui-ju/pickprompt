@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { cac } from 'cac';
 
 import { CliError } from './client/CliError';
+import { activity } from './commands/activity';
 import { poll } from './commands/poll';
 import { reply } from './commands/reply';
 import { serve } from './commands/serve';
@@ -33,6 +34,8 @@ cli.command('init [dir]', 'Prepara un proyecto Next para usar pickprompt').actio
   const changed = init(resolve(cwd, dir));
   console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
 });
+
+cli.command('activity', 'Lo usan los hooks de la skill para mostrar la actividad').action(() => activity(cwd));
 
 cli.help();
 cli.parse(process.argv, { run: false });

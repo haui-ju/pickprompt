@@ -10,6 +10,9 @@ button:disabled { opacity: .5; cursor: default; }
 textarea { font: inherit; width: 100%; box-sizing: border-box; min-height: 56px; resize: vertical; }
 .target { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; color: #444; }
 .warning { color: #8a4b00; background: #fff3d6; padding: 4px 8px; border-radius: 6px; }
+.live { border-top: 1px solid #c9c9c9; padding-top: 6px; font-size: 12px; }
+.live ul { list-style: none; margin: 4px 0; padding: 0; color: #555; font-family: ui-monospace, monospace; }
+.live pre { white-space: pre-wrap; margin: 0; max-height: 240px; overflow: auto; scrollbar-width: thin; font: inherit; }
 .status.done, .status.answer { color: #0a6b2c; }
 .status.error { color: #b00020; }
 .mark { position: fixed; z-index: 2147483646; pointer-events: none; box-sizing: border-box; border: 3px solid; border-radius: 4px; }

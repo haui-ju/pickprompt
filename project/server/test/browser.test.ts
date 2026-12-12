@@ -166,3 +166,20 @@ describe('WebSocket /overlay/socket', () => {
     expect(messages[1]).toEqual({ type: 'reply', id, status: 'done', message: 'listo' });
   });
 });
+
+describe('actividad de Claude', () => {
+  const headers = () => ({ 'x-pickprompt-token': server.token, 'content-type': 'application/json' });
+  const post = (path: string, body: unknown) =>
+    fetch(`${base()}${path}`, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+
+  it('solo llega al panel mientras hay un pedido entregado sin responder', async () => {
+    const { messages } = openSocket(server.token);
+    await waitFor(() => messages.length === 1);
+    await post('/agent/activity', { kind: 'tool', text: 'sin pedido' });
+    const { id } = await (await post('/events', { prompt: 'hola' })).json();
+    await post(`/agent/ack/${id}`, {});
+    expect((await post('/agent/activity', { kind: 'tool', text: 'Leyendo a.ts' })).status).toBe(204);
+    await waitFor(() => messages.length === 2);
+    expect(messages[1]).toEqual({ type: 'activity', id, kind: 'tool', text: 'Leyendo a.ts' });
+  });
+});

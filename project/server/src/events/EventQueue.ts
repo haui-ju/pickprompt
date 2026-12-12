@@ -31,6 +31,10 @@ export class EventQueue {
     return [...this.events.values()].filter(event => event.state === 'pending');
   }
 
+  delivered() {
+    return [...this.events.values()].filter(event => event.state === 'delivered');
+  }
+
   markDelivered(id: string, now: number) {
     const event = this.events.get(id);
     if (!event) throw new QueueError('not_found');
@@ -55,7 +59,7 @@ export class EventQueue {
 
   expire(now: number, timeoutMs: number) {
     const expired = [...this.events.values()].filter(
-      event => event.state === 'delivered' && now - event.deliveredAt! >= timeoutMs,
+      event => event.state === 'delivered' && now - (event.activeAt ?? event.deliveredAt!) >= timeoutMs,
     );
     expired.forEach(event => {
       event.state = 'error';

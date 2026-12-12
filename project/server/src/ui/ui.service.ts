@@ -1,6 +1,7 @@
 import type { IncomingMessage } from 'node:http';
 import type { Duplex } from 'node:stream';
 
+import type { Activity } from '@pickprompt/common/activity';
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 import type { ReplyStatus } from '@pickprompt/common/replyStatus';
@@ -29,6 +30,10 @@ export class UiService {
 
   announceAgent() {
     this.broadcast(this.agentMessage());
+  }
+
+  announceActivity(id: string, activity: Activity) {
+    this.broadcast({ type: 'activity', id, ...activity });
   }
 
   announceReply(event: PromptEvent) {

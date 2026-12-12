@@ -140,6 +140,17 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .file span { color: var(--pp-muted); font-family: ui-sans-serif, system-ui; white-space: nowrap; }
 .explain footer { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--pp-border); }
 .explain footer input { flex: 1; min-width: 0; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 9px; padding: 6px 10px; outline: 0; }
+.activity { list-style: none; margin-top: 8px; font: 12px ui-monospace, monospace; }
+.activity li { padding: 2px 0; color: var(--pp-muted); animation: enter .22s ease-out; }
+.activity li:last-child { color: var(--pp-text); }
+.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--pp-border); border-top-color: var(--pp-accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.elapsed { margin-left: auto; color: var(--pp-muted); font-weight: 400; }
+.explain table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+.explain td, .explain th { border: 1px solid var(--pp-border); padding: 4px 8px; text-align: left; }
+.explain pre { position: relative; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 9px; padding: 10px; margin-top: 6px; overflow-x: auto; font: 12px/1.6 ui-monospace, monospace; scrollbar-gutter: stable; }
+.explain pre button { position: absolute; top: 6px; right: 6px; font-size: 11px; color: var(--pp-muted); }
+.explain pre b { color: var(--pp-accent); font-weight: 500; }
 .price { display: block; font-size: 22px; margin-bottom: 12px; }
 .shortcuts { padding: 8px 14px 14px; }
 .shortcuts div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--pp-border); }
@@ -325,13 +336,21 @@ function send() {
   if (!node) return;
   sending(node);
   const asked = state.type === 'Preguntar';
-  setTimeout(() => (asked ? answer(node) : done(node)), 1800);
+  setTimeout(() => (asked ? answer(node) : done(node)), 2400);
 }
 function sending(node) {
   reset(); renderDock();
   state.target = node;
   place(add('<div class="veil"></div>'), node);
-  toast(node, `<h4>${I.pick}Claude está trabajando…</h4><p>${describe(node).source}</p>`);
+  toast(node, `<h4><i class="spin"></i>Claude está trabajando<span class="elapsed">0s</span></h4><ul class="activity"><li>Recibido · ${describe(node).source}</li></ul>`);
+  const box = $('.toast');
+  const file = describe(node).source.split(':')[0];
+  ['Leyendo ' + file, 'Buscando "rates"', 'Leyendo lib/pricing.ts'].forEach((step, i) => setTimeout(() => {
+    if (!box.isConnected) return;
+    box.querySelector('.activity').appendChild(el(`<li>${step}</li>`));
+    box.querySelector('.elapsed').textContent = (i + 1) * 2 + 's';
+    near(box, node);
+  }, 450 * (i + 1)));
 }
 function toast(node, html) { clear('toast'); near(add(`<div class="toast panel enter">${html}</div>`), node); }
 function mark(node, kind) { clear('veil', 'result', 'highlight', 'composer', 'grid'); place(add(`<div class="result ${kind}"></div>`), node); }
@@ -344,7 +363,10 @@ function answer(node) {
     <div class="body">
       <h5>Qué significa</h5><p>Es el total por <b>2 noches</b> de la Suite Jardín, con impuestos.</p>
       <h5>De dónde sale</h5><p>Del endpoint <code>GET /api/rates?suite=jardin</code>, que devuelve <code>nightly: 203.39</code>.</p>
-      <h5>Cómo se calcula</h5><p><code>nightly × nights × 1.18</code> = 203.39 × 2 × 1.18 = <b>480</b>.</p>
+      <h5>Cómo se calcula</h5>
+      <table><tr><th>Dato</th><th>Valor</th></tr><tr><td>Tarifa por noche</td><td>203.39</td></tr><tr><td>Noches</td><td>2</td></tr><tr><td>Impuesto</td><td>18 %</td></tr><tr><th>Total</th><th>480</th></tr></table>
+      <pre><button data-copy>Copiar</button><b>export const</b> total = (nightly: number, nights: number) =>
+  Math.round(nightly * nights * <b>1.18</b>);</pre>
       <h5>Archivos</h5>
       ${file('components/SuiteCard.tsx:9', 'lo pinta')}
       ${file('lib/pricing.ts:14', 'lo calcula')}
@@ -457,6 +479,8 @@ document.addEventListener('click', event => {
   }
   const picktype = event.target.closest('[data-picktype]');
   if (picktype) { clear('composer', 'grid'); return types(Number(picktype.dataset.picktype)); }
+  const copy = event.target.closest('[data-copy]');
+  if (copy) return (copy.textContent = 'Copiado');
   const open = event.target.closest('[data-open]');
   if (open) return toast(state.target, `<h4>${I.check}Abriendo en tu editor</h4><p>${open.dataset.open}</p>`);
   const remove = event.target.closest('[data-remove]');

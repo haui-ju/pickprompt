@@ -1,3 +1,4 @@
+import { activitySchema } from '@pickprompt/common/activity';
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import { newEventSchema } from '@pickprompt/common/newEventSchema';
 import { replySchema } from '@pickprompt/common/replySchema';
@@ -12,6 +13,13 @@ export const eventsController = (app: Hono, events: EventsService) => {
     const parsed = newEventSchema.safeParse(await readBody(c));
     if (!parsed.success) return c.json({ code: ERROR_CODES.invalid, issues: parsed.error.issues }, 400);
     return c.json({ id: events.create(parsed.data).id }, 201);
+  });
+
+  app.post('/agent/activity', async c => {
+    const parsed = activitySchema.safeParse(await readBody(c));
+    if (!parsed.success) return c.json({ code: ERROR_CODES.invalid, issues: parsed.error.issues }, 400);
+    events.report(parsed.data);
+    return c.body(null, 204);
   });
 
   app.get('/events/:id', c => {

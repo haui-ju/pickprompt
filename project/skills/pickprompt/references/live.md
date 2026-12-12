@@ -31,6 +31,8 @@ Para cada línea:
 
 En la fase 0 solo se responde; no se edita código.
 
+Si el prompt es una pregunta, investiga en el código y **escribe la explicación completa en el chat** antes de ejecutar `reply`: el panel la va mostrando mientras la escribes. Después responde con `reply <id> answer` y un resumen de una línea.
+
 Escribe el mensaje entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
 
 ## Líneas de error del poll

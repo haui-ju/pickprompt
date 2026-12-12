@@ -8,7 +8,7 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | --- | --- | --- | --- | --- | --- |
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.12 |
 | 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.27 |
-| 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.26 |
+| 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.29 |
 | 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.12 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
 | 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.9 |
@@ -110,6 +110,7 @@ El change 3 empieza con una prueba corta en Next, con componentes de servidor y 
 | Calidad | Criterios de Frontman como aceptación (F2.17) |
 | Plantillas | Tipos de cambio en `.pickprompt/templates/`, reglas comunes y selector en la interfaz (F2.22, F2.23, F2.24) |
 | Preguntas | Respuesta estructurada sobre la interfaz y archivos que se abren en el editor (F2.25, F2.26) |
+| Respuestas y modelos | Formato propio, modelo por plantilla y actividad en vivo (F2.27, F2.28, F2.29) |
 | Historial | Carpeta por prompt (F2.18), detalle que aporta Claude (F2.19), consultar y limpiar con `/pickprompt history` (F2.20, F2.21) |
 
 **Criterio de salida:** instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git. Aquí ya reemplaza a Impeccable en el trabajo diario.

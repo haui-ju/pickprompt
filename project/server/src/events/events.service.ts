@@ -1,3 +1,4 @@
+import type { Activity } from '@pickprompt/common/activity';
 import type { NewEvent } from '@pickprompt/common/newEventSchema';
 import type { ReplyBody } from '@pickprompt/common/replySchema';
 
@@ -34,6 +35,13 @@ export class EventsService {
       if (!(error instanceof QueueError) || error.code !== 'already_answered') throw error;
       return undefined;
     }
+  }
+
+  report(activity: Activity) {
+    this.queue.delivered().forEach(event => {
+      event.activeAt = this.now();
+      this.ui.announceActivity(event.id, activity);
+    });
   }
 
   expire() {

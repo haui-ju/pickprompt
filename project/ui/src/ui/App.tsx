@@ -7,6 +7,8 @@ import type { Connection } from '../connection/Connection';
 import { recoverInflight } from '../connection/recoverInflight';
 import { buildSelector } from '../pick/buildSelector';
 import { startPick } from '../pick/startPick';
+import { addActivity, type Live } from './addActivity';
+import { LiveActivity } from './LiveActivity';
 
 export type BusMessage = ServerMessage | { type: 'reconnected' };
 
@@ -36,6 +38,7 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
   const [text, setText] = useState('');
   const [result, setResult] = useState<Result>();
   const [mark, setMark] = useState<Mark>();
+  const [live, setLive] = useState<Live>();
   const inflight = useRef(new Map<string, Element>());
   const picked = useRef<Element | undefined>(undefined);
   const stopPick = useRef<(() => void) | undefined>(undefined);
@@ -45,6 +48,7 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
     if (!element) return;
     inflight.current.delete(id);
     setResult({ status, message: `${REPLY_LABEL[status]}: ${message}`.trim() });
+    setLive(current => current && { ...current, endedAt: Date.now() });
     const { top, left, width, height } = element.getBoundingClientRect();
     setMark({ status, rect: { top, left, width, height } });
     setTimeout(() => setMark(undefined), markDurationMs);
@@ -54,6 +58,10 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
     () =>
       subscribe(message => {
         if (message.type === 'agent') return setAgentConnected(message.connected);
+        if (message.type === 'activity') {
+          if (!inflight.current.has(message.id)) return;
+          return setLive(current => addActivity(current, message));
+        }
         if (message.type === 'reply') return showReply(message.id, message.status, message.message);
         void recoverInflight(connection, [...inflight.current.keys()], reply => {
           if (reply.type === 'reply') showReply(reply.id, reply.status, reply.message);
@@ -84,6 +92,7 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
     try {
       const id = await connection.sendEvent(text, target);
       inflight.current.set(id, element);
+      setLive({ startedAt: Date.now(), steps: [], parts: {} });
       setResult({ status: 'sent', message: 'Enviado, esperando a Claude…' });
       setText('');
     } catch {
@@ -115,6 +124,7 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
             </div>
           </>
         )}
+        {live && <LiveActivity live={live} />}
         {result && <div class={`status ${result.status}`}>{result.message}</div>}
       </div>
       {mark && <div class={`mark ${mark.status}`} style={mark.rect} />}
