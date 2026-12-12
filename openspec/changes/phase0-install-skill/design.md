@@ -30,7 +30,7 @@ La skill busca la app Next, muestra la raíz y el layout, pregunta y pasa la rut
 La línea no cambia entre sesiones; el puerto por proyecto es F2.14.
 
 **D5. Separar la skill del cliente de las del repo.**
-`skills/pickprompt/` es lo que se distribuye; `.claude/skills/` queda para desarrollar este repo (OpenSpec y skill-creator). `project/skill/SKILL.md` se mueve a la nueva carpeta y se elimina la copia `.claude/skills/pickprompt/`, para tener una sola fuente. La skill se prueba en la app de prueba, no aquí.
+`project/skills/pickprompt/` es lo que se distribuye; `.claude/skills/` queda para desarrollar este repo (OpenSpec y skill-creator). `project/skill/SKILL.md` se mueve a la nueva carpeta y se elimina la copia `.claude/skills/pickprompt/`, para tener una sola fuente. La skill se prueba en la app de prueba, no aquí.
 
 **D6. Una skill con subcomandos y carga progresiva.**
 `SKILL.md` tiene la tabla y el enrutado; `references/init.md` y `references/listen.md` se leen solo cuando tocan. Alternativa: dos skills (`pickprompt` y `pickprompt-install`), descartada porque obliga a recordar dos nombres. `allowed-tools` sigue limitado a `poll` y `reply`, así que `init` pide permiso antes de instalar. Se mantiene `disable-model-invocation: true`.

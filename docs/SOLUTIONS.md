@@ -44,10 +44,10 @@ Dentro de `project/`:
 
 | Ruta | Contenido |
 | --- | --- |
-| `packages/overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
-| `packages/server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
-| `packages/source` | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
-| `packages/cli` | `init`, `remove`, `check`, `install-skill` |
+| `overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
+| `server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
+| `source` | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
+| `cli` | `init`, `remove`, `check`, `install-skill` |
 | `skill/` | `SKILL.md` de `/pickprompt`: reglas del agente y comando de Monitor |
 | `examples/` | App Next de prueba para validar de punta a punta |
 

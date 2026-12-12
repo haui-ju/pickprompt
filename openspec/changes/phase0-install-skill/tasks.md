@@ -8,7 +8,7 @@
 
 ## 3. Skill `pickprompt` con subcomandos (F0.13)
 
-- [x] 3.1 Mover la skill a `skills/pickprompt/` siguiendo skill-creator: `SKILL.md` con la tabla de subcomandos, `references/listen.md` con `pnpm exec pickprompt` y eliminar la copia `.claude/skills/pickprompt/`. Verificación: el frontmatter es válido y `allowed-tools` coincide con los comandos.
+- [x] 3.1 Mover la skill a `project/skills/pickprompt/` siguiendo skill-creator: `SKILL.md` con la tabla de subcomandos, `references/listen.md` con `pnpm exec pickprompt` y eliminar la copia `.claude/skills/pickprompt/`. Verificación: el frontmatter es válido y `allowed-tools` coincide con los comandos.
 - [ ] 3.2 Escribir `references/init.md`, con la detección y confirmación de la raíz. Verificación: evaluado sobre una copia limpia de una app Next, deja el paquete instalado y el layout y `.gitignore` correctos, y un argumento desconocido solo muestra la tabla; sin raíz o con varias, pregunta antes de actuar.
 - [x] 3.3 Comprobar `npx skills add` sobre el repo local. Verificación: instala la skill con sus archivos de referencia en una carpeta temporal.
 
