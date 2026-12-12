@@ -1,0 +1,50 @@
+:host {
+  all: initial;
+}
+
+:host {
+  color-scheme: light dark;
+
+  --pickprompt-blue: #3b82f6;
+  --pickprompt-violet: #7c3aed;
+  --pickprompt-fuchsia: #d946ef;
+  --pickprompt-pink: #fb7185;
+  --pickprompt-gradient: linear-gradient(
+    135deg,
+    var(--pickprompt-blue) 0%,
+    var(--pickprompt-violet) 36%,
+    var(--pickprompt-fuchsia) 68%,
+    var(--pickprompt-pink) 100%
+  );
+  --pickprompt-on-gradient: #ffffff;
+
+  --pickprompt-ok: #22c55e;
+  --pickprompt-ok-soft: rgba(34, 197, 94, 0.14);
+  --pickprompt-warn: #f59e0b;
+  --pickprompt-error: #ef4444;
+  --pickprompt-error-soft: rgba(239, 68, 68, 0.14);
+
+  --pickprompt-bg: light-dark(#ffffff, #0a0a0a);
+  --pickprompt-surface: light-dark(#ffffff, #111111);
+  --pickprompt-raised: light-dark(#f4f4f5, #1a1a1a);
+  --pickprompt-border: light-dark(#e4e4e7, #2a2a2a);
+  --pickprompt-text: light-dark(#0a0a0a, #ededed);
+  --pickprompt-muted: light-dark(#71717a, #8f8f8f);
+  --pickprompt-accent: light-dark(var(--pickprompt-violet), #a78bfa);
+  --pickprompt-accent-soft: light-dark(rgba(124, 58, 237, 0.1), rgba(139, 92, 246, 0.12));
+  --pickprompt-glow: light-dark(rgba(124, 58, 237, 0.28), rgba(139, 92, 246, 0.35));
+  --pickprompt-shadow:
+    0 16px 40px light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.45)),
+    0 2px 8px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.35));
+
+  --pickprompt-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pickprompt-font-mono: ui-monospace, monospace;
+}
+
+:host([data-theme='light']) {
+  color-scheme: light;
+}
+
+:host([data-theme='dark']) {
+  color-scheme: dark;
+}

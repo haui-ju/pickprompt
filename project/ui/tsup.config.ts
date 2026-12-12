@@ -7,5 +7,6 @@ export default defineConfig({
   minify: true,
   noExternal: [/.*/],
   outExtension: () => ({ js: '.js' }),
+  loader: { '.css': 'text' },
   clean: true,
 });

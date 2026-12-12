@@ -1,6 +1,6 @@
 # pickprompt — diseño
 
-Este documento manda sobre el aspecto del panel. Los valores salen de la maqueta aprobada, [design/mockup.html](design/mockup.html), que queda como referencia visual. En el código viven como variables CSS en `project/ui/src/theme/`.
+Este documento manda sobre el aspecto del panel. Los valores salen de la maqueta aprobada, [design/mockup.html](design/mockup.html), que queda como referencia visual. En el código viven como variables CSS con prefijo `--pickprompt-` en [tokens.css](../project/ui/src/theme/tokens.css); ningún otro archivo escribe colores a mano, salvo el logo.
 
 ## Principios
 
@@ -17,19 +17,19 @@ El tema sigue al sistema. `data-theme="light"` o `"dark"` en el anfitrión lo fu
 
 | Variable | Claro | Oscuro | Uso |
 | --- | --- | --- | --- |
-| `--pp-bg` | `#ffffff` | `#0a0a0a` | Fondo de etiquetas |
-| `--pp-surface` | `#ffffff` | `#111111` | Paneles |
-| `--pp-raised` | `#f4f4f5` | `#1a1a1a` | Campos, botones activos, código |
-| `--pp-border` | `#e4e4e7` | `#2a2a2a` | Bordes y separadores |
-| `--pp-text` | `#0a0a0a` | `#ededed` | Texto |
-| `--pp-muted` | `#71717a` | `#8f8f8f` | Texto secundario |
-| `--pp-accent` | `#7c3aed` | `#a78bfa` | Selección, foco, bordes activos |
-| `--pp-soft` | violeta al 10 % | violeta al 12 % | Fondo de lo seleccionado |
-| `--pp-glow` | violeta al 28 % | violeta al 35 % | Halo de lo principal |
+| `--pickprompt-bg` | `#ffffff` | `#0a0a0a` | Fondo de etiquetas |
+| `--pickprompt-surface` | `#ffffff` | `#111111` | Paneles |
+| `--pickprompt-raised` | `#f4f4f5` | `#1a1a1a` | Campos, botones activos, código |
+| `--pickprompt-border` | `#e4e4e7` | `#2a2a2a` | Bordes y separadores |
+| `--pickprompt-text` | `#0a0a0a` | `#ededed` | Texto |
+| `--pickprompt-muted` | `#71717a` | `#8f8f8f` | Texto secundario |
+| `--pickprompt-accent` | `#7c3aed` | `#a78bfa` | Selección, foco, bordes activos |
+| `--pickprompt-accent-soft` | violeta al 10 % | violeta al 12 % | Fondo de lo seleccionado |
+| `--pickprompt-glow` | violeta al 28 % | violeta al 35 % | Halo de lo principal |
 
-**Degradado principal** (`--pp-grad`), igual en los dos temas, a 135°: `#3b82f6` 0 %, `#7c3aed` 36 %, `#d946ef` 68 %, `#fb7185` 100 %.
+**Degradado principal** (`--pickprompt-gradient`), igual en los dos temas, a 135°: `#3b82f6` 0 %, `#7c3aed` 36 %, `#d946ef` 68 %, `#fb7185` 100 %.
 
-**Estados:** correcto `#22c55e`, aviso `#f59e0b`, error `#ef4444`.
+**Estados:** correcto `--pickprompt-ok` `#22c55e`, aviso `--pickprompt-warn` `#f59e0b`, error `--pickprompt-error` `#ef4444`. El fondo del resaltado usa `--pickprompt-ok-soft` y `--pickprompt-error-soft`, al 14 %.
 
 ### Contraste
 
