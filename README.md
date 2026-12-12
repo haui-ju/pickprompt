@@ -2,16 +2,35 @@
 
 Picker visual para desarrollo: eliges un elemento de la página, escribes qué cambiar y el prompt llega a tu sesión de Claude Code, que edita el código y responde. La respuesta se muestra en la propia página. Todo ocurre en `localhost`, sin telemetría.
 
-Estado: planificación. La fase 0 valida la comunicación con Claude antes de construir el resto.
+Estado: fase 0. El ciclo navegador, Claude y respuesta en la página funciona; en esta fase Claude solo responde, todavía no edita el código.
+
+## Instalación
+
+En Claude Code, dentro de tu proyecto:
+
+> Instala pickprompt desde github.com/haui-ju/pickprompt en este proyecto y déjalo listo.
+
+Los requisitos, la instalación a mano y **los pasos que debe seguir un agente** están en [INSTALL.md](INSTALL.md).
+
+## Uso
+
+| Comando en Claude Code | Qué hace |
+| --- | --- |
+| `/pickprompt` | Muestra los subcomandos |
+| `/pickprompt init` | Instala pickprompt y prepara el proyecto, una sola vez |
+| `/pickprompt live` | Levanta el servidor y escucha los prompts del navegador |
+| `/pickprompt stop` | Deja de escuchar y apaga lo que levantó `live` |
+
+La app se levanta aparte con `pnpm dev`. Después: Pick, clic en un elemento, escribir y Enviar.
 
 ## Estructura
 
 | Carpeta | Contenido |
 | --- | --- |
 | [`docs/`](docs/) | Documentación de diseño y planificación |
-| [`project/`](project/) | Código: paquetes, skill y app de ejemplo |
+| [`project/`](project/) | Código: `cli`, `server`, `overlay` y la skill distribuible en `skills/` |
 | `openspec/` | Specs y changes de OpenSpec |
-| `.claude/` | Skills de Claude Code del proyecto |
+| `.claude/` | Skills de Claude Code para desarrollar este repo |
 
 ## Documentación
 

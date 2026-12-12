@@ -46,10 +46,10 @@ Dentro de `project/`:
 | --- | --- |
 | `overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
 | `server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
-| `source` | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
-| `cli` | `init`, `remove`, `check`, `install-skill` |
-| `skill/` | `SKILL.md` de `/pickprompt`: reglas del agente y comando de Monitor |
-| `examples/` | App Next de prueba para validar de punta a punta |
+| `source` (fase 1) | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
+| `cli` | `serve`, `poll`, `reply`, `stats`, `init`; más adelante `remove` y `check` |
+| `skills/pickprompt/` | Skill distribuible `/pickprompt`: subcomandos `init`, `live` y `stop` |
+| `examples/` | App de prueba local para las pruebas de navegador; no se versiona |
 
 ## Stack
 
@@ -60,11 +60,13 @@ Dentro de `project/`:
 | Build | tsup (esbuild) | ESM, CJS y bundle del overlay sin configuración |
 | Overlay UI | Preact + Shadow DOM | ~4 KB; estilo aislado; sin depender de React |
 | Estilos del overlay | CSS propio con variables | Control total del look; retemable con los tokens de cada proyecto |
-| Servidor | `node:http` + `ws` | Sin framework pesado; tiempo real con el overlay |
+| Servidor | Hono con `@hono/node-server` + `ws` (la fase 0 usa `node:http`) | Ligero, sin dependencias y con helper de SSE; tiempo real con el overlay |
 | Poll para Claude | Script Node, un JSON por línea | Lo que `Monitor` entiende |
 | Captura | `modern-screenshot` | Funciona en el navegador sin extensión |
-| Fuente en React | Fibra de React (`_debugSource`) + `data-*` opcional | Archivo y línea exactos en desarrollo; referencia: react-grab (MIT) |
+| Fuente en React | `_debugSource` y `_debugStack` de React + `data-*` opcional | Archivo y línea en desarrollo, también en React 19; referencia: react-grab (MIT) |
 | Fuente de respaldo | Búsqueda por clases y texto | Cubre Vue, Svelte o HTML simple |
+| Preferencias | `.pickprompt/config.yaml` | Legible y editable a mano |
+| Historial | `entry.json` y `entry.md` por prompt | El overlay pinta desde el JSON; la persona y Claude leen el Markdown |
 | Validación de eventos | Zod | Un solo esquema para el protocolo |
 | CLI | `cac` | Ligero |
 | Tests | Vitest (unitarios) + Playwright (E2E y rendimiento) | Cubren el ciclo completo y el presupuesto de rendimiento |
@@ -78,24 +80,25 @@ Por prompt, dentro del proyecto, en Claude Code:
 
 > Instala pickprompt desde github.com/haui-ju/pickprompt en este proyecto y déjalo listo.
 
-Por terminal:
+Por skill:
 
 ```bash
-pnpm add -D github:haui-ju/pickprompt
-pnpm pickprompt init
+npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code
 ```
 
-`init` detecta el framework, inserta una sola línea solo en desarrollo y copia la skill `/pickprompt` a `.claude/skills/`. Línea resultante (Next, `layout.tsx`):
+y luego `/pickprompt init`. Solo Next con App Router y pnpm en la fase 0.
+
+`pickprompt init` añade dentro de `<body>` una sola línea, solo en desarrollo, e ignora `.pickprompt/` en git:
 
 ```tsx
-{isDevelopment && <script async src="http://localhost:4300/pp.js" />}
+{process.env.NODE_ENV === "development" && <script async src="http://localhost:4300/overlay.js" />}
 ```
 
-Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto es configurable en `.pickprompt/config.json` (uno por proyecto, para tener varios abiertos a la vez). `pnpm pickprompt remove` lo deshace por completo.
+Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto por proyecto (F2.14) y `pickprompt remove` (F1.14) llegan en fases posteriores.
 
 ## Flujo de uso
 
-1. `pnpm dev` y, en una sesión de Claude, `/pickprompt` (arranca la escucha con `Monitor`).
+1. `pnpm dev` y, en una sesión de Claude, `/pickprompt live` (levanta el servidor y escucha con `Monitor`).
 2. En el navegador: atajo de teclado, Pick, prompt.
 3. La sesión recibe el evento con selector, archivo, línea, estilos y captura; edita; HMR lo muestra.
 4. Claude responde con `pickprompt reply`; el overlay recibe "hecho", la respuesta a una pregunta o el error y lo muestra sobre el elemento.
@@ -107,9 +110,9 @@ Detalle de cada característica en [FEATURES.md](FEATURES.md). Justificación de
 | Fase | Nombre | Qué se entrega | Cómo se valida |
 | --- | --- | --- | --- |
 | 0 | **Comunicación con Claude** (alto riesgo) | Proyecto mínimo instalable de forma manual y por prompt. Servidor local, overlay mínimo, poll para `Monitor`, comando `reply` y skill mínima. El mensaje enviado desde el navegador llega a la sesión de Claude, Claude responde y el overlay reacciona a esa respuesta. Registro de hallazgos de 9 riesgos | Demo en Rupert de punta a punta, latencia medida y veredicto de cada riesgo. Si hay un riesgo bloqueante, se evalúa un canal alternativo antes de seguir |
-| 1 | **Núcleo** | Servidor y poll endurecidos, loader <1 KB, Pick con resaltado eficiente, resolver de ruta y componente propio con doble estrategia de fuente, atajo propio, cero telemetría y sin banners, `init` por framework y `remove` | En `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería |
+| 1 | **Núcleo** | Servidor y poll endurecidos, loader <1 KB, Pick con resaltado eficiente, resolver de ruta y componente propio con doble estrategia de fuente, atajo propio, cero telemetría y sin banners, `init` por framework y `remove`; preferencias, orígenes permitidos e historial de prompts | En `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería |
 | 2 | **Ciclo completo y experiencia de uso** | Edición directa con el contexto completo, respuesta de vuelta, velo de carga y estados rojo y verde sobre el componente, barra movible con Ctrl + clic y posición recordada, skill que lee las reglas del proyecto, línea fija sin token, puerto por proyecto, `check` y criterios de calidad | Instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git |
-| 3 | **Multi-pick y adjuntos** | Varios picks en borrador y envío único con todos los cambios (ahorra tokens), estado por pick, adjuntar archivos, captura de pantalla, estilos computados y modos de detalle intercambiables | Tres picks enviados juntos, resueltos en una pasada, cada uno con su estado |
+| 3 | **Multi-pick y adjuntos** | Varios picks en borrador y envío único con todos los cambios (ahorra tokens), estado por pick, adjuntar archivos, captura de pantalla, estilos computados, modos de detalle intercambiables y diálogo de historial con reejecución | Tres picks enviados juntos, resueltos en una pasada, cada uno con su estado |
 | 4 | **Más formas de capturar contexto** | Selección de texto y de área, pausa de animaciones, logs opcionales filtrados por prefijo, copiar como markdown, archivo de atajos y preset de look de Rupert | Un prompt con área, animación congelada y logs filtrados llega completo; el markdown sirve en otra herramienta |
 | 5 | **v1.0** | Modo puente (varios agentes; el primero es Claude), primitivos reutilizables, presupuesto de rendimiento en CI, E2E con Playwright, documentación y publicación en npm | Playwright verde con las metas de rendimiento; instalación limpia en un segundo proyecto |
 
@@ -118,5 +121,4 @@ Backlog posterior: reglas de medición (regla, escuadra y transportador), replay
 ## Pendientes por decidir
 
 - Atajo de teclado por defecto para activar Pick.
-- Si las anotaciones guardan historial entre sesiones.
-- Puerto por defecto y estrategia de colisión cuando hay varios proyectos abiertos.
+- Estrategia de colisión de puertos cuando hay varios proyectos abiertos (el puerto por defecto es 4300).

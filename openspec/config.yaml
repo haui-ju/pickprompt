@@ -23,12 +23,12 @@ context: |
   - The overlay lives in Shadow DOM and never mutates the host app DOM or styles.
   - The injected line in the host app is fixed and never changes between sessions.
   - No dependency on React or any framework in the core. Framework support is an optional resolver.
-  - Claude Code first. Prompts reach the Claude session that ran `/pickprompt` (Monitor + `pickprompt reply`).
+  - Claude Code first. Prompts reach the Claude session that ran `/pickprompt live` (Monitor + `pickprompt reply`).
     Other agents are supported later through the bridge mode (MVP 5).
   - Source resolution must not rely only on `_debugSource`: use the two React mechanisms plus a code-search fallback.
   - Do not copy code from licensed-incompatible projects (Agentation PolyForm Shield, Stagewise AGPL). Take ideas only.
 
-  Stack: TypeScript, pnpm workspaces, tsup, Preact + Shadow DOM for the overlay, node:http + ws for the server,
+  Stack: TypeScript, pnpm workspaces, tsup, Preact + Shadow DOM for the overlay, Hono (@hono/node-server) + ws for the server (phase 0 still uses node:http),
   Zod for event validation, cac for the CLI, Vitest for unit tests, Playwright for E2E and performance budgets,
   ESLint + Prettier, Changesets for releases.
 

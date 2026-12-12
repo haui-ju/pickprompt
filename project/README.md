@@ -1,12 +1,18 @@
 # project
 
-Código de pickprompt. Se crea a partir de la fase 0 (ver [ROADMAP.md](../docs/ROADMAP.md)).
+Código de pickprompt (ver [ROADMAP.md](../docs/ROADMAP.md)).
 
 | Ruta | Contenido |
 | --- | --- |
-| `overlay` | UI del navegador: Pick, resaltado, barra de prompt, anotaciones, captura |
-| `server` | Servidor local, cola de eventos y salida del poll |
-| `source` | Del elemento al archivo y línea |
-| `cli` | `init`, `remove`, `check`, `install-skill` |
-| `skill/` | `SKILL.md` de `/pickprompt` |
-| `examples/` | App Next de prueba para validar de punta a punta |
+| `cli/` | Binario `pickprompt`: `serve`, `poll`, `reply`, `stats` e `init` |
+| `server/` | Servidor local, cola de eventos y sesión |
+| `overlay/` | UI del navegador: Pick, envío del prompt y respuesta sobre el elemento |
+| `skills/pickprompt/` | Skill distribuible `/pickprompt`: `init`, `live` y `stop` |
+| `examples/` | App y pruebas de navegador locales; no se versiona |
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+pnpm typecheck
+```

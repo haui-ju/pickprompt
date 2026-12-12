@@ -2,6 +2,31 @@
 
 Cada change de la fase 0 anota aquí lo que midió. El último (`phase0-install-and-findings`) lo consolida.
 
+## Resumen de la fase 0
+
+| # | Riesgo | Veredicto | Evidencia |
+| --- | --- | --- | --- |
+| R1 | Entrega por `Monitor` | Resuelto | 24 de 24 eventos entregados en orden |
+| R2 | Re-armado del poll | Resuelto | Los eventos acumulados sin oyente llegan al reconectar |
+| R3 | Fiabilidad de la respuesta | Resuelto | Una sesión nueva respondió 20 de 20 |
+| R4 | Varias sesiones o ninguna | Resuelto | Rechazo del segundo oyente y `--takeover` |
+| R5 | Permisos | Resuelto | 0 solicitudes en 20 eventos |
+| R6 | Seguridad y navegador | Resuelto, con límite aceptado | Token solo para orígenes locales |
+| R7 | CSP de la app | Resuelto | Ciclo completo con CSP estricta |
+| R8 | Reconexión | Resuelto | Recuperación en 1,3 s tras reiniciar el servidor |
+| R9 | Instalación por prompt | Pendiente | Falta la prueba en la app Next de prueba |
+
+**Latencia:** 6,6 s de mediana de ida y vuelta con 20 eventos y 6,9 s con un envío desde el navegador; el canal sin el modelo tarda unos 49 ms.
+
+**Límites aceptados:**
+
+- Cualquier página servida desde `localhost` puede pedir el token.
+- La cola vive en memoria: al reiniciar el servidor se pierde lo pendiente.
+- Puerto fijo 4300.
+- Solo Next con App Router y pnpm. No se probó en Rupert ni en un segundo proyecto.
+- Claude responde, pero no edita código desde la página.
+- Las pruebas de navegador solo existen en local.
+
 ## Change 1 — `phase0-claude-channel` (2026-12-11)
 
 ### Cómo se probó
@@ -90,3 +115,18 @@ R1 a R5 resueltos. El canal funciona: se continúa con el change 2 (`phase0-over
 - Con Pick activo, el clic sobre la página se captura y se cancela; no se bloquean `pointerdown` ni `mousedown`. Es suficiente en la fase 0; el Pick completo es de la fase 1.
 - Los eventos que expiran por falta de respuesta se empujan al overlay como error, de modo que la página no queda esperando.
 - Playwright 1.66 pide una revisión de Chromium que no estaba descargada; las pruebas se ejecutaron con `PICKPROMPT_CHROMIUM` apuntando al Chromium ya instalado.
+
+### Validación en una app real (2026-12-12)
+
+- App Next 16 de prueba, pickprompt instalado desde GitHub, sesión real de Claude Code y un prompt enviado desde el navegador.
+- Ciclo completo: la respuesta llegó a la página. El recuadro verde lo confirmó el usuario.
+- `stats`: 1 enviado, 1 entregado, 1 respondido, 0 perdidos, 0 expirados. Entrega 14 ms; ida y vuelta 6,9 s, casi todo tiempo del modelo.
+- La latencia la midió el servidor, no el navegador. El tramo del navegador se midió aparte con agente simulado (49 ms).
+- Muestra de un solo evento: sirve como prueba del ciclo, no como medida estadística.
+
+## Change 2b — `phase0-install-skill` (2026-12-12)
+
+- Instalación desde GitHub: pnpm 10.34 exige autorizar la compilación con la clave `pickprompt@<url>#<commit>`; `/pickprompt init` la toma del error y repite. Al actualizar hay que autorizar de nuevo.
+- `npx skills add` sin `-a claude-code` puede dejar la skill solo en `.agents/skills/`, que Claude Code no reconoce como comando. La orden documentada lleva `-a claude-code`.
+- `project/examples/` está fuera de git por decisión del usuario: las pruebas de navegador de R6 a R8 solo existen en local.
+- R9 (instalación por prompt) sigue pendiente para el change 3; Rupert queda aplazado.

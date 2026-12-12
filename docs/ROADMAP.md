@@ -7,9 +7,9 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | Fase | Nombre | Objetivo en una frase | Depende de | Riesgo | Características |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.12 |
-| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.14 |
+| 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.24 |
 | 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.17 |
-| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.11 |
+| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y modos de detalle | Fase 2 | Medio | F3.1–F3.12 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
 | 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.7 |
 
@@ -37,7 +37,7 @@ Después de la v1: reglas de medición, replay de sesión y consola y red comple
 | Cierre | Registro de hallazgos con el veredicto de R1 a R9 (F0.12) |
 
 **Criterio de salida**
-- Demo en Rupert de punta a punta: instalar por prompt, `/pickprompt`, Pick, escribir "di hola", Claude responde y el overlay muestra la respuesta y marca el elemento.
+- Demo de punta a punta en la app Next de prueba (Rupert queda aplazado): instalar por prompt, `/pickprompt live`, Pick, escribir "di hola", Claude responde y el overlay muestra la respuesta y marca el elemento.
 - Latencia de ida y vuelta medida y cero eventos perdidos en la prueba.
 - Los nueve riesgos con veredicto: resuelto, mitigado o bloqueante.
 
@@ -50,7 +50,7 @@ Después de la v1: reglas de medición, replay de sesión y consola y red comple
 | 1 | `phase0-claude-channel` | F0.1, F0.2, F0.4, F0.5, F0.7, F0.10 (servidor), F0.11 | R1–R5 | `curl` simulando eventos, sin navegador |
 | 2 | `phase0-overlay-roundtrip` | F0.3, F0.6, F0.10 (aviso en overlay) | R6–R8 | El navegador en `project/examples/` |
 | 2b | `phase0-install-skill` | F0.8, F0.13 | — (permite probar el change 2) | Instalación desde GitHub en un proyecto Next de prueba |
-| 3 | `phase0-install-and-findings` | F0.9, F0.12 | R9 | Instalación en Rupert y en un segundo proyecto |
+| 3 | `phase0-install-and-findings` | F0.9, F0.12 | R9 | Instalación por prompt en la app Next de prueba |
 
 El change 1 es una puerta de decisión: si el canal con Claude falla, se evalúa el canal alternativo antes de seguir. Cada change anota su parte en `docs/PHASE0-FINDINGS.md` y el último la consolida.
 
@@ -83,11 +83,25 @@ La fase 0 se construyó para validar el canal, no para cumplir todas las reglas 
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
 | Higiene | Atajo propio (F1.10); cero telemetría (F1.11); sin banners (F1.12) |
-| Instalación | `init` por framework y `remove` (F1.13, F1.14) |
+| Instalación | `init` por framework y `remove` (F1.13, F1.14); `init` con formulario (F1.23) |
+| Preferencias y seguridad | `config.yaml` (F1.15); entrega de pendientes apagada por defecto (F1.16); sin límite de tiempo (F1.21); orígenes permitidos (F1.22) |
+| Historial | Carpeta por prompt (F1.17), detalle que aporta Claude (F1.18), consultar y limpiar con `/pickprompt history` (F1.19, F1.20) |
 
 **Criterio de salida:** en `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería. Pruebas con React 18 y React 19.
 
-**Changes sugeridos:** `fase1-servidor-y-poll-robustos`, `fase1-overlay-y-pick`, `fase1-resolver-de-fuente`, `fase1-init-y-remove`.
+**Changes sugeridos, en este orden:**
+
+| # | Change | Características |
+| --- | --- | --- |
+| 1 | `phase1-code-cleanup` | Ajustes de la fase 0 a las reglas de código |
+| 2 | `phase1-config-and-origins` | F1.15, F1.22, F1.23 |
+| 3 | `phase1-robust-server-and-poll` | F1.1, F1.2, F1.16, F1.21 |
+| 4 | `phase1-prompt-history` | F1.17, F1.18, F1.19, F1.20 |
+| 5 | `phase1-overlay-and-pick` | F1.3–F1.7, F1.10–F1.12 |
+| 6 | `phase1-source-resolver` | F1.8, F1.9 |
+| 7 | `phase1-init-and-remove` | F1.13, F1.14, F1.24 |
+
+El historial del change 4 empieza sin `source`; se completa con el change 6.
 
 ---
 
@@ -121,10 +135,11 @@ La fase 0 se construyó para validar el canal, no para cumplir todas las reglas 
 | Estado | Indicador por pick tras el envío; combinación de cambios sobre el mismo elemento (F3.5, F3.6) |
 | Adjuntos | Archivos e imágenes, y captura de pantalla del elemento (F3.7, F3.8) |
 | Contexto técnico | Estilos computados (F3.9) y modos de detalle intercambiables (F3.10, F3.11) |
+| Historial visual | Diálogo con el historial y reejecución de los fallidos (F3.12) |
 
 **Criterio de salida:** tres picks enviados juntos y resueltos en una pasada, cada uno con su estado; un prompt con captura adjunta llega completo.
 
-**Changes sugeridos:** `fase3-multi-pick-y-envio-unico`, `fase3-adjuntos-y-captura`, `fase3-estilos-y-modos-de-detalle`.
+**Changes sugeridos:** `fase3-multi-pick-y-envio-unico`, `fase3-adjuntos-y-captura`, `fase3-estilos-y-modos-de-detalle`, `fase3-dialogo-de-historial`.
 
 ---
 

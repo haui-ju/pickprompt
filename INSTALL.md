@@ -1,0 +1,24 @@
+# Instalar pickprompt
+
+Requisitos por ahora: una app Next con App Router, pnpm y Claude Code. El soporte para otros frameworks y gestores está planificado (F1.13 y F1.24).
+
+## Para personas
+
+En Claude Code, dentro de tu proyecto:
+
+> Instala pickprompt desde github.com/haui-ju/pickprompt en este proyecto y déjalo listo.
+
+O a mano, instalando la skill y ejecutando `/pickprompt init` en una sesión nueva:
+
+```bash
+npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code
+```
+
+## Instrucciones para agentes
+
+Si te piden instalar pickprompt en un proyecto:
+
+1. Comprueba que es una app Next con App Router que usa pnpm, lo único soportado por ahora. Si no lo es, explica el motivo y no cambies nada.
+2. Desde la raíz de la app, instala la skill: `npx -y skills add haui-ju/pickprompt --skill pickprompt -a claude-code -y`.
+3. Lee `.claude/skills/pickprompt/references/init.md` y sigue sus pasos, incluida la confirmación de la raíz. Lee el archivo: la skill recién instalada puede no estar disponible como comando hasta abrir otra sesión.
+4. No hagas commits ni push.
