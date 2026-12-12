@@ -14,8 +14,8 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Token distinto en cada sesión: `layout.tsx` queda siempre modificado en git | Línea inyectada **fija**; el token se negocia al conectar, solo para orígenes `localhost` |
 | `live.js` de 14.000 líneas cargado en cada página | Loader <1 KB; el overlay se descarga solo al activarlo |
 | UI estirada o clonada tras Pick; hace falta F5 | Sin wrappers ni mutación del DOM de la app: el overlay vive en Shadow DOM |
-| La barra tapa el footer de la página | Barra movible y con posición recordada |
-| Dependencia de un proyecto ajeno con 19.000 líneas de live | Repo propio, ~1.000 líneas, sin dependencias de framework |
+| La barra tapa el footer de la página | Barra que se arrastra y recuerda su posición |
+| Dependencia de un proyecto ajeno con 19.000 líneas de live | Repo propio, pequeño, sin depender del framework de la app |
 
 ## Presupuesto de rendimiento
 
@@ -38,7 +38,7 @@ Metas medibles (Playwright): loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de lon
 | `docs/` | Documentación de diseño y planificación (este documento, `FEATURES.md`, `ROADMAP.md`, `BENCHMARK.md`) |
 | `project/` | Código del proyecto (monorepo pnpm) |
 | `openspec/` | Specs y changes de OpenSpec |
-| `.claude/` | Skills de Claude Code del proyecto |
+| `.claude/` | Skills de Claude Code para desarrollar este repo |
 
 Dentro de `project/`:
 
@@ -48,7 +48,7 @@ Dentro de `project/`:
 | `common` | Lo que comparten los paquetes: esquemas, tipos y códigos |
 | `server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
 | `source` (fase 1) | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
-| `cli` | `serve`, `poll`, `reply`, `stats`, `init`; más adelante `remove` y `check` |
+| `cli` | `serve`, `poll`, `reply`, `stats`, `init` y `activity`; más adelante `remove` y `check` |
 | `skills/pickprompt/` | Skill distribuible `/pickprompt`: subcomandos `init`, `live` y `stop` |
 | `examples/` | App de prueba local para las pruebas de navegador; no se versiona |
 
@@ -60,9 +60,11 @@ Dentro de `project/`:
 | Monorepo | pnpm workspaces | Igual que Rupert; instalación rápida y estricta |
 | Build | tsup (esbuild) | ESM, CJS y bundle del overlay sin configuración |
 | Overlay UI | Preact + Shadow DOM | ~4 KB; estilo aislado; sin depender de React |
-| Estilos del overlay | CSS propio con variables | Control total del look; retemable con los tokens de cada proyecto |
-| Servidor | Hono con `@hono/node-server` + `ws` (la fase 0 usa `node:http`) | Ligero, sin dependencias y con helper de SSE; tiempo real con el overlay |
+| Estilos del overlay | CSS propio con variables; tema oscuro morado y claro verde limón | Control total del look; retemable con los tokens de cada proyecto |
+| Servidor | Hono con `@hono/node-server` + `ws`, en módulos de controlador y servicio | Ligero y con helper de SSE; tiempo real con el panel |
 | Poll para Claude | Script Node, un JSON por línea | Lo que `Monitor` entiende |
+| Actividad en vivo | Hook `PreToolUse` declarado en la skill | Se ve qué hace Claude sin gastar tokens |
+| Formato de respuestas | Componentes propios sobre un subconjunto de Markdown | Una librería completa pesa demasiado |
 | Captura | `modern-screenshot` | Funciona en el navegador sin extensión |
 | Fuente en React | `_debugSource` y `_debugStack` de React + `data-*` opcional | Archivo y línea en desarrollo, también en React 19; referencia: react-grab (MIT) |
 | Fuente de respaldo | Búsqueda por clases y texto | Cubre Vue, Svelte o HTML simple |
@@ -95,14 +97,17 @@ y luego `/pickprompt init`. Solo Next con App Router y pnpm en la fase 0.
 {process.env.NODE_ENV === "development" && <script async src="http://localhost:4300/overlay.js" />}
 ```
 
-Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto por proyecto (F2.14) y `pickprompt remove` (F1.14) llegan en fases posteriores.
+Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto por proyecto (F1.23), `.pickprompt/config.yaml` (F1.15) y `pickprompt remove` (F1.14) llegan en el MVP 1; entonces `init` ignorará solo `session.json` e `history/`.
 
 ## Flujo de uso
 
 1. `pnpm dev` y, en una sesión de Claude, `/pickprompt live` (levanta el servidor y escucha con `Monitor`).
-2. En el navegador: atajo de teclado, Pick, prompt.
-3. La sesión recibe el evento con selector, archivo, línea, estilos y captura; edita; HMR lo muestra.
-4. Claude responde con `pickprompt reply`; el overlay recibe "hecho", la respuesta a una pregunta o el error y lo muestra sobre el elemento.
+2. En el navegador: `Alt + P` o el botón, Pick, elegir el tipo y escribir.
+3. La sesión recibe el evento con el elemento, su archivo y línea y la plantilla del tipo; el panel muestra lo que Claude va haciendo.
+4. Claude edita, o solo responde si era una pregunta; HMR muestra el cambio.
+5. Claude contesta con `pickprompt reply`; el panel muestra el resultado y queda en el historial.
+
+Hoy (fase 0) Claude responde sin editar, el evento lleva etiqueta y selector, y no hay tipos ni historial.
 
 ## Fases y MVPs
 
@@ -111,15 +116,14 @@ Detalle de cada característica en [FEATURES.md](FEATURES.md). Justificación de
 | Fase | Nombre | Qué se entrega | Cómo se valida |
 | --- | --- | --- | --- |
 | 0 | **Comunicación con Claude** (alto riesgo) | Proyecto mínimo instalable de forma manual y por prompt. Servidor local, overlay mínimo, poll para `Monitor`, comando `reply` y skill mínima. El mensaje enviado desde el navegador llega a la sesión de Claude, Claude responde y el overlay reacciona a esa respuesta. Registro de hallazgos de 9 riesgos | Demo en Rupert de punta a punta, latencia medida y veredicto de cada riesgo. Si hay un riesgo bloqueante, se evalúa un canal alternativo antes de seguir |
-| 1 | **Núcleo** | Servidor y poll endurecidos, loader <1 KB, Pick con resaltado eficiente, resolver de ruta y componente propio con doble estrategia de fuente, atajo propio, cero telemetría y sin banners, `init` por framework y `remove`; preferencias, orígenes permitidos e historial de prompts | En `project/examples/`, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio, no el de la librería |
-| 2 | **Ciclo completo y experiencia de uso** | Edición directa con el contexto completo, respuesta de vuelta, velo de carga y estados rojo y verde sobre el componente, barra movible con Ctrl + clic y posición recordada, skill que lee las reglas del proyecto, línea fija sin token, puerto por proyecto, `check` y criterios de calidad | Instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git |
-| 3 | **Multi-pick y adjuntos** | Varios picks en borrador y envío único con todos los cambios (ahorra tokens), estado por pick, adjuntar archivos, captura de pantalla, estilos computados, modos de detalle intercambiables y diálogo de historial con reejecución | Tres picks enviados juntos, resueltos en una pasada, cada uno con su estado |
-| 4 | **Más formas de capturar contexto** | Selección de texto y de área, pausa de animaciones, logs opcionales filtrados por prefijo, copiar como markdown, archivo de atajos y preset de look de Rupert | Un prompt con área, animación congelada y logs filtrados llega completo; el markdown sirve en otra herramienta |
-| 5 | **v1.0** | Modo puente (varios agentes; el primero es Claude), primitivos reutilizables, presupuesto de rendimiento en CI, E2E con Playwright, documentación y publicación en npm | Playwright verde con las metas de rendimiento; instalación limpia en un segundo proyecto |
+| 1 | **Núcleo** | Maqueta y sistema de diseño, resolver de ruta y componente propio, preguntas sobre la interfaz con respuesta estructurada, preferencias, tema y orígenes permitidos, `init` con formulario y `remove`, reglas de entrega, loader <1 KB y Pick fluido con atajos | En apps de prueba locales, Pick sobre un botón de Radix y Claude recibe `archivo:línea` y el componente propio |
+| 2 | **Ciclo completo y experiencia de uso** | Edición directa, estados sobre el componente, plantillas por tipo, modelo por plantilla, historial, barra movible y `check` | Instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git |
+| 3 | **Multi-pick y adjuntos** | Varios picks en borrador y envío único con todos los cambios (ahorra tokens), estado por pick, adjuntar archivos, captura de pantalla, estilos computados y diálogo de historial con reejecución | Tres picks enviados juntos, resueltos en una pasada, cada uno con su estado |
+| 4 | **Más formas de capturar contexto** | Selección de texto y de área, pausa de animaciones, logs opcionales filtrados por prefijo, copiar como markdown, editor de atajos y preset de look de Rupert | Un prompt con área, animación congelada y logs filtrados llega completo; el markdown sirve en otra herramienta |
+| 5 | **v1.0** | Modo puente, primitivos reutilizables, `init` para otros frameworks y gestores, publicación en npm, presupuesto de rendimiento en CI, E2E y documentación | Playwright verde con las metas de rendimiento; instalación limpia en un segundo proyecto |
 
 Backlog posterior: reglas de medición (regla, escuadra y transportador), replay de sesión y consola y red completas.
 
 ## Pendientes por decidir
 
-- Atajo de teclado por defecto para activar Pick.
 - Estrategia de colisión de puertos cuando hay varios proyectos abiertos (el puerto por defecto es 4300).

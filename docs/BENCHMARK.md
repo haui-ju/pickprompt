@@ -101,7 +101,7 @@ La columna "Dónde encaja" usa la numeración final de [FEATURES.md](FEATURES.md
 | 6 | La skill obliga a leer `CLAUDE.md`, `AGENTS.md` y reglas del proyecto antes de editar | Modeinspect | MVP 2 |
 | 7 | Captura de pantalla del elemento adjunta al prompt | Cursor, react-grab #439 | MVP 3 |
 | 8 | **Selección múltiple** acumulada en un solo prompt y selección de texto o de área | react-grab #317, Agentation | MVP 3 (múltiple) y MVP 4 (texto y área) |
-| 9 | Niveles de detalle en la salida: Compacto, Estándar, Forense (estilos computados) | Agentation | MVP 3 |
+| 9 | Niveles de detalle en la salida: Compacto, Estándar, Forense (estilos computados) | Agentation | Sustituido por las plantillas por tipo (MVP 2) y los estilos computados (MVP 3) |
 | 10 | Pausar animaciones para anotar un fotograma concreto | Agentation | MVP 4 |
 | 11 | Respaldo "copiar como markdown" cuando no hay agente conectado | Vibe Annotations | MVP 4 |
 | 12 | Posición de la barra configurable y recordada | react-grab #550 | MVP 2 |

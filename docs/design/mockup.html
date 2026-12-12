@@ -8,15 +8,15 @@
 :root[data-theme="dark"] {
   --pp-bg: #0a0a0a; --pp-surface: #111111; --pp-raised: #1a1a1a; --pp-border: #2a2a2a;
   --pp-text: #ededed; --pp-muted: #8f8f8f; --pp-shadow: 0 16px 40px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.35);
-  --pp-grad: linear-gradient(135deg, #3b1d8f 0%, #6d28d9 45%, #a855f7 100%);
+  --pp-grad: linear-gradient(135deg, #3b1d8f 0%, #6d28d9 45%, #a855f7 100%); --pp-on-grad: #ffffff;
   --pp-accent: #a78bfa; --pp-glow: rgba(139,92,246,.35); --pp-soft: rgba(139,92,246,.12);
   --app-bg: #0f1115; --app-card: #171a21; --app-text: #e7e9ee; --app-muted: #9aa3b2; --app-line: #262b36;
 }
 :root[data-theme="light"] {
   --pp-bg: #ffffff; --pp-surface: #ffffff; --pp-raised: #f4f4f5; --pp-border: #e4e4e7;
   --pp-text: #0a0a0a; --pp-muted: #71717a; --pp-shadow: 0 16px 40px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.08);
-  --pp-grad: linear-gradient(135deg, #14532d 0%, #15803d 50%, #4d9a1b 100%);
-  --pp-accent: #15803d; --pp-glow: rgba(21,128,61,.28); --pp-soft: rgba(21,128,61,.1);
+  --pp-grad: linear-gradient(135deg, #84cc16 0%, #a3e635 55%, #d9f99d 100%); --pp-on-grad: #1a2e05;
+  --pp-accent: #4d7c0f; --pp-glow: rgba(132,204,22,.38); --pp-soft: rgba(163,230,53,.18);
   --app-bg: #fafaf7; --app-card: #ffffff; --app-text: #20242c; --app-muted: #6b7280; --app-line: #e7e5df;
 }
 * { box-sizing: border-box; margin: 0; }
@@ -55,12 +55,15 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .enter { animation: enter .22s cubic-bezier(.2,.9,.3,1.2); }
 @keyframes enter { from { opacity: 0; transform: translateY(6px) scale(.97); } }
 
+.launcher.dragging, .dock.dragging .grip { cursor: grabbing; }
+.dock, .tray, .launcher { -webkit-user-select: none; user-select: none; }
+body.moving, body.moving * { -webkit-user-select: none !important; user-select: none !important; cursor: grabbing !important; }
 .dock { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 16px; touch-action: none; }
 .grip { padding: 6px 4px; color: var(--pp-muted); cursor: grab; }
-.logo { width: 30px; height: 30px; border-radius: 9px; background: var(--pp-grad); display: grid; place-items: center; color: #fff; font-weight: 700; margin-right: 4px; }
+.logo { width: 30px; height: 30px; border-radius: 9px; background: var(--pp-grad); display: grid; place-items: center; color: var(--pp-on-grad); font-weight: 700; margin-right: 4px; }
 .tool { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border-radius: 9px; color: var(--pp-muted); transition: background .18s, color .18s; position: relative; }
 .tool:hover { background: var(--pp-raised); color: var(--pp-text); }
-.tool.on { background: var(--pp-grad); color: #fff; box-shadow: 0 4px 16px var(--pp-glow); }
+.tool.on { background: var(--pp-grad); color: var(--pp-on-grad); box-shadow: 0 4px 16px var(--pp-glow); }
 .tool[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: 42px; left: 50%; translate: -50% 0; white-space: nowrap; background: var(--pp-raised); border: 1px solid var(--pp-border); color: var(--pp-text); border-radius: 7px; padding: 3px 8px; font-size: 12px; }
 kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border-radius: 5px; padding: 0 5px; opacity: .7; }
 .divider { width: 1px; height: 20px; background: var(--pp-border); margin: 0 4px; }
@@ -68,7 +71,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
 .dot.off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
 
-.launcher { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; width: 46px; height: 46px; border-radius: 50%; background: var(--pp-grad); color: #fff; font-weight: 700; box-shadow: 0 8px 24px var(--pp-glow); }
+.launcher { touch-action: none; user-select: none; cursor: grab; position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 40; width: 46px; height: 46px; border-radius: 50%; background: var(--pp-grad); color: var(--pp-on-grad); font-weight: 700; box-shadow: 0 8px 24px var(--pp-glow); }
 
 .highlight { position: fixed; z-index: 20; pointer-events: none; border: 1.5px solid var(--pp-accent); background: var(--pp-soft); border-radius: 8px; transition: all .12s ease-out; }
 .tag { position: absolute; left: -1px; top: -26px; display: flex; gap: 8px; white-space: nowrap; background: var(--pp-bg); border: 1px solid var(--pp-border); color: var(--pp-text); border-radius: 7px; padding: 2px 8px; font: 11px ui-monospace, monospace; }
@@ -77,9 +80,24 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .composer { position: fixed; z-index: 30; width: 420px; border-radius: 14px; padding: 6px; }
 .row { display: flex; align-items: center; gap: 6px; }
 .chip { font: 11px ui-monospace, monospace; border: 1px solid var(--pp-accent); color: var(--pp-accent); background: var(--pp-soft); border-radius: 7px; padding: 4px 7px; white-space: nowrap; }
-.composer input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; padding: 6px 4px; }
+.composer textarea { display: block; width: 100%; background: none; border: 0; outline: 0; padding: 8px 8px 6px; }
+.composer .row { padding: 2px 2px 0; }
+.positions { display: flex; gap: 4px; padding: 3px; margin-bottom: 2px; background: var(--pp-raised); border-radius: 9px; }
+.positions button { flex: 1; padding: 3px 0; border-radius: 7px; font-size: 12px; color: var(--pp-muted); }
+.positions button.on { background: var(--pp-surface); color: var(--pp-accent); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.slot { position: fixed; z-index: 24; pointer-events: none; border: 2px dashed var(--pp-accent); background: var(--pp-soft); border-radius: 6px; display: grid; place-items: center; color: var(--pp-accent); font-size: 11px; }
+.choices { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.choice { display: flex; align-items: center; gap: 8px; text-align: left; border: 1px solid var(--pp-border); border-radius: 10px; padding: 8px 10px; }
+.choice:hover { background: var(--pp-raised); }
+.choice.recommended { border-color: var(--pp-accent); background: var(--pp-soft); }
+.choice span { flex: 1; }
+.choice small { display: block; color: var(--pp-muted); }
+.choice em { font-style: normal; font-size: 10px; color: var(--pp-accent); border: 1px solid var(--pp-accent); border-radius: 99px; padding: 0 7px; }
+.composer .type { margin-left: auto; border-left: 0; border-radius: 8px; }
+.composer .type:hover { background: var(--pp-raised); color: var(--pp-text); }
+textarea[data-grow] { resize: none; line-height: 20px; max-height: 128px; overflow-y: hidden; scrollbar-width: thin; scrollbar-gutter: auto; }
 .type { display: flex; align-items: center; gap: 5px; color: var(--pp-muted); border-left: 1px solid var(--pp-border); padding: 4px 8px; }
-.send { width: 32px; height: 32px; border-radius: 9px; background: var(--pp-grad); color: #fff; display: grid; place-items: center; }
+.send { width: 32px; height: 32px; border-radius: 9px; background: var(--pp-grad); color: var(--pp-on-grad); display: grid; place-items: center; }
 .send:disabled { opacity: .35; cursor: default; }
 .source { color: var(--pp-muted); font: 11px ui-monospace, monospace; padding: 6px 6px 1px; border-top: 1px solid var(--pp-border); margin-top: 6px; }
 
@@ -102,24 +120,25 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .toast .actions { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
 .ghost { border: 1px solid var(--pp-border); border-radius: 8px; padding: 5px 11px; }
 .ghost:hover { background: var(--pp-raised); }
-.primary { background: var(--pp-grad); color: #fff; border-radius: 8px; padding: 6px 12px; }
+.primary { background: var(--pp-grad); color: var(--pp-on-grad); border-radius: 8px; padding: 6px 12px; }
 .ok-text { color: #22c55e; } .bad-text { color: #ef4444; } .warn-text { color: #f59e0b; }
 
-.pin { cursor: pointer; position: fixed; z-index: 25; width: 24px; height: 24px; border-radius: 50% 50% 50% 4px; background: var(--pp-grad); color: #fff; font: 700 12px/24px ui-sans-serif, system-ui; text-align: center; box-shadow: 0 4px 14px var(--pp-glow); border: 1.5px solid #fff; }
+.pin { cursor: pointer; position: fixed; z-index: 25; width: 24px; height: 24px; border-radius: 50% 50% 50% 4px; background: var(--pp-grad); color: var(--pp-on-grad); font: 700 12px/24px ui-sans-serif, system-ui; text-align: center; box-shadow: 0 4px 14px var(--pp-glow); border: 1.5px solid var(--pp-surface); }
 .draft { position: fixed; z-index: 33; right: 22px; bottom: 134px; width: 330px; border-radius: 16px; overflow: hidden; }
 .draft header, .modal header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--pp-border); }
 .draft ol { list-style: none; padding: 6px; max-height: min(330px, 42vh); }
 .draft li { display: flex; gap: 10px; padding: 8px; border-radius: 10px; }
 .draft li:hover { background: var(--pp-raised); }
-.draft li b { width: 20px; height: 20px; border-radius: 50%; background: var(--pp-grad); color: #fff; font-size: 11px; display: grid; place-items: center; flex: none; }
-.draft li input { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--pp-border); outline: 0; }
+.draft li b { width: 20px; height: 20px; border-radius: 50%; background: var(--pp-grad); color: var(--pp-on-grad); font-size: 11px; display: grid; place-items: center; flex: none; }
+.draft li textarea { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--pp-border); outline: 0; }
+.draft li textarea:focus { border-bottom-color: var(--pp-accent); }
 .draft li span { color: var(--pp-muted); font: 11px ui-monospace, monospace; }
 .draft footer { padding: 10px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--pp-border); }
 .tray { position: fixed; z-index: 33; left: 50%; bottom: 76px; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 14px; white-space: nowrap; }
 .badge { font-size: 10px; border: 1px dashed var(--pp-muted); color: var(--pp-muted); border-radius: 99px; padding: 1px 7px; margin-left: 8px; }
 
-.scrim { position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); display: grid; place-items: center; }
-.modal { width: min(640px, 92vw); max-height: 80vh; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; }
+.scrim { position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); display: grid; place-items: center; grid-template-rows: minmax(0, 100%); padding: 84px 12px 16px; }
+.modal { width: min(640px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; }
 .filters { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--pp-border); }
 .filters input { flex: 1; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 8px; padding: 6px 10px; outline: 0; }
 .filters input:focus { border-color: var(--pp-accent); box-shadow: 0 0 0 3px var(--pp-soft); }
@@ -130,28 +149,106 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .entry ul { list-style: none; padding: 6px 0 0; color: var(--pp-muted); }
 .mini { font-size: 11px; color: var(--pp-accent); border: 1px solid var(--pp-border); border-radius: 6px; padding: 1px 7px; margin-top: 5px; }
 .pin.empty { background: var(--pp-bg); color: var(--pp-accent); border: 1.5px dashed var(--pp-accent); }
-.explain { position: fixed; z-index: 35; width: 420px; max-height: min(460px, calc(100vh - 150px)); display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; }
-.explain header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--pp-border); }
-.explain .body { padding: 4px 14px 12px; min-height: 0; }
-.explain h5 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--pp-muted); margin: 12px 0 4px; }
-.explain code { font: 12px ui-monospace, monospace; background: var(--pp-raised); border-radius: 5px; padding: 1px 5px; }
-.file { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--pp-border); border-radius: 9px; padding: 7px 10px; margin-top: 6px; font: 12px ui-monospace, monospace; }
-.file:hover { border-color: var(--pp-accent); color: var(--pp-accent); }
-.file span { color: var(--pp-muted); font-family: ui-sans-serif, system-ui; white-space: nowrap; }
-.explain footer { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--pp-border); }
-.explain footer input { flex: 1; min-width: 0; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 9px; padding: 6px 10px; outline: 0; }
+.explain { position: fixed; z-index: 35; width: 460px; max-height: min(560px, calc(100vh - 150px)); display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; }
+.explain header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 12px; border-bottom: 1px solid var(--pp-border); }
+.explain header .title { flex: 1; min-width: 0; }
+.explain header strong { display: block; font-size: 15px; letter-spacing: -.01em; }
+.explain header small { display: block; color: var(--pp-muted); font: 11px ui-monospace, monospace; }
+.explain header > button { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--pp-muted); }
+.explain header > button:hover { background: var(--pp-raised); color: var(--pp-text); }
+.explain .body { padding: 14px 16px 16px; min-height: 0; }
+.answer-title { font-size: 16px; letter-spacing: -.01em; margin-top: 14px; }
+.answer-title + .lead { margin-top: 8px; }
+.more { margin-top: 6px; }
+.more summary { cursor: pointer; font-size: 12px; color: var(--pp-muted); padding: 5px 0; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: '▸ '; }
+.more[open] summary::before { content: '▾ '; }
+.more summary:hover { color: var(--pp-text); }
+.more .codebox, .more .api { margin-top: 4px; }
+.explain section { margin-top: 18px; }
+.explain h5 { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--pp-muted); margin-bottom: 6px; }
+.explain p { line-height: 1.6; }
+.explain .lead { font-size: 14px; line-height: 1.6; padding: 10px 12px; border-radius: 10px; background: var(--pp-soft); margin-top: 12px; }
+.explain code { font: 12px ui-monospace, monospace; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+.explain table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--pp-border); border-radius: 10px; overflow: hidden; }
+.explain td { padding: 7px 12px; border-bottom: 1px solid var(--pp-border); }
+.explain td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.explain tr:first-child td { color: var(--pp-text); }
+.explain tr.total td { border-bottom: 0; background: var(--pp-raised); font-weight: 600; }
+.explain tr.total td:last-child { color: var(--pp-accent); font-size: 15px; }
+.codebox { border: 1px solid var(--pp-border); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+.codebox .bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 6px 5px 12px; border-bottom: 1px solid var(--pp-border); background: var(--pp-raised); font: 11px ui-monospace, monospace; color: var(--pp-muted); }
+.codebox .bar button { display: flex; align-items: center; gap: 5px; border-radius: 6px; padding: 2px 8px; font: 11px ui-sans-serif, system-ui; color: var(--pp-muted); }
+.codebox .bar button:hover { background: var(--pp-surface); color: var(--pp-text); }
+.codebox .bar svg { width: 12px; height: 12px; }
+.codebox pre { padding: 10px 12px; font: 12px/1.7 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.codebox pre b { color: var(--pp-accent); font-weight: 500; }
+.files { border: 1px solid var(--pp-border); border-radius: 10px; overflow: hidden; }
+.file { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--pp-border); }
+.file:last-child { border-bottom: 0; }
+.file:hover { background: var(--pp-raised); }
+.file:hover .open { opacity: 1; color: var(--pp-accent); }
+.file > svg { color: var(--pp-muted); }
+.file .name { flex: 1; min-width: 0; font: 12px ui-monospace, monospace; }
+.file .name small { display: block; color: var(--pp-muted); font: 11px ui-sans-serif, system-ui; }
+.file .open { font-size: 11px; color: var(--pp-muted); opacity: .5; white-space: nowrap; }
+.explain footer { display: flex; align-items: flex-end; gap: 6px; padding: 10px; border-top: 1px solid var(--pp-border); }
+.explain footer textarea { flex: 1; min-width: 0; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 10px; padding: 7px 12px; outline: 0; }
+.explain footer textarea:focus { border-color: var(--pp-accent); box-shadow: 0 0 0 3px var(--pp-soft); }
 .activity { list-style: none; margin-top: 8px; font: 12px ui-monospace, monospace; }
 .activity li { padding: 2px 0; color: var(--pp-muted); animation: enter .22s ease-out; }
 .activity li:last-child { color: var(--pp-text); }
 .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--pp-border); border-top-color: var(--pp-accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .elapsed { margin-left: auto; color: var(--pp-muted); font-weight: 400; }
-.explain table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
-.explain td, .explain th { border: 1px solid var(--pp-border); padding: 4px 8px; text-align: left; }
-.explain pre { position: relative; background: var(--pp-raised); border: 1px solid var(--pp-border); border-radius: 9px; padding: 10px; margin-top: 6px; overflow-x: auto; font: 12px/1.6 ui-monospace, monospace; scrollbar-gutter: stable; }
-.explain pre button { position: absolute; top: 6px; right: 6px; font-size: 11px; color: var(--pp-muted); }
-.explain pre b { color: var(--pp-accent); font-weight: 500; }
+.steps { border: 1px solid var(--pp-border); border-radius: 9px; margin-top: 10px; }
+.explain .steps { margin-top: 0; }
+.steps summary { cursor: pointer; padding: 6px 10px; font-size: 12px; color: var(--pp-muted); list-style: none; }
+.steps summary::-webkit-details-marker { display: none; }
+.steps summary::before { content: '▸ '; }
+.steps[open] summary::before { content: '▾ '; }
+.steps .activity { margin: 0; padding: 0 10px 8px 22px; }
+.steps .activity li, .steps .activity li:last-child { color: var(--pp-muted); }
 .price { display: block; font-size: 22px; margin-bottom: 12px; }
+.modal.detail .explain.static { flex: 1; }
+.detail header { gap: 12px; }
+.detail header .title { flex: 1; min-width: 0; }
+.detail header small { display: block; color: var(--pp-muted); font: 11px ui-monospace, monospace; }
+.explain.static { position: static; width: auto; max-height: none; min-height: 0; border: 0; box-shadow: none; border-radius: 0; background: none; }
+.detail .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--pp-border); color: var(--pp-muted); font-size: 12px; }
+.asked { margin: 10px 0 6px auto; width: fit-content; max-width: 85%; padding: 8px 12px; border-radius: 12px 12px 4px 12px; background: var(--pp-raised); border: 1px solid var(--pp-border); white-space: pre-wrap; }
+.asked small { display: block; color: var(--pp-muted); font: 11px ui-monospace, monospace; }
+.entry .row { align-self: center; }
+.toast { z-index: 60; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--pp-border); }
+.combo { position: relative; }
+.options { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; min-width: 220px; max-height: 240px; overflow-y: auto; border-radius: 12px; padding: 5px; }
+.option { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 8px; text-align: left; }
+.option:hover { background: var(--pp-raised); }
+.option i { display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--pp-border); border-radius: 5px; }
+.option[aria-selected="true"] i { background: var(--pp-grad); border-color: transparent; color: var(--pp-on-grad); }
+.option i svg { width: 11px; height: 11px; }
+.option span { flex: 1; }
+.option em { font-style: normal; font-size: 11px; color: var(--pp-muted); }
+.option.clear { justify-content: center; border-top: 1px solid var(--pp-border); border-radius: 0; margin-top: 4px; color: var(--pp-muted); font-size: 12px; }
+.option.clear:disabled { opacity: .4; cursor: default; }
+.entries { min-height: 250px; }
+.api { border: 1px solid var(--pp-border); border-radius: 10px; overflow: hidden; margin-top: 4px; }
+.api .head { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--pp-raised); border-bottom: 1px solid var(--pp-border); font: 12px ui-monospace, monospace; }
+.api .method { font-weight: 700; color: var(--pp-accent); }
+.api .url { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.api .status-code { color: var(--pp-muted); font-size: 11px; }
+.api pre { padding: 10px 12px; font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; max-height: 150px; overflow-y: auto; scrollbar-width: thin; }
+.api pre u { text-decoration: none; color: var(--pp-muted); }
+.api .note { padding: 6px 12px; border-top: 1px solid var(--pp-border); color: var(--pp-muted); font-size: 11px; }
+.pill { display: flex; align-items: center; gap: 6px; border: 1px solid var(--pp-border); border-radius: 99px; padding: 3px 11px; font-size: 12px; color: var(--pp-muted); }
+.pill svg { width: 13px; height: 13px; }
+.pill:hover { color: var(--pp-text); }
+.pill.on { border-color: var(--pp-accent); background: var(--pp-soft); color: var(--pp-accent); }
+.kind { position: relative; display: grid; place-items: center; width: 22px; height: 22px; color: var(--pp-muted); }
+.kind i { position: absolute; right: 0; bottom: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; border: 1px solid var(--pp-surface); }
+.no-results { color: var(--pp-muted); text-align: center; padding: 28px 0; }
 .shortcuts { padding: 8px 14px 14px; }
 .shortcuts div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--pp-border); }
 </style>
@@ -168,6 +265,8 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
   <button data-demo="sending">Enviando</button>
   <button data-demo="done">Hecho</button>
   <button data-demo="answer">Respuesta</button>
+  <button data-demo="insert">Insertar</button>
+  <button data-demo="askback">Pide un dato</button>
   <button data-demo="error">Error</button>
   <button data-demo="noagent">Sin agente</button>
   <button data-demo="origin">Origen no permitido</button>
@@ -199,7 +298,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 const I = {
   grip: '<svg viewBox="0 0 24 24"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01" stroke-width="3"/></svg>',
   pick: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
-  multi: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>',
+  multi: '<svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2M10 3h1M15 3h1M19 3a2 2 0 0 1 2 2M3 10v1M3 15v1M21 9v1M5 21a2 2 0 0 1-2-2M9 21h1"/><path d="M12 12l9 3.500-3.800 1.700L15.500 21Z"/></svg>',
   history: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
   eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
   keys: '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
@@ -211,12 +310,37 @@ const I = {
   style: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+  file: '<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg>',
   alert: '<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg>',
 };
-const TYPES = [['Normal', I.normal], ['Preguntar', I.ask], ['Estilo', I.style]];
+I.theme = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>';
+const svg = path => `<svg viewBox="0 0 24 24">${path}</svg>`;
+const TYPE_ICONS = {
+  edit: I.normal,
+  ask: I.ask,
+  style: I.style,
+  text: svg('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'),
+  a11y: svg('<circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v5M12 14l-4 6M12 14l4 6"/>'),
+  bug: svg('<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 11v8M4 9l4 2M20 9l-4 2M4 19l4-2M20 19l-4-2M9 4l2 3M15 4l-2 3"/>'),
+  layout: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>'),
+  data: svg('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),
+  speed: svg('<path d="M13 3 5 14h6l-1 7 8-11h-6Z"/>'),
+  insert: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+};
+const TEMPLATES = [
+  { key: 'standard', name: 'Normal', icon: 'edit' },
+  { key: 'ask', name: 'Preguntar', icon: 'ask' },
+  { key: 'insert', name: 'Insertar', icon: 'insert' },
+  { key: 'style', name: 'Estilo', icon: 'style' },
+  { key: 'accessibility', name: 'Accesibilidad', icon: 'a11y' },
+];
+const iconOf = name => TYPE_ICONS[TEMPLATES.find(t => t.name === name)?.icon] || TYPE_ICONS.edit;
+const TYPES = TEMPLATES.map(t => [t.name, iconOf(t.name)]);
 const pp = document.getElementById('pp');
+const STEPS = ['Lista los archivos de la página', 'Leyendo components/SuiteCard.tsx', 'Buscando "rates"', 'Leyendo lib/pricing.ts'];
 const app = document.querySelector('.app');
-const state = { type: 'Normal', multi: false, picking: false, target: null, editing: null, picks: [], pinsHidden: false, listOpen: false };
+const state = { position: 'Después', type: 'Normal', multi: false, picking: false, target: null, editing: null, picks: [], pinsHidden: false, listOpen: false };
 let dockAt = null;
 let hoverTimer;
 const $ = selector => pp.querySelector(selector);
@@ -237,6 +361,67 @@ const near = (box, node) => {
   Object.assign(box.style, { left: beside + 'px', top: Math.max(56, limit - box.offsetHeight) + 'px' });
 };
 
+function grow(area) {
+  area.style.height = 'auto';
+  const full = area.scrollHeight;
+  const border = area.offsetHeight - area.clientHeight;
+  area.style.height = Math.min(full + border, 128) + 'px';
+  area.style.overflowY = full + border > 128 ? 'auto' : 'hidden';
+}
+function autosize(area, onSubmit, onResize) {
+  area.addEventListener('input', () => { grow(area); onResize?.(); });
+  area.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    onSubmit?.();
+  });
+  grow(area);
+}
+const EDGE = 8;
+const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+const topLimit = () => document.querySelector('.stage').offsetHeight + EDGE;
+function moveTo(node, at) {
+  const half = node.offsetWidth / 2;
+  const x = clamp(at.x, half + EDGE, innerWidth - half - EDGE);
+  const y = clamp(at.y, topLimit(), innerHeight - node.offsetHeight - EDGE);
+  Object.assign(node.style, { left: x + 'px', top: y + 'px', bottom: 'auto' });
+  return { x, y };
+}
+function placeTray() {
+  const tray = $('.tray');
+  const anchor = $('.dock');
+  if (!tray || !anchor || !dockAt) return;
+  const above = dockAt.y - tray.offsetHeight - EDGE;
+  moveTo(tray, { x: dockAt.x, y: above >= topLimit() ? above : dockAt.y + anchor.offsetHeight + EDGE });
+}
+function draggable(node, handle) {
+  handle.onpointerdown = start => {
+    if (start.button !== 0) return;
+    start.preventDefault();
+    const r = node.getBoundingClientRect();
+    let moved = false;
+    const move = event => {
+      if (!moved && Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) < 4) return;
+      moved = true;
+      node.classList.add('dragging');
+      node.classList.remove('enter');
+      document.body.classList.add('moving');
+      getSelection().removeAllRanges();
+      dockAt = moveTo(node, { x: event.clientX - (start.clientX - r.left) + r.width / 2, y: event.clientY - (start.clientY - r.top) });
+      placeTray();
+    };
+    const end = () => {
+      removeEventListener('pointermove', move);
+      removeEventListener('pointerup', end);
+      removeEventListener('pointercancel', end);
+      node.classList.remove('dragging');
+      document.body.classList.remove('moving');
+    };
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+  };
+}
 function renderDock(connected = true) {
   clear('dock', 'launcher');
   const dock = add(`<div class="dock panel enter">
@@ -247,35 +432,24 @@ function renderDock(connected = true) {
     <button class="tool" data-act="history" data-tip="Historial · más adelante">${I.history}</button>
     ${state.multi ? `<button class="tool ${state.pinsHidden ? 'on' : ''}" data-act="pins" data-tip="${state.pinsHidden ? 'Mostrar pines' : 'Ocultar pines'}">${I.eye}</button>` : ''}
     <button class="tool" data-act="shortcuts" data-tip="Atajos">${I.keys}</button>
+    <button class="tool" data-act="theme" data-tip="Tema claro u oscuro">${I.theme}</button>
     <span class="divider"></span>
     <span class="status"><i class="dot ${connected ? '' : 'off'}"></i>${connected ? 'Claude' : 'Sin agente'}</span>
     <button class="tool" data-act="idle" data-tip="Minimizar">${I.close}</button>
   </div>`);
-  if (dockAt) Object.assign(dock.style, { left: dockAt.x + 'px', top: dockAt.y + 'px', bottom: 'auto' });
-  drag(dock);
-}
-function drag(dock) {
-  const grip = dock.querySelector('.grip');
-  grip.onpointerdown = start => {
-    const r = dock.getBoundingClientRect();
-    grip.setPointerCapture(start.pointerId);
-    grip.onpointermove = move => {
-      dockAt = { x: move.clientX - (start.clientX - r.left) + r.width / 2, y: move.clientY - (start.clientY - r.top) };
-      Object.assign(dock.style, { left: dockAt.x + 'px', top: dockAt.y + 'px', bottom: 'auto' });
-      const tray = $('.tray');
-      if (tray) Object.assign(tray.style, { left: dockAt.x + 'px', top: dockAt.y - 56 + 'px', bottom: 'auto' });
-    };
-    grip.onpointerup = () => (grip.onpointermove = null);
-  };
+  if (dockAt) dockAt = moveTo(dock, dockAt);
+  draggable(dock, dock.querySelector('.grip'));
 }
 function launcher() {
   reset();
   clear('dock', 'launcher');
-  const button = add('<button class="launcher enter" data-act="open" title="Abrir pickprompt (Alt+P)">P</button>');
-  if (dockAt) Object.assign(button.style, { left: dockAt.x + 'px', top: dockAt.y + 'px', bottom: 'auto' });
+  const button = add('<button class="launcher enter" title="Arrastra para mover · doble clic para hacer Pick (Alt+P)">P</button>');
+  if (dockAt) dockAt = moveTo(button, dockAt);
+  draggable(button, button);
+  button.ondblclick = () => startPick();
 }
 function reset() {
-  clear('highlight', 'composer', 'grid', 'veil', 'result', 'toast', 'pin', 'draft', 'tray', 'scrim', 'explain');
+  clear('highlight', 'composer', 'grid', 'veil', 'result', 'toast', 'pin', 'draft', 'tray', 'scrim', 'explain', 'slot');
   Object.assign(state, { picking: false, multi: false, target: null, editing: null, picks: [] });
   document.body.classList.remove('picking');
 }
@@ -297,26 +471,78 @@ function composer(node, value = '', index = null) {
   const pick = state.picks[index];
   const type = pick ? pick.type : state.type;
   const box = add(`<div class="composer panel enter">
-    <div class="row"><span class="chip">${pick ? index + 1 + ' · ' : ''}${d.tag}</span><input placeholder="${type === 'Preguntar' ? '¿Qué quieres saber?' : '¿Qué quieres cambiar?'}" value="${value}" />
+    <textarea data-grow rows="1" placeholder="${type === 'Preguntar' ? '¿Qué quieres saber?' : '¿Qué quieres cambiar?'}"></textarea>
+    <div class="row"><span class="chip">${pick ? index + 1 + ' · ' : ''}${d.tag}</span>
     <button class="type" data-act="types">${type}${I.down}</button>
     <button class="send" data-act="${pick ? 'savepick' : 'send'}" ${value || pick ? '' : 'disabled'}>${pick ? I.check : I.send}</button></div>
     <div class="source">${d.source} · "${d.text}"</div></div>`);
+  const input = box.querySelector('textarea');
+  input.value = value;
+  clear('slot');
+  if (type === 'Insertar') {
+    input.placeholder = '¿Qué quieres insertar?';
+    const options = ['Antes', 'Dentro', 'Después'].map(name => `<button class="${name === state.position ? 'on' : ''}" data-position="${name}">${name}</button>`).join('');
+    box.insertBefore(el(`<div class="positions">${options}</div>`), box.firstElementChild);
+    slot(node);
+  }
+  autosize(input, () => (pick ? actions.savepick() : input.value.trim() && send()), () => { near(box, node); clearSlot(box); });
   near(box, node);
-  const input = box.querySelector('input');
+  clearSlot(box);
   input.oninput = () => {
     if (!pick) return (box.querySelector('.send').disabled = !input.value.trim());
     pick.text = input.value;
     pins();
   };
-  input.onkeydown = e => e.key === 'Enter' && (pick ? actions.savepick() : input.value.trim() && send());
   box.onpointerenter = () => clearTimeout(hoverTimer);
   box.onpointerleave = () => pick && leavePin();
   input.focus({ preventScroll: true });
 }
+function slot(node) {
+  clear('slot');
+  const r = node.getBoundingClientRect();
+  const areas = {
+    Antes: { left: r.left, top: r.top - 22, width: r.width, height: 18 },
+    Después: { left: r.left, top: r.bottom + 4, width: r.width, height: 18 },
+    Dentro: { left: r.left + 6, top: r.bottom - 24, width: r.width - 12, height: 18 },
+  };
+  const area = areas[state.position];
+  const line = add('<div class="slot">aquí</div>');
+  Object.assign(line.style, { left: area.left + 'px', top: area.top + 'px', width: area.width + 'px', height: area.height + 'px' });
+}
+function clearSlot(box) {
+  const line = $('.slot');
+  if (!line) return;
+  const top = line.offsetTop;
+  const bottom = top + line.offsetHeight;
+  const height = box.offsetHeight;
+  if (box.offsetTop >= bottom + 4 || box.offsetTop + height <= top - 4) return;
+  const below = bottom + 8;
+  box.style.top = (below + height <= innerHeight - 90 ? below : Math.max(topLimit(), top - height - 8)) + 'px';
+}
+function askBack(node) {
+  clear('veil', 'toast', 'composer', 'explain', 'grid', 'slot');
+  highlight(node);
+  const choice = (title, detail, recommended = false) => `<button class="choice ${recommended ? 'recommended' : ''}" data-choice="${title}"><span>${title}<small>${detail}</small></span>${recommended ? '<em>Recomendado</em>' : ''}</button>`;
+  const box = add(`<div class="explain panel enter">
+    <header><span class="chip">${describe(node).tag}</span><div class="title"><strong>Necesito un dato</strong><small>${describe(node).source}</small></div><button data-act="close">${I.close}</button></header>
+    <div class="body">
+      ${stepsBlock(6)}
+      <p class="lead">No encontré de dónde sale el <b>descuento</b> que quieres mostrar. No voy a inventarlo.</p>
+      <div class="choices">
+        ${choice('Calcularlo con las tarifas', 'Ya existe lib/pricing.ts; comparo la temporada alta con la actual', true)}
+        ${choice('Usar un valor de ejemplo', 'Lo dejo marcado como ejemplo y te aviso')}
+        ${choice('Ya tengo el endpoint', 'Escríbelo abajo y lo conecto')}
+      </div>
+    </div>
+    <footer><textarea data-grow rows="1" placeholder="O dime de dónde sale…"></textarea><button class="send" data-act="followup">${I.send}</button></footer></div>`);
+  const area = box.querySelector('footer textarea');
+  autosize(area, () => area.value.trim() && actions.followup(), () => near(box, node));
+  near(box, node);
+}
 function leavePin() {
   clearTimeout(hoverTimer);
   hoverTimer = setTimeout(() => {
-    if ($('.grid') || $('.composer input') === document.activeElement && $('.composer input').value) return;
+    if ($('.grid') || $('.composer textarea') === document.activeElement && $('.composer textarea').value) return;
     clear('composer');
   }, 320);
 }
@@ -335,8 +561,9 @@ function send() {
   const node = state.target;
   if (!node) return;
   sending(node);
-  const asked = state.type === 'Preguntar';
-  setTimeout(() => (asked ? answer(node) : done(node)), 2400);
+  const type = state.type;
+  const outcome = { Preguntar: answer, Insertar: askBack }[type] || done;
+  setTimeout(() => outcome(node), 2600);
 }
 function sending(node) {
   reset(); renderDock();
@@ -344,8 +571,7 @@ function sending(node) {
   place(add('<div class="veil"></div>'), node);
   toast(node, `<h4><i class="spin"></i>Claude está trabajando<span class="elapsed">0s</span></h4><ul class="activity"><li>Recibido · ${describe(node).source}</li></ul>`);
   const box = $('.toast');
-  const file = describe(node).source.split(':')[0];
-  ['Leyendo ' + file, 'Buscando "rates"', 'Leyendo lib/pricing.ts'].forEach((step, i) => setTimeout(() => {
+  STEPS.forEach((step, i) => setTimeout(() => {
     if (!box.isConnected) return;
     box.querySelector('.activity').appendChild(el(`<li>${step}</li>`));
     box.querySelector('.elapsed').textContent = (i + 1) * 2 + 's';
@@ -354,25 +580,52 @@ function sending(node) {
 }
 function toast(node, html) { clear('toast'); near(add(`<div class="toast panel enter">${html}</div>`), node); }
 function mark(node, kind) { clear('veil', 'result', 'highlight', 'composer', 'grid'); place(add(`<div class="result ${kind}"></div>`), node); }
-function done(node) { mark(node, 'ok'); toast(node, `<h4 class="ok-text">${I.check}Hecho</h4><p>Texto actualizado en ${describe(node).source}</p>`); setTimeout(() => clear('result'), 3000); }
+function done(node) { mark(node, 'ok'); toast(node, `<h4 class="ok-text">${I.check}Hecho</h4><p>Texto actualizado en ${describe(node).source}</p><details class="steps"><summary>Tardó 8 s · ${STEPS.length} pasos</summary><ul class="activity">${STEPS.map(step => `<li>${step}</li>`).join('')}</ul></details>`); setTimeout(() => clear('result'), 3000); }
+const fileLink = (path, what) => `<button class="file" data-open="${path}">${I.file}<span class="name">${path}<small>${what}</small></span><span class="open">Abrir ↗</span></button>`;
+const stepsBlock = seconds => `<details class="steps"><summary>Tardó ${seconds} s · ${STEPS.length} pasos</summary><ul class="activity">${STEPS.map(step => `<li>${step}</li>`).join('')}</ul></details>`;
+const explanation = () => `
+      <h4 class="answer-title">Total de la estadía</h4>
+      <p class="lead">Es el total por <b>2 noches</b> de la Suite Jardín, con impuestos.</p>
+      <section><table><tr><td>Tarifa por noche</td><td>203.39</td></tr><tr><td>Noches</td><td>× 2</td></tr><tr><td>Impuesto</td><td>× 1.18</td></tr><tr class="total"><td>Total</td><td>$ 480</td></tr></table></section>
+      <section><p>La tarifa llega de <code>/api/rates</code> y cambia según la temporada. El cálculo se hace en el navegador, en <code>lib/pricing.ts</code>.</p></section>
+      <section>
+        <details class="more"><summary>Endpoint <code>GET /api/rates</code></summary>
+          <div class="api"><div class="head"><span class="method">GET</span><span class="url">/api/rates?suite=jardin</span><span class="status-code">según el código</span></div>
+<pre>{
+  "nightly": 203.39,
+  "seasons": [
+    { "from": "12-15", "nightly": 248.00 },
+    { "from": "01-07", "nightly": 203.39 },
+    <u>… 46 más</u>
+  ]
+}</pre><div class="note">Extracto: 2 de 48 temporadas. No se llamó al endpoint.</div></div>
+        </details>
+        <details class="more"><summary>Código del cálculo</summary>
+          <div class="codebox"><div class="bar"><span>lib/pricing.ts</span><button data-copy>${I.copy}Copiar</button></div>
+<pre><b>export const</b> total = (
+  nightly: <b>number</b>,
+  nights: <b>number</b>,
+) =&gt; Math.round(nightly * nights * <b>1.18</b>);</pre></div>
+        </details>
+      </section>
+      <section><h5>Archivos</h5><div class="files">
+        ${fileLink('components/SuiteCard.tsx:9', 'Pinta el monto')}
+        ${fileLink('lib/pricing.ts:14', 'Hace el cálculo')}
+        ${fileLink('app/api/rates/route.ts:6', 'Entrega la tarifa')}
+      </div></section>`;
 function answer(node) {
   clear('veil', 'toast', 'composer', 'explain', 'grid');
   highlight(node);
-  const file = (path, what) => `<button class="file" data-open="${path}">${path}<span>${what} ↗</span></button>`;
-  const box = add(`<div class="explain panel enter"><header><strong>${describe(node).text || describe(node).tag}</strong><button data-act="close">${I.close}</button></header>
+  const d = describe(node);
+  const box = add(`<div class="explain panel enter">
+    <header><span class="chip">${d.tag}</span><div class="title"><strong>${d.text || d.tag}</strong><small>${d.source}</small></div><button data-act="close">${I.close}</button></header>
     <div class="body">
-      <h5>Qué significa</h5><p>Es el total por <b>2 noches</b> de la Suite Jardín, con impuestos.</p>
-      <h5>De dónde sale</h5><p>Del endpoint <code>GET /api/rates?suite=jardin</code>, que devuelve <code>nightly: 203.39</code>.</p>
-      <h5>Cómo se calcula</h5>
-      <table><tr><th>Dato</th><th>Valor</th></tr><tr><td>Tarifa por noche</td><td>203.39</td></tr><tr><td>Noches</td><td>2</td></tr><tr><td>Impuesto</td><td>18 %</td></tr><tr><th>Total</th><th>480</th></tr></table>
-      <pre><button data-copy>Copiar</button><b>export const</b> total = (nightly: number, nights: number) =>
-  Math.round(nightly * nights * <b>1.18</b>);</pre>
-      <h5>Archivos</h5>
-      ${file('components/SuiteCard.tsx:9', 'lo pinta')}
-      ${file('lib/pricing.ts:14', 'lo calcula')}
-      ${file('app/api/rates/route.ts:6', 'entrega la tarifa')}
+      ${stepsBlock(8)}
+      ${explanation()}
     </div>
-    <footer><input placeholder="Seguir preguntando…" /><button class="send" data-act="followup">${I.send}</button></footer></div>`);
+    <footer><textarea data-grow rows="1" placeholder="Seguir preguntando…"></textarea><button class="send" data-act="followup">${I.send}</button></footer></div>`);
+  const area = box.querySelector('footer textarea');
+  autosize(area, () => area.value.trim() && actions.followup(), () => near(box, node));
   near(box, node);
 }
 function failed(node) { mark(node, 'bad'); toast(node, `<h4 class="bad-text">${I.alert}No se pudo</h4><p>No encontré dónde se valida este campo.</p><div class="actions"><button class="ghost" data-act="close">Cerrar</button><button class="primary" data-act="reply">Reintentar</button></div>`); }
@@ -391,12 +644,16 @@ function pins() {
   if (!state.picks.length) return;
   const count = state.picks.length;
   add(`<div class="tray panel"><button class="ghost" data-act="list">${count} picks ${state.listOpen ? '▾' : '▴'}</button><button class="ghost" data-act="clearpicks">Vaciar</button><button class="primary" data-act="sendall">Enviar todo</button></div>`);
-  if (dockAt) Object.assign($('.tray').style, { left: dockAt.x + 'px', top: dockAt.y - 56 + 'px', bottom: 'auto' });
+  placeTray();
   if (!state.listOpen) return;
   add(`<div class="draft panel"><header><strong>${count} picks<span class="badge">más adelante</span></strong><button data-act="list">${I.close}</button></header>
-  <ol>${state.picks.map((p, i) => `<li><b>${i + 1}</b><div style="flex:1;min-width:0"><input data-pick="${i}" value="${p.text}" placeholder="¿Qué cambiar o preguntar?" /><span>${describe(p.node).source}</span><br><button class="mini" data-picktype="${i}">${p.type} ▾</button></div><button data-remove="${i}">${I.close}</button></li>`).join('')}</ol></div>`);
+  <ol>${state.picks.map((p, i) => `<li><b>${i + 1}</b><div style="flex:1;min-width:0"><textarea data-grow rows="1" data-pick="${i}" placeholder="¿Qué cambiar o preguntar?"></textarea><span>${describe(p.node).source}</span><br><button class="mini" data-picktype="${i}">${p.type} ▾</button></div><button data-remove="${i}">${I.close}</button></li>`).join('')}</ol></div>`);
   $('.draft ol').scrollTop = scroll;
-  pp.querySelectorAll('[data-pick]').forEach(input => (input.oninput = () => (state.picks[input.dataset.pick].text = input.value)));
+  pp.querySelectorAll('[data-pick]').forEach(area => {
+    area.value = state.picks[area.dataset.pick].text;
+    autosize(area);
+    area.addEventListener('input', () => (state.picks[area.dataset.pick].text = area.value));
+  });
 }
 function addPick(node, text = '', type = state.type) {
   if (state.picks.some(p => p.node === node)) return;
@@ -412,13 +669,70 @@ function demoMulti() {
   addPick(app.querySelector('.hero .btn'), 'Color principal', 'Normal');
 }
 function modal(title, body) { clear('scrim'); add(`<div class="scrim"><div class="modal panel enter"><header><strong>${title}<span class="badge">más adelante</span></strong><button data-act="closemodal">${I.close}</button></header>${body}</div></div>`); }
+const asked = (where, text) => `<div class="asked"><small>${where}</small><p>${text}</p></div>`;
+const changeTable = rows => `<section><h5>Cambios</h5><div class="files">${rows.map(([path, what]) => fileLink(path, what)).join('')}</div></section>`;
+const ENTRIES = [
+  {
+    types: ['Preguntar'], tone: '', type: 'Preguntar', title: '¿Cómo se obtiene este monto?', meta: 'hoy 19:05 · /suites · $ 480',
+    body: () => `${asked('strong · components/SuiteCard.tsx:9', '¿Cómo se obtiene este monto?')}${stepsBlock(8)}${explanation()}
+      <section><h5>Seguimiento</h5>${asked('Tú preguntaste', '¿Y si son 3 noches?')}<p>Serían <b>$ 720</b>: 203.39 × 3 × 1.18, redondeado.</p></section>`,
+  },
+  {
+    types: ['Estilo', 'Normal', 'Preguntar'], tone: 'warn-text', failed: true, type: 'Multi-pick', title: '6 picks en /suites', meta: 'hoy 18:42 · 5 de 6 hechos',
+    body: () => `<section><h5>Lo que enviaste</h5>
+      ${asked('1, 2 y 3 · Estilo · SuiteCard', 'Borde más suave')}<p class="ok-text">✓ Borde suavizado en las tres suites.</p>
+      ${asked('4 · Normal · button', 'Color principal')}<p class="ok-text">✓ El botón usa el color principal.</p>
+      ${asked('5 · Preguntar · strong', '¿Este precio incluye impuestos?')}<p>Sí, incluye el 18 %. Se calcula en <code>lib/pricing.ts</code>.</p>
+      ${asked('6 · Normal · input', 'Validar el formato del correo')}<p class="bad-text">✗ No encontré dónde se valida el formulario.</p></section>
+      ${changeTable([['components/SuiteCard.tsx:4', 'Borde suavizado'], ['components/Hero.tsx:12', 'Color del botón']])}`,
+    retry: 'Reintentar el 6',
+  },
+  {
+    types: ['Normal'], tone: 'ok-text', type: 'Normal', title: '"Reservar ahora" en color principal', meta: 'hoy 17:10 · / · components/Hero.tsx',
+    body: () => `${asked('button · components/Hero.tsx:12', 'Que use el color principal')}${stepsBlock(5)}
+      <p class="lead">Cambié el botón para que use el color principal del proyecto.</p>${changeTable([['components/Hero.tsx:12', 'Clase btn por btn-primary']])}`,
+  },
+  {
+    types: ['Normal'], tone: 'bad-text', failed: true, type: 'Normal', title: 'Que el título sea más corto', meta: 'ayer 16:55 · / · components/Hero.tsx',
+    body: () => `${asked('h1 · components/Hero.tsx:8', 'Que el título sea más corto')}${stepsBlock(3)}
+      <p class="lead bad-text">El título llega de las traducciones y no encontré el archivo.</p>`,
+    retry: 'Reintentar',
+  },
+];
+const filters = { types: new Set(), failed: false, text: '', open: false };
+const statusLabel = { 'ok-text': 'Hecho', 'bad-text': 'Falló', 'warn-text': 'Parcial', '': 'Respondido' };
+const entryIcon = entry => `<span class="kind" title="${statusLabel[entry.tone]}">${entry.types.length > 1 ? I.multi : iconOf(entry.types[0])}<i class="${entry.tone || 'ok-text'}"></i></span>`;
+const matches = entry =>
+  (!filters.types.size || entry.types.some(type => filters.types.has(type))) &&
+  (!filters.failed || entry.failed) &&
+  `${entry.title} ${entry.meta}`.toLowerCase().includes(filters.text.toLowerCase());
+function renderEntries() {
+  const row = entry => `<div class="entry">${entryIcon(entry)}<div><div>${entry.title}</div><small>${entry.type} · ${entry.meta}</small></div>
+    <div class="row">${entry.retry ? `<button class="ghost" data-act="closemodal">${entry.retry}</button>` : ''}<button class="ghost" data-view="${ENTRIES.indexOf(entry)}">Ver</button></div></div>`;
+  const chosen = [...filters.types];
+  const label = chosen.length === 0 ? 'Todos los tipos' : chosen.length <= 2 ? chosen.join(', ') : `${chosen.length} tipos`;
+  const option = t => `<button class="option" role="option" aria-selected="${filters.types.has(t.name)}" data-option="${t.name}"><i>${filters.types.has(t.name) ? I.check : ''}</i>${iconOf(t.name)}<span>${t.name}</span><em>${ENTRIES.filter(e => e.types.includes(t.name)).length}</em></button>`;
+  $('.chips').innerHTML = `<div class="combo"><button class="pill ${chosen.length ? 'on' : ''}" data-combo aria-expanded="${filters.open}">${label}${I.down}</button>
+      ${filters.open ? `<div class="options panel" role="listbox" aria-multiselectable="true">${TEMPLATES.map(option).join('')}<button class="option clear" data-clear ${chosen.length ? '' : 'disabled'}>Limpiar selección</button></div>` : ''}</div>
+    <button class="pill ${filters.failed ? 'on' : ''}" data-failed>${I.alert}Solo fallidos</button>`;
+  const visible = ENTRIES.filter(matches);
+  $('.entries').innerHTML = visible.length ? visible.map(row).join('') : '<p class="no-results">No hay entradas con ese filtro.</p>';
+}
 function history() {
-  const entry = (icon, cls, title, meta, extra, action) => `<div class="entry"><span class="${cls}">${icon}</span><div><div>${title}</div><small>${meta}</small>${extra}</div><button class="ghost">${action}</button></div>`;
-  modal('Historial', `<div class="filters"><input placeholder="Buscar por texto, página o archivo…" /><button class="ghost">Todos</button><button class="ghost">Fallidos</button></div><div class="entries">
-    ${entry(I.alert, 'warn-text', '6 picks en /suites', 'hoy 18:42 · 5 de 6', '<ul><li>✓ Borde de las 3 suites · SuiteCard.tsx</li><li class="bad-text">✗ Validar correo · no encontré la validación</li></ul>', 'Reintentar 1')}
-    ${entry(I.check, 'ok-text', '"Reservar ahora" en color principal', 'hoy 17:10 · / · components/Hero.tsx', '', 'Ver')}
-    ${entry(I.alert, 'bad-text', 'Que el título sea más corto', 'ayer 16:55 · / · components/Hero.tsx', '', 'Reintentar')}
-  </div>`);
+  modal('Historial', `<div class="filters"><input placeholder="Buscar por texto, página o archivo…" value="${filters.text}" /></div><div class="chips"></div><div class="entries"></div>`);
+  $('.filters input').oninput = event => {
+    filters.text = event.target.value;
+    renderEntries();
+  };
+  renderEntries();
+}
+function entryDetail(index) {
+  const entry = ENTRIES[index];
+  clear('scrim');
+  add(`<div class="scrim"><div class="modal detail panel enter explain-body">
+    <header><button class="ghost" data-act="history">← Historial</button><div class="title"><strong>${entry.title}</strong><small>${entry.type} · ${entry.meta}</small></div><button data-act="closemodal">${I.close}</button></header>
+    <div class="explain static"><div class="body">${entry.body()}</div></div>
+    <footer class="actions"><span>Guardado ${entry.meta.split(' · ')[0]}. El código puede haber cambiado.</span><button class="ghost" data-act="closemodal">${entry.type === 'Preguntar' ? 'Volver a preguntar' : entry.retry || 'Repetir pedido'}</button></footer></div></div>`);
 }
 function confirmClean() { modal('Borrar historial', '<div class="shortcuts"><p style="padding:10px 0">Se borrarán <b>12 cambios</b> de hace más de 10 días. No se puede deshacer.</p><div style="border:0;justify-content:flex-end;gap:8px"><button class="ghost" data-act="closemodal">Cancelar</button><button class="primary" data-act="closemodal">Borrar 12</button></div></div>'); }
 function shortcuts() { modal('Atajos', '<div class="shortcuts"><div>Encender y apagar Pick<kbd>Alt P</kbd></div><div>Enviar<kbd>Enter</kbd></div><div>Cancelar<kbd>Esc</kbd></div><p style="color:var(--pp-muted);padding-top:10px">Se configuran en .pickprompt/shortcuts.yaml</p></div>'); }
@@ -427,8 +741,13 @@ const actions = {
   pick: () => (state.picking && !state.multi ? (reset(), renderDock()) : startPick()),
   multi: () => (state.multi ? (reset(), renderDock()) : startPick(true)),
   idle: launcher,
-  open: () => renderDock(),
   history, shortcuts, send,
+  theme: () => {
+    demos.theme();
+    const chosen = document.documentElement.dataset.theme;
+    toast($('.dock'), `<h4>${I.check}Tema guardado</h4><p>.pickprompt/config.yaml → <b>theme: ${chosen}</b></p>`);
+    setTimeout(() => clear('toast'), 2200);
+  },
   types: () => types(),
   savepick: () => { clear('composer', 'grid', 'highlight'); state.editing = null; pins(); },
   list: () => { state.listOpen = !state.listOpen; clear('composer', 'grid', 'highlight'); pins(); },
@@ -449,6 +768,8 @@ const demos = {
   sending: () => sending(app.querySelector('.hero .btn')),
   done: () => { reset(); renderDock(); done(app.querySelector('.hero .btn')); },
   answer: () => { reset(); renderDock(); state.target = app.querySelector('.card .price'); answer(state.target); },
+  insert: () => { reset(); renderDock(); state.type = 'Insertar'; const n = app.querySelector('.card'); highlight(n); composer(n, 'Muestra el descuento de temporada'); },
+  askback: () => { reset(); renderDock(); state.target = app.querySelector('.card'); askBack(state.target); },
   error: () => { reset(); renderDock(); state.target = app.querySelector('.signup input'); failed(state.target); },
   noagent: noAgent, origin: originBlocked, multi: demoMulti,
   history: () => { reset(); renderDock(); history(); },
@@ -461,7 +782,7 @@ function dismiss(target) {
   if (target.closest('.grid')) return;
   clear('grid');
   if (pp.contains(target) || state.picking) return;
-  clear('composer', 'explain', 'toast', 'highlight', 'result');
+  clear('composer', 'explain', 'toast', 'highlight', 'result', 'slot');
   state.editing = null;
 }
 document.addEventListener('click', event => {
@@ -470,7 +791,7 @@ document.addEventListener('click', event => {
   const type = event.target.closest('[data-type]');
   if (type) {
     const pick = state.picks[state.editing];
-    const value = $('.composer input')?.value || '';
+    const value = $('.composer textarea')?.value || '';
     if (!pick) { state.type = type.dataset.type; return composer(state.target, value); }
     pick.type = type.dataset.type;
     clear('grid');
@@ -479,10 +800,41 @@ document.addEventListener('click', event => {
   }
   const picktype = event.target.closest('[data-picktype]');
   if (picktype) { clear('composer', 'grid'); return types(Number(picktype.dataset.picktype)); }
+  const position = event.target.closest('[data-position]');
+  if (position) {
+    state.position = position.dataset.position;
+    return composer(state.target, $('.composer textarea').value, state.editing);
+  }
+  const choice = event.target.closest('[data-choice]');
+  if (choice) return done(state.target);
   const copy = event.target.closest('[data-copy]');
-  if (copy) return (copy.textContent = 'Copiado');
+  if (copy) return (copy.innerHTML = I.check + 'Copiado');
+  if (event.target.closest('[data-combo]')) {
+    filters.open = !filters.open;
+    return renderEntries();
+  }
+  const option = event.target.closest('[data-option]');
+  if (option) {
+    const name = option.dataset.option;
+    filters.types.has(name) ? filters.types.delete(name) : filters.types.add(name);
+    return renderEntries();
+  }
+  if (event.target.closest('[data-clear]')) {
+    filters.types.clear();
+    return renderEntries();
+  }
+  if (filters.open && !event.target.closest('.options') && $('.chips')) {
+    filters.open = false;
+    renderEntries();
+  }
+  if (event.target.closest('[data-failed]')) {
+    filters.failed = !filters.failed;
+    return renderEntries();
+  }
+  const view = event.target.closest('[data-view]');
+  if (view) return entryDetail(Number(view.dataset.view));
   const open = event.target.closest('[data-open]');
-  if (open) return toast(state.target, `<h4>${I.check}Abriendo en tu editor</h4><p>${open.dataset.open}</p>`);
+  if (open) return toast(state.target || app.querySelector('h1'), `<h4>${I.check}Abriendo en tu editor</h4><p>${open.dataset.open}</p>`);
   const remove = event.target.closest('[data-remove]');
   if (remove) { state.picks.splice(Number(remove.dataset.remove), 1); return pins(); }
   const act = event.target.closest('[data-act]');
@@ -502,7 +854,13 @@ document.addEventListener('keydown', event => {
   if (event.altKey && event.code === 'KeyP') { event.preventDefault(); return actions.pick(); }
   if (event.key === 'Escape') { reset(); renderDock(); }
 });
-addEventListener('scroll', () => { clear('highlight', 'composer', 'grid', 'toast', 'veil', 'result', 'explain'); if (state.picks.length) pins(); }, { passive: true });
+addEventListener('scroll', () => { clear('highlight', 'composer', 'grid', 'toast', 'veil', 'result', 'explain', 'slot'); if (state.picks.length) pins(); }, { passive: true });
+addEventListener('resize', () => {
+  const node = $('.dock') || $('.launcher');
+  if (!node || !dockAt) return;
+  dockAt = moveTo(node, dockAt);
+  placeTray();
+});
 renderDock();
 </script>
 </body>
