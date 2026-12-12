@@ -1,7 +1,10 @@
+import { resolve } from 'node:path';
+
 import { startServer } from '@pickprompt/server';
 import { cac } from 'cac';
 
 import { CliError } from './client';
+import { init } from './init/init';
 import { poll } from './poll';
 import { reply } from './reply';
 import { stats } from './stats';
@@ -35,6 +38,11 @@ cli
 
 cli.command('stats', 'Muestra las métricas del ciclo').action(async () => {
   console.log(JSON.stringify(await stats(cwd), null, 2));
+});
+
+cli.command('init [dir]', 'Prepara un proyecto Next para usar pickprompt').action((dir = '.') => {
+  const changed = init(resolve(cwd, dir));
+  console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
 });
 
 cli.help();

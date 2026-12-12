@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "serve": "node src/serve.ts",
-    "build:overlay": "pnpm -C ../../packages/overlay build",
+    "build:overlay": "pnpm -C ../../overlay build",
     "test": "pnpm build:overlay && playwright test"
   },
   "dependencies": {

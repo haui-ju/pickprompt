@@ -10,7 +10,7 @@ importers:
     devDependencies:
       '@pickprompt/cli':
         specifier: workspace:*
-        version: link:packages/cli
+        version: link:cli
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -24,17 +24,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.2.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2))
 
-  examples/basic:
-    dependencies:
-      '@pickprompt/server':
-        specifier: workspace:*
-        version: link:../../packages/server
-    devDependencies:
-      '@playwright/test':
-        specifier: 1.66.0
-        version: 1.66.0
-
-  packages/cli:
+  cli:
     dependencies:
       '@pickprompt/server':
         specifier: workspace:*
@@ -49,7 +39,17 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
 
-  packages/overlay:
+  examples/basic:
+    dependencies:
+      '@pickprompt/server':
+        specifier: workspace:*
+        version: link:../../server
+    devDependencies:
+      '@playwright/test':
+        specifier: 1.66.0
+        version: 1.66.0
+
+  overlay:
     dependencies:
       preact:
         specifier: 11.3.0
@@ -62,7 +62,7 @@ importers:
         specifier: 31.2.0
         version: 31.2.0
 
-  packages/server:
+  server:
     dependencies:
       ws:
         specifier: 8.23.2
