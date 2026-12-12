@@ -1,0 +1,17 @@
+{
+  "name": "@pickprompt/example-basic",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node src/serve.ts",
+    "build:overlay": "pnpm -C ../../packages/overlay build",
+    "test": "pnpm build:overlay && playwright test"
+  },
+  "dependencies": {
+    "@pickprompt/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

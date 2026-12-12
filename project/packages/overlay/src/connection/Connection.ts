@@ -1,0 +1,102 @@
+import { nextDelay } from './nextDelay';
+import { parseServerMessage, type PickedElement, type ServerMessage } from './protocol';
+
+export interface SocketLike {
+  onopen: (() => void) | null;
+  onmessage: ((event: { data: unknown }) => void) | null;
+  onclose: (() => void) | null;
+  close(): void;
+}
+
+export interface ConnectionOptions {
+  baseUrl: string;
+  onMessage: (message: ServerMessage) => void;
+  onReconnected?: () => void;
+  fetchFn?: typeof fetch;
+  createSocket?: (url: string) => SocketLike;
+  schedule?: (callback: () => void, delayMs: number) => unknown;
+}
+
+export interface EventView {
+  id: string;
+  state: string;
+  message?: string;
+  reason?: string;
+}
+
+export class Connection {
+  private token = '';
+  private attempt = 0;
+  private opened = false;
+  private closed = false;
+  private socket?: SocketLike;
+  private readonly fetchFn: typeof fetch;
+  private readonly createSocket: (url: string) => SocketLike;
+  private readonly schedule: (callback: () => void, delayMs: number) => unknown;
+
+  constructor(private readonly options: ConnectionOptions) {
+    this.fetchFn = options.fetchFn ?? ((input, init) => fetch(input, init));
+    this.createSocket = options.createSocket ?? (url => new WebSocket(url) as unknown as SocketLike);
+    this.schedule = options.schedule ?? ((callback, delayMs) => setTimeout(callback, delayMs));
+  }
+
+  async start() {
+    this.closed = false;
+    try {
+      const response = await this.fetchFn(`${this.options.baseUrl}/handshake`);
+      if (!response.ok) throw new Error('handshake');
+      this.token = (await response.json()).token;
+    } catch {
+      return this.retry();
+    }
+    this.openSocket();
+  }
+
+  stop() {
+    this.closed = true;
+    this.socket?.close();
+  }
+
+  async sendEvent(prompt: string, element: PickedElement) {
+    const response = await this.authorized('/events', {
+      method: 'POST',
+      body: JSON.stringify({ prompt, element }),
+    });
+    return (await response.json()).id as string;
+  }
+
+  async getEvent(id: string): Promise<EventView | undefined> {
+    const response = await this.authorized(`/events/${id}`);
+    return response.ok ? response.json() : undefined;
+  }
+
+  private authorized(path: string, init: RequestInit = {}) {
+    return this.fetchFn(`${this.options.baseUrl}${path}`, {
+      ...init,
+      headers: { 'content-type': 'application/json', 'x-pickprompt-token': this.token },
+    });
+  }
+
+  private openSocket() {
+    const wsUrl = this.options.baseUrl.replace(/^http/, 'ws');
+    const socket = this.createSocket(`${wsUrl}/overlay/socket?token=${this.token}`);
+    this.socket = socket;
+    socket.onopen = () => {
+      const reconnected = this.opened;
+      this.opened = true;
+      this.attempt = 0;
+      if (reconnected) this.options.onReconnected?.();
+    };
+    socket.onmessage = event => {
+      const message = parseServerMessage(String(event.data));
+      if (message) this.options.onMessage(message);
+    };
+    socket.onclose = () => this.retry();
+  }
+
+  private retry() {
+    if (this.closed) return;
+    const delay = nextDelay(this.attempt++);
+    this.schedule(() => void this.start(), delay);
+  }
+}

@@ -67,11 +67,14 @@ export class EventQueue {
   }
 
   expire(now: number, timeoutMs: number) {
-    for (const event of this.events.values()) {
-      if (event.state !== 'delivered' || now - event.deliveredAt! < timeoutMs) continue;
+    const expired = [...this.events.values()].filter(
+      event => event.state === 'delivered' && now - event.deliveredAt! >= timeoutMs,
+    );
+    expired.forEach(event => {
       event.state = 'error';
       event.reason = 'timeout';
-    }
+    });
+    return expired;
   }
 
   stats() {

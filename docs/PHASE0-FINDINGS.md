@@ -59,3 +59,34 @@ Límite de la medición: el servidor mide hasta que `poll` imprime el evento. No
 ### Decisión
 
 R1 a R5 resueltos. El canal funciona: se continúa con el change 2 (`phase0-overlay-roundtrip`), sin plan B.
+
+## Change 2 — `phase0-overlay-roundtrip` (2026-12-11)
+
+### Cómo se probó
+
+- Pruebas automáticas: 46 en `server`, 27 en `overlay` y 12 en `cli`, todas en verde.
+- Playwright (Chromium) contra `project/examples/basic/` con el servidor real y un agente simulado por SSE: ciclo completo, CSP estricta, aviso de agente ausente y reinicio del servidor (4 pruebas en verde).
+- Página con CSP estricta en `/strict`: `default-src 'none'; script-src 'self' <servidor>; connect-src <servidor> ws://<servidor>; style-src 'self'`.
+
+### Veredictos
+
+| # | Riesgo | Veredicto | Evidencia |
+| --- | --- | --- | --- |
+| R6 | Seguridad y navegador | Resuelto, con límite aceptado | `/handshake` entrega el token solo a `localhost` y `127.0.0.1` (403 a otros orígenes y sin `Origin`); CORS con el origen exacto y sin comodín; el resto de rutas y el WebSocket exigen token (401); el bundle no contiene el token. Límite: cualquier página servida desde `localhost` puede pedir el token |
+| R7 | CSP de la app | Resuelto | El ciclo completo pasa con la CSP estricta de arriba, sin errores en consola y sin `unsafe-inline` ni `unsafe-eval`. Requiere que la app permita el origen del servidor en `script-src` y `connect-src` (HTTP y WebSocket). Los estilos del overlay se aplican con hojas de estilo construidas (`adoptedStyleSheets`), que no chocan con `style-src 'self'` |
+| R8 | Reconexión | Resuelto | Con el overlay abierto se reinició el servidor: el overlay renegoció el token, recuperó el estado del agente ("Sin agente conectado" y luego su retirada) en 1,3 s sin recargar. El evento en vuelo terminó en error "Servidor reiniciado" porque la cola solo vive en memoria |
+
+### Medidas
+
+| Medida | Valor | Nota |
+| --- | --- | --- |
+| Clic en Enviar hasta marca visible, agente simulado | 49 ms | Mide el canal completo sin el modelo: `POST`, entrega por SSE, `reply`, WebSocket y pintado |
+| Bundle del overlay | 8,5 KB gzip (19,4 KB sin comprimir) | Incluye Preact. El objetivo de ~15 KB de la fase 1 se cumple |
+| Recuperación tras reinicio del servidor | 1,3 s | Primer reintento a los 0,5 s |
+
+### Hallazgos para tener en cuenta
+
+- El overlay añade un único `div` al `body` (el anfitrión del Shadow DOM); no cambia atributos ni estilos de ningún otro elemento. La marca verde o roja se dibuja dentro del Shadow DOM.
+- Con Pick activo, el clic sobre la página se captura y se cancela; no se bloquean `pointerdown` ni `mousedown`. Es suficiente en la fase 0; el Pick completo es de la fase 1.
+- Los eventos que expiran por falta de respuesta se empujan al overlay como error, de modo que la página no queda esperando.
+- Playwright 1.66 pide una revisión de Chromium que no estaba descargada; las pruebas se ejecutaron con `PICKPROMPT_CHROMIUM` apuntando al Chromium ya instalado.

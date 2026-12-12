@@ -14,6 +14,7 @@
   "dependencies": {
     "@pickprompt/server": "workspace:*",
     "cac": "7.1.1",
+    "ws": "8.23.2",
     "zod": "4.6.7"
   }
 }
