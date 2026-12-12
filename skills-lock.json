@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "skill-creator": {
+      "commit": "c976f697a0dd0ea98e9836908c6954f490674239",
+      "computedHash": "29885b078adc461d00ceacc0dd15650c2f04f41463125d9daf4fed697e02fdaf",
+      "installMode": "copy",
+      "skillPath": "plugins/skill-creator/skills/skill-creator/SKILL.md",
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
