@@ -22,3 +22,11 @@ El comando de actividad MUST terminar sin error y sin escribir en la salida, aun
 #### Scenario: Servidor apagado
 - **WHEN** el hook se ejecuta sin servidor en marcha
 - **THEN** el comando termina con código 0 y sin salida
+
+### Requirement: Registro de los hooks
+El comando de actividad MUST anotar cada ejecución en `.pickprompt/hooks.log` con la hora, el hook, la herramienta o el tamaño de la tanda y el resultado, y MUST NOT guardar el texto ni el contenido de archivos.
+
+#### Scenario: Comprobar que los hooks se disparan
+- **WHEN** Claude usa una herramienta o escribe mientras la skill está activa
+- **THEN** queda una línea en el registro
+
