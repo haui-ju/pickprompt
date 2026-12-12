@@ -31,4 +31,4 @@
 - [x] 6.1 Pasar `lint` y `format` en todo `project/`. Verificación: sin errores y sin comentarios en el código.
 - [x] 6.2 Actualizar el `package.json` de la raíz e instalar desde una copia git temporal. Verificación: `serve` arranca, `/overlay.js` responde e `init` funciona.
 - [x] 6.3 Actualizar `project/README.md` y la tabla de deuda técnica del roadmap. Verificación: no describen rutas que no existen.
-- [ ] 6.4 Con una sesión real, `/pickprompt live`, un envío desde el navegador y `/pickprompt stop`. Verificación: la respuesta se ve en la página.
+- [x] 6.4 Con una sesión real, `/pickprompt live`, un envío desde el navegador y `/pickprompt stop`. Verificación: la respuesta se ve en la página.

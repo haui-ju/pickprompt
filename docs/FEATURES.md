@@ -116,6 +116,8 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.22 | Plantillas por tipo de cambio | Un `.md` por tipo en `.pickprompt/templates/`, con `name`, `default` y `order` al inicio; el nombre del archivo es la clave. La plantilla del tipo elegido viaja con cada prompt. `init` crea `standard.md` (Normal, por defecto: hacer el cambio) y `ask.md` (Preguntar: no modificar archivos, explicar o proponer) si no existen, y nunca sobrescribe |
 | F2.23 | Reglas comunes | `.pickprompt/templates/common.md` se aplica a todos los cambios, sea cual sea el tipo; es un nombre reservado y no aparece como tipo. `init` lo crea si no existe |
 | F2.24 | Selector de tipo en la interfaz | La barra de prompt muestra los tipos que encuentre en la carpeta, con el de por defecto ya marcado; añadir un archivo añade una opción |
+| F2.25 | Preguntar sobre la interfaz | Con el tipo Preguntar, Claude responde sin modificar nada y con estructura: qué es, de dónde sale el dato (endpoint, archivo), cómo se calcula y los archivos implicados. Se muestra en un panel en el que se puede seguir preguntando |
+| F2.26 | Abrir en el editor | Cada archivo de una respuesta es un enlace que abre el editor en esa línea. Lo hace el servidor, solo para rutas dentro del proyecto |
 
 ---
 
@@ -124,7 +126,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | ID | Característica | Qué hace |
 | --- | --- | --- |
 | F3.1 | Multi-pick | Puedes hacer Pick en varios lugares de la página dentro de la misma sesión |
-| F3.2 | Picks numerados con su propia instrucción | "Pick 1: editar X", "Pick 2: editar Y"; cada uno lleva su texto |
+| F3.2 | Picks numerados con su propia instrucción | "Pick 1: editar X", "Pick 2: editar Y"; cada uno lleva su texto. Cada pick tiene su propio tipo de cambio (F2.22), que arranca con el de por defecto; al pasar el cursor sobre su número se abre la barra para escribirlo o cambiar el tipo |
 | F3.3 | Lista de picks en borrador | Los picks se acumulan en la barra sin enviarse; puedes editar, reordenar o quitar cada uno antes de enviar |
 | F3.4 | Envío único | Un botón "Enviar" manda todos los picks juntos en **un solo evento**, para que Claude lea el contexto del proyecto una vez y se gasten menos tokens |
 | F3.5 | Estado por pick | Tras el envío, cada pick muestra su propio indicador (pendiente, en curso, hecho o error) según lo que Claude va reportando. El historial guarda una sola entrada por envío, con cada pick numerado (elemento, instrucción y estado) y el estado general `partial` si unos salen bien y otros fallan |
