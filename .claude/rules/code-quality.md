@@ -19,9 +19,18 @@ Aplican a todo el código de `project/`. Si una regla estorba, se avisa al usuar
 
 - Carpetas por responsabilidad, no archivos sueltos acumulados.
 - Un símbolo principal por archivo, con el nombre del archivo igual al del símbolo.
-- Los tests viven junto a lo que prueban o en `test/` con la misma estructura de carpetas.
-- No se crean carpetas `utils/` ni `helpers/` genéricas: cada utilidad va en la carpeta de su responsabilidad.
-- `project/common/` es la única carpeta compartida y solo admite lo que usan dos o más paquetes.
+- `project/common/` es la única carpeta compartida entre paquetes y solo admite lo que usan dos o más; dentro se agrupa por tema (`events/`, `protocol/`, `element-source/`).
+
+### Estructura por carpetas
+
+- No se acumulan archivos sueltos. Cuando en una carpeta hay archivos de temas distintos, cada tema va en su subcarpeta.
+- Se agrupa desde que se crean los archivos, no después.
+- La subcarpeta se nombra por lo que hace (`reader/`, `queue/`, `translators/`), nunca `utils/`, `helpers/` ni `misc/`.
+- En la raíz de un módulo quedan solo sus entradas: en el servidor, el controlador y el servicio; en el panel, la función que usa el resto.
+- Un contrato va junto a sus implementaciones: `translators/PositionTranslator.ts` con `translators/sourceMapTranslator.ts`.
+- Cada componente del panel es una carpeta con su código, su CSS y un `index.ts`. Lo que comparten los componentes va en `components/common/`.
+- No se repite el nombre del paquete dentro de él (`ui/src/app/`, no `ui/src/ui/`).
+- `test/` repite las carpetas de `src/`.
 
 ### Servidor: controlador y servicio
 
