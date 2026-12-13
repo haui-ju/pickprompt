@@ -63,6 +63,7 @@ Estos dos nombres son la excepción a la regla del nombre de archivo. Un módulo
 - API pequeña, tipada y estable; el resto del código no conoce sus detalles internos.
 - No importa módulos de otras capas (una utilidad no importa el servidor ni el CLI).
 - Se prueba aislada, sin levantar nada más.
+- Una librería de terceros se esconde tras una función propia con nombre por lo que hace (`captureElement`, `readYaml`): quien la llama conoce la entrada y la salida, nunca la librería. Cambiar de librería toca un solo archivo.
 
 ## 6. Preferir librerías probadas antes que código propio
 
@@ -79,6 +80,7 @@ Está evaluado y decidido:
 | Servidor HTTP | Hono con `@hono/node-server` (en lugar de `node:http` a mano) | Ligero, rápido, sin dependencias, con helper de SSE |
 | Cola de eventos | Propia, sobre `EventEmitter` o `mitt` si hace falta | Las colas de trabajos (BullMQ necesita Redis; `p-queue` y `fastq` controlan concurrencia de tareas) no modelan entrega con confirmación a un consumidor remoto |
 | Validación | Zod | Un solo esquema compartido |
+| Captura de elemento | `dom-to-image-more` tras `captureElement` (en lugar de `html-to-image`) | Medido en Chromium: ~10-20 % más rápida (18 vs 23 ms en un elemento chico, 1,4 vs 1,6 s en 150 filas) y la imagen sale bien; pesa 10,9 KB gzip frente a 5,5 KB, pero se descarga bajo demanda |
 | Estado del panel | `zustand/vanilla` con un gancho propio (`useStore`) | `create()` exige `preact/compat`, medido en 4 KB más; el núcleo pesa menos de 1 KB |
 
 ## 7. Rendimiento

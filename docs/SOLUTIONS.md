@@ -83,7 +83,7 @@ Dentro de `project/`:
 ```
 overlay.js  cargador sin librerías, hasta 1,6 KB: botón de reposo y atajo de Pick
 app.js      panel; se descarga al activarlo
-capture.js  captura del elemento (html-to-image); se descarga la primera vez que se pide
+capture.js  captura del elemento (dom-to-image-more); se descarga la primera vez que se pide
 history.js  diálogo del historial (lista, filtros, reejecutar); se descarga al pulsar Historial
 ```
 
