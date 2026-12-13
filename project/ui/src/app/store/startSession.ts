@@ -1,4 +1,5 @@
 import { dockStore } from './dockStore';
+import { draftStore } from './draftStore';
 import { pickStore } from './pickStore';
 import { requestStore } from './requestStore';
 import { serverStore } from './serverStore';
@@ -12,6 +13,7 @@ export const startSession = (next: Session) => {
   pickStore.getState().stop?.();
   pickStore.setState(pickStore.getInitialState(), true);
   dockStore.setState(dockStore.getInitialState(), true);
+  draftStore.setState({ drafts: [], editing: undefined });
   threadStore.setState(threadStore.getInitialState(), true);
   serverStore.setState(serverStore.getInitialState(), true);
   templateStore.setState(templateStore.getInitialState(), true);

@@ -3,6 +3,7 @@ import { render, h } from 'preact';
 import { App, type BusMessage } from './app/App';
 import { dockStore } from './app/store/dockStore';
 import { STYLES } from './app/styles';
+import { loadCapture } from './capture/loadCapture';
 import { Connection } from './connection/Connection';
 import type { Bridge } from './loader/Bridge';
 
@@ -35,6 +36,7 @@ const start = (bridge: Bridge) => {
       host,
       connection,
       minimize: bridge.minimize,
+      capture: element => loadCapture(bridge).then(capture => capture(element)),
       subscribe: handler => {
         handlers.add(handler);
         return () => handlers.delete(handler);

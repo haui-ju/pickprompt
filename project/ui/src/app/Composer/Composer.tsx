@@ -10,6 +10,7 @@ import { Tooltip } from '../../components/Tooltip';
 import { formatTarget } from '../../pick/formatTarget';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
+import { AttachButtons, AttachmentChips } from '../Attachments';
 import { addDraft } from '../store/addDraft';
 import { draftStore } from '../store/draftStore';
 import { pickStore } from '../store/pickStore';
@@ -67,12 +68,14 @@ export const Composer = () => {
         onChange={value => requestStore.setState({ text: value })}
         onSubmit={send}
       />
+      <AttachmentChips />
       <div class="composer-bar">
         <Chip tone="brand" variant="soft-outline">
           {target.tag}
         </Chip>
         <TypePicker onChoose={focusField} />
         {template === INSERT_TEMPLATE && <PositionPicker />}
+        <AttachButtons />
         <Tooltip text="Guardar y elegir otro">
           <Button size="icon" variant="ghost" aria-label="Añadir otro" onClick={addDraft} disabled={!text.trim()}>
             <Icon name="plus" />

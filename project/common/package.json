@@ -6,6 +6,8 @@
   "exports": {
     "./activity": "./src/events/activity.ts",
     "./answerBlock": "./src/answer/AnswerBlock.ts",
+    "./attachmentLimits": "./src/events/attachmentLimits.ts",
+    "./attachmentSchema": "./src/events/attachmentSchema.ts",
     "./elementSchema": "./src/events/elementSchema.ts",
     "./errorCodes": "./src/protocol/errorCodes.ts",
     "./insertPositions": "./src/templates/insertPositions.ts",

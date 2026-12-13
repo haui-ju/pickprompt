@@ -8,7 +8,7 @@ export const addDraft = () => {
   const current = currentDraft();
   if (!current) return;
   draftStore.setState({ drafts: collectPicks(current), editing: undefined });
-  requestStore.setState({ text: '', position: undefined });
+  requestStore.setState({ text: '', position: undefined, attachments: [] });
   templateStore.setState({ chosen: undefined });
   pickStore.setState({ composing: false });
   pickStore.getState().togglePick();

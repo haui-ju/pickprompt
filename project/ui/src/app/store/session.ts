@@ -6,6 +6,7 @@ export interface Session {
     Connection,
     'sendEvent' | 'sendPicks' | 'getEvent' | 'locate' | 'open' | 'saveTheme' | 'remove' | 'giveUp' | 'templates'
   >;
+  capture: (element: Element) => Promise<Blob>;
   markDurationMs: number;
   minimize?: () => void;
 }

@@ -36,6 +36,13 @@ const exchangeSchema = z.object({
   files: z.array(fileSchema),
 });
 
+const attachmentEntrySchema = z.object({
+  name: z.string(),
+  kind: z.enum(['image', 'file']),
+  path: z.string(),
+  pick: z.number().optional(),
+});
+
 const pickEntrySchema = z.object({
   index: z.number(),
   prompt: z.string(),
@@ -60,6 +67,7 @@ export const historyEntrySchema = z.object({
     })
     .optional(),
   picks: z.array(pickEntrySchema).optional(),
+  attachments: z.array(attachmentEntrySchema).optional(),
   state: z.enum(HISTORY_STATES),
   exchanges: z.array(exchangeSchema).min(1),
 });

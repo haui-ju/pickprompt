@@ -83,6 +83,7 @@ Dentro de `project/`:
 ```
 overlay.js  cargador sin librerías, hasta 1,6 KB: botón de reposo y atajo de Pick
 app.js      panel; se descarga al activarlo
+capture.js  captura del elemento (html-to-image); se descarga la primera vez que se pide
 ```
 
 La línea insertada en la app sigue apuntando a `/overlay.js`. El atajo sale de `.pickprompt/shortcuts.yaml` y el servidor lo escribe ya traducido al principio del cargador. La posición se guarda en `localStorage` y "barra abierta" en `sessionStorage`.

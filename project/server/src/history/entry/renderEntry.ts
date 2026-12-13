@@ -58,6 +58,7 @@ export const renderEntry = (entry: HistoryEntry) => {
     entry.element && `- Elemento: ${entry.element.tag}${entry.element.selector ? ` (${entry.element.selector})` : ''}`,
     entry.element?.text && `- Texto: ${entry.element.text}`,
     where && `- Código: ${where}`,
+    ...(entry.attachments ?? []).map(item => `- Adjunto${item.pick ? ` (pick ${item.pick})` : ''}: ${item.path}`),
   ].filter(Boolean);
   const picks = entry.picks ? `## Picks\n\n${entry.picks.map(renderPick).join('\n')}` : '';
   const body = [picks, ...entry.exchanges.map(exchange => renderExchange(exchange, Boolean(entry.picks)))]

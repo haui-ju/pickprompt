@@ -68,7 +68,7 @@ afterEach(() => cleanup());
 describe('preguntar', () => {
   it('envía en modo pregunta y abre la ventana con todos los bloques', async () => {
     await ask('¿de dónde sale?');
-    expect(sendEvent.mock.calls[0][2]).toEqual({ template: 'ask', replyTo: undefined });
+    expect(sendEvent.mock.calls[0][2]).toEqual({ template: 'ask', replyTo: undefined, attachments: [] });
     expect(screen.queryByRole('dialog')).toBeNull();
     answer('a-1');
     const dialog = screen.getByRole('dialog', { name: 'Respuesta' });

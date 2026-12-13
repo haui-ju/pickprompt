@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 import { INSERT_POSITIONS } from '../templates/insertPositions';
+import { MAX_ATTACHMENTS } from './attachmentLimits';
+import { attachmentSchema } from './attachmentSchema';
 import { elementSchema } from './elementSchema';
 import { MAX_PICKS, MIN_PICKS, pickSchema } from './pickSchema';
 
@@ -15,6 +17,7 @@ export const newEventSchema = z.object({
   retryOf: z.string().optional(),
   position: z.enum(INSERT_POSITIONS).optional(),
   element: elementSchema.optional(),
+  attachments: z.array(attachmentSchema).max(MAX_ATTACHMENTS).optional(),
   picks: z.array(pickSchema).min(MIN_PICKS).max(MAX_PICKS).optional(),
 });
 

@@ -1,6 +1,7 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
 import type { InsertPosition } from '@pickprompt/common/insertPositions';
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 import type { PickRequest } from '@pickprompt/common/pickSchema';
 import { summarizePicks } from '@pickprompt/common/summarizePicks';
 import type { PickResult } from '@pickprompt/common/pickResult';
@@ -86,7 +87,13 @@ export class Connection {
   async sendEvent(
     prompt: string,
     element: PickedElement,
-    options: { template?: string; replyTo?: string; position?: InsertPosition; retryOf?: string },
+    options: {
+      template?: string;
+      replyTo?: string;
+      position?: InsertPosition;
+      retryOf?: string;
+      attachments?: AttachmentInput[];
+    },
   ) {
     const response = await this.authorized('/events', {
       method: 'POST',
@@ -97,10 +104,10 @@ export class Connection {
     return body.id as string;
   }
 
-  async sendPicks(picks: PickRequest[], retryOf?: string) {
+  async sendPicks(picks: PickRequest[], retryOf?: string, attachments?: AttachmentInput[]) {
     const response = await this.authorized('/events', {
       method: 'POST',
-      body: JSON.stringify({ prompt: summarizePicks(picks), picks, page: location.pathname, retryOf }),
+      body: JSON.stringify({ prompt: summarizePicks(picks), picks, page: location.pathname, retryOf, attachments }),
     });
     const body = await response.json();
     if (!response.ok) throw new Error(body.code);

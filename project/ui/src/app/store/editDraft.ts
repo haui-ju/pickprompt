@@ -8,7 +8,7 @@ export const editDraft = (index: number) => {
   if (!draft) return;
   pickStore.getState().stop?.();
   draftStore.setState({ editing: index });
-  requestStore.setState({ text: draft.text, position: draft.position });
+  requestStore.setState({ text: draft.text, position: draft.position, attachments: draft.attachments });
   templateStore.setState({ chosen: draft.template });
   pickStore.setState({
     picked: draft.element,

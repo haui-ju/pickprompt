@@ -64,7 +64,7 @@ describe('tipos de pedido', () => {
     const field = screen.getByPlaceholderText('¿Qué quieres insertar?');
     fireEvent.input(field, { target: { value: 'un precio' } });
     await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Enviar' })));
-    expect(sendEvent.mock.calls[0][2]).toEqual({ template: 'insert', replyTo: undefined });
+    expect(sendEvent.mock.calls[0][2]).toEqual({ template: 'insert', replyTo: undefined, attachments: [] });
   });
 
   it('al abrir la rejilla aparece un tipo añadido', async () => {

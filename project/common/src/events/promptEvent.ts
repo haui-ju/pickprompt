@@ -1,5 +1,6 @@
 import type { AnswerBlock } from '../answer/AnswerBlock';
 import type { InsertPosition } from '../templates/insertPositions';
+import type { SavedAttachment } from './attachmentSchema';
 import type { NewEvent } from './newEventSchema';
 import type { PickResult } from './pickResult';
 import type { ReplyStatus } from './replyStatus';
@@ -18,6 +19,7 @@ export interface PromptEvent {
   element?: NewEvent['element'];
   picks?: NewEvent['picks'];
   pickResults?: PickResult[];
+  attachments?: SavedAttachment[];
   state: EventState;
   message?: string;
   blocks?: AnswerBlock[];

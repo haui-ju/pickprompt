@@ -8,6 +8,7 @@ export interface Bridge {
   key: string;
   pick: boolean;
   panel?: PanelApi;
+  capture?: (element: Element) => Promise<Blob>;
   minimize: () => void;
 }
 

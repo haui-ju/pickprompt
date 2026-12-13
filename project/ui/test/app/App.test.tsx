@@ -68,7 +68,11 @@ describe('App', () => {
     await pickButton();
     await sendPrompt();
     const element = { tag: 'button', selector: '#save', text: 'Guardar', classes: ['primary'] };
-    expect(sendEvent).toHaveBeenCalledWith('cambia el color', element, { template: undefined, replyTo: undefined });
+    expect(sendEvent).toHaveBeenCalledWith('cambia el color', element, {
+      template: undefined,
+      replyTo: undefined,
+      attachments: [],
+    });
     expect(locate).not.toHaveBeenCalled();
     expect(screen.getByText(/Enviado/)).toBeTruthy();
   });

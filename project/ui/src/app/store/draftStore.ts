@@ -1,3 +1,4 @@
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 import type { InsertPosition } from '@pickprompt/common/insertPositions';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import { createStore } from 'zustand/vanilla';
@@ -8,6 +9,7 @@ export interface Draft {
   text: string;
   template?: string;
   position?: InsertPosition;
+  attachments: AttachmentInput[];
   locating?: Promise<PickedElement['source']>;
 }
 

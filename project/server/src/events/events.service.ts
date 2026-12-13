@@ -30,7 +30,9 @@ export class EventsService {
     const fallback = this.templates.defaultKey();
     const picks = input.picks?.map(pick => ({ ...pick, template: pick.template ?? fallback }));
     const template = picks?.[0].template ?? input.template ?? fallback;
-    const event = this.queue.create({ ...input, picks, template }, this.now());
+    const { attachments, ...request } = input;
+    const event = this.queue.create({ ...request, picks, template }, this.now());
+    if (attachments?.length) event.attachments = this.history.attach(event, attachments);
     this.history.record(event);
     this.advance();
     return event;

@@ -68,6 +68,8 @@ Cambié el texto del botón.
 RESPUESTA
 ```
 
+`attachments` solo viene si el usuario adjuntó archivos o capturó el elemento: cada uno trae `name`, `kind` (`image` o `file`), `path` (relativa a la raíz del proyecto) y, en un envío con varios picks, `pick` con el número al que pertenece. Ábrelos con `Read` antes de actuar: una imagen es lo que el usuario ve (o una referencia de diseño) y un archivo es el ejemplo o dato que adjuntó. No los muevas ni los borres: viven en la carpeta del historial.
+
 ## Varios picks en un evento
 
 Si el evento trae `picks`, el usuario eligió varios elementos y los envió juntos. Cada pick tiene su `prompt`, `template`, `position` y `element`, con el mismo formato de un pedido suelto; el `prompt` de arriba es solo el resumen numerado. `rules` trae las reglas comunes y las de cada tipo con su número (`Pick 2 (insert)`).

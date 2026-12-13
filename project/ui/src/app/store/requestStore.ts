@@ -1,5 +1,6 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { PickResult } from '@pickprompt/common/pickResult';
 import { summarizePicks } from '@pickprompt/common/summarizePicks';
@@ -42,11 +43,13 @@ export interface SentRequest {
   template?: string;
   position?: InsertPosition;
   picks?: Draft[];
+  attachments?: AttachmentInput[];
   interrupted?: boolean;
 }
 
 interface RequestState {
   text: string;
+  attachments: AttachmentInput[];
   position?: InsertPosition;
   sending: boolean;
   result?: { status: ReplyStatus | 'sent' | 'sending' | 'failed'; message: string; blocks?: AnswerBlock[] };
@@ -162,6 +165,7 @@ const sendFailure = (error: unknown) => {
 };
 
 interface Submission {
+  attachments?: AttachmentInput[];
   template?: string;
   position?: InsertPosition;
   retryOf?: string;
@@ -183,6 +187,7 @@ const track = (sent: SentRequest, previous?: ThreadEntry) => {
   requestStore.setState({
     requests: [...requests, sent],
     text: text === sent.question || sent.picks ? '' : text,
+    attachments: [],
     position: undefined,
     result: { status: 'sent', message: 'Enviado, esperando a Claude…' },
   });
@@ -199,7 +204,7 @@ const submit = async (
   question: string,
   element: Element,
   described: PickedElement,
-  { template, position, retryOf }: Submission,
+  { template, position, retryOf, attachments }: Submission,
 ) => {
   if (!question.trim() || requestStore.getState().sending) return false;
   const { thread } = threadStore.getState();
@@ -210,8 +215,14 @@ const submit = async (
   try {
     const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
     const target = completeTarget(described, element, template, source);
-    const id = await session.connection.sendEvent(question, target, { template, replyTo, position, retryOf });
-    track({ id, element, target, question, template, position }, previous);
+    const id = await session.connection.sendEvent(question, target, {
+      template,
+      replyTo,
+      position,
+      retryOf,
+      attachments,
+    });
+    track({ id, element, target, question, template, position, attachments }, previous);
     return true;
   } catch (error) {
     requestStore.setState({ result: { status: 'failed', message: sendFailure(error) } });
@@ -238,18 +249,29 @@ const submitPicks = async (picks: Draft[], retryOf?: string) => {
       element: targets[index],
     }));
     const [first] = body;
-    const id =
-      body.length === 1
-        ? await session.connection.sendEvent(first.prompt, first.element, {
-            template: first.template,
-            position: first.position,
-            retryOf,
-          })
-        : await session.connection.sendPicks(body, retryOf);
+    const multi = body.length > 1;
+    const attachments = picks.flatMap((draft, index) =>
+      draft.attachments.map(attachment => (multi ? { ...attachment, pick: index + 1 } : attachment)),
+    );
+    const id = multi
+      ? await session.connection.sendPicks(body, retryOf, attachments)
+      : await session.connection.sendEvent(first.prompt, first.element, {
+          template: first.template,
+          position: first.position,
+          retryOf,
+          attachments,
+        });
     draftStore.setState({ drafts: [], editing: undefined });
     templateStore.setState({ chosen: undefined });
     const question = summarizePicks(body);
-    track({ id, element: picks[0].element, target: targets[0], question, picks: body.length > 1 ? picks : undefined });
+    track({
+      id,
+      element: picks[0].element,
+      target: targets[0],
+      question,
+      picks: multi ? picks : undefined,
+      attachments,
+    });
     return true;
   } catch (error) {
     requestStore.setState({ result: { status: 'failed', message: sendFailure(error) } });
@@ -266,6 +288,7 @@ const receiveQueue = (active: string | undefined, waiting: string[]) => {
 
 export const requestStore = createStore<RequestState>()((set, get) => ({
   text: '',
+  attachments: [],
   sending: false,
   requests: [],
   queue: { waiting: [] },
@@ -276,7 +299,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     if (!picked || !target) return;
     const template = selectedTemplate(templateStore.getState())?.key;
     const position = template === INSERT_TEMPLATE ? get().position : undefined;
-    void submit(get().text, picked, target, { template, position });
+    void submit(get().text, picked, target, { template, position, attachments: get().attachments });
   },
   sendDrafts: () => void submitPicks(collectPicks()),
   followUp: async question => {
@@ -302,6 +325,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     void submit(request.question, request.element, request.target, {
       template: request.template,
       position: request.position,
+      attachments: request.attachments,
       retryOf: id,
     });
   },

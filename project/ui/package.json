@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@pickprompt/common": "workspace:*",
+    "html-to-image": "^1.11.13",
     "preact": "11.3.0",
     "zustand": "5.1.0"
   },

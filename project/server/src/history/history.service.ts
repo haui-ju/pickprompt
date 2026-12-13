@@ -1,8 +1,11 @@
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 
 import { buildExchange } from './entry/buildExchange';
 import { buildPickEntries } from './entry/buildPickEntries';
 import type { HistoryEntry, HistoryExchange } from './entry/HistoryEntry';
+import { saveAttachments } from './attachments/saveAttachments';
+import { entryDir } from './store/entryDir';
 import { writeEntry } from './store/writeEntry';
 
 export class HistoryService {
@@ -19,10 +22,16 @@ export class HistoryService {
     const exchange = entry.exchanges.find(item => item.id === event.id);
     const next = buildExchange(event, exchange);
     if (event.picks) entry.picks = buildPickEntries(event);
+    if (event.attachments) entry.attachments = [...(entry.attachments ?? []), ...this.newAttachments(entry, event)];
     entry.exchanges = exchange
       ? entry.exchanges.map(item => (item === exchange ? next : item))
       : [...entry.exchanges, next];
     this.save(entry);
+  }
+
+  attach(event: PromptEvent, inputs: AttachmentInput[]) {
+    const entry = this.entryFor(event);
+    return saveAttachments(this.cwd, entryDir(this.cwd, entry), inputs);
   }
 
   step(id: string, text: string) {
@@ -31,6 +40,11 @@ export class HistoryService {
 
   cancel(id: string) {
     this.update(id, exchange => ({ ...exchange, state: 'cancelled' }));
+  }
+
+  private newAttachments(entry: HistoryEntry, event: PromptEvent) {
+    const known = new Set(entry.attachments?.map(item => item.path));
+    return (event.attachments ?? []).filter(item => !known.has(item.path));
   }
 
   private entryFor(event: PromptEvent) {
