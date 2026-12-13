@@ -48,7 +48,7 @@ Dentro de `project/`:
 | `common` | Lo que comparten los paquetes: esquemas, tipos y códigos |
 | `server` | Servidor local, cola de eventos y salida del poll (una línea JSON por evento) |
 | `source` (fase 1) | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
-| `cli` | `serve`, `poll`, `reply`, `stats`, `init` y `activity`; más adelante `remove` y `check` |
+| `cli` | `serve`, `poll`, `reply`, `stats`, `init`, `activity`, `history`, `remove` y `check` |
 | `skills/pickprompt/` | Skill distribuible `/pickprompt`: subcomandos `init`, `live` y `stop` |
 | `examples/` | App de prueba local para las pruebas de navegador; no se versiona |
 

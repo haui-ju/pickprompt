@@ -97,4 +97,6 @@ Resume qué archivos cambiaron y dile, con la ruta real:
 1. En una terminal, en la raíz: `pnpm dev`
 2. En una sesión de Claude Code abierta en la raíz: `/pickprompt live`
 
+Dile que `pnpm exec pickprompt check` comprueba la instalación y falla si el script del overlay aparece en un build de producción (también `--build <carpeta>`).
+
 Añade que puede cambiar las reglas o crear un tipo con un `.md` en `.pickprompt/templates/`.

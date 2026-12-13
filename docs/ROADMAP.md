@@ -132,7 +132,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 2 | `phase2-questions-and-insert` | F2.31, F2.30, F2.27 (bloque de pregunta) | Archivado |
 | 3 | `phase2-history` | F2.18–F2.21, F2.10 | Archivado; prueba manual en el cierre del MVP |
 | 4 | `phase2-claude-integration` | F2.32, F2.28 (empieza con una prueba de los hooks) | Archivado; prueba de hooks y de modelo en el cierre del MVP |
-| 5 | `phase2-check-and-close` | F2.15, F2.17 | Pendiente |
+| 5 | `phase2-check-and-close` | F2.15, F2.17 | Archivado; validación manual en el cierre del MVP |
 
 ---
 

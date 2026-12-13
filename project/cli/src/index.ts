@@ -11,6 +11,7 @@ import { poll } from './commands/poll/poll';
 import { reply } from './commands/reply';
 import { serve } from './commands/serve';
 import { stats } from './commands/stats';
+import { check } from './check/check';
 import { init } from './init/init';
 import { parseCondition } from './init/parseCondition';
 import { remove } from './remove/remove';
@@ -75,6 +76,17 @@ cli
     if (action === undefined) return history(cwd, options);
     if (action === 'clear') return historyClear(cwd, options, Date.now());
     throw new CliError(`Acción desconocida "${action}". Usa: clear`);
+  });
+
+cli
+  .command('check [dir]', 'Comprueba la instalación y que el overlay no esté en un build de producción')
+  .option('--build <dir>', 'Carpeta de build a revisar además de las conocidas; se puede repetir')
+  .action((dir = '.', options) => {
+    const { lines, ok } = check(resolve(cwd, dir), {
+      builds: options.build === undefined ? undefined : [options.build].flat(),
+    });
+    lines.forEach(line => console.log(line));
+    if (!ok) process.exitCode = 1;
   });
 
 cli.command('activity', 'Lo usan los hooks de la skill para mostrar la actividad').action(() => activity(cwd));
