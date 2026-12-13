@@ -12,6 +12,7 @@ export const hookSchema = z.object({
       pattern: z.string().optional(),
       command: z.string().optional(),
       description: z.string().optional(),
+      model: z.string().optional(),
     })
     .optional(),
 });

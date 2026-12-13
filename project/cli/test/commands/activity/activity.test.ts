@@ -26,6 +26,31 @@ describe('toActivity', () => {
     expect(toActivity(input)).toBeUndefined();
   });
 
+  it('de un comando sin descripción muestra el comando', () => {
+    const input = hook({ tool_name: 'Bash', tool_input: { command: 'sed -n 1,20p   app/page.tsx\necho' } });
+    expect(toActivity(input)?.activity.text).toBe('sed -n 1,20p app/page.tsx');
+  });
+
+  it('recorta un comando largo a 80 caracteres', () => {
+    const text = toActivity(hook({ tool_name: 'Bash', tool_input: { command: 'a'.repeat(200) } }))?.activity.text;
+    expect(text).toBe(`${'a'.repeat(79)}…`);
+  });
+
+  it('no muestra un comando de pickprompt sin descripción', () => {
+    const input = hook({ tool_name: 'Bash', tool_input: { command: 'pnpm exec pickprompt reply x done' } });
+    expect(toActivity(input)).toBeUndefined();
+  });
+
+  it('avisa de un subagente con su modelo y descripción', () => {
+    const input = hook({ tool_name: 'Agent', tool_input: { model: 'haiku', description: 'Mejorar el input' } });
+    expect(toActivity(input)?.activity.text).toBe('Subagente (haiku): Mejorar el input');
+  });
+
+  it('avisa de un subagente sin modelo', () => {
+    const input = hook({ tool_name: 'Agent', tool_input: { description: 'Mejorar el input' } });
+    expect(toActivity(input)?.activity.text).toBe('Subagente: Mejorar el input');
+  });
+
   it('ignora herramientas sin descripción y entradas inválidas', () => {
     expect(toActivity(hook({ tool_name: 'Bash' }))).toBeUndefined();
     expect(toActivity({})).toBeUndefined();

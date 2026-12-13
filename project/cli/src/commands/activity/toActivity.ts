@@ -2,6 +2,7 @@ import { relative } from 'node:path';
 
 import type { Activity } from '@pickprompt/common/activity';
 import { describeApproval } from './describeApproval';
+import { describeCommand } from './describeCommand';
 import { hookSchema } from './hookSchema';
 
 const VERBS: Record<string, string> = {
@@ -22,8 +23,13 @@ export const toActivity = (input: unknown): { cwd: string; activity: Activity } 
   }
   if (tool === 'Bash') {
     const { command = '', description } = hook.tool_input ?? {};
-    if (command.includes('pickprompt') || !description) return undefined;
-    return { cwd, activity: { text: description } };
+    const text = description && !command.includes('pickprompt') ? description : describeCommand(command);
+    return text ? { cwd, activity: { text } } : undefined;
+  }
+  if (tool === 'Agent' || tool === 'Task') {
+    const { model, description = '' } = hook.tool_input ?? {};
+    const who = model ? `Subagente (${model})` : 'Subagente';
+    return { cwd, activity: { text: description ? `${who}: ${description}` : who } };
   }
   const file = hook.tool_input?.file_path;
   const target = file ? relative(cwd, file) : `"${hook.tool_input?.pattern ?? ''}"`;

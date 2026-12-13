@@ -128,6 +128,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.30 | Posición al insertar | Con el tipo Insertar, el panel ofrece cinco botones con icono y tooltip (Arriba, Abajo, Izquierda, Derecha, Centro) y marca en la página dónde irá. Es opcional: sin elegir ninguno, Claude lo deduce de lo escrito, y si no está claro pregunta (F2.31). Pulsar el elegido lo quita |
 | F2.31 | Preguntar lo que falta | Si para cumplir un pedido falta un dato que no está en el código, Claude no lo inventa: responde con una pregunta, opciones y una recomendada, y espera. Se contesta desde el mismo panel. La pregunta se escribe en un bloque `question`: una o dos frases y de 2 a 4 líneas `- opción \| qué hará`, la primera recomendada; el campo libre siempre está. `reply` usa el estado `question`, que deja el pedido abierto hasta la respuesta, y todo queda en la misma entrada del historial |
 | F2.32 | Aviso de aprobación pendiente | Cuando Claude espera que el usuario apruebe algo en el editor, el panel lo dice, con lo que pide, en lugar de parecer colgado. Se detecta con un hook de Claude Code; hay que comprobarlo |
+| F2.33 | Actividad de comandos y subagentes | El panel muestra los comandos Bash aunque no traigan descripción (recortados) y avisa cuando un subagente trabaja, con su modelo; sus herramientas internas no se pueden recibir |
 
 ---
 

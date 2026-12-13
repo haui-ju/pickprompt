@@ -10,7 +10,7 @@ allowed-tools: Bash(pnpm exec pickprompt serve), Bash(pnpm exec pickprompt stats
 disable-model-invocation: true
 hooks:
   PreToolUse:
-    - matcher: 'Read|Grep|Glob|Edit|Write|Bash'
+    - matcher: 'Read|Grep|Glob|Edit|Write|Bash|Agent|Task'
       hooks:
         - type: command
           command: pnpm exec pickprompt activity
