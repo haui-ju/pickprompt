@@ -1,0 +1,5 @@
+.target {
+  font: 11px/1.4 var(--pickprompt-font-mono);
+  word-break: break-all;
+  color: var(--pickprompt-muted);
+}

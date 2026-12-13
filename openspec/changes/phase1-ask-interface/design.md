@@ -35,6 +35,7 @@ Dentro del texto solo se reconocen negrita y código. Los límites (6 filas, 10 
 | Modo como campo `mode` del evento | Un dato, sin plantillas todavía | Meterlo en el texto del prompt |
 | Repregunta como evento nuevo con `replyTo` | La sesión de Claude ya recuerda la conversación | Reenviar el hilo completo |
 | Ventana propia en `app/AnswerPanel/`, una carpeta por bloque | Es una pantalla, no una pieza genérica | Meterla en el panel de la esquina |
+| Estado en un store (`zustand/vanilla`) y una carpeta por pieza de pantalla | `App` acumulaba estado y lógica y pasaba nueve propiedades a la ventana | Mantener el estado en `App`, o `zustand` para React, que exige `preact/compat` |
 | Límite de 20 KB | Herramienta local: el coste de 5 KB no se nota | Cargar la ventana aparte: comparte Preact y complica la carga |
 
 ### Dónde va cada cosa

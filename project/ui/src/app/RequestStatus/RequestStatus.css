@@ -1,0 +1,23 @@
+.status {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 50vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  color: var(--pickprompt-muted);
+}
+
+.status.done,
+.status.answer {
+  color: var(--pickprompt-text);
+  border-left: 3px solid var(--pickprompt-success);
+  padding-left: 8px;
+}
+
+.status.error,
+.status.failed {
+  color: var(--pickprompt-text);
+  border-left: 3px solid var(--pickprompt-error);
+  padding-left: 8px;
+}

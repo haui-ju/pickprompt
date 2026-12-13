@@ -1,0 +1,21 @@
+.answer-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-entry + .answer-entry {
+  margin-top: 16px;
+}
+
+.answer-question {
+  align-self: flex-end;
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 12px 12px 4px 12px;
+  background: var(--pickprompt-raised);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

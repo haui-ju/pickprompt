@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@pickprompt/common": "workspace:*",
-    "preact": "11.3.0"
+    "preact": "11.3.0",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@testing-library/preact": "3.2.6",
+    "esbuild": "0.28.2",
     "jsdom": "31.2.0"
   }
 }

@@ -17,11 +17,18 @@ import { tooltipCss } from '../components/Tooltip';
 import baseCss from '../theme/base.css';
 import tokensCss from '../theme/tokens.css';
 import { answerPanelCss } from './AnswerPanel';
+import { answerEntryCss } from './AnswerPanel/AnswerEntry';
+import { answerFooterCss } from './AnswerPanel/AnswerFooter';
+import { answerHeaderCss } from './AnswerPanel/AnswerHeader';
+import { answerThreadCss } from './AnswerPanel/AnswerThread';
 import { answerBlockViewCss } from './AnswerPanel/blocks/AnswerBlockView';
 import { endpointBlockCss } from './AnswerPanel/blocks/EndpointBlock';
 import { fileListCss } from './AnswerPanel/blocks/FileList';
+import { composerCss } from './Composer';
 import { liveActivityCss } from './LiveActivity';
 import layoutCss from './panel.css';
+import { pickBarCss } from './PickBar';
+import { requestStatusCss } from './RequestStatus';
 
 export const STYLES = [
   tokensCss,
@@ -49,5 +56,12 @@ export const STYLES = [
   answerBlockViewCss,
   endpointBlockCss,
   fileListCss,
+  answerHeaderCss,
+  answerThreadCss,
+  answerEntryCss,
+  answerFooterCss,
   layoutCss,
+  pickBarCss,
+  composerCss,
+  requestStatusCss,
 ].join('');

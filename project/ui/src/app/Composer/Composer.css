@@ -1,0 +1,13 @@
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.composer > .segmented {
+  align-self: flex-start;
+}
+
+.composer-input {
+  align-items: flex-end;
+}

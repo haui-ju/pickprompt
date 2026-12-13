@@ -32,6 +32,14 @@ Aplican a todo el código de `project/`. Si una regla estorba, se avisa al usuar
 - No se repite el nombre del paquete dentro de él (`ui/src/app/`, no `ui/src/ui/`).
 - `test/` repite las carpetas de `src/`.
 
+### Panel: componentes y estado
+
+- El estado compartido vive en `ui/src/app/store/`: un store de `zustand/vanilla` por tema, en su archivo, sin slices ni contexto.
+- Cada pieza de pantalla lee solo lo que usa con `useStore(store, selector)`; no se pasan datos a través de componentes que no los necesitan.
+- Lo simple se escribe directo con `store.setState`; solo hay una acción cuando hace algo más que asignar.
+- Las piezas genéricas de `components/` reciben propiedades y no conocen el store.
+- `App` solo monta el store y junta las piezas; no tiene lógica de negocio.
+
 ### Servidor: controlador y servicio
 
 Como en NestJS, sin decoradores ni contenedor de dependencias. Cada módulo es una carpeta:
@@ -71,6 +79,7 @@ Está evaluado y decidido:
 | Servidor HTTP | Hono con `@hono/node-server` (en lugar de `node:http` a mano) | Ligero, rápido, sin dependencias, con helper de SSE |
 | Cola de eventos | Propia, sobre `EventEmitter` o `mitt` si hace falta | Las colas de trabajos (BullMQ necesita Redis; `p-queue` y `fastq` controlan concurrencia de tareas) no modelan entrega con confirmación a un consumidor remoto |
 | Validación | Zod | Un solo esquema compartido |
+| Estado del panel | `zustand/vanilla` con un gancho propio (`useStore`) | `create()` exige `preact/compat`, medido en 4 KB más; el núcleo pesa menos de 1 KB |
 
 ## 7. Rendimiento
 

@@ -1,0 +1,25 @@
+.answer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--pickprompt-border);
+}
+
+.answer-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.answer-title strong,
+.answer-title small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answer-title small {
+  color: var(--pickprompt-muted);
+  font: 11px var(--pickprompt-font-mono);
+}
