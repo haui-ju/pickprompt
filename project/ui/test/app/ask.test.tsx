@@ -1,0 +1,94 @@
+import type { AnswerBlock } from '@pickprompt/common/answerBlock';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/preact';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { App, type BusMessage } from '../../src/app/App';
+
+let handler: (message: BusMessage) => void;
+let button: HTMLElement;
+const sendEvent = vi.fn();
+const open = vi.fn();
+
+const blocks: AnswerBlock[] = [
+  { type: 'section', title: 'Total' },
+  { type: 'conclusion', content: [{ text: 'Es el ' }, { text: 'total', style: 'strong' }] },
+  { type: 'table', header: [[{ text: 'Concepto' }]], rows: [[[{ text: 'Base' }]]], more: 2 },
+  { type: 'code', language: 'ts', code: 'const a = 1;', more: 0 },
+  { type: 'endpoint', method: 'GET', url: '/api/rates', excerpt: '{}', more: 4 },
+  { type: 'list', items: [[{ text: 'uno' }]] },
+  { type: 'warning', content: [{ text: 'No se llamó' }] },
+  { type: 'files', items: [{ file: 'app/page.tsx', line: 16, note: 'Lo pinta' }], more: 1 },
+];
+
+const answer = (id: string, list: AnswerBlock[] = blocks) =>
+  act(() => handler({ type: 'reply', id, status: 'answer', message: 'md', blocks: list }));
+
+const ask = async (question: string) => {
+  render(
+    <App
+      host={document.getElementById('host')!}
+      connection={{ sendEvent, getEvent: vi.fn(), locate: vi.fn(), open }}
+      subscribe={fn => {
+        handler = fn;
+        return () => {};
+      }}
+    />,
+  );
+  fireEvent.click(screen.getByText('Pick'));
+  await act(() => button.click());
+  act(() => screen.getByRole('radio', { name: 'Preguntar' }).click());
+  fireEvent.input(screen.getByPlaceholderText('¿Qué quieres saber?'), { target: { value: question } });
+  await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Enviar' })));
+};
+
+beforeEach(() => {
+  document.body.innerHTML = '<div id="host"></div><button id="save">Guardar</button>';
+  button = document.getElementById('save')!;
+  sendEvent.mockReset().mockResolvedValueOnce('a-1').mockResolvedValueOnce('a-2');
+  open.mockReset().mockResolvedValue(true);
+});
+
+afterEach(() => cleanup());
+
+describe('preguntar', () => {
+  it('envía en modo pregunta y abre la ventana con todos los bloques', async () => {
+    await ask('¿de dónde sale?');
+    expect(sendEvent.mock.calls[0][2]).toEqual({ mode: 'ask', replyTo: undefined });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    answer('a-1');
+    const dialog = screen.getByRole('dialog', { name: 'Respuesta' });
+    ['¿de dónde sale?', 'Total', 'Base', 'const a = 1;', 'uno', 'No se llamó', '… 2 filas más', '… 1 archivos más']
+      .concat(['app/page.tsx:16', 'Lo pinta', 'Respuesta lista'])
+      .forEach(text => expect(document.body.textContent).toContain(text));
+    expect(dialog.querySelector('strong')).toBeTruthy();
+  });
+
+  it('abre el archivo en su línea y avisa si no se puede', async () => {
+    open.mockResolvedValue(false);
+    await ask('¿dónde?');
+    answer('a-1');
+    await act(async () => void fireEvent.click(screen.getByText('app/page.tsx:16')));
+    expect(open).toHaveBeenCalledWith('app/page.tsx', 16);
+    await vi.waitFor(() => expect(screen.getByText(/No se pudo abrir en el editor/)).toBeTruthy());
+  });
+
+  it('la repregunta se refiere a la anterior y se apila', async () => {
+    await ask('primera');
+    answer('a-1');
+    fireEvent.input(screen.getByPlaceholderText('Seguir preguntando…'), { target: { value: 'segunda' } });
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Preguntar más' })));
+    expect(sendEvent.mock.calls[1][2]).toEqual({ mode: 'ask', replyTo: 'a-1' });
+    answer('a-2', [{ type: 'text', content: [{ text: 'otra respuesta' }] }]);
+    const questions = [...document.querySelectorAll('.answer-question')].map(node => node.textContent);
+    expect(questions).toEqual(['primera', 'segunda']);
+    expect(screen.getByText('otra respuesta')).toBeTruthy();
+  });
+
+  it('se cierra con su botón y muestra el error dentro', async () => {
+    await ask('algo');
+    act(() => handler({ type: 'reply', id: 'a-1', status: 'error', message: 'no pude' }));
+    expect(screen.getByRole('dialog').textContent).toContain('no pude');
+    act(() => screen.getByRole('button', { name: 'Cerrar' }).click());
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});

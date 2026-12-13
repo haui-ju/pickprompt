@@ -16,7 +16,8 @@ export const recoverInflight = async (
       const event = await connection.getEvent(id).catch(() => undefined);
       if (!event) return emit({ type: 'reply', id, status: 'error', message: RESTART_MESSAGE });
       if (!FINAL_STATES.includes(event.state)) return;
-      emit({ type: 'reply', id, status: event.state as ReplyStatus, message: event.message ?? event.reason });
+      const message = event.message ?? event.reason;
+      emit({ type: 'reply', id, status: event.state as ReplyStatus, message, blocks: event.blocks });
     }),
   );
 };

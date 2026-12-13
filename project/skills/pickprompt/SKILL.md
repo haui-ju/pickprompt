@@ -18,7 +18,7 @@ hooks:
 
 # pickprompt
 
-El usuario elige un elemento en el navegador, escribe qué quiere y el prompt llega a esta sesión.
+El usuario elige un elemento en el navegador, pide un cambio o hace una pregunta, y el prompt llega a esta sesión.
 
 Argumento recibido: `$ARGUMENTS`
 

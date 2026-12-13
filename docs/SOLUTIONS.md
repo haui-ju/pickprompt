@@ -29,7 +29,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Aislado | Shadow DOM: sin relayout ni choque de estilos |
 | Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
 
-Metas medibles (Playwright): loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps.
+Metas medibles (Playwright): loader <1 KB gzip, overlay 20 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
 ## Estructura del repo
 
@@ -95,6 +95,14 @@ common/src/                   rawFrameSchema y sourceLocationSchema: lo único q
 **Añadir un framework** es crear `ui/src/element-source/frameworks/<nombre>Adapter.ts` (cumple `frameworks/FrameworkAdapter`: síncrono, sin red, devuelve `undefined` si el elemento no es suyo) y apuntarlo en `collectFrames.ts`. **Añadir un compilador** es crear `server/src/element-source/translators/<nombre>Translator.ts` (cumple `translators/PositionTranslator`) y apuntarlo en `element-source.service.ts`; lee solo a través de `reader/LocalReader`, que limita a archivos del proyecto y direcciones locales.
 
 La comprobación con apps reales está en `project/examples/basic/test/frameworks.spec.ts` (local), con `PICKPROMPT_FRAMEWORKS=1`.
+
+## De la respuesta de Claude a la ventana
+
+```
+reply answer (Markdown)  ->  server/src/answer/parseAnswer  ->  bloques  ->  ui/src/app/AnswerPanel
+```
+
+El análisis vive en el servidor para que el panel no cargue una librería de Markdown. Los bloques están en `common/src/answer/AnswerBlock.ts` y la forma de escribirlos en `skills/pickprompt/references/live.md`. Un archivo de la respuesta se abre con `POST /open` y `launch-editor`; la variable `LAUNCH_EDITOR` elige el editor.
 
 ## Instalación en un proyecto (Rupert u otro)
 

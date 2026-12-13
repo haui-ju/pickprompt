@@ -37,3 +37,7 @@
   border-left: 3px solid var(--pickprompt-error);
   padding-left: 8px;
 }
+
+.panel > .segmented {
+  align-self: flex-start;
+}

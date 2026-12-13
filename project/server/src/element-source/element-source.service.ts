@@ -1,10 +1,10 @@
 import type { Position, RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { SourceLocation } from '@pickprompt/common/sourceLocationSchema';
 
+import { resolveProjectFile } from '../files/resolveProjectFile';
 import { createLocalReader } from './reader/createLocalReader';
 import { parseStackLine } from './position/parseStackLine';
 import type { PositionTranslator } from './translators/PositionTranslator';
-import { resolveProjectFile } from './position/resolveProjectFile';
 import { nextWebpackTranslator } from './translators/nextWebpackTranslator';
 import { sourceMapTranslator } from './translators/sourceMapTranslator';
 

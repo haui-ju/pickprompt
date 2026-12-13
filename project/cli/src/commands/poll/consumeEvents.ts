@@ -7,8 +7,8 @@ const forwardBlock = async (block: string, session: Session, out: (line: string)
   const name = block.match(/^event: (.+)$/m)?.[1];
   const data = block.match(/^data: (.+)$/m)?.[1];
   if (name !== 'prompt' || !data) return;
-  const { id, prompt, element } = pollEventSchema.parse(JSON.parse(data));
-  out(JSON.stringify({ type: 'prompt', id, prompt, element }));
+  const { id, ...event } = pollEventSchema.parse(JSON.parse(data));
+  out(JSON.stringify({ type: 'prompt', id, ...event }));
   await request(session, `/agent/ack/${id}`, { method: 'POST', body: '{}' });
 };
 

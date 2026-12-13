@@ -1,0 +1,44 @@
+.answer-conclusion {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--pickprompt-accent-soft);
+  font-size: 14px;
+}
+
+.answer-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.answer-section {
+  margin: 6px 0 0;
+  color: var(--pickprompt-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.answer-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.answer-panel code {
+  padding: 0 5px;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 6px;
+  background: var(--pickprompt-raised);
+  font: 12px var(--pickprompt-font-mono);
+}
+
+.answer-table-header td {
+  color: var(--pickprompt-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.answer-more {
+  color: var(--pickprompt-muted);
+  font-size: 11px;
+}

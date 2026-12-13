@@ -1,0 +1,19 @@
+.file-list {
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.file-list .list-item {
+  border-radius: 0;
+}
+
+.file-name {
+  font: 12px var(--pickprompt-font-mono);
+}
+
+.file-open {
+  color: var(--pickprompt-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}

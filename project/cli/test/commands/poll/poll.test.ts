@@ -44,7 +44,8 @@ describe('poll', () => {
     await until(async () => (await (await env.api('/health')).json()).agentConnected);
     const { id } = await (await env.api('/events', { prompt: 'di hola', element: { tag: 'h1' } })).json();
     await until(() => lines.length === 1);
-    expect(JSON.parse(lines[0])).toEqual({ type: 'prompt', id, prompt: 'di hola', element: { tag: 'h1' } });
+    const event = { type: 'prompt', id, prompt: 'di hola', mode: 'change', element: { tag: 'h1' } };
+    expect(JSON.parse(lines[0])).toEqual(event);
     await until(async () => (await stateOf(id)) === 'delivered');
   });
 
@@ -61,6 +62,15 @@ describe('poll', () => {
     await env.api('/events', { prompt: 'ponlo rojo', element });
     await until(() => lines.length === 1);
     expect(JSON.parse(lines[0]).element).toEqual(element);
+  });
+
+  it('imprime el modo y la pregunta a la que sigue', async () => {
+    env = await setup();
+    const { lines } = start();
+    await until(async () => (await (await env.api('/health')).json()).agentConnected);
+    await env.api('/events', { prompt: '¿y eso?', mode: 'ask', replyTo: 'anterior' });
+    await until(() => lines.length === 1);
+    expect(JSON.parse(lines[0])).toMatchObject({ mode: 'ask', replyTo: 'anterior' });
   });
 
   it('entrega en orden los eventos creados antes de conectar', async () => {

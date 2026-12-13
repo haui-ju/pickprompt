@@ -7,6 +7,7 @@ let handler: (message: BusMessage) => void;
 const sendEvent = vi.fn();
 const getEvent = vi.fn();
 const locate = vi.fn();
+const open = vi.fn();
 let button: HTMLElement;
 let host: HTMLElement;
 
@@ -14,7 +15,7 @@ const mount = () =>
   render(
     <App
       host={host}
-      connection={{ sendEvent, getEvent, locate }}
+      connection={{ sendEvent, getEvent, locate, open }}
       subscribe={fn => {
         handler = fn;
         return () => {};
@@ -42,6 +43,7 @@ beforeEach(() => {
   sendEvent.mockReset().mockResolvedValue('evt-1');
   getEvent.mockReset();
   locate.mockReset().mockResolvedValue(undefined);
+  open.mockReset().mockResolvedValue(true);
 });
 
 afterEach(() => cleanup());
@@ -57,12 +59,8 @@ describe('App', () => {
     mount();
     await pickButton();
     await sendPrompt();
-    expect(sendEvent).toHaveBeenCalledWith('cambia el color', {
-      tag: 'button',
-      selector: '#save',
-      text: 'Guardar',
-      classes: ['primary'],
-    });
+    const element = { tag: 'button', selector: '#save', text: 'Guardar', classes: ['primary'] };
+    expect(sendEvent).toHaveBeenCalledWith('cambia el color', element, { mode: 'change', replyTo: undefined });
     expect(locate).not.toHaveBeenCalled();
     expect(screen.getByText(/Enviado/)).toBeTruthy();
   });

@@ -15,6 +15,8 @@ export class EventQueue {
       id: randomUUID(),
       type: 'prompt',
       prompt: input.prompt,
+      mode: input.mode ?? 'change',
+      replyTo: input.replyTo,
       element: input.element,
       state: 'pending',
       createdAt: now,

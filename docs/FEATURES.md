@@ -96,7 +96,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | ID | Característica | Qué hace |
 | --- | --- | --- |
 | F2.1 | Canal directo al agente | El prompt llega a la sesión de Claude que ejecutó `/pickprompt live`, sin copiar ni pegar (la base se valida en la fase 0; aquí se completa con el contexto del F2.3) |
-| F2.2 | Edición directa | Un prompt equivale a una edición del código; sin variantes ni envoltorios en el DOM |
+| F2.2 | Edición directa | Un prompt equivale a una edición del código; sin variantes ni envoltorios en el DOM. Adelantada al MVP 1: es lo que hace el modo Normal |
 | F2.3 | Contexto enviado en cada prompt | Selector, ruta, componente propio, archivo y línea, y el texto del usuario |
 | F2.4 | Respuesta de vuelta al overlay | El panel muestra "hecho", la respuesta de Claude si fue una pregunta, o el error. Claude la envía completa con `reply`, que admite varias líneas; no se muestra el texto del chat |
 | F2.5 | Velo de carga sobre el componente | Mientras Claude trabaja, el elemento seleccionado muestra un fondo con animación de carga |
@@ -121,7 +121,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.24 | Selector de tipo en la interfaz | La barra de prompt muestra los tipos que encuentre en la carpeta, con el de por defecto ya marcado; añadir un archivo añade una opción |
 | F2.25 | Preguntar sobre la interfaz | Con el tipo Preguntar, Claude responde sin modificar nada y con estructura: qué es, de dónde sale el dato (endpoint, archivo), cómo se calcula y los archivos implicados. Se muestra en un panel en el que se puede seguir preguntando. Adelantada al MVP 1: llega con dos tipos fijos, Normal y Preguntar; los tipos propios vienen con F2.22 |
 | F2.26 | Abrir en el editor | Cada archivo de una respuesta es un enlace que abre el editor en esa línea. Lo hace el servidor, solo para rutas dentro del proyecto. Adelantada al MVP 1 |
-| F2.27 | Formato de las respuestas | La respuesta llega completa al final y se pinta con componentes propios: títulos, listas, tablas y código con botón de copiar. Sin librerías de Markdown pesadas ni diagramas. Los bloques que la interfaz sabe pintar son: conclusión, sección, tabla, código, endpoint con extracto, archivos, pregunta y aviso. Se escriben en Markdown, de modo que un bloque mal escrito se ve como texto. De datos grandes se muestra solo un extracto, con cuántos hay en total, y la interfaz recorta por su cuenta lo que exceda. Adelantada al MVP 1 |
+| F2.27 | Formato de las respuestas | La respuesta llega completa al final y se pinta con componentes propios: títulos, listas, tablas y código con botón de copiar. Sin librerías de Markdown pesadas ni diagramas. Los bloques que la interfaz sabe pintar son: conclusión, sección, tabla, código, endpoint con extracto, archivos, pregunta y aviso. Se escriben en Markdown, de modo que un bloque mal escrito se ve como texto. De datos grandes se muestra solo un extracto, con cuántos hay en total, y la interfaz recorta por su cuenta lo que exceda. Adelantada al MVP 1, salvo el bloque de pregunta, que llega con F2.31 |
 | F2.28 | Modelo por plantilla | Una plantilla puede indicar `model`; ese pedido se delega a un subagente con ese modelo. Sin `model` responde la sesión, que es lo más rápido |
 | F2.29 | Actividad en vivo | Mientras Claude trabaja, el panel muestra qué está leyendo, buscando o editando y el tiempo transcurrido, mediante hooks declarados en la skill y sin gastar tokens. Solo en la conversación que escucha. Adelantada: construida en el MVP 1 con `phase1-live-activity` |
 | F2.30 | Posición al insertar | Con el tipo Insertar, el panel ofrece cinco botones con icono y tooltip (Arriba, Abajo, Izquierda, Derecha, Centro) y marca en la página dónde irá. Es opcional: sin elegir ninguno, Claude lo deduce de lo escrito, y si no está claro pregunta (F2.31). Pulsar el elegido lo quita |
@@ -169,7 +169,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
 | F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
-| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay ~15 KB gzip, 0 ms de long task en reposo, resaltado a 60 fps |
+| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay 20 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
 | F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |

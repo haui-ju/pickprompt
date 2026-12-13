@@ -19,7 +19,7 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","mode":"change","replyTo":"…","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
 
 `element.source` dice dónde está el elemento; `file` es relativo a la raíz del proyecto:
 
@@ -31,27 +31,63 @@ Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","element":{"tag":"
 
 Sin `source`, busca en el código por `text`, `classes` y `selector`.
 
-Para cada línea:
+Para cada línea, mira `mode` y responde con un solo comando `reply`.
 
-1. Atiende el prompt.
-2. Responde con un solo comando, sin pedir confirmación:
-   - Hecho: `pnpm exec pickprompt reply <id> done "<resumen corto>"`
-   - Pregunta: `pnpm exec pickprompt reply <id> answer "<respuesta corta>"`
-   - No se pudo atender: `pnpm exec pickprompt reply <id> error "<motivo corto>"`
+## Modo `change`: hacer el cambio
 
-En la fase 0 solo se responde; no se edita código.
+1. Edita el código para cumplir el pedido. Limítate al elemento elegido y a lo que el pedido necesite; no reformatees ni toques otras cosas.
+2. Si falta un dato que no está en el código, no lo inventes: responde `error` diciendo qué falta.
+3. Responde:
+   - Hecho: `pnpm exec pickprompt reply <id> done "<qué cambió y en qué archivos>"`
+   - No se pudo: `pnpm exec pickprompt reply <id> error "<motivo corto>"`
 
-Si el prompt es una pregunta, investiga en el código y envía la explicación completa en el propio `reply`, por la entrada estándar. Así admite varias líneas, tablas y código:
+Escribe el mensaje entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
+
+## Modo `ask`: solo responder
+
+No modifiques ningún archivo ni ejecutes nada que cambie el proyecto. Si el pedido exige un cambio, explica cómo se haría y di que se envíe en modo Normal. Con `replyTo`, es la continuación de la pregunta con ese `id`.
+
+Envía la respuesta completa por la entrada estándar y no la repitas en el chat: el usuario la lee en la página.
 
 ```bash
 pnpm exec pickprompt reply <id> answer --stdin <<'RESPUESTA'
-<explicación>
+## Total de la estadía
+
+> Es el total por 2 noches, con impuestos.
+
+| Concepto | Monto |
+| --- | --- |
+| Noches | 2 |
+| Total | $480 |
+
+La tarifa llega de `/api/rates` y el cálculo se hace en el navegador.
+
+```endpoint GET /api/rates
+{ "nightly": 203.39 }
+```
+
+> [!aviso] Extracto según el código; no se llamó al endpoint.
+
+## Archivos
+
+- components/SuiteCard.tsx:9 — pinta el monto
+- lib/pricing.ts:14 — hace el cálculo
 RESPUESTA
 ```
 
-No la repitas en el chat: el usuario la lee en la página.
+Orden: título, conclusión de una frase, tabla, explicación, detalle (endpoint o código) y archivos. Omite lo que no aplique. Unas 150 palabras como máximo.
 
-Escribe el mensaje entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
+| Bloque | Cómo se escribe | Límite |
+| --- | --- | --- |
+| Conclusión | `> texto` | 1 frase |
+| Sección | `## Título` | — |
+| Tabla | Tabla de Markdown | 6 filas |
+| Código | Bloque con lenguaje | 10 líneas |
+| Endpoint | Bloque `endpoint MÉTODO /ruta` con un extracto | 10 líneas; nunca llames al endpoint |
+| Archivos | Lista bajo `## Archivos`: `- ruta:línea — qué hace`, con rutas desde la raíz | 4 |
+| Aviso | `> [!aviso] texto` | — |
+
+Dentro del texto solo se ven la **negrita** y el `código`.
 
 ## Líneas de error del poll
 

@@ -1,6 +1,8 @@
+import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
+import type { RequestMode } from '@pickprompt/common/requestMode';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
 import type { SourceLocation } from '@pickprompt/common/sourceLocationSchema';
 import { TOKEN_HEADER } from '@pickprompt/common/tokenHeader';
@@ -29,6 +31,7 @@ export interface EventView {
   state: string;
   message?: string;
   reason?: string;
+  blocks?: AnswerBlock[];
 }
 
 export class Connection {
@@ -64,12 +67,17 @@ export class Connection {
     this.socket?.close();
   }
 
-  async sendEvent(prompt: string, element: PickedElement) {
+  async sendEvent(prompt: string, element: PickedElement, options: { mode: RequestMode; replyTo?: string }) {
     const response = await this.authorized('/events', {
       method: 'POST',
-      body: JSON.stringify({ prompt, element }),
+      body: JSON.stringify({ prompt, element, ...options }),
     });
     return (await response.json()).id as string;
+  }
+
+  async open(file: string, line?: number) {
+    const response = await this.authorized('/open', { method: 'POST', body: JSON.stringify({ file, line }) });
+    return response.ok;
   }
 
   async locate(frames: RawFrame[]): Promise<SourceLocation | undefined> {

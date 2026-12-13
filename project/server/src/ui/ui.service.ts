@@ -42,6 +42,7 @@ export class UiService {
       id: event.id,
       status: event.state as ReplyStatus,
       message: event.message ?? event.reason,
+      blocks: event.blocks,
     });
   }
 

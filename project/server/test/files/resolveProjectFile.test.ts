@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { resolveProjectFile } from '../../../src/element-source/position/resolveProjectFile';
+import { resolveProjectFile } from '../../src/files/resolveProjectFile';
 
 let root: string;
 

@@ -2,6 +2,7 @@ import type { Activity } from '@pickprompt/common/activity';
 import type { NewEvent } from '@pickprompt/common/newEventSchema';
 import type { ReplyBody } from '@pickprompt/common/replySchema';
 
+import { parseAnswer } from '../answer/parseAnswer';
 import type { AgentService } from '../agent/agent.service';
 import type { UiService } from '../ui/ui.service';
 import type { EventQueue } from './queue/EventQueue';
@@ -29,6 +30,7 @@ export class EventsService {
   reply(id: string, body: ReplyBody) {
     try {
       const event = this.queue.reply(id, body, this.now());
+      if (event.mode === 'ask' && event.state === 'answer') event.blocks = parseAnswer(event.message ?? '');
       this.ui.announceReply(event);
       return event;
     } catch (error) {
