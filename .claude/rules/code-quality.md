@@ -84,7 +84,7 @@ Está evaluado y decidido:
 ## 7. Rendimiento
 
 - Cero trabajo en reposo: sin polling, sin `MutationObserver` ni listeners globales hasta que se necesiten.
-- El loader pesa menos de 1 KB gzip y el overlay se descarga bajo demanda.
+- El loader pesa como máximo 1,6 KB gzip y el overlay se descarga bajo demanda.
 - No se añade una dependencia al overlay sin medir su peso.
 - Sin `await` en bucles cuando las operaciones son independientes.
 

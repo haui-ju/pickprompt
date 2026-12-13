@@ -6,7 +6,7 @@ El panel se descarga entero en cada carga de página, vive fijo en una esquina, 
 
 ## What Changes
 
-- `/overlay.js` pasa a ser un cargador de menos de 1 KB que muestra un botón pequeño; el panel se descarga como `/app.js` al activarlo. La línea insertada en la app no cambia.
+- `/overlay.js` pasa a ser un cargador de 1,6 KB como máximo que muestra un botón pequeño; el panel se descarga como `/app.js` al activarlo. La línea insertada en la app no cambia.
 - Botón de reposo arrastrable: doble clic, o `Alt + P`, abre la barra con Pick activo.
 - Barra central abajo: Pick, estado de Claude, cola, tema y minimizar. Se arrastra y recuerda su posición (F2.8, F2.9).
 - Con Pick activo, el elemento bajo el puntero se resalta con su etiqueta y componente.
@@ -29,5 +29,5 @@ Fuera de alcance: multi-pick e historial y sus botones; diálogo de atajos; plan
 ## Impact
 
 - `ui`, `server`, `common`, `cli`, `docs/`. Sin dependencias nuevas.
-- El panel pesa 18,7 KB gzip; el límite pasa de 20 a 25 KB, además del cargador de 1 KB.
+- El panel pesa 18,7 KB gzip; el límite pasa de 20 a 25 KB, además del cargador de 1,6 KB.
 - F1.6 cambia: en reposo queda un solo oyente de teclado para `Alt + P`.

@@ -1,8 +1,8 @@
 import { readPosition, toStyle } from '../drag/position';
 import { startDrag } from '../drag/startDrag';
+import { LOGO_MARKUP } from '../icons/logoMarkup';
 import { matchShortcut } from '../shortcuts/matchShortcut';
 import type { Bridge } from './Bridge';
-import { LAUNCHER_ICON } from './launcherIcon';
 
 const OPEN_KEY = 'pp:on';
 const STYLE =
@@ -12,7 +12,7 @@ const url = new URL((document.currentScript as HTMLScriptElement).src).origin;
 const host = document.createElement('div');
 const shadow = host.attachShadow({ mode: 'open' });
 const button = document.createElement('button');
-button.innerHTML = LAUNCHER_ICON;
+button.innerHTML = LOGO_MARKUP.replace('<svg', '<svg width=30 height=30');
 button.title = 'pickprompt';
 button.style.cssText = STYLE;
 

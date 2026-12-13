@@ -19,7 +19,7 @@ overlay.js (cargador, sin Preact)          app.js (panel)
 | Decisión | Motivo | Alternativa descartada |
 | --- | --- | --- |
 | Dos archivos: el cargador conserva el nombre `overlay.js` | La línea de la app es fija | Cambiar la línea en cada proyecto |
-| Cargador en TypeScript sin librerías | Menos de 1 KB | Preact: ya pesa 5,8 KB |
+| Cargador en TypeScript sin librerías | 1,6 KB como máximo, con el logo original | Preact: ya pesa 5,8 KB |
 | El panel se carga con una etiqueta `script` | Funciona con CSP estricta | `import()`: exige módulos y CORS |
 | El servidor escribe el atajo ya traducido al principio del cargador | El cargador no tiene token, y así no interpreta texto | Pedirlo con una ruta pública aparte |
 | Un solo oyente de teclado en reposo | `Alt + P` tiene que encender Pick sin abrir nada antes | Atajo solo con la barra abierta |
@@ -31,7 +31,7 @@ overlay.js (cargador, sin Preact)          app.js (panel)
 
 ## Risks / Trade-offs
 
-- [El logo ocupa buena parte del kilobyte del cargador] → medirlo primero; si no cabe, el botón usa un trazo simple del cursor.
+- [El logo no cabe en 1 KB] → el usuario pidió el logo sin cambios: pesa 1,5 KB y el límite sube a 1,6 KB.
 - [El panel crece] → se quita el panel de la esquina; medir en cada grupo y mantenerlo lo más bajo posible.
 - [`Alt + P` choca con un atajo de la app] → se puede cambiar en `shortcuts.yaml`.
 - [Un desplegable de la app se cierra al apuntar] → el resaltado no captura el puntero.

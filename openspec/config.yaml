@@ -18,7 +18,7 @@ context: |
   Hard constraints:
   - Development only. Nothing loads or runs in production. `pickprompt check` must fail if the script is found in a production build.
   - Localhost only. No external network calls and zero telemetry. No console banners.
-  - Fast and light: loader under 1 KB gzip, overlay loaded on demand, zero work while idle
+  - Fast and light: loader at most 1.6 KB gzip, overlay loaded on demand, zero work while idle
     (no MutationObserver, no polling, no global listeners until Pick is active).
   - The overlay lives in Shadow DOM and never mutates the host app DOM or styles.
   - The injected line in the host app is fixed and never changes between sessions.

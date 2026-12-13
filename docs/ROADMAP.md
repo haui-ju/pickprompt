@@ -71,7 +71,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | Bloque | Resultado |
 | --- | --- |
 | Robustez | Servidor con reconexión y cola con identificadores (F1.1); poll que no se queda mudo (F1.2) |
-| Rendimiento | Cargador menor a 1 KB y panel bajo demanda, de 25 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
+| Rendimiento | Cargador de 1,6 KB como máximo y panel bajo demanda, de 25 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
 | Aislamiento | Overlay en Shadow DOM (F1.4) |
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
@@ -173,7 +173,7 @@ El change 3 empieza con una prueba corta en Next, con componentes de servidor y 
 | Fuente | Adaptadores para Vue, Nuxt, Svelte y Angular (F5.10); marcado opcional al compilar (F5.11) |
 | Verificación | Instalación limpia en un segundo proyecto (F5.7) |
 
-**Criterio de salida:** Playwright verde con las metas de rendimiento (loader menor a 1 KB gzip, overlay de 20 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
+**Criterio de salida:** Playwright verde con las metas de rendimiento (cargador de 1,6 KB gzip como máximo, panel de 25 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
 
 **Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`, `fase5-frameworks-y-gestores`, `fase5-adaptadores-de-fuente`.
 

@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Presupuesto de peso
-El cargador MUST pesar menos de 1 KB gzip y el panel como máximo 25 KB gzip.
+El cargador MUST pesar como máximo 1,6 KB gzip y el panel como máximo 25 KB gzip.
 
 #### Scenario: Compilación
 - **WHEN** se compila el overlay

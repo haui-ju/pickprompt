@@ -12,7 +12,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Steer escondido como campo pequeño | Pick y prompt son el flujo principal; no hay modos que elegir |
 | El agente ignora las reglas del proyecto (degradó un `h1` a `h2`) | La skill `/pickprompt` obliga a leer las reglas del proyecto antes de editar y devuelve el contexto del elemento |
 | Token distinto en cada sesión: `layout.tsx` queda siempre modificado en git | Línea inyectada **fija**; el token se negocia al conectar, solo para orígenes `localhost` |
-| `live.js` de 14.000 líneas cargado en cada página | Loader <1 KB; el overlay se descarga solo al activarlo |
+| `live.js` de 14.000 líneas cargado en cada página | Loader de 1,6 KB; el overlay se descarga solo al activarlo |
 | UI estirada o clonada tras Pick; hace falta F5 | Sin wrappers ni mutación del DOM de la app: el overlay vive en Shadow DOM |
 | La barra tapa el footer de la página | Barra que se arrastra y recuerda su posición |
 | Dependencia de un proyecto ajeno con 19.000 líneas de live | Repo propio, pequeño, sin depender del framework de la app |
@@ -21,7 +21,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 
 | Regla | Cómo se cumple |
 | --- | --- |
-| Carga inicial casi nula | Loader `<script async>` de <1 KB gzip |
+| Carga inicial casi nula | Loader `<script async>` de 1,6 KB gzip como máximo |
 | Overlay bajo demanda | Se descarga al primer atajo de teclado o clic, no al abrir la página |
 | Cero trabajo en reposo | Sin `MutationObserver`, sin polling, sin listeners globales hasta activar Pick |
 | Costo solo al apuntar | Un único `requestAnimationFrame` durante el hover |
@@ -29,7 +29,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Aislado | Shadow DOM: sin relayout ni choque de estilos |
 | Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
 
-Metas medibles (Playwright): loader <1 KB gzip, panel 25 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
+Metas medibles (Playwright): loader 1,6 KB gzip como máximo, panel 25 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
 ## Estructura del repo
 
@@ -81,7 +81,7 @@ Dentro de `project/`:
 ## Carga bajo demanda
 
 ```
-overlay.js  cargador sin librerías, menos de 1 KB: botón de reposo y atajo de Pick
+overlay.js  cargador sin librerías, hasta 1,6 KB: botón de reposo y atajo de Pick
 app.js      panel; se descarga al activarlo
 ```
 

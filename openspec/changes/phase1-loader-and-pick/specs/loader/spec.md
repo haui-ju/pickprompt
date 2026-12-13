@@ -7,7 +7,7 @@ Que pickprompt casi no cueste nada mientras no se usa: un cargador mínimo muest
 ## ADDED Requirements
 
 ### Requirement: Carga bajo demanda
-La primera descarga MUST pesar menos de 1 KB gzip y MUST NOT pedir el panel hasta que el usuario lo active.
+La primera descarga MUST pesar como máximo 1,6 KB gzip y MUST NOT pedir el panel hasta que el usuario lo active.
 
 #### Scenario: Página recién abierta
 - **WHEN** se abre la app sin tocar pickprompt

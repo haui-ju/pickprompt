@@ -7,7 +7,7 @@ El plan arranca con una **Fase 0** de alto riesgo y sigue con 5 MVPs. Cada carac
 | Principio | Qué significa |
 | --- | --- |
 | Solo desarrollo | Nada se carga ni se ejecuta en producción |
-| Rápido y ligero | Loader <1 KB; el overlay se descarga bajo demanda; cero trabajo en reposo |
+| Rápido y ligero | Loader de 1,6 KB; el overlay se descarga bajo demanda; cero trabajo en reposo |
 | Solo localhost | Ninguna llamada a servicios externos y cero telemetría |
 | Cero ruido | Sin banners ni avisos en la consola |
 | Aislado | El overlay vive en Shadow DOM y no altera el DOM ni los estilos de la app |
@@ -67,7 +67,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F1.1 | Servidor endurecido | Reconexión automática del overlay, cola con identificadores y soporte para varias pestañas del navegador a la vez |
 | F1.2 | Poll endurecido | Re-armado automático, descubrimiento del servidor y manejo claro de errores para que `Monitor` no se quede mudo |
-| F1.3 | Loader optimizado | Script <1 KB, `async`, que no bloquea el render y descarga el overlay solo al activarlo. En reposo solo se ve un botón pequeño: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo |
+| F1.3 | Loader optimizado | Script de 1,6 KB como máximo, `async`, que no bloquea el render y descarga el overlay solo al activarlo. En reposo solo se ve un botón pequeño: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo |
 | F1.4 | Overlay en Shadow DOM | Interfaz del picker aislada: no choca con Tailwind, MUI ni los estilos de la app |
 | F1.5 | Modo Pick | Al activarlo, el cursor resalta el elemento bajo el puntero con su etiqueta |
 | F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; en reposo sin observadores ni listeners globales, salvo el del teclado para el atajo de Pick |
@@ -170,7 +170,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
 | F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
-| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader <1 KB gzip, overlay 20 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
+| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,6 KB gzip como máximo, panel 25 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
 | F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |

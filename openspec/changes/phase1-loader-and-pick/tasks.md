@@ -3,7 +3,7 @@
 ## 1. Cargador
 
 - [x] 1.1 Actualizar `docs/FEATURES.md` (F1.6 con un oyente de teclado; F2.8 y F2.9 adelantadas) y `docs/ROADMAP.md`; verificar que coinciden con el proposal
-- [x] 1.2 Crear el cargador y compilar `overlay.js` y `app.js`; verificar menos de 1 KB gzip, que no se pide `app.js` en reposo y CSP estricta
+- [x] 1.2 Crear el cargador y compilar `overlay.js` y `app.js`; verificar 1,6 KB gzip como máximo, que no se pide `app.js` en reposo y CSP estricta
 - [x] 1.3 Servir los dos archivos con el atajo en el cargador y leer `shortcuts.yaml`; verificar valores por defecto, propios e inválidos
 
 ## 2. Barra
