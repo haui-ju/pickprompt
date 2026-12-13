@@ -11,7 +11,7 @@ Los eventos viven en `EventQueue`, en memoria, con prompt, plantilla, página, e
 ## Decisions
 
 ```
-EventsService --crear / actividad / responder / interrumpir--> HistoryService --> history/<fecha>/<hora>-<id>/{entry.json, entry.md}
+EventsService --crear / actividad / responder / interrumpir--> HistoryService --> history/<AAAAMMDD>-<HHMM>-<id>/{entry.json, entry.md}
                                                                       ^
 pickprompt history [--status --text --since --limit] / clear ---------+  (lee y borra archivos, sin servidor)
 ```
@@ -22,7 +22,7 @@ pickprompt history [--status --text --since --limit] / clear ---------+  (lee y 
 | `entry.json` es la única fuente y `entry.md` se genera de él en cada escritura | Nunca se desincronizan | Guardar los dos a mano |
 | Una entrada por conversación: las repreguntas y contestaciones (`replyTo`) se añaden a la entrada raíz, que da el nombre de la carpeta | F2.18 las quiere en la misma entrada | Una carpeta por evento |
 | Si el `replyTo` apunta a un pedido que el servidor no recuerda, se abre entrada nueva | Tras reiniciar la memoria está vacía | Buscar en disco por id |
-| El resumen y los archivos cambiados se sacan del mensaje de `reply` que ya existe | F2.19 pide no gastar tokens: la skill ya manda ese formato | Opciones nuevas en `reply` |
+| El resumen y todos los archivos cambiados se sacan del mensaje de `reply` que ya existe, sin el recorte de 4 del panel | F2.19 pide no gastar tokens: la skill ya manda ese formato | Opciones nuevas en `reply` |
 | Los pasos son los textos de `/agent/activity` del pedido en curso, con su hora | Ya llegan al servidor | Un hook nuevo |
 | `retryOf` es un campo opcional del evento; el reintento de la interfaz lo envía | F2.18 guarda el original sin inventar un canal | Deducirlo por el texto |
 | `pickprompt history` y `history clear` leen y borran archivos sin servidor y validan `entry.json` con Zod | Funcionan con el servidor apagado y el dato está en el borde | Rutas HTTP |

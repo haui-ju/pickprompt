@@ -1,6 +1,7 @@
 import type { AnswerBlock, Span } from '@pickprompt/common/answerBlock';
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 
+import { parseChangedFiles } from '../../answer/parseChangedFiles';
 import type { HistoryExchange } from './HistoryEntry';
 
 const SUMMARY_BLOCKS: readonly AnswerBlock['type'][] = ['conclusion', 'text'];
@@ -11,8 +12,6 @@ const summaryOf = (blocks: AnswerBlock[] = []) => {
   const block = blocks.find(candidate => SUMMARY_BLOCKS.includes(candidate.type));
   return block && 'content' in block ? plain(block.content) : undefined;
 };
-
-const filesOf = (blocks: AnswerBlock[] = []) => blocks.flatMap(block => (block.type === 'files' ? block.items : []));
 
 export const buildExchange = (event: PromptEvent, previous?: HistoryExchange): HistoryExchange => ({
   id: event.id,
@@ -30,5 +29,5 @@ export const buildExchange = (event: PromptEvent, previous?: HistoryExchange): H
   summary: event.state === 'error' ? undefined : summaryOf(event.blocks),
   reason: event.state === 'error' ? event.message : event.reason,
   blocks: event.blocks,
-  files: filesOf(event.blocks),
+  files: event.state === 'error' ? [] : parseChangedFiles(event.message ?? ''),
 });

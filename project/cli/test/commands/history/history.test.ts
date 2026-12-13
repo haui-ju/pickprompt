@@ -35,7 +35,7 @@ const clear = (options: unknown, now = Date.now()) => {
 const entryCount = () => {
   const root = join(env.cwd, '.pickprompt/history');
   if (!existsSync(root)) return 0;
-  return readdirSync(root).reduce((total, day) => total + readdirSync(join(root, day)).length, 0);
+  return readdirSync(root).length;
 };
 
 beforeEach(async () => {
@@ -65,7 +65,7 @@ describe('pickprompt history', () => {
       tag: 'button',
       files: ['app/page.tsx'],
     });
-    expect(String(result[1].path)).toMatch(/^\.pickprompt\/history\/.+\/entry\.md$/);
+    expect(String(result[1].path)).toMatch(/^\.pickprompt\/history\/\d{8}-\d{4}-.+\/entry\.md$/);
     expect(existsSync(join(env.cwd, String(result[1].path)))).toBe(true);
   });
 

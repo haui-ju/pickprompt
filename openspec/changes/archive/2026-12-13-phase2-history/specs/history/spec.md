@@ -7,7 +7,7 @@ Que cada pedido y su resultado queden guardados en el proyecto, de forma que se 
 ## ADDED Requirements
 
 ### Requirement: Una carpeta por prompt
-El servidor MUST guardar cada prompt en `.pickprompt/history/<fecha>/<hora>-<id>/` con `entry.json` como única fuente y `entry.md` generado desde él.
+El servidor MUST guardar cada prompt en `.pickprompt/history/<AAAAMMDD>-<HHMM>-<id>/` con `entry.json` como única fuente y `entry.md` generado desde él.
 
 #### Scenario: Pedido enviado
 - **WHEN** el usuario envía un pedido
@@ -29,11 +29,15 @@ La entrada MUST incluir el prompt, la ruta de la página sin parámetros, el tip
 - **THEN** la entrada los guarda
 
 ### Requirement: Respuesta completa de Claude
-La entrada MUST guardar los pasos que Claude fue anunciando, la respuesta como lista de bloques tipados, el resumen, el motivo si falló y los archivos cambiados con lo que se hizo en cada uno, tomados del mensaje de `reply`.
+La entrada MUST guardar los pasos que Claude fue anunciando, la respuesta como lista de bloques tipados, el resumen, el motivo si falló y todos los archivos cambiados con lo que se hizo en cada uno, tomados del mensaje de `reply` sin el límite de la vista del panel.
 
 #### Scenario: Cambio hecho
 - **WHEN** Claude responde `done` con una lista bajo `## Archivos`
 - **THEN** la entrada lista esos archivos aparte, cada uno con su nota
+
+#### Scenario: Más archivos de los que muestra el panel
+- **WHEN** Claude responde `done` con más de cuatro archivos bajo `## Archivos`
+- **THEN** la entrada lista todos
 
 #### Scenario: Pedido fallido
 - **WHEN** Claude responde `error` con un motivo

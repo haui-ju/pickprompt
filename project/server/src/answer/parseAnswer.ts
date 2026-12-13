@@ -1,7 +1,7 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { marked, type Token, type Tokens } from 'marked';
 
-import { parseFiles } from './parseFiles';
+import { FILES_HEADING, parseFiles } from './parseFiles';
 import { parseInline } from './parseInline';
 import { parseQuestion } from './parseQuestion';
 
@@ -38,7 +38,7 @@ const toTable = ({ header, rows }: Tokens.Table): AnswerBlock => ({
 });
 
 const toList = ({ items }: Tokens.List, context: Context): AnswerBlock => {
-  const files = /^archivos$/i.test(context.heading) && parseFiles(items.map(item => item.text));
+  const files = FILES_HEADING.test(context.heading) && parseFiles(items.map(item => item.text));
   if (files) return { type: 'files', items: files.slice(0, MAX_FILES), more: Math.max(0, files.length - MAX_FILES) };
   return { type: 'list', items: items.map(item => parseInline(marked.Lexer.lexInline(item.text))) };
 };

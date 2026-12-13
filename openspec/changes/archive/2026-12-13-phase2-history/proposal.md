@@ -6,7 +6,7 @@ Los pedidos viven solo en memoria: al reiniciar el servidor se pierde qué se pi
 
 ## What Changes
 
-- El servidor guarda una carpeta por prompt en `.pickprompt/history/<fecha>/<hora>-<id>/` con `entry.json` (única fuente) y `entry.md` (vista para leer, generada del JSON): prompt, página sin parámetros, tipo, elemento, origen en código, estado, tiempos, pasos de Claude, respuesta con bloques y archivos cambiados.
+- El servidor guarda una carpeta por prompt en `.pickprompt/history/<AAAAMMDD>-<HHMM>-<id>/` con `entry.json` (única fuente) y `entry.md` (vista para leer, generada del JSON): prompt, página sin parámetros, tipo, elemento, origen en código, estado, tiempos, pasos de Claude, respuesta con bloques y archivos cambiados.
 - Las repreguntas y las contestaciones a una pregunta de Claude se guardan en la misma entrada; un reintento guarda el id del original (`retryOf`).
 - Los pedidos rechazados, fallidos e interrumpidos también quedan. Al arrancar, los que estaban a medias pasan a `interrupted`.
 - `history.retentionDays` en `config.yaml` (nulo por defecto); con un número, el servidor borra lo más antiguo al arrancar y una vez al día.

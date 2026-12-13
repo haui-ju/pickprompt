@@ -10,13 +10,12 @@ export interface StoredEntry {
   dir: string;
 }
 
-const subfolders = (dir: string) => readdirSync(dir, { withFileTypes: true }).filter(item => item.isDirectory());
-
 export const readEntries = (cwd: string): StoredEntry[] => {
   const root = historyDir(cwd);
   if (!existsSync(root)) return [];
-  return subfolders(root)
-    .flatMap(day => subfolders(join(root, day.name)).map(item => join(root, day.name, item.name)))
+  return readdirSync(root, { withFileTypes: true })
+    .filter(item => item.isDirectory())
+    .map(item => join(root, item.name))
     .flatMap(dir => {
       const entry = readJsonFile(join(dir, 'entry.json'), historyEntrySchema);
       return entry ? [{ entry, dir }] : [];

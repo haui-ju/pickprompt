@@ -1,6 +1,6 @@
 # History
 
-Consulta y limpia el historial de pedidos. Cada pedido queda en `.pickprompt/history/<fecha>/<hora>-<id>/` con `entry.json` y `entry.md`. No ejecutes comandos de git.
+Consulta y limpia el historial de pedidos. Cada pedido queda en `.pickprompt/history/<AAAAMMDD>-<HHMM>-<id>/` con `entry.json` y `entry.md`. No ejecutes comandos de git.
 
 Los comandos se ejecutan en la raíz del proyecto donde se hizo `init`. Escríbelos tal cual, sin `cd` previo ni encadenados.
 

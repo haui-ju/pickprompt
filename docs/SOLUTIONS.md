@@ -161,7 +161,7 @@ Las preferencias viven en `.pickprompt/config.yaml`, que se comparte por git:
 
 Los tipos de pedido viven en `.pickprompt/templates/`, un `.md` por tipo con `name`, `icon`, `default` y `order`, más `common.md` para todos. `init` crea Normal, Preguntar e Insertar sin sobrescribir; el servidor los lee en cada pedido y sus reglas viajan con él. Si a un pedido le falta un dato, Claude responde `question`: el panel muestra las opciones y la respuesta vuelve como pedido nuevo con `replyTo`. Con Insertar, la posición elegida viaja en `position`.
 
-El historial vive en `.pickprompt/history/<fecha>/<hora>-<id>/` (`entry.json` es la fuente y `entry.md` la vista). `pickprompt history` lo busca y `pickprompt history clear` lo limpia; `history.retentionDays` en `config.yaml` lo poda solo.
+El historial vive en `.pickprompt/history/<AAAAMMDD>-<HHMM>-<id>/` (`entry.json` es la fuente y `entry.md` la vista). `pickprompt history` lo busca y `pickprompt history clear` lo limpia; `history.retentionDays` en `config.yaml` lo poda solo.
 
 Se ignoran en git solo `session.json`, `history/` y `hooks.log`.
 

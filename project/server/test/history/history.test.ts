@@ -14,10 +14,7 @@ let clock = Date.parse('2026-12-01T10:00:00');
 
 const historyRoot = () => join(cwd, '.pickprompt/history');
 
-const entryDirs = () =>
-  readdirSync(historyRoot()).flatMap(day =>
-    readdirSync(join(historyRoot(), day)).map(name => join(historyRoot(), day, name)),
-  );
+const entryDirs = () => readdirSync(historyRoot()).map(name => join(historyRoot(), name));
 
 const entries = () => entryDirs().map(dir => JSON.parse(readFileSync(join(dir, 'entry.json'), 'utf8')));
 
@@ -64,7 +61,7 @@ describe('historial: guardar', () => {
       },
     });
     const [dir] = entryDirs();
-    expect(dir).toMatch(/2026-12-01\/10-00-0\d-[0-9a-f-]+$/);
+    expect(dir).toMatch(/\/20261201-1000-[0-9a-f-]+$/);
     const entry = JSON.parse(readFileSync(join(dir, 'entry.json'), 'utf8'));
     expect(entry).toMatchObject({
       template: 'standard',
@@ -103,6 +100,20 @@ describe('historial: guardar', () => {
     expect(exchange.blocks.map((block: { type: string }) => block.type)).toEqual(['text', 'section', 'files']);
     expect(exchange.responseMs).toBeGreaterThan(0);
     expect(readFileSync(join(entryDirs()[0], 'entry.md'), 'utf8')).toContain('- app/page.tsx:3 — el color');
+  });
+
+  it('guarda todos los archivos cambiados aunque el panel solo muestre cuatro', async () => {
+    await start();
+    const id = await send({ prompt: 'muchos' });
+    const names = ['a', 'b', 'c', 'd', 'e', 'f'].map(name => `app/${name}.tsx`);
+    await call(`/events/${id}/reply`, {
+      status: 'done',
+      message: `Listo.\n\n## Archivos\n\n${names.map(name => `- ${name} — cambio`).join('\n')}`,
+    });
+    const [entry] = entries();
+    expect(entry.exchanges[0].files.map((file: { file: string }) => file.file)).toEqual(names);
+    const files = entry.exchanges[0].blocks.find((block: { type: string }) => block.type === 'files');
+    expect(files.items).toHaveLength(4);
   });
 
   it('un pedido fallido o cancelado también queda', async () => {

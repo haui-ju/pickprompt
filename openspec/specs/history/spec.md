@@ -1,0 +1,66 @@
+# history Specification
+
+## Purpose
+
+Que cada pedido y su resultado queden guardados en el proyecto, de forma que se puedan leer y consultar después, sin guardar datos sensibles de la página.
+
+## Requirements
+
+### Requirement: Una carpeta por prompt
+El servidor MUST guardar cada prompt en `.pickprompt/history/<AAAAMMDD>-<HHMM>-<id>/` con `entry.json` como única fuente y `entry.md` generado desde él.
+
+#### Scenario: Pedido enviado
+- **WHEN** el usuario envía un pedido
+- **THEN** existe su carpeta con `entry.json` y `entry.md`, y `entry.md` refleja lo mismo que el JSON
+
+#### Scenario: Entrada actualizada
+- **WHEN** Claude responde
+- **THEN** la misma entrada incluye la respuesta y el tiempo que tardó
+
+### Requirement: Contenido de la entrada
+La entrada MUST incluir el prompt, la ruta de la página sin parámetros, el tipo de cambio, la etiqueta, el selector y el texto visible del elemento, su origen en código si se conoce, el estado, la fecha y hora con segundos y el tiempo de respuesta. MUST NOT incluir HTML, parámetros de la URL, cookies ni valores de formularios.
+
+#### Scenario: Dirección con parámetros
+- **WHEN** el usuario envía desde `/rooms?id=5#precio`
+- **THEN** la entrada guarda `/rooms`
+
+#### Scenario: Origen en código
+- **WHEN** el elemento tiene archivo y línea
+- **THEN** la entrada los guarda
+
+### Requirement: Respuesta completa de Claude
+La entrada MUST guardar los pasos que Claude fue anunciando, la respuesta como lista de bloques tipados, el resumen, el motivo si falló y todos los archivos cambiados con lo que se hizo en cada uno, tomados del mensaje de `reply` sin el límite de la vista del panel.
+
+#### Scenario: Cambio hecho
+- **WHEN** Claude responde `done` con una lista bajo `## Archivos`
+- **THEN** la entrada lista esos archivos aparte, cada uno con su nota
+
+#### Scenario: Más archivos de los que muestra el panel
+- **WHEN** Claude responde `done` con más de cuatro archivos bajo `## Archivos`
+- **THEN** la entrada lista todos
+
+#### Scenario: Pedido fallido
+- **WHEN** Claude responde `error` con un motivo
+- **THEN** la entrada guarda el estado `error` y el motivo
+
+### Requirement: Un solo registro por conversación
+Las repreguntas y las contestaciones a una pregunta de Claude MUST guardarse en la misma entrada que el pedido que las originó, y un reintento MUST guardar el id del pedido original.
+
+#### Scenario: Repregunta
+- **WHEN** el usuario sigue preguntando sobre una respuesta
+- **THEN** la nueva pregunta y su respuesta se añaden a la entrada de la primera
+
+#### Scenario: Reintento
+- **WHEN** el usuario reintenta un pedido interrumpido
+- **THEN** la entrada nueva guarda el id del original
+
+### Requirement: Lo que no salió bien también queda
+Los pedidos rechazados, fallidos e interrumpidos MUST quedar en el historial, y al arrancar el servidor MUST marcar como `interrupted` las entradas que quedaron a medias.
+
+#### Scenario: Servidor reiniciado
+- **WHEN** el servidor arranca y una entrada está pendiente o en curso
+- **THEN** pasa a `interrupted`
+
+#### Scenario: Pedido fallido
+- **WHEN** un pedido termina en `error`
+- **THEN** tiene su entrada con ese estado

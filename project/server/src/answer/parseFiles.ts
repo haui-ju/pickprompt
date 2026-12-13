@@ -1,5 +1,7 @@
 import type { AnswerFile } from '@pickprompt/common/answerBlock';
 
+export const FILES_HEADING = /^archivos$/i;
+
 const FILE_ITEM = /^`?([^`\s:]+\.[\w]+)(?::(\d+))?`?(?:\s+[—–-]\s*(.*))?$/;
 
 export const parseFiles = (items: string[]): AnswerFile[] | undefined => {
