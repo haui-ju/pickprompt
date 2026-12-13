@@ -23,4 +23,4 @@
 
 - [x] 4.1 Prueba de que no hay peticiones externas ni mensajes en consola
 - [x] 4.2 Tipos, lint, formato, pruebas unitarias y de navegador, apps reales con React 18 y 19 (criterio de salida), pesos de los dos archivos y el CLI compilado
-- [ ] 4.3 Verificar en la app de pruebas el botón, `Alt + P`, la barra y un pedido completo
+- [x] 4.3 Verificar en la app de pruebas el botón, `Alt + P`, la barra y un pedido completo
