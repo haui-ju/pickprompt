@@ -5,7 +5,7 @@
 - [x] 1.1 Actualizar `docs/FEATURES.md` (F2.2 adelantada; bloque de pregunta queda en F2.31), `docs/ROADMAP.md` y el límite de peso en `docs/`; verificar que no quede "15 KB"
 - [x] 1.2 Añadir `mode` y `replyTo` al evento y que `poll` los imprima; verificar con pruebas de esquema, cola y `poll`
 - [x] 1.3 Añadir el selector Normal / Preguntar al panel; verificar lo que se envía y el valor por defecto
-- [ ] 1.4 Reescribir `references/live.md` (editar en Normal, no tocar nada en Preguntar, formato de respuesta) y el `SKILL.md`; verificar en la app de pruebas que Normal edita y Preguntar no cambia ningún archivo
+- [x] 1.4 Reescribir `references/live.md` (editar en Normal, no tocar nada en Preguntar, formato de respuesta) y el `SKILL.md`; verificar en la app de pruebas que Normal edita y Preguntar no cambia ningún archivo
 
 ## 2. Respuesta con formato
 

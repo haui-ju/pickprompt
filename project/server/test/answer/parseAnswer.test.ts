@@ -33,6 +33,11 @@ describe('parseAnswer', () => {
     expect(list.type === 'files' && list.items[0]).toEqual({ file: 'app/f0.ts', line: 1, note: 'hace 0' });
   });
 
+  it('las notas de los archivos no muestran acentos graves', () => {
+    const [, list] = parseAnswer('## Archivos\n\n- `app/globals.css:25` — fuente del `body`');
+    expect(list).toMatchObject({ items: [{ file: 'app/globals.css', line: 25, note: 'fuente del body' }] });
+  });
+
   it('reconoce un endpoint', () => {
     expect(parseAnswer('```endpoint get /api/rates\n{ "nightly": 1 }\n```')).toEqual([
       { type: 'endpoint', method: 'GET', url: '/api/rates', excerpt: '{ "nightly": 1 }', more: 0 },

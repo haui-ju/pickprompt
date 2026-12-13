@@ -7,7 +7,7 @@ export const parseFiles = (items: string[]): AnswerFile[] | undefined => {
     const match = FILE_ITEM.exec(item.trim());
     if (!match) return undefined;
     const [, file, line, note] = match;
-    return { file, line: line ? Number(line) : undefined, note: note || undefined };
+    return { file, line: line ? Number(line) : undefined, note: note?.replaceAll('`', '') || undefined };
   });
   if (files.every(file => file !== undefined)) return files;
 };
