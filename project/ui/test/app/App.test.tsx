@@ -8,6 +8,7 @@ const sendEvent = vi.fn();
 const getEvent = vi.fn();
 const locate = vi.fn();
 const open = vi.fn();
+const saveTheme = vi.fn();
 let button: HTMLElement;
 let host: HTMLElement;
 
@@ -15,7 +16,7 @@ const mount = () =>
   render(
     <App
       host={host}
-      connection={{ sendEvent, getEvent, locate, open }}
+      connection={{ sendEvent, getEvent, locate, open, saveTheme }}
       subscribe={fn => {
         handler = fn;
         return () => {};
@@ -44,6 +45,7 @@ beforeEach(() => {
   getEvent.mockReset();
   locate.mockReset().mockResolvedValue(undefined);
   open.mockReset().mockResolvedValue(true);
+  saveTheme.mockReset().mockResolvedValue(true);
 });
 
 afterEach(() => cleanup());
@@ -126,6 +128,27 @@ describe('App', () => {
     await sendPrompt();
     expect(screen.getByText('Hecho: al instante')).toBeTruthy();
     expect(document.querySelector('.highlight-done')).toBeTruthy();
+  });
+
+  it('cambia el tema en orden, lo aplica al anfitrión y lo guarda', () => {
+    mount();
+    const click = (name: string) => act(() => screen.getByRole('button', { name }).click());
+    click('Tema: sistema');
+    expect(host.getAttribute('data-theme')).toBe('light');
+    click('Tema: claro');
+    click('Tema: oscuro');
+    expect(host.hasAttribute('data-theme')).toBe(false);
+    expect(saveTheme.mock.calls.map(call => call[0])).toEqual(['light', 'dark', 'system']);
+  });
+
+  it('aplica el tema guardado y avisa de un origen no permitido', () => {
+    mount();
+    act(() => handler({ type: 'theme', theme: 'dark' }));
+    expect(host.getAttribute('data-theme')).toBe('dark');
+    act(() => handler({ type: 'rejected', origin: 'http://mi-app.test:8080' }));
+    expect(screen.getByRole('status').textContent).toContain('http://mi-app.test:8080');
+    act(() => handler({ type: 'agent', connected: true }));
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   const asReactElement = () =>

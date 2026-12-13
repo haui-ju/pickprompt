@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 
 import { Panel } from '../components/Panel';
 import { AgentNotice } from './AgentNotice';
 import { AnswerPanel } from './AnswerPanel';
 import { Composer } from './Composer';
 import { ElementMark } from './ElementMark';
+import { OriginNotice } from './OriginNotice';
 import { PickBar } from './PickBar';
 import { RequestStatus } from './RequestStatus';
 import type { BusMessage } from './store/BusMessage';
@@ -23,12 +24,13 @@ export interface AppProps extends Omit<Session, 'markDurationMs'> {
 export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppProps) => {
   useState(() => startSession({ host, connection, markDurationMs }));
 
-  useEffect(() => subscribe(requestStore.getState().receive), []);
+  useLayoutEffect(() => subscribe(requestStore.getState().receive), []);
   useEffect(() => () => pickStore.getState().stop?.(), []);
 
   return (
     <>
       <Panel>
+        <OriginNotice />
         <AgentNotice />
         <PickBar />
         <Composer />

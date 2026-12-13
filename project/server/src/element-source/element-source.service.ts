@@ -16,12 +16,13 @@ export class ElementSourceService {
   constructor(
     private readonly root: string,
     private readonly fetchFn: typeof fetch,
+    private readonly isReadable: (origin: string) => boolean,
     private readonly deadlineMs = DEADLINE_MS,
   ) {}
 
   async locate(frames: RawFrame[], origin?: string): Promise<SourceLocation | undefined> {
     const signal = AbortSignal.timeout(this.deadlineMs);
-    const reader = createLocalReader({ root: this.root, fetchFn: this.fetchFn, signal });
+    const reader = createLocalReader({ root: this.root, fetchFn: this.fetchFn, signal, isReadable: this.isReadable });
     const translators = [nextWebpackTranslator(reader, origin), sourceMapTranslator(reader)];
 
     for (const frame of frames) {

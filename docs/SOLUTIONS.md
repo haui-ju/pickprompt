@@ -119,13 +119,23 @@ npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code
 
 y luego `/pickprompt init`. Solo Next con App Router y pnpm en la fase 0.
 
-`pickprompt init` añade dentro de `<body>` una sola línea, solo en desarrollo, e ignora `.pickprompt/` en git:
+`pickprompt init` añade dentro de `<body>` una sola línea, solo en desarrollo:
 
 ```tsx
 {process.env.NODE_ENV === "development" && <script async src="http://localhost:4300/overlay.js" />}
 ```
 
-Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto por proyecto (F1.23), `.pickprompt/config.yaml` (F1.15) y `pickprompt remove` (F1.14) llegan en el MVP 1; entonces `init` ignorará solo `session.json` e `history/`.
+Sin imports, sin provider y sin dependencia en el bundle de la app. El puerto y la condición se pueden cambiar (`--port`, `--env NOMBRE=valor`) o poner la línea a mano (`--manual`). `pickprompt remove` la quita.
+
+Las preferencias viven en `.pickprompt/config.yaml`, que se comparte por git:
+
+| Clave | Por defecto | Qué hace |
+| --- | --- | --- |
+| `port` | `4300` | Puerto del servidor |
+| `origins` | `localhost` y `127.0.0.1`, cualquier puerto | Quién recibe el token; `*` permite cualquier web |
+| `theme` | `system` | `system`, `light` o `dark`; lo cambia el botón del panel |
+
+Se ignoran en git solo `session.json`, `history/` y `hooks.log`.
 
 ## Flujo de uso
 

@@ -1,0 +1,28 @@
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+
+import { Document } from 'yaml';
+
+import { pickpromptDir } from '../files/pickpromptDir';
+import { configPath } from './configPath';
+import { configSchema } from './configSchema';
+import { readConfig } from './readConfig';
+
+export interface InitialConfig {
+  port?: number;
+  origins?: string[];
+}
+
+export const createConfig = (cwd: string, { port, origins }: InitialConfig = {}) => {
+  if (existsSync(configPath(cwd))) return false;
+  const current = readConfig(cwd);
+  const config = configSchema.parse({ port: port ?? current.port, origins });
+  const document = new Document(config);
+  document.commentBefore = [
+    ' Preferencias de pickprompt. Se comparte por git.',
+    ' origins: direcciones de la app; * como puerto permite cualquiera. Un "*" solo permite cualquier web.',
+    ' theme: system, light o dark.',
+  ].join('\n');
+  mkdirSync(pickpromptDir(cwd), { recursive: true });
+  writeFileSync(configPath(cwd), document.toString());
+  return true;
+};

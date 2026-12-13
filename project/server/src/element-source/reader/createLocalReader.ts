@@ -2,18 +2,18 @@ import { readFile, realpath, stat } from 'node:fs/promises';
 import { sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { isLocalOrigin } from '../../http/isLocalOrigin';
 import type { LocalReader } from './LocalReader';
 
 export interface LocalReaderOptions {
   root: string;
   fetchFn: typeof fetch;
   signal: AbortSignal;
+  isReadable: (origin: string) => boolean;
 }
 
 const MAX_BYTES = 20 * 1024 * 1024;
 
-export const createLocalReader = ({ root, fetchFn, signal }: LocalReaderOptions): LocalReader => {
+export const createLocalReader = ({ root, fetchFn, signal, isReadable }: LocalReaderOptions): LocalReader => {
   const readLocalFile = async (url: string) => {
     const [path, rootPath] = await Promise.all([realpath(fileURLToPath(url)), realpath(root)]);
     if (!path.startsWith(rootPath + sep)) throw new Error('outside_root');
@@ -22,7 +22,7 @@ export const createLocalReader = ({ root, fetchFn, signal }: LocalReaderOptions)
   };
 
   const request = async (url: string, init: RequestInit = {}) => {
-    if (!isLocalOrigin(new URL(url).origin)) throw new Error('not_local');
+    if (!isReadable(new URL(url).origin)) throw new Error('not_local');
     const response = await fetchFn(url, { ...init, signal, redirect: 'error' });
     if (!response.ok) throw new Error('unavailable');
     if (Number(response.headers.get('content-length')) > MAX_BYTES) throw new Error('too_large');

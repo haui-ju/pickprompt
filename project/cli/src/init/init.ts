@@ -1,33 +1,47 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { createConfig, type InitialConfig } from '@pickprompt/server/createConfig';
+import { readConfig } from '@pickprompt/server/readConfig';
+
 import { CliError } from '../client/CliError';
-import { ignoreSessionDir } from './ignoreSessionDir';
-import { insertOverlayTag, OVERLAY_TAG } from './insertOverlayTag';
+import { buildOverlayTag, type DevCondition } from './buildOverlayTag';
+import { findLayout, LAYOUTS } from './findLayout';
+import { ignorePickpromptFiles } from './ignorePickpromptFiles';
+import { insertOverlayTag } from './insertOverlayTag';
 
-const LAYOUTS = ['app/layout.tsx', 'src/app/layout.tsx'];
+export interface InitOptions extends InitialConfig {
+  condition?: DevCondition;
+  manual?: boolean;
+}
 
-const manualHint = (reason: string) =>
-  `${reason}. No se cambió nada. Añade esta línea dentro de <body> en tu layout:\n${OVERLAY_TAG}`;
+const manualHint = (reason: string, tag: string) =>
+  `${reason}. No se cambió el layout. Añade esta línea dentro de <body> en tu layout:\n${tag}`;
 
-export const init = (root: string): string[] => {
-  const layout = LAYOUTS.find(path => existsSync(join(root, path)));
-  if (!layout) throw new CliError(manualHint(`No encontré ${LAYOUTS.join(' ni ')} en ${root}`));
+const insertIntoLayout = (root: string, tag: string) => {
+  const layout = findLayout(root);
+  if (!layout) throw new CliError(manualHint(`No encontré ${LAYOUTS.join(' ni ')} en ${root}`, tag));
 
-  const insertion = insertOverlayTag(readFileSync(join(root, layout), 'utf8'));
-  if (insertion.status === 'unsupported') throw new CliError(manualHint(`${layout} no tiene </body>`));
+  const insertion = insertOverlayTag(readFileSync(join(root, layout), 'utf8'), tag);
+  if (insertion.status === 'unsupported') throw new CliError(manualHint(`${layout} no tiene </body>`, tag));
+  if (insertion.status !== 'inserted') return undefined;
+  writeFileSync(join(root, layout), insertion.source);
+  return layout;
+};
 
+export const init = (root: string, { port, origins, condition, manual }: InitOptions = {}) => {
+  const tag = buildOverlayTag(port ?? readConfig(root).port, condition);
   const changed: string[] = [];
-  if (insertion.status === 'inserted') {
-    writeFileSync(join(root, layout), insertion.source);
-    changed.push(layout);
-  }
+  const layout = !manual && insertIntoLayout(root, tag);
+  if (layout) changed.push(layout);
+  if (createConfig(root, { port, origins })) changed.push('.pickprompt/config.yaml');
 
   const gitignorePath = join(root, '.gitignore');
-  const gitignore = ignoreSessionDir(existsSync(gitignorePath) ? readFileSync(gitignorePath, 'utf8') : '');
+  const current = existsSync(gitignorePath) ? readFileSync(gitignorePath, 'utf8') : '';
+  const gitignore = ignorePickpromptFiles(current);
   if (gitignore !== undefined) {
     writeFileSync(gitignorePath, gitignore);
     changed.push('.gitignore');
   }
-  return changed;
+  return { changed, tag };
 };

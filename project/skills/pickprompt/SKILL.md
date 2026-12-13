@@ -2,9 +2,9 @@
 name: pickprompt
 description: >-
   pickprompt, el picker visual solo para desarrollo: instala pickprompt en un proyecto Next, levanta el
-  servidor y escucha los prompts que llegan desde el navegador, y lo apaga. Usar cuando el usuario
-  escriba /pickprompt, /pickprompt init, /pickprompt live o /pickprompt stop.
-argument-hint: '[init|live|stop]'
+  servidor y escucha los prompts que llegan desde el navegador, lo apaga y lo desinstala. Usar cuando el
+  usuario escriba /pickprompt, /pickprompt init, /pickprompt live, /pickprompt stop o /pickprompt remove.
+argument-hint: '[init|live|stop|remove]'
 allowed-tools: Bash(pnpm exec pickprompt serve), Bash(pnpm exec pickprompt stats), Bash(pnpm exec pickprompt poll*), Bash(pnpm exec pickprompt reply*)
 disable-model-invocation: true
 hooks:
@@ -29,6 +29,7 @@ Argumento recibido: `$ARGUMENTS`
 | `/pickprompt init` | Instala pickprompt y prepara el proyecto (una sola vez) | [references/init.md](references/init.md) |
 | `/pickprompt live` | Levanta el servidor y escucha los prompts del navegador | [references/live.md](references/live.md) |
 | `/pickprompt stop` | Deja de escuchar y apaga lo que levantó `live` | [references/stop.md](references/stop.md) |
+| `/pickprompt remove` | Quita pickprompt del proyecto | [references/remove.md](references/remove.md) |
 
 Con un subcomando, lee solo su archivo.
 

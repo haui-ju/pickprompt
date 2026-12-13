@@ -94,7 +94,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | 2c | `phase1-ui-components` | F1.27 (ampliada) | Archivado |
 | 3 | `phase1-source-resolver` | F1.8, F1.9 | Archivado |
 | 3b | `phase1-ask-interface` | F2.2, F2.25, F2.26, F2.27 | Archivado |
-| 4 | `phase1-config-origins-and-init` | F1.14, F1.15, F1.22, F1.23, F1.28 | Pendiente |
+| 4 | `phase1-config-origins-and-init` | F1.14, F1.15, F1.22, F1.23, F1.28 | Aplicado, falta probar en la app |
 | 5 | `phase1-delivery-rules` | F1.1, F1.2, F1.16, F1.21, F1.29, F1.30 | Pendiente |
 | 6 | `phase1-loader-and-pick` | F1.3–F1.7, F1.10–F1.12 | Pendiente |
 

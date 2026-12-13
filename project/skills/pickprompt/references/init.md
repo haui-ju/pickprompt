@@ -1,6 +1,6 @@
 # Init
 
-Instala pickprompt en una app Next (App Router, pnpm) y la prepara. No ejecutes comandos de git ni edites archivos a mano: el layout y `.gitignore` los cambia `pickprompt init`, que escribe siempre la misma línea.
+Instala pickprompt en una app Next (App Router, pnpm) y la prepara. No ejecutes comandos de git. El layout, `.gitignore` y `.pickprompt/config.yaml` los cambia `pickprompt init`: no los edites a mano.
 
 ## 1. Confirmar antes de tocar nada
 
@@ -28,7 +28,24 @@ Termina tu turno en la pregunta y espera. Pregunta siempre, aunque haya una sola
 | Otra ruta | Úsala y vuelve a preguntar con ella |
 | No, duda o no contesta | No continúes ni cambies nada |
 
-## 2. Instalar
+## 2. Preguntar cómo instalarlo
+
+Con `AskUserQuestion` (si no la tienes, con una tabla), las cuatro preguntas juntas. Sin respuesta a todas, no continúes. No leas archivos `.env`.
+
+| Pregunta | Opción recomendada | Otras opciones |
+| --- | --- | --- |
+| `¿Desde qué dirección abres la app?` | `Cualquier puerto local` (`http://localhost:*` y `http://127.0.0.1:*`) | Una dirección concreta, que escribe el usuario |
+| `¿En qué puerto corre pickprompt?` | `4300`, o el siguiente libre si está ocupado | Otro puerto |
+| `¿Cuándo se carga el panel?` | `En desarrollo (NODE_ENV)` | `Con otra variable` (pide `NOMBRE=valor`), `La línea la pongo yo` |
+| `¿Autorizo los comandos de pickprompt para no pedirte permiso en cada respuesta?` | `Sí` | `No` |
+
+Para saber si un puerto está libre (si imprime `ocupado`, prueba el siguiente):
+
+```bash
+node -e "const s=require('node:net').createServer();s.once('error',()=>console.log('ocupado'));s.listen(4300,'127.0.0.1',()=>{console.log('libre');s.close()})"
+```
+
+## 3. Instalar
 
 ```bash
 pnpm -C <raíz> add -D github:haui-ju/pickprompt
@@ -44,15 +61,31 @@ Si `pnpm-workspace.yaml` conserva claves de `pickprompt` de commits anteriores, 
 
 Usa la clave solo si empieza por `pickprompt@` y apunta a `haui-ju/pickprompt`. Cualquier otro paquete que pida permiso se consulta con el usuario.
 
-## 3. Preparar
+## 4. Preparar
 
 ```bash
-pnpm -C <raíz> exec pickprompt init
+pnpm -C <raíz> exec pickprompt init --port <puerto> --origin "<dirección>"
 ```
+
+Repite `--origin` por cada dirección; con la opción recomendada no lo pases. Añade `--env NOMBRE=valor` si eligió otra variable, o `--manual` si la línea la pone el usuario (enséñale la que imprime el comando).
 
 Si la instalación o `init` fallan, muestra el error tal cual y termina. Cuando `init` no puede editar el layout imprime la línea para añadirla a mano; enséñasela al usuario.
 
-## 4. Siguientes pasos
+## 5. Permisos
+
+Solo si respondió `Sí`: añade estas reglas a `permissions.allow` de `<raíz>/.claude/settings.local.json`, sin quitar nada de lo que haya.
+
+```json
+[
+  "Bash(pnpm exec pickprompt serve)",
+  "Bash(pnpm exec pickprompt stats)",
+  "Bash(pnpm exec pickprompt poll*)",
+  "Bash(pnpm exec pickprompt reply*)",
+  "Bash(pnpm exec pickprompt activity)"
+]
+```
+
+## 6. Siguientes pasos
 
 Resume qué archivos cambiaron y dile, con la ruta real:
 

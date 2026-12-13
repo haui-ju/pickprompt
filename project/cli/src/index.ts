@@ -10,6 +10,8 @@ import { reply } from './commands/reply';
 import { serve } from './commands/serve';
 import { stats } from './commands/stats';
 import { init } from './init/init';
+import { parseCondition } from './init/parseCondition';
+import { remove } from './remove/remove';
 
 const cwd = process.cwd();
 const cli = cac('pickprompt');
@@ -35,9 +37,27 @@ cli.command('stats', 'Muestra las métricas del ciclo').action(async () => {
   console.log(JSON.stringify(await stats(cwd), null, 2));
 });
 
-cli.command('init [dir]', 'Prepara un proyecto Next para usar pickprompt').action((dir = '.') => {
-  const changed = init(resolve(cwd, dir));
-  console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
+cli
+  .command('init [dir]', 'Prepara un proyecto Next para usar pickprompt')
+  .option('--port <port>', 'Puerto del servidor')
+  .option('--origin <origin>', 'Dirección de la app; se puede repetir')
+  .option('--env <NOMBRE=valor>', 'Condición de desarrollo; por defecto NODE_ENV=development')
+  .option('--manual', 'No toca el layout: muestra la línea para que la pongas tú')
+  .action((dir = '.', options) => {
+    const { changed, tag } = init(resolve(cwd, dir), {
+      port: options.port === undefined ? undefined : Number(options.port),
+      origins: options.origin === undefined ? undefined : [options.origin].flat(),
+      condition: options.env === undefined ? undefined : parseCondition(options.env),
+      manual: !!options.manual,
+    });
+    if (options.manual) console.log(`Añade esta línea dentro de <body> en tu layout:\n${tag}`);
+    console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
+  });
+
+cli.command('remove [dir]', 'Deshace lo que hizo init').action((dir = '.') => {
+  const { changed, warnings } = remove(resolve(cwd, dir));
+  warnings.forEach(warning => console.warn(warning));
+  console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que quitar');
 });
 
 cli.command('activity', 'Lo usan los hooks de la skill para mostrar la actividad').action(() => activity(cwd));

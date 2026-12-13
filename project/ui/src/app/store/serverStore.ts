@@ -1,0 +1,25 @@
+import type { Theme } from '@pickprompt/common/theme';
+import { createStore } from 'zustand/vanilla';
+
+import { session } from './session';
+
+interface ServerState {
+  agentConnected?: boolean;
+  rejectedOrigin?: string;
+  theme: Theme;
+  applyTheme: (theme: Theme) => void;
+  chooseTheme: (theme: Theme) => void;
+}
+
+export const serverStore = createStore<ServerState>()((set, get) => ({
+  theme: 'system',
+  applyTheme: theme => {
+    if (theme === 'system') session.host.removeAttribute('data-theme');
+    else session.host.setAttribute('data-theme', theme);
+    set({ theme });
+  },
+  chooseTheme: theme => {
+    get().applyTheme(theme);
+    void session.connection.saveTheme(theme).catch(() => false);
+  },
+}));

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { isLocalOrigin } from '../../src/http/isLocalOrigin';
 import { ElementSourceService } from '../../src/element-source/element-source.service';
 import { startServer } from '../../src/startServer';
 
@@ -25,7 +26,7 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 describe('ElementSourceService', () => {
-  const service = () => new ElementSourceService(root, fetch);
+  const service = () => new ElementSourceService(root, fetch, isLocalOrigin);
 
   it('salta las librerías y devuelve el primer archivo del proyecto', async () => {
     const found = await service().locate([
@@ -45,7 +46,7 @@ describe('ElementSourceService', () => {
 
   it('no traduce el código compilado de una librería', async () => {
     const fetchFn = vi.fn();
-    const found = await new ElementSourceService(root, fetchFn).locate(
+    const found = await new ElementSourceService(root, fetchFn, isLocalOrigin).locate(
       [{ component: 'Primitive', stack: 'at P (webpack-internal:///(app)/./node_modules/lib/index.mjs:48:86)' }],
       'http://localhost:3000',
     );
@@ -74,7 +75,7 @@ describe('ElementSourceService', () => {
   it('deja de esperar al cumplirse el plazo y queda el componente', async () => {
     const hanging: typeof fetch = (_url, init) =>
       new Promise((_resolve, reject) => init!.signal!.addEventListener('abort', () => reject(new Error('timeout'))));
-    const service = new ElementSourceService(root, hanging, 50);
+    const service = new ElementSourceService(root, hanging, isLocalOrigin, 50);
     const stack = 'at Card (http://localhost:3000/a.js:1:1)';
     expect(await service.locate([{ component: 'Card', stack }])).toEqual({ component: 'Card', precision: 'component' });
   });

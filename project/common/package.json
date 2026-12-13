@@ -17,6 +17,7 @@
     "./requestMode": "./src/events/requestMode.ts",
     "./serverMessage": "./src/protocol/serverMessage.ts",
     "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
+    "./theme": "./src/preferences/theme.ts",
     "./tokenHeader": "./src/protocol/tokenHeader.ts"
   },
   "scripts": {

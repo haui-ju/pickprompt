@@ -3,6 +3,7 @@ import { Logo } from '../../components/Logo';
 import { formatTarget } from '../../pick/formatTarget';
 import { pickStore } from '../store/pickStore';
 import { useStore } from '../store/useStore';
+import { ThemeButton } from '../ThemeButton';
 
 export const PickBar = () => {
   const picking = useStore(pickStore, state => state.picking);
@@ -15,7 +16,8 @@ export const PickBar = () => {
         <Logo />
         {picking ? 'Cancelar Pick' : 'Pick'}
       </Button>
-      {target && <span class="target">{formatTarget(target)}</span>}
+      <span class="target">{target && formatTarget(target)}</span>
+      <ThemeButton />
     </div>
   );
 };

@@ -3,6 +3,8 @@ import { Hono } from 'hono';
 
 import { agentController } from './agent/agent.controller';
 import type { AgentService } from './agent/agent.service';
+import { configController } from './config/config.controller';
+import type { Config } from './config/configSchema';
 import { editorController } from './editor/editor.controller';
 import type { EditorService } from './editor/editor.service';
 import { elementSourceController } from './element-source/element-source.controller';
@@ -10,7 +12,8 @@ import type { ElementSourceService } from './element-source/element-source.servi
 import type { EventQueue } from './events/queue/EventQueue';
 import { eventsController } from './events/events.controller';
 import type { EventsService } from './events/events.service';
-import { localCors } from './http/localCors';
+import { createOriginMatcher } from './http/createOriginMatcher';
+import { originCors } from './http/originCors';
 import { requireToken } from './http/requireToken';
 import { uiController } from './ui/ui.controller';
 import { statusController } from './status/status.controller';
@@ -21,18 +24,34 @@ interface AppDependencies {
   events: EventsService;
   token: string;
   overlayFile: string;
+  cwd: string;
+  origins: string[];
+  readTheme: () => Config['theme'];
   elementSource: ElementSourceService;
   editor: EditorService;
 }
 
-export const createApp = ({ queue, agent, events, token, overlayFile, elementSource, editor }: AppDependencies) => {
+export const createApp = ({
+  queue,
+  agent,
+  events,
+  token,
+  overlayFile,
+  elementSource,
+  editor,
+  cwd,
+  origins,
+  readTheme,
+}: AppDependencies) => {
   const app = new Hono();
-  app.use('*', localCors);
-  uiController(app, token, overlayFile);
+  const isAllowed = createOriginMatcher(origins);
+  app.use('*', originCors(isAllowed));
+  uiController(app, { token, overlayFile, isAllowed, readTheme });
   app.use('*', requireToken(token));
   eventsController(app, events);
   elementSourceController(app, elementSource);
   editorController(app, editor);
+  configController(app, cwd);
   statusController(app, queue, agent);
   agentController(app, agent);
   app.notFound(c => c.json({ code: ERROR_CODES.notFound }, 404));

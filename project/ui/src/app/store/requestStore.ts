@@ -10,6 +10,7 @@ import { rectOf } from '../../pick/rectOf';
 import { addActivity, type Live } from '../LiveActivity/addActivity';
 import type { BusMessage } from './BusMessage';
 import { pickStore } from './pickStore';
+import { serverStore } from './serverStore';
 import { session } from './session';
 import { threadStore } from './threadStore';
 
@@ -20,7 +21,6 @@ interface Reply {
 }
 
 interface RequestState {
-  agentConnected?: boolean;
   text: string;
   mode: RequestMode;
   sending: boolean;
@@ -101,7 +101,11 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     if (thread) void submit(question, thread.element, thread.target, 'ask');
   },
   receive: message => {
-    if (message.type === 'agent') return set({ agentConnected: message.connected });
+    if (message.type === 'agent') {
+      return serverStore.setState({ agentConnected: message.connected, rejectedOrigin: undefined });
+    }
+    if (message.type === 'theme') return serverStore.getState().applyTheme(message.theme);
+    if (message.type === 'rejected') return serverStore.setState({ rejectedOrigin: message.origin });
     if (message.type === 'reply') return showReply(message.id, message);
     if (message.type === 'activity') {
       if (get().inflight.has(message.id)) set({ live: addActivity(get().live, message) });

@@ -5,7 +5,11 @@
   "type": "module",
   "exports": {
     "./startServer": "./src/startServer.ts",
-    "./readSession": "./src/session/readSession.ts"
+    "./readSession": "./src/session/readSession.ts",
+    "./readConfig": "./src/config/readConfig.ts",
+    "./createConfig": "./src/config/createConfig.ts",
+    "./configSchema": "./src/config/configSchema.ts",
+    "./configError": "./src/config/ConfigError.ts"
   },
   "scripts": {
     "build": "tsup",
@@ -19,6 +23,7 @@
     "launch-editor": "2.14.2",
     "marked": "18.4.1",
     "ws": "8.23.2",
+    "yaml": "2.9.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

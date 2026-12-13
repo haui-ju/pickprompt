@@ -5,6 +5,7 @@ import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { RequestMode } from '@pickprompt/common/requestMode';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
 import type { SourceLocation } from '@pickprompt/common/sourceLocationSchema';
+import type { Theme } from '@pickprompt/common/theme';
 import { TOKEN_HEADER } from '@pickprompt/common/tokenHeader';
 
 import { nextDelay } from './nextDelay';
@@ -21,6 +22,8 @@ export interface ConnectionOptions {
   baseUrl: string;
   onMessage: (message: ServerMessage) => void;
   onReconnected?: () => void;
+  onTheme?: (theme: Theme) => void;
+  onRejected?: (origin: string) => void;
   fetchFn?: typeof fetch;
   createSocket?: (url: string) => SocketLike;
   schedule?: (callback: () => void, delayMs: number) => unknown;
@@ -54,8 +57,11 @@ export class Connection {
     this.closed = false;
     try {
       const response = await this.fetchFn(`${this.options.baseUrl}/handshake`);
+      const body = await response.json();
+      if (body.origin) this.options.onRejected?.(body.origin);
       if (!response.ok) throw new Error('handshake');
-      this.token = (await response.json()).token;
+      this.token = body.token;
+      if (body.theme) this.options.onTheme?.(body.theme);
     } catch {
       return this.retry();
     }
@@ -73,6 +79,11 @@ export class Connection {
       body: JSON.stringify({ prompt, element, ...options }),
     });
     return (await response.json()).id as string;
+  }
+
+  async saveTheme(theme: Theme) {
+    const response = await this.authorized('/theme', { method: 'PUT', body: JSON.stringify({ theme }) });
+    return response.ok;
   }
 
   async open(file: string, line?: number) {

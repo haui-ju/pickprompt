@@ -50,7 +50,7 @@ describe('GET /handshake', () => {
   it('entrega el token a un origen local con CORS de ese origen', async () => {
     const res = await fetch(`${base()}/handshake`, { headers: { origin: LOCAL } });
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ token: server.token });
+    expect(await res.json()).toEqual({ token: server.token, theme: 'system' });
     expect(res.headers.get('access-control-allow-origin')).toBe(LOCAL);
   });
 
@@ -58,7 +58,7 @@ describe('GET /handshake', () => {
     const res = await fetch(`${base()}/handshake`, { headers: { origin: 'http://evil.com' } });
     expect(res.status).toBe(403);
     expect(await res.text()).not.toContain(server.token);
-    expect(res.headers.get('access-control-allow-origin')).toBeNull();
+    expect(res.headers.get('access-control-allow-origin')).toBe('http://evil.com');
   });
 
   it('responde 403 cuando no hay encabezado Origin', async () => {

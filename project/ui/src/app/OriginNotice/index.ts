@@ -1,0 +1,1 @@
+export { OriginNotice } from './OriginNotice';

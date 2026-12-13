@@ -51,7 +51,7 @@ describe('contrato HTTP', () => {
     expect(Object.fromEntries(res.headers)).toMatchObject({
       'access-control-allow-origin': LOCAL,
       'access-control-allow-headers': 'content-type, x-pickprompt-token',
-      'access-control-allow-methods': 'GET, POST, OPTIONS',
+      'access-control-allow-methods': 'GET, POST, PUT, OPTIONS',
       vary: 'Origin',
     });
   });

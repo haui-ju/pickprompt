@@ -6,8 +6,10 @@ import { createAdaptorServer } from '@hono/node-server';
 import launchEditor from 'launch-editor';
 
 import { AgentService } from './agent/agent.service';
-import { readConfiguredPort } from './config/readConfiguredPort';
+import { readConfig } from './config/readConfig';
 import { createApp } from './createApp';
+import { createOriginMatcher } from './http/createOriginMatcher';
+import { isLocalOrigin } from './http/isLocalOrigin';
 import { EditorService, type LaunchEditor } from './editor/editor.service';
 import { ElementSourceService } from './element-source/element-source.service';
 import { EventQueue } from './events/queue/EventQueue';
@@ -35,6 +37,9 @@ export const startServer = async ({
   overlayFile = DEFAULT_OVERLAY_FILE,
   launch = launchEditor,
 }: ServerOptions) => {
+  const config = readConfig(cwd);
+  const listed = createOriginMatcher(config.origins.filter(origin => origin !== '*'));
+  const isReadable = (origin: string) => isLocalOrigin(origin) || listed(origin);
   const queue = new EventQueue();
   const token = randomBytes(24).toString('hex');
   const ui: UiService = new UiService(token, () => agent.connected);
@@ -42,17 +47,28 @@ export const startServer = async ({
   const events = new EventsService(queue, agent, ui, now, timeoutMs);
   const expireEvents = () => events.expire();
 
-  const elementSource = new ElementSourceService(cwd, fetch);
+  const elementSource = new ElementSourceService(cwd, fetch, isReadable);
 
   const editor = new EditorService(cwd, launch);
 
-  const app = createApp({ queue, agent, events, token, overlayFile, elementSource, editor });
+  const app = createApp({
+    queue,
+    agent,
+    events,
+    token,
+    overlayFile,
+    elementSource,
+    editor,
+    cwd,
+    origins: config.origins,
+    readTheme: () => readConfig(cwd).theme,
+  });
   const server = createAdaptorServer({ fetch: app.fetch, overrideGlobalObjects: false }) as Server;
   server.on('upgrade', (req, socket, head) => ui.upgrade(req, socket, head));
 
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
-    server.listen(port ?? readConfiguredPort(cwd), '127.0.0.1', resolve);
+    server.listen(port ?? config.port, '127.0.0.1', resolve);
   });
 
   const address = server.address();
@@ -65,6 +81,7 @@ export const startServer = async ({
   return {
     port: boundPort,
     token,
+    origins: config.origins,
     expireNow: expireEvents,
     close: () =>
       new Promise<void>(resolve => {

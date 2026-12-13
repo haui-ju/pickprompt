@@ -75,6 +75,25 @@ describe('Connection', () => {
     expect(delays.at(-1)).toBe(500);
   });
 
+  it('avisa del tema guardado y del origen rechazado', async () => {
+    const themes: string[] = [];
+    const rejected: string[] = [];
+    const respond = (status: number, body: object) =>
+      new Connection({
+        baseUrl: 'http://localhost:4300',
+        onMessage: () => {},
+        onTheme: theme => themes.push(theme),
+        onRejected: origin => rejected.push(origin),
+        fetchFn: async () => new Response(JSON.stringify(body), { status }),
+        createSocket: () => ({ onopen: null, onmessage: null, onclose: null, close: () => {} }),
+        schedule: () => {},
+      }).start();
+    await respond(200, { token: 't', theme: 'dark' });
+    await respond(403, { code: 'forbidden_origin', origin: 'http://mi-app.test' });
+    expect(themes).toEqual(['dark']);
+    expect(rejected).toEqual(['http://mi-app.test']);
+  });
+
   it('reintenta cuando el servidor no responde al handshake', async () => {
     const delays: number[] = [];
     const connection = new Connection({

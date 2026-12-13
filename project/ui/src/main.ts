@@ -24,6 +24,8 @@ const connection = new Connection({
   baseUrl,
   onMessage: emit,
   onReconnected: () => emit({ type: 'reconnected' }),
+  onTheme: theme => emit({ type: 'theme', theme }),
+  onRejected: origin => emit({ type: 'rejected', origin }),
 });
 
 render(
