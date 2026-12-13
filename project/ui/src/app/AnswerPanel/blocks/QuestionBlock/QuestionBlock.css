@@ -1,0 +1,29 @@
+.question-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.question-option {
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.question-option.recommended {
+  border-color: var(--pickprompt-brand);
+}
+
+.question-option[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.question-badge {
+  color: var(--pickprompt-brand);
+  border: 1px solid var(--pickprompt-brand);
+  border-radius: 99px;
+  font-size: 10px;
+  padding: 0 7px;
+  white-space: nowrap;
+}

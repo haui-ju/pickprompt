@@ -1,5 +1,6 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
+import type { InsertPosition } from '@pickprompt/common/insertPositions';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
@@ -78,7 +79,11 @@ export class Connection {
     this.socket?.close();
   }
 
-  async sendEvent(prompt: string, element: PickedElement, options: { template?: string; replyTo?: string }) {
+  async sendEvent(
+    prompt: string,
+    element: PickedElement,
+    options: { template?: string; replyTo?: string; position?: InsertPosition },
+  ) {
     const response = await this.authorized('/events', {
       method: 'POST',
       body: JSON.stringify({ prompt, element, page: location.pathname, ...options }),

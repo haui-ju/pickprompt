@@ -74,6 +74,22 @@ describe('poll', () => {
     expect(JSON.parse(lines[0]).rules).toContain('No modifiques ningún archivo');
   });
 
+  it('imprime la posición solo cuando se eligió', async () => {
+    env = await setup();
+    const { lines } = start();
+    await until(async () => (await (await env.api('/health')).json()).agentConnected);
+    await env.api('/events', { prompt: 'añade un badge', template: 'insert', position: 'right' });
+    await until(() => lines.length === 1);
+    await env.api('/events', { prompt: 'añade otro', template: 'insert' });
+    const first = JSON.parse(lines[0]);
+    expect(first.position).toBe('right');
+    const { id } = first;
+    await env.api(`/agent/ack/${id}`, {});
+    await env.api(`/events/${id}/reply`, { status: 'done', message: 'ok' });
+    await until(() => lines.length === 2);
+    expect(JSON.parse(lines[1]).position).toBeUndefined();
+  });
+
   it('entrega en orden los eventos creados antes de conectar', async () => {
     env = await setup();
     const ids: string[] = [];

@@ -19,9 +19,11 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","page":"/rooms","replyTo":"…","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","page":"/rooms","replyTo":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
 
-`page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`.
+`page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`: si ese pedido terminó en `question`, el `prompt` es la respuesta del usuario a tu pregunta.
+
+`position` solo viene si el usuario la eligió en un pedido de Insertar: `top`, `bottom`, `left`, `right` o `center`, respecto al elemento. Si falta, deduce el lugar de lo escrito.
 
 `element.source` dice dónde está el elemento; `file` es relativo a la raíz del proyecto:
 
@@ -45,6 +47,7 @@ Los pedidos llegan de uno en uno: el siguiente no llega hasta que respondes el a
 | --- | --- |
 | `done` | El cambio está hecho |
 | `answer` | Contestas sin cambiar nada |
+| `question` | Falta un dato que no está en el código: no lo inventes, pregunta |
 | `error` | No se pudo: di el motivo corto |
 
 Una frase va como argumento: `pnpm exec pickprompt reply <id> done "<qué cambió>"`. Escríbela entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
@@ -102,6 +105,23 @@ RESPUESTA
 | Aviso | `> [!aviso] texto` | — |
 
 Dentro del texto solo se ven la **negrita** y el `código`.
+
+## Preguntar lo que falta
+
+Con `question` el pedido se cierra y no esperas respuesta: el usuario contesta desde la página y llega como un pedido nuevo con `replyTo`. Pregunta solo cuando el dato no está en el código y no se puede deducir; el mensaje es un único bloque `question`:
+
+````bash
+pnpm exec pickprompt reply <id> question --stdin <<'RESPUESTA'
+```question
+No encontré de dónde sale el descuento. ¿Cómo lo muestro?
+- Calcularlo con las tarifas | usa lib/pricing.ts
+- Usar un valor de ejemplo | lo dejo marcado como ejemplo
+- Ya tengo el endpoint | me lo escribes y lo conecto
+```
+RESPUESTA
+````
+
+Una o dos frases y de 2 a 4 opciones `- opción | qué hará`; la primera es la recomendada. El campo libre siempre está, no lo añadas como opción.
 
 ## Líneas de error del poll
 

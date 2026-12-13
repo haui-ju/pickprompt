@@ -53,6 +53,13 @@ describe('plantillas', () => {
     expect(service.rulesFor('a')).toBe('para todos\n\nreglas');
   });
 
+  it('las reglas por defecto mandan preguntar con question y usar la posición al insertar', () => {
+    const service = new TemplatesService(cwd);
+    expect(service.rulesFor('standard')).toContain('responde question');
+    expect(service.rulesFor('insert')).toContain('position');
+    expect(service.rulesFor('insert')).toContain('responde question');
+  });
+
   it('crea los archivos que faltan sin tocar los editados', () => {
     write('ask.md', 'mío');
     expect(createTemplates(cwd)).toBe(true);

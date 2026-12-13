@@ -1,3 +1,4 @@
+import { INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
 import { useLayoutEffect } from 'preact/hooks';
 
 import { Button } from '../../components/Button';
@@ -13,6 +14,7 @@ import { pickStore } from '../store/pickStore';
 import { requestStore } from '../store/requestStore';
 import { selectedTemplate, templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
+import { PositionPicker } from '../PositionPicker';
 import { TypePicker } from '../TypePicker';
 
 const PLACEHOLDERS: Record<string, string> = { ask: '¿Qué quieres saber?', insert: '¿Qué quieres insertar?' };
@@ -65,6 +67,7 @@ export const Composer = () => {
           {target.tag}
         </Chip>
         <TypePicker onChoose={focusField} />
+        {template === INSERT_TEMPLATE && <PositionPicker />}
         <Tooltip text="Enviar">
           <Button size="icon" variant="solid" tone="brand" aria-label="Enviar" onClick={send} disabled={!text.trim()}>
             <Icon name="send" />

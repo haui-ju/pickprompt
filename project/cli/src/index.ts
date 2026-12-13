@@ -26,7 +26,7 @@ cli
   });
 
 cli
-  .command('reply <id> <status> [...message]', 'Responde a un evento: done, error o answer')
+  .command('reply <id> <status> [...message]', 'Responde a un evento: done, error, answer o question')
   .option('--stdin', 'Lee el mensaje de la entrada estándar, para respuestas de varias líneas')
   .action(async (id, status, message, options) => {
     const body = options.stdin ? await text(process.stdin) : message.join(' ');

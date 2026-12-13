@@ -7,6 +7,7 @@ import { Notice } from '../../../../components/Notice';
 import { Table } from '../../../../components/Table';
 import { EndpointBlock } from '../EndpointBlock';
 import { FileList } from '../FileList';
+import { QuestionBlock } from '../QuestionBlock';
 import { InlineText } from './InlineText';
 
 export interface AnswerBlockViewProps {
@@ -71,6 +72,7 @@ const VIEWS: Views = {
   ),
   endpoint: block => <EndpointBlock {...block} />,
   files: ({ items, more }, { onOpen }) => <FileList items={items} more={more} onOpen={onOpen} />,
+  question: ({ text, options }) => <QuestionBlock text={text} options={options} />,
 };
 
 export const AnswerBlockView = (props: AnswerBlockViewProps) => {

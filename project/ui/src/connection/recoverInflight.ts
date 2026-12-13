@@ -3,7 +3,7 @@ import type { ServerMessage } from '@pickprompt/common/serverMessage';
 
 import type { Connection } from './Connection';
 
-const FINAL_STATES: readonly string[] = ['done', 'error', 'answer'];
+const FINAL_STATES: readonly string[] = ['done', 'error', 'answer', 'question'];
 
 export const recoverInflight = async (
   connection: Pick<Connection, 'getEvent'>,

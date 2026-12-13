@@ -6,6 +6,7 @@ import { Dock } from './Dock';
 import { ElementCard } from './ElementCard';
 import { ElementMark } from './ElementMark';
 import { HoverHighlight } from './HoverHighlight';
+import { SlotMark } from './SlotMark';
 import type { BusMessage } from './store/BusMessage';
 import { dockStore } from './store/dockStore';
 import { pickStore } from './store/pickStore';
@@ -35,6 +36,7 @@ export const App = ({ host, connection, subscribe, minimize, markDurationMs = 30
       <Dock />
       <HoverHighlight />
       <ElementMark />
+      <SlotMark />
       <Composer />
       <ElementCard />
       <AnswerPanel />

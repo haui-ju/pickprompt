@@ -4,7 +4,7 @@ import { pickStore } from '../store/pickStore';
 import { requestStore } from '../store/requestStore';
 import { useStore } from '../store/useStore';
 
-const MARK_STATE = { done: 'done', answer: 'done', error: 'error' } as const;
+const MARK_STATE = { done: 'done', answer: 'done', question: 'done', error: 'error' } as const;
 
 export const ElementMark = () => {
   const mark = useStore(requestStore, state => state.mark);

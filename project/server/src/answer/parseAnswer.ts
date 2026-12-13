@@ -3,11 +3,13 @@ import { marked, type Token, type Tokens } from 'marked';
 
 import { parseFiles } from './parseFiles';
 import { parseInline } from './parseInline';
+import { parseQuestion } from './parseQuestion';
 
 const MAX_ROWS = 6;
 const MAX_LINES = 10;
 const MAX_FILES = 4;
 const WARNING = /^\[!aviso\]\s*/i;
+const QUESTION = /^question$/i;
 const ENDPOINT = /^endpoint\s+(\S+)\s+(\S+)/i;
 
 interface Context {
@@ -22,6 +24,7 @@ const extract = (text: string) => {
 
 const toCode = ({ lang = '', text }: Tokens.Code): AnswerBlock => {
   const { text: code, more } = extract(text);
+  if (QUESTION.test(lang)) return parseQuestion(text);
   const endpoint = ENDPOINT.exec(lang);
   if (endpoint) return { type: 'endpoint', method: endpoint[1].toUpperCase(), url: endpoint[2], excerpt: code, more };
   return { type: 'code', language: lang, code, more };

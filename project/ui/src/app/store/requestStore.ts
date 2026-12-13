@@ -2,7 +2,8 @@ import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { ReplyStatus } from '@pickprompt/common/replyStatus';
-import { ASK_TEMPLATE } from '@pickprompt/common/templateSummary';
+import type { InsertPosition } from '@pickprompt/common/insertPositions';
+import { ASK_TEMPLATE, INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
 import { createStore } from 'zustand/vanilla';
 
 import { recoverInflight } from '../../connection/recoverInflight';
@@ -26,11 +27,13 @@ export interface SentRequest {
   target: PickedElement;
   question: string;
   template?: string;
+  position?: InsertPosition;
   interrupted?: boolean;
 }
 
 interface RequestState {
   text: string;
+  position?: InsertPosition;
   sending: boolean;
   result?: { status: ReplyStatus | 'sent' | 'sending' | 'failed'; message: string; blocks?: AnswerBlock[] };
   live?: Live;
@@ -53,7 +56,14 @@ interface RequestState {
 
 const LOCATE_WAIT_MS = 500;
 const INTERRUPTED = 'Pedido interrumpido';
-const REPLY_LABEL: Record<ReplyStatus, string> = { done: 'Hecho', answer: 'Respuesta', error: 'Error' };
+const REPLY_LABEL: Record<ReplyStatus, string> = {
+  done: 'Hecho',
+  answer: 'Respuesta',
+  question: 'Pregunta',
+  error: 'Error',
+};
+
+const WINDOW_MESSAGE: Partial<Record<ReplyStatus, string>> = { answer: 'Respuesta lista', question: 'Claude pregunta' };
 
 const wait = (ms: number) => new Promise<undefined>(resolve => setTimeout(resolve, ms));
 
@@ -85,14 +95,14 @@ const showReply = (id: string, reply: Reply) => {
   if (!request) return void earlyReplies.set(id, reply);
   dropRequest(id);
   const { status, message = '' } = reply;
-  const inWindow = status === 'answer';
+  const inWindow = status === 'answer' || status === 'question';
   if (inWindow || (status === 'error' && request.template === ASK_TEMPLATE)) openInThread(request);
   threadStore.getState().showAnswer(id, reply);
   clearTimeout(markTimer);
   requestStore.setState({
     result: {
       status,
-      message: inWindow ? 'Respuesta lista' : `${REPLY_LABEL[status]}: ${message}`.trim(),
+      message: WINDOW_MESSAGE[status] ?? `${REPLY_LABEL[status]}: ${message}`.trim(),
       blocks: status === 'done' ? reply.blocks : undefined,
     },
     live: endedLive(id),
@@ -120,7 +130,17 @@ const sendFailure = (error: unknown) => {
   return 'No se pudo enviar al servidor';
 };
 
-const submit = async (question: string, element: Element, described: PickedElement, template?: string) => {
+interface Submission {
+  template?: string;
+  position?: InsertPosition;
+}
+
+const submit = async (
+  question: string,
+  element: Element,
+  described: PickedElement,
+  { template, position }: Submission,
+) => {
   if (!question.trim() || requestStore.getState().sending) return false;
   const { thread } = threadStore.getState();
   const { locating } = pickStore.getState();
@@ -130,12 +150,13 @@ const submit = async (question: string, element: Element, described: PickedEleme
   try {
     const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
     const target = source ? { ...described, source } : described;
-    const id = await session.connection.sendEvent(question, target, { template, replyTo });
+    const id = await session.connection.sendEvent(question, target, { template, replyTo, position });
     const { requests, queue, earlyReplies, text } = requestStore.getState();
     const alone = requests.every(request => request.interrupted);
     requestStore.setState({
-      requests: [...requests, { id, element, target, question, template }],
+      requests: [...requests, { id, element, target, question, template, position }],
       text: text === question ? '' : text,
+      position: undefined,
       result: { status: 'sent', message: 'Enviado, esperando a Claude…' },
     });
     pickStore.setState({ composing: false });
@@ -167,12 +188,17 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
   earlyReplies: new Map(),
   send: () => {
     const { picked, target } = pickStore.getState();
-    if (picked && target) void submit(get().text, picked, target, selectedTemplate(templateStore.getState())?.key);
+    if (!picked || !target) return;
+    const template = selectedTemplate(templateStore.getState())?.key;
+    const position = template === INSERT_TEMPLATE ? get().position : undefined;
+    void submit(get().text, picked, target, { template, position });
   },
   followUp: async question => {
     const { thread } = threadStore.getState();
     if (!thread) return false;
-    return submit(question, thread.element, thread.target, thread.entries.at(-1)?.template ?? ASK_TEMPLATE);
+    return submit(question, thread.element, thread.target, {
+      template: thread.entries.at(-1)?.template ?? ASK_TEMPLATE,
+    });
   },
   cancel: async id => {
     if (!(await session.connection.remove(id).catch(() => false))) return;
@@ -186,7 +212,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     const request = findRequest(id);
     if (!request) return;
     dropRequest(id);
-    void submit(request.question, request.element, request.target, request.template);
+    void submit(request.question, request.element, request.target, request);
   },
   dismiss: () => set({ result: undefined, live: undefined, cardElement: undefined }),
   clearFinished: () => {

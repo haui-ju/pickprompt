@@ -8,5 +8,6 @@ export const pollEventSchema = z.object({
   rules: z.string(),
   page: z.string().optional(),
   replyTo: newEventSchema.shape.replyTo,
+  position: newEventSchema.shape.position,
   element: newEventSchema.shape.element,
 });

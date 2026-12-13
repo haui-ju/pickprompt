@@ -105,4 +105,55 @@ describe('tipos de pedido', () => {
     await act(async () => void fireEvent.click(screen.getByText('app/page.tsx:3')));
     expect(open).toHaveBeenCalledWith('app/page.tsx', 3);
   });
+
+  describe('posición al insertar', () => {
+    const chooseInsert = async () => {
+      await compose();
+      await openGrid();
+      await act(async () => screen.getByRole('menuitemradio', { name: 'Insertar' }).click());
+    };
+    const position = (name: string) => screen.getByRole('button', { name });
+
+    it('ofrece cinco botones solo con Insertar', async () => {
+      await compose();
+      expect(screen.queryByRole('group', { name: 'Posición (opcional)' })).toBeNull();
+      await openGrid();
+      await act(async () => screen.getByRole('menuitemradio', { name: 'Insertar' }).click());
+      const names = ['Arriba', 'Abajo', 'Izquierda', 'Derecha', 'Centro'];
+      expect(screen.getByRole('group', { name: 'Posición (opcional)' })).toBeTruthy();
+      names.forEach(name => expect(position(name).getAttribute('aria-pressed')).toBe('false'));
+    });
+
+    it('marca la elegida, dibuja la marca y pulsarla de nuevo la quita', async () => {
+      await chooseInsert();
+      expect(document.querySelector('.highlight-insert')).toBeNull();
+      await act(async () => position('Abajo').click());
+      expect(position('Abajo').getAttribute('aria-pressed')).toBe('true');
+      expect(position('Arriba').getAttribute('aria-pressed')).toBe('false');
+      expect(document.querySelector('.highlight-insert')).toBeTruthy();
+      await act(async () => position('Abajo').click());
+      expect(position('Abajo').getAttribute('aria-pressed')).toBe('false');
+      expect(document.querySelector('.highlight-insert')).toBeNull();
+    });
+
+    it('el evento lleva la posición elegida y no la lleva si no se eligió', async () => {
+      await chooseInsert();
+      await act(async () => position('Derecha').click());
+      fireEvent.input(screen.getByPlaceholderText('¿Qué quieres insertar?'), { target: { value: 'un badge' } });
+      await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Enviar' })));
+      expect(sendEvent.mock.calls[0][2]).toMatchObject({ template: 'insert', position: 'right' });
+    });
+
+    it('al volver a Normal no hay botones ni marca ni posición en el evento', async () => {
+      await chooseInsert();
+      await act(async () => position('Centro').click());
+      await openGrid('Insertar');
+      await act(async () => screen.getByRole('menuitemradio', { name: 'Normal' }).click());
+      expect(screen.queryByRole('group', { name: 'Posición (opcional)' })).toBeNull();
+      expect(document.querySelector('.highlight-insert')).toBeNull();
+      fireEvent.input(screen.getByPlaceholderText('¿Qué quieres cambiar?'), { target: { value: 'azul' } });
+      await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Enviar' })));
+      expect(sendEvent.mock.calls[0][2].position).toBeUndefined();
+    });
+  });
 });

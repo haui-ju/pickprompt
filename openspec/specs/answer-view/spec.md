@@ -14,7 +14,7 @@ La respuesta a una pregunta MUST mostrarse en una ventana junto al elemento, den
 - **THEN** la ventana se abre con la respuesta
 
 ### Requirement: Bloques con formato
-La ventana MUST mostrar conclusión, secciones, tablas, código con copiar, endpoint, archivos y aviso; lo que no reconozca MUST verse como texto y MUST NOT interpretarse como HTML.
+La ventana MUST mostrar conclusión, secciones, tablas, código con copiar, endpoint, archivos, aviso y pregunta con opciones; lo que no reconozca MUST verse como texto y MUST NOT interpretarse como HTML.
 
 #### Scenario: Bloque mal escrito
 - **WHEN** un bloque no sigue el formato
@@ -27,6 +27,10 @@ La ventana MUST mostrar conclusión, secciones, tablas, código con copiar, endp
 #### Scenario: Demasiado contenido
 - **WHEN** una tabla, un código o una lista de archivos superan su límite
 - **THEN** se muestra un extracto y cuántos quedan fuera
+
+#### Scenario: Pregunta con opciones
+- **WHEN** la respuesta trae un bloque `question` válido
+- **THEN** se ven la pregunta y sus opciones como botones, y la primera indica que es la recomendada
 
 ### Requirement: Seguir preguntando
 La ventana MUST permitir enviar otra pregunta, que MUST ser de modo Preguntar y referirse a la anterior, y MUST mostrar las respuestas en orden.

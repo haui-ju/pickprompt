@@ -73,7 +73,7 @@ Repite `--origin` por cada dirección; con la opción recomendada no lo pases. A
 
 Si la instalación o `init` fallan, muestra el error tal cual y termina. Cuando `init` no puede editar el layout imprime la línea para añadirla a mano; enséñasela al usuario.
 
-`init` crea en `.pickprompt/templates/` los tipos de pedido (`standard.md`, `ask.md`, `insert.md` y `common.md`) sin tocar los que ya existan.
+`init` crea en `.pickprompt/templates/` los tipos de pedido (`standard.md`, `ask.md`, `insert.md` y `common.md`) sin tocar los que ya existan. En una actualización, si el proyecto ya tenía `common.md` o `insert.md`, no recibirán las reglas nuevas de `question` y `position`: dilo en el resumen y ofrece borrarlos para que `init` los regenere.
 
 ## 5. Permisos
 

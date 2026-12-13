@@ -26,11 +26,13 @@ import { answerThreadCss } from './AnswerPanel/AnswerThread';
 import { answerBlockViewCss } from './AnswerPanel/blocks/AnswerBlockView';
 import { endpointBlockCss } from './AnswerPanel/blocks/EndpointBlock';
 import { fileListCss } from './AnswerPanel/blocks/FileList';
+import { questionBlockCss } from './AnswerPanel/blocks/QuestionBlock';
 import { composerCss } from './Composer';
 import { dockCss } from './Dock';
 import { dockStatusCss } from './Dock/DockStatus';
 import { elementCardCss } from './ElementCard';
 import { liveActivityCss } from './LiveActivity';
+import { positionPickerCss } from './PositionPicker';
 import { queueListCss } from './QueueList';
 import { requestStatusCss } from './RequestStatus';
 import { typePickerCss } from './TypePicker';
@@ -59,12 +61,14 @@ export const STYLES = [
   answerBlockViewCss,
   endpointBlockCss,
   fileListCss,
+  questionBlockCss,
   answerHeaderCss,
   answerThreadCss,
   answerEntryCss,
   answerFooterCss,
   composerCss,
   typePickerCss,
+  positionPickerCss,
   requestStatusCss,
   badgeCss,
   dividerCss,

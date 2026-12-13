@@ -8,3 +8,4 @@ export interface TemplateSummary {
 }
 
 export const ASK_TEMPLATE = 'ask';
+export const INSERT_TEMPLATE = 'insert';

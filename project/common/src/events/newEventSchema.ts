@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { INSERT_POSITIONS } from '../templates/insertPositions';
 import { sourceLocationSchema } from '../element-source/sourceLocationSchema';
 
 export const newEventSchema = z.object({
@@ -10,6 +11,7 @@ export const newEventSchema = z.object({
     .transform(path => path.split(/[?#]/)[0])
     .optional(),
   replyTo: z.string().optional(),
+  position: z.enum(INSERT_POSITIONS).optional(),
   element: z
     .object({
       tag: z.string(),

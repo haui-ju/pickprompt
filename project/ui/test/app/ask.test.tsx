@@ -108,4 +108,44 @@ describe('preguntar', () => {
     act(() => screen.getByRole('button', { name: 'Cerrar' }).click());
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+
+  describe('pregunta de Claude', () => {
+    const question: AnswerBlock[] = [
+      {
+        type: 'question',
+        text: [{ text: '¿De dónde sale el descuento?' }],
+        options: [
+          { label: 'Calcularlo', detail: 'usa lib/pricing.ts' },
+          { label: 'Ejemplo', detail: 'valor fijo' },
+        ],
+      },
+    ];
+    const askBack = () => act(() => handler({ type: 'reply', id: 'a-1', status: 'question', blocks: question }));
+
+    it('abre la ventana con las opciones y marca la primera como recomendada', async () => {
+      await ask('agrega descuento');
+      askBack();
+      const dialog = screen.getByRole('dialog');
+      expect(dialog.textContent).toContain('¿De dónde sale el descuento?');
+      expect(dialog.textContent).toContain('usa lib/pricing.ts');
+      expect(dialog.querySelectorAll('.question-badge')).toHaveLength(1);
+      expect(dialog.querySelector('.question-option.recommended')?.textContent).toContain('Calcularlo');
+    });
+
+    it('elegir una opción envía la respuesta como continuación', async () => {
+      await ask('agrega descuento');
+      askBack();
+      await act(async () => void fireEvent.click(screen.getByText('Ejemplo')));
+      expect(sendEvent.mock.calls[1][0]).toBe('Ejemplo');
+      expect(sendEvent.mock.calls[1][2]).toEqual({ template: 'ask', replyTo: 'a-1' });
+    });
+
+    it('el campo libre siempre está', async () => {
+      await ask('agrega descuento');
+      askBack();
+      fireEvent.input(screen.getByPlaceholderText('Seguir preguntando…'), { target: { value: 'otro dato' } });
+      await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Preguntar más' })));
+      expect(sendEvent.mock.calls[1][0]).toBe('otro dato');
+    });
+  });
 });

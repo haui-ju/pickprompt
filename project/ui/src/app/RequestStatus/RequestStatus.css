@@ -9,7 +9,8 @@
 }
 
 .status.done,
-.status.answer {
+.status.answer,
+.status.question {
   color: var(--pickprompt-text);
   border-left: 3px solid var(--pickprompt-success);
   padding-left: 8px;
