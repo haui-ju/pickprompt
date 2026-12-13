@@ -128,7 +128,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 
 | # | Change | Características | Estado |
 | --- | --- | --- | --- |
-| 1 | `phase2-templates-and-types` | F2.22, F2.23, F2.24, F2.11, F2.3 | Aplicado; falta probarlo en la app de pruebas |
+| 1 | `phase2-templates-and-types` | F2.22, F2.23, F2.24, F2.11, F2.3 | Aplicado y probado |
 | 2 | `phase2-questions-and-insert` | F2.31, F2.30, F2.27 (bloque de pregunta) | Pendiente |
 | 3 | `phase2-history` | F2.18–F2.21, F2.10 | Pendiente |
 | 4 | `phase2-claude-integration` | F2.32, F2.28 (empieza con una prueba de los hooks) | Pendiente |

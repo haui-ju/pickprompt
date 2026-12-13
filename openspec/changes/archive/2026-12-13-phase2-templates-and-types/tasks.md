@@ -14,5 +14,5 @@
 
 ## 3. Skill y comprobación
 
-- [ ] 3.1 Actualizar `references/live.md` e `init.md`; verificar en la app de pruebas los tres tipos y uno propio
+- [x] 3.1 Actualizar `references/live.md` e `init.md`; verificar en la app de pruebas los tres tipos y uno propio
 - [x] 3.2 Actualizar `docs/`; tipos, lint, formato, pruebas unitarias y de navegador, pesos y el CLI compilado
