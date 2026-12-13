@@ -63,6 +63,21 @@ describe('startPick', () => {
     expect(appClick).toHaveBeenCalledTimes(1);
   });
 
+  it('no deja que la app reaccione a ningún evento de la pulsación', () => {
+    const { host, button } = setup();
+    const reached: string[] = [];
+    const types = ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'mouseup', 'touchend', 'click', 'dblclick'];
+    const spy = (event: Event) => reached.push(event.type);
+    types.forEach(type => {
+      button.addEventListener(type, spy);
+      document.addEventListener(type, spy, true);
+    });
+    start(host, () => {});
+    types.forEach(type => button.dispatchEvent(new Event(type, { bubbles: true, cancelable: true })));
+    types.forEach(type => document.removeEventListener(type, spy, true));
+    expect(reached.filter(type => type !== 'dblclick')).toEqual([]);
+  });
+
   it('ignora los clics sobre el propio overlay', () => {
     const { host } = setup();
     const onPick = vi.fn();

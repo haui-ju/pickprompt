@@ -5,6 +5,7 @@ import { collectFrames } from '../../element-source/collectFrames';
 import { describeElement } from '../../pick/describeElement';
 import { startPick } from '../../pick/startPick';
 import { session } from './session';
+import { threadStore } from './threadStore';
 
 interface PickState {
   picking: boolean;
@@ -34,6 +35,7 @@ const hover = (element?: Element) => {
 
 const select = (element: Element) => {
   const described = describeElement(element);
+  threadStore.getState().close();
   const locating = locate(element);
   pickStore.setState({ picked: element, target: described, picking: false, composing: true, locating });
   void locating?.then(source => {

@@ -1,3 +1,5 @@
+import { blockPressEvents } from './blockPressEvents';
+
 export interface PickHandlers {
   hover?: (element?: Element) => void;
   cancel?: () => void;
@@ -9,6 +11,8 @@ export const startPick = (
   onPick: (element: Element) => void,
   { hover, cancel }: PickHandlers = {},
 ) => {
+  const view = doc.defaultView!;
+  const unblock = blockPressEvents(view, host);
   let frame = 0;
   let pointed: Element | undefined;
 
@@ -35,13 +39,14 @@ export const startPick = (
     cancelAnimationFrame(frame);
     frame = 0;
     doc.removeEventListener('pointermove', onMove, true);
-    doc.removeEventListener('click', onClick, true);
+    view.removeEventListener('click', onClick, true);
+    unblock();
     doc.removeEventListener('keydown', onKey, true);
     hover?.();
   };
 
   if (hover) doc.addEventListener('pointermove', onMove, { capture: true, passive: true });
-  doc.addEventListener('click', onClick, true);
+  view.addEventListener('click', onClick, true);
   doc.addEventListener('keydown', onKey, true);
   return stop;
 };
