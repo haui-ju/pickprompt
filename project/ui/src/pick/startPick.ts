@@ -1,6 +1,7 @@
 import { matchShortcut } from '../shortcuts/matchShortcut';
 import { blockPressEvents } from './blockPressEvents';
 import { createLayers, type Point } from './createLayers';
+import { releaseButtonFocus } from './releaseButtonFocus';
 
 export interface PickHandlers {
   hover?: (element?: Element, aside?: Element[]) => void;
@@ -44,6 +45,7 @@ export const startPick = (
     onPick(target ?? (event.target as Element));
   };
   const onKey = (event: KeyboardEvent) => {
+    releaseButtonFocus(doc, host);
     if (event.key === 'Escape') {
       stop();
       return cancel?.();

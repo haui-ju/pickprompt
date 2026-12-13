@@ -131,6 +131,18 @@ describe('apuntar', () => {
     expect(hover).toHaveBeenCalledWith(undefined, []);
   });
 
+  it('al pulsar una tecla suelta el foco de botones y enlaces, no de los campos', () => {
+    setup();
+    document.body.insertAdjacentHTML('beforeend', '<button id="btn">b</button><input id="text" />');
+    const focusAndPress = (id: string) => {
+      document.getElementById(id)!.focus();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift' }));
+      return document.activeElement?.id;
+    };
+    expect(focusAndPress('btn')).not.toBe('btn');
+    expect(focusAndPress('text')).toBe('text');
+  });
+
   it('Escape cancela y deja de escuchar', () => {
     const { cancel, move } = setup();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
