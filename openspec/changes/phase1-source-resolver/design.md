@@ -26,19 +26,18 @@ El navegador necesitó unos 300 bytes gzip y la traducción tardó entre 0 y 160
 El framework dice dónde está el dato en la página; el compilador, cómo traducirlo. Se separan para que un adaptador de Vue reutilice la traducción de Vite.
 
 ```
-project/locator/src/
-  common/
-    FrameworkAdapter.ts
-    PositionTranslator.ts
-    rawFrameSchema.ts
-    sourceLocationSchema.ts
-  frameworks/
-    reactAdapter.ts
-  translators/
-    sourceMapTranslator.ts
-    nextWebpackTranslator.ts
-  collectFrames.ts       entrada del navegador
-  resolveLocation.ts     entrada del servidor
+common/src/
+  rawFrameSchema.ts            lo que el navegador envía
+  sourceLocationSchema.ts      lo que el servidor responde
+ui/src/element-source/
+  collectFrames.ts             entrada del navegador
+  frameworks/                  contrato y adaptadores
+server/src/element-source/
+  element-source.controller.ts  POST /locate
+  element-source.service.ts
+  translators/                 contrato y traductores
+  reader/                      lectura limitada a lo local
+  position/                    de una línea del rastro a un archivo del proyecto
 ```
 
 ```ts
@@ -61,17 +60,13 @@ Un adaptador es síncrono, sin red ni estado, devuelve `undefined` si el element
 | Código propio | 300 bytes en el navegador | `bippy` (MIT): entre 6 y 14 KB gzip con 12,5 ya usados de 15 |
 | `SourceMap` de Node | Viene incluido | `source-map` o `@jridgewell/trace-mapping`: dependencia nueva |
 | Traducir en el servidor | No engorda el panel y puede leer el disco (componentes de servidor) | En el navegador, como react-grab |
-| Paquete propio que no depende de otros | Es la pieza que F5.2 exportará; `common` puede importar sus esquemas | Repartirlo entre `ui` y `server` |
+| Dentro de `ui` y `server` | Las dos mitades no se llaman entre sí y solo comparten la forma de los datos; sin paquete, lockfile ni cambios de instalación | Paquete aparte: se sacará si llega F5.2 |
 | Detectar en cada elemento | Sirve con monorepos y varias apps, sin configurar | Framework y versión en `config.yaml`: se desfasan |
 | Localizar al elegir (`POST /locate`) | El usuario ve si acertó antes de pedir el cambio | Al enviar |
 
 ### Ruta dentro del proyecto
 
 Los traductores devuelven rutas de disco o URLs. El servicio las convierte en una ruta relativa a la raíz: comprueba que el archivo existe y está dentro; con una URL busca los archivos cuyo final coincide, sin `node_modules`, y solo lo afirma si hay uno.
-
-### Servidor
-
-`server/src/locate/` con `locate.controller.ts` y `locate.service.ts`.
 
 ## Risks / Trade-offs
 
@@ -82,7 +77,7 @@ Los traductores devuelven rutas de disco o URLs. El servicio las convierte en un
 
 ## Migration Plan
 
-Actualizar el lockfile, añadir `locator` al workspace y a `noExternal` del CLI, y reinstalar en el proyecto de pruebas.
+Reinstalar en el proyecto de pruebas.
 
 ## Open Questions
 

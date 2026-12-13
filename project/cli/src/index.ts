@@ -4,8 +4,8 @@ import { text } from 'node:stream/consumers';
 import { cac } from 'cac';
 
 import { CliError } from './client/CliError';
-import { activity } from './commands/activity';
-import { poll } from './commands/poll';
+import { activity } from './commands/activity/activity';
+import { poll } from './commands/poll/poll';
 import { reply } from './commands/reply';
 import { serve } from './commands/serve';
 import { stats } from './commands/stats';

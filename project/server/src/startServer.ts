@@ -7,7 +7,8 @@ import { createAdaptorServer } from '@hono/node-server';
 import { AgentService } from './agent/agent.service';
 import { readConfiguredPort } from './config/readConfiguredPort';
 import { createApp } from './createApp';
-import { EventQueue } from './events/EventQueue';
+import { ElementSourceService } from './element-source/element-source.service';
+import { EventQueue } from './events/queue/EventQueue';
 import { EventsService } from './events/events.service';
 import { UiService } from './ui/ui.service';
 import { removeSession } from './session/removeSession';
@@ -37,7 +38,9 @@ export const startServer = async ({
   const events = new EventsService(queue, agent, ui, now, timeoutMs);
   const expireEvents = () => events.expire();
 
-  const app = createApp({ queue, agent, events, token, overlayFile });
+  const elementSource = new ElementSourceService(cwd, fetch);
+
+  const app = createApp({ queue, agent, events, token, overlayFile, elementSource });
   const server = createAdaptorServer({ fetch: app.fetch, overrideGlobalObjects: false }) as Server;
   server.on('upgrade', (req, socket, head) => ui.upgrade(req, socket, head));
 

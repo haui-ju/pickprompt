@@ -1,0 +1,40 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/ClientButton.jsx");const _jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];var _jsxFileName = "/app/src/components/ClientButton.jsx";
+import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=772f19ff";
+export function ClientButton() {
+	return /* @__PURE__ */ _jsxDEV("button", {
+		id: "client-button",
+		type: "button",
+		children: "Cliente"
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 3,
+		columnNumber: 5
+	}, this);
+}
+_c = ClientButton;
+var _c;
+$RefreshReg$(_c, "ClientButton");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/src/components/ClientButton.jsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("/app/src/components/ClientButton.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("/app/src/components/ClientButton.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "/app/src/components/ClientButton.jsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6ICI7O0FBQUEsT0FBTyxTQUFTLGVBQWU7Q0FDN0IsT0FDRSx3QkFBQyxVQUFEO0VBQVEsSUFBRztFQUFnQixNQUFLO1lBQVM7Q0FFakM7Ozs7O0FBRVoiLCAibmFtZXMiOiBbXSwgInNvdXJjZXMiOiBbIkNsaWVudEJ1dHRvbi5qc3giXSwgInZlcnNpb24iOiAzLCAic291cmNlc0NvbnRlbnQiOiBbImV4cG9ydCBmdW5jdGlvbiBDbGllbnRCdXR0b24oKSB7XG4gIHJldHVybiAoXG4gICAgPGJ1dHRvbiBpZD1cImNsaWVudC1idXR0b25cIiB0eXBlPVwiYnV0dG9uXCI+XG4gICAgICBDbGllbnRlXG4gICAgPC9idXR0b24+XG4gICk7XG59XG4iXX0=

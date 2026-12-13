@@ -6,7 +6,7 @@ Claude recibe solo la etiqueta y un selector del elemento elegido, así que tien
 
 ## What Changes
 
-- Paquete nuevo `project/locator/`, sin dependencias del resto del proyecto: adaptadores por framework (navegador) y traductores de posición por compilador (servidor), detrás de dos funciones.
+- Carpeta `element-source/` en `ui` (adaptadores por framework) y en `server` (traductores de posición por compilador), que solo comparten dos esquemas de `common`.
 - Adaptador de React y traductores para source maps (Vite, Turbopack) y para Next con Webpack.
 - El servidor resuelve la ubicación al elegir el elemento (`POST /locate`) y el panel muestra el archivo y la línea.
 - El evento que llega a Claude lleva la ubicación, y además el texto y las clases del elemento para buscarlo cuando no la hay.
@@ -24,6 +24,6 @@ Fuera de alcance: adaptadores de Vue, Nuxt, Svelte y Angular (F5.10); marcado al
 
 ## Impact
 
-- `project/locator` (nuevo), `common`, `server`, `cli`, `ui`, `skills`, `docs/`.
-- Sin dependencias nuevas; hay que actualizar el lockfile para que se siga instalando desde GitHub.
+- `common`, `server`, `cli`, `ui`, `skills`, `docs/`.
+- Sin dependencias ni paquetes nuevos.
 - El overlay pesa 12,5 KB gzip y no debe pasar de 15 KB.

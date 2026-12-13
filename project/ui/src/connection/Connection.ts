@@ -1,6 +1,8 @@
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
+import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
+import type { SourceLocation } from '@pickprompt/common/sourceLocationSchema';
 import { TOKEN_HEADER } from '@pickprompt/common/tokenHeader';
 
 import { nextDelay } from './nextDelay';
@@ -68,6 +70,11 @@ export class Connection {
       body: JSON.stringify({ prompt, element }),
     });
     return (await response.json()).id as string;
+  }
+
+  async locate(frames: RawFrame[]): Promise<SourceLocation | undefined> {
+    const response = await this.authorized('/locate', { method: 'POST', body: JSON.stringify({ frames }) });
+    return response.ok ? (await response.json()).source : undefined;
   }
 
   async getEvent(id: string): Promise<EventView | undefined> {

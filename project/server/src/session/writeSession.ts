@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-import { pickpromptDir } from './pickpromptDir';
+import { pickpromptDir } from '../files/pickpromptDir';
 import type { Session } from './Session';
 import { sessionPath } from './sessionPath';
 

@@ -1,8 +1,8 @@
 import { render, h } from 'preact';
 
 import { Connection } from './connection/Connection';
-import { App, type BusMessage } from './ui/App';
-import { STYLES } from './ui/styles';
+import { App, type BusMessage } from './app/App';
+import { STYLES } from './app/styles';
 
 const script = document.currentScript ?? document.querySelector('script[src$="/overlay.js"]');
 const baseUrl = new URL((script as HTMLScriptElement).src).origin;

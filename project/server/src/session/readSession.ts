@@ -1,4 +1,4 @@
-import { readJsonFile } from './readJsonFile';
+import { readJsonFile } from '../files/readJsonFile';
 import { sessionSchema, type Session } from './Session';
 import { sessionPath } from './sessionPath';
 

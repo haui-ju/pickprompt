@@ -4,8 +4,8 @@ import type { ReplyBody } from '@pickprompt/common/replySchema';
 
 import type { AgentService } from '../agent/agent.service';
 import type { UiService } from '../ui/ui.service';
-import type { EventQueue } from './EventQueue';
-import { QueueError } from './QueueError';
+import type { EventQueue } from './queue/EventQueue';
+import { QueueError } from './queue/QueueError';
 
 export class EventsService {
   constructor(

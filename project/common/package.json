@@ -4,16 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./activity": "./src/activity.ts",
-    "./errorCodes": "./src/errorCodes.ts",
-    "./newEventSchema": "./src/newEventSchema.ts",
-    "./overlaySocketPath": "./src/overlaySocketPath.ts",
-    "./pickedElement": "./src/pickedElement.ts",
-    "./promptEvent": "./src/promptEvent.ts",
-    "./replySchema": "./src/replySchema.ts",
-    "./replyStatus": "./src/replyStatus.ts",
-    "./serverMessage": "./src/serverMessage.ts",
-    "./tokenHeader": "./src/tokenHeader.ts"
+    "./activity": "./src/events/activity.ts",
+    "./errorCodes": "./src/protocol/errorCodes.ts",
+    "./newEventSchema": "./src/events/newEventSchema.ts",
+    "./overlaySocketPath": "./src/protocol/overlaySocketPath.ts",
+    "./pickedElement": "./src/events/pickedElement.ts",
+    "./promptEvent": "./src/events/promptEvent.ts",
+    "./rawFrameSchema": "./src/element-source/rawFrameSchema.ts",
+    "./replySchema": "./src/events/replySchema.ts",
+    "./replyStatus": "./src/events/replyStatus.ts",
+    "./serverMessage": "./src/protocol/serverMessage.ts",
+    "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
+    "./tokenHeader": "./src/protocol/tokenHeader.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

@@ -66,7 +66,7 @@ Dentro de `project/`:
 | Actividad en vivo | Hook `PreToolUse` declarado en la skill | Se ve qué hace Claude sin gastar tokens |
 | Formato de respuestas | Componentes propios sobre un subconjunto de Markdown | Una librería completa pesa demasiado |
 | Captura | `modern-screenshot` | Funciona en el navegador sin extensión |
-| Fuente en React | `_debugSource` y `_debugStack` de React + `data-*` opcional | Archivo y línea en desarrollo, también en React 19; referencia: react-grab (MIT) |
+| Archivo y línea | Adaptador en el panel y traductores en el servidor (ver abajo) | Exacto en React 18 y 19 con Vite y Next, sin dependencias |
 | Fuente de respaldo | Búsqueda por clases y texto | Cubre Vue, Svelte o HTML simple |
 | Preferencias | `.pickprompt/config.yaml` | Legible y editable a mano |
 | Historial | `entry.json` y `entry.md` por prompt | El overlay pinta desde el JSON; la persona y Claude leen el Markdown |
@@ -76,6 +76,25 @@ Dentro de `project/`:
 | Lint y formato | oxlint + Prettier | `typescript-eslint` no admite TypeScript 7 |
 | Publicación | Changesets + GitHub Actions | Instalable desde GitHub hoy; npm cuando madure |
 | Licencia | MIT | Reutilizable en cualquier proyecto |
+
+## De un elemento a su archivo
+
+```
+ui/src/element-source/        QUIÉN pintó el elemento (navegador, menos de 1 KB)
+server/src/element-source/    DÓNDE está en el código (servidor, POST /locate)
+common/src/                   rawFrameSchema y sourceLocationSchema: lo único que comparten
+```
+
+| Caso | De dónde sale la línea |
+| --- | --- |
+| React 18 | `_debugSource`, directo |
+| Vite y Next con Turbopack | Source map, por HTTP o en disco |
+| Next con Webpack | Servicio `__nextjs_original-stack-frames` de Next |
+| Sin React o sin datos | Claude busca por texto y clases |
+
+**Añadir un framework** es crear `ui/src/element-source/frameworks/<nombre>Adapter.ts` (cumple `frameworks/FrameworkAdapter`: síncrono, sin red, devuelve `undefined` si el elemento no es suyo) y apuntarlo en `collectFrames.ts`. **Añadir un compilador** es crear `server/src/element-source/translators/<nombre>Translator.ts` (cumple `translators/PositionTranslator`) y apuntarlo en `element-source.service.ts`; lee solo a través de `reader/LocalReader`, que limita a archivos del proyecto y direcciones locales.
+
+La comprobación con apps reales está en `project/examples/basic/test/frameworks.spec.ts` (local), con `PICKPROMPT_FRAMEWORKS=1`.
 
 ## Instalación en un proyecto (Rupert u otro)
 

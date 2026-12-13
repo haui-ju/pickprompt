@@ -19,7 +19,17 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","element":{"tag":"…","selector":"…"}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+
+`element.source` dice dónde está el elemento; `file` es relativo a la raíz del proyecto:
+
+| `precision` | Qué hacer |
+| --- | --- |
+| `line` | Abre `file` en `line` directamente |
+| `file` | Abre `file` y localiza el elemento por `text` o `classes` |
+| `component` | Busca el componente `component` en el código |
+
+Sin `source`, busca en el código por `text`, `classes` y `selector`.
 
 Para cada línea:
 

@@ -1,6 +1,6 @@
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 
-import type { EventQueue } from '../events/EventQueue';
+import type { EventQueue } from '../events/queue/EventQueue';
 
 export interface AgentListener {
   send: (event: PromptEvent) => void;

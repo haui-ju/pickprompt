@@ -101,7 +101,7 @@ Con `prefers-reduced-motion` no hay animaciones.
 
 ## Componentes
 
-Cada componente es una carpeta en `project/ui/src/components/` con su código, su CSS y un `index.ts` que exporta ambos. El CSS entra en el bundle cuando una pantalla lo usa, añadiéndolo a `ui/styles.ts`. Lo común está en `components/common/`: tonos y variantes, `surface` (cajas flotantes), `control` (entradas) y el cierre con `Esc` y clic fuera.
+Cada componente es una carpeta en `project/ui/src/components/` con su código, su CSS y un `index.ts` que exporta ambos. El CSS entra en el bundle cuando una pantalla lo usa, añadiéndolo a `app/styles.ts`. Lo común está en `components/common/`: tonos y variantes, `surface` (cajas flotantes), `control` (entradas) y el cierre con `Esc` y clic fuera.
 
 Para verlos todos en claro y oscuro: `pnpm --filter @pickprompt/ui gallery` y abrir `project/ui/gallery/index.html`.
 

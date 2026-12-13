@@ -2,8 +2,8 @@ import { join } from 'node:path';
 
 import { z } from 'zod';
 
-import { pickpromptDir } from '../session/pickpromptDir';
-import { readJsonFile } from '../session/readJsonFile';
+import { pickpromptDir } from '../files/pickpromptDir';
+import { readJsonFile } from '../files/readJsonFile';
 
 export const DEFAULT_PORT = 4300;
 
