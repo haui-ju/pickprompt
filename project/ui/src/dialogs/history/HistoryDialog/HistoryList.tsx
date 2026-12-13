@@ -1,9 +1,9 @@
 import { FAILED_STATES, type HistorySummary } from '@pickprompt/common/historyView';
 import type { TemplateSummary } from '@pickprompt/common/templateSummary';
 
-import { Badge } from '../../components/Badge';
-import { Button } from '../../components/Button';
-import { ListItem } from '../../components/ListItem';
+import { Badge } from '../../../components/Badge';
+import { Button } from '../../../components/Button';
+import { ListItem } from '../../../components/ListItem';
 import { STATE_LABEL, STATE_TONE } from '../stateLabels';
 
 export interface HistoryListProps {

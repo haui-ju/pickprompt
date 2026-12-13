@@ -2,12 +2,12 @@ import { useEffect, useState } from 'preact/hooks';
 import type { HistoryDetail, HistoryPageView } from '@pickprompt/common/historyView';
 import type { TemplateSummary } from '@pickprompt/common/templateSummary';
 
-import { Button } from '../../components/Button';
-import { EmptyState } from '../../components/EmptyState';
-import { Modal } from '../../components/Modal';
-import { MultiSelect } from '../../components/MultiSelect';
-import { Notice } from '../../components/Notice';
-import { TextInput } from '../../components/TextInput';
+import { Button } from '../../../components/Button';
+import { EmptyState } from '../../../components/EmptyState';
+import { Modal } from '../../../components/Modal';
+import { MultiSelect } from '../../../components/MultiSelect';
+import { Notice } from '../../../components/Notice';
+import { TextInput } from '../../../components/TextInput';
 import type { HistoryApi } from '../historyApi';
 import { HistoryDetailView } from './HistoryDetailView';
 import { HistoryList } from './HistoryList';

@@ -34,5 +34,5 @@ export default defineConfig([
   { ...shared, entry: { overlay: 'src/loader/loader.ts' }, tsconfig: 'tsconfig.loader.json' },
   { ...shared, entry: { app: 'src/main.ts' }, esbuildPlugins: [minifiedCss] },
   { ...shared, entry: { capture: 'src/capture/capture.ts' } },
-  { ...shared, entry: { history: 'src/history/history.tsx' }, esbuildPlugins: [minifiedCss] },
+  { ...shared, entry: { dialogs: 'src/dialogs/dialogs.ts' }, esbuildPlugins: [minifiedCss] },
 ]);

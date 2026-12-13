@@ -1,3 +1,5 @@
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
+
 import type { Connection } from '../connection/Connection';
 
 export interface PanelApi {
@@ -11,7 +13,10 @@ export interface Bridge {
   pick: boolean;
   panel?: PanelApi;
   capture?: (element: Element) => Promise<Blob>;
-  history?: (connection: Connection) => void;
+  dialogs?: {
+    history: (connection: Connection) => void;
+    preview: (attachment: AttachmentInput) => void;
+  };
   minimize: () => void;
 }
 

@@ -39,5 +39,6 @@ node project/cli/dist/index.js check
 | 10 | Una plantilla con `styles: true` (o una lista) y un pedido de estilo, como "hazlo más grande" | `element.styles` llega con los valores reales y Claude los usa en vez de adivinar desde las clases |
 | 11 | Adjuntar un JSON y una imagen a un pedido y pedirle algo que dependa de ellos | El evento lleva `attachments`; Claude abre los archivos y se nota que los usó |
 | 12 | Pulsar "Capturar" en un elemento y pedir un cambio visual | Se descarga `capture.js` solo entonces; la imagen sale en `images/` de la carpeta del historial y Claude la abre |
-| 13 | Pulsar Historial, filtrar por tipo y por Fallidos, buscar, abrir una entrada y reejecutar una fallida | `history.js` se descarga solo al pulsar; el evento reejecutado llega con `rerunOf` y Claude ubica el elemento o responde `error`; el resultado queda en el historial |
+| 13 | Pulsar Historial, filtrar por tipo y por Fallidos, buscar, abrir una entrada y reejecutar una fallida | `dialogs.js` se descarga solo al pulsar; el evento reejecutado llega con `rerunOf` y Claude ubica el elemento o responde `error`; el resultado queda en el historial |
+| 14 | Pulsar el nombre de una imagen adjunta (por ejemplo una captura) | Se abre un diálogo con la imagen sin salir de la página; al cerrarlo, la caja de petición sigue abierta. Capturar un botón vacío sobre una imagen captura el contenedor con la imagen |
 

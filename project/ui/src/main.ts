@@ -38,8 +38,12 @@ const start = (bridge: Bridge) => {
       minimize: bridge.minimize,
       capture: element => loadBundle(bridge, 'capture').then(capture => capture(element)),
       openHistory: () =>
-        loadBundle(bridge, 'history')
-          .then(open => open(connection))
+        loadBundle(bridge, 'dialogs')
+          .then(dialogs => dialogs.history(connection))
+          .catch(() => undefined),
+      preview: attachment =>
+        loadBundle(bridge, 'dialogs')
+          .then(dialogs => dialogs.preview(attachment))
           .catch(() => undefined),
       subscribe: handler => {
         handlers.add(handler);

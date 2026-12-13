@@ -18,7 +18,7 @@ La barra MUST tener un botón que abre un diálogo con los pedidos del historial
 
 #### Scenario: Sin abrirlo
 - **WHEN** el usuario nunca pulsa Historial
-- **THEN** no se descarga `history.js` ni se consulta el historial
+- **THEN** no se descarga `dialogs.js` ni se consulta el historial
 
 #### Scenario: Historial vacío
 - **WHEN** no hay pedidos

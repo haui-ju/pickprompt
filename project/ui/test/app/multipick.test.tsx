@@ -24,6 +24,7 @@ const mount = async () => {
       host={document.getElementById('host')!}
       capture={vi.fn()}
       openHistory={vi.fn()}
+      preview={vi.fn()}
       connection={{
         sendEvent,
         sendPicks,
@@ -183,6 +184,7 @@ describe('estilos computados', () => {
         host={document.getElementById('host')!}
         capture={vi.fn()}
         openHistory={vi.fn()}
+        preview={vi.fn()}
         connection={{
           sendEvent,
           sendPicks,

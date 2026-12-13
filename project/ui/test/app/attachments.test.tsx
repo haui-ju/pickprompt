@@ -8,6 +8,7 @@ let handler: (message: BusMessage) => void;
 const sendEvent = vi.fn();
 const sendPicks = vi.fn();
 const capture = vi.fn();
+const preview = vi.fn();
 
 const field = () => screen.getByPlaceholderText(/¿Qué quieres/);
 const press = (name: string) => act(async () => void fireEvent.click(screen.getByRole('button', { name })));
@@ -39,6 +40,7 @@ const mount = async () => {
       }}
       capture={capture}
       openHistory={vi.fn()}
+      preview={preview}
       subscribe={fn => {
         handler = fn;
         return () => {};
@@ -57,11 +59,21 @@ beforeEach(() => {
   sendEvent.mockReset().mockResolvedValue('single-1');
   sendPicks.mockReset().mockResolvedValue('multi-1');
   capture.mockReset();
+  preview.mockReset().mockResolvedValue(undefined);
 });
 
 afterEach(() => cleanup());
 
 describe('adjuntos', () => {
+  it('una imagen adjunta se abre en la vista previa y un archivo no', async () => {
+    await mount();
+    await attach(file('foto.png', 'png', 'image/png'), file('datos.json', '{}', 'application/json'));
+    await screen.findByText('datos.json');
+    expect(screen.queryByRole('button', { name: 'datos.json' })).toBeNull();
+    await press('foto.png');
+    expect(preview).toHaveBeenCalledWith({ name: 'foto.png', mime: 'image/png', data: btoa('png') });
+  });
+
   it('un archivo adjunto sale como ficha y viaja en base64 con su nombre y tipo', async () => {
     await mount();
     await attach(file('datos.json', '{"a":1}', 'application/json'));

@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 
-const openLayers: object[] = [];
+const LAYERS_KEY = Symbol.for('pickprompt.layers');
+const shared = globalThis as { [LAYERS_KEY]?: object[] };
+const openLayers = (shared[LAYERS_KEY] ??= []);
 
 export const useDismiss = (open: boolean, onDismiss: () => void) => {
   const box = useRef<HTMLDivElement>(null);

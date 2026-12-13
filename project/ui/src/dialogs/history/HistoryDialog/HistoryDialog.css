@@ -4,6 +4,10 @@
   gap: 8px;
 }
 
+.modal-body:has(> .history-filters) {
+  min-height: 260px;
+}
+
 .history-filters,
 .history-row,
 .history-exchange > header {

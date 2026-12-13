@@ -36,6 +36,7 @@ const mount = async () => {
       host={document.getElementById('host')!}
       capture={vi.fn()}
       openHistory={vi.fn()}
+      preview={vi.fn()}
       connection={connection}
       subscribe={fn => {
         handler = fn;

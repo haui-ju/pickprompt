@@ -21,6 +21,7 @@ const mount = () =>
       host={host}
       capture={vi.fn()}
       openHistory={vi.fn()}
+      preview={vi.fn()}
       connection={{ sendEvent, sendPicks: vi.fn(), getEvent, locate, open, saveTheme, remove, giveUp, templates }}
       subscribe={fn => {
         handler = fn;

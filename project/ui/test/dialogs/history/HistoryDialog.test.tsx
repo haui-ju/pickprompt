@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { HistoryDialog } from '../../src/history/HistoryDialog';
-import type { HistoryApi } from '../../src/history/historyApi';
+import { HistoryDialog } from '../../../src/dialogs/history/HistoryDialog';
+import type { HistoryApi } from '../../../src/dialogs/history/historyApi';
 
 const summary = (id: string, extra: Record<string, unknown> = {}) => ({
   id,

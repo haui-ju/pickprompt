@@ -1,3 +1,5 @@
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
+
 import type { Connection } from '../../connection/Connection';
 
 export interface Session {
@@ -8,6 +10,7 @@ export interface Session {
   >;
   capture: (element: Element) => Promise<Blob>;
   openHistory: () => Promise<void>;
+  preview: (attachment: AttachmentInput) => Promise<void>;
   markDurationMs: number;
   minimize?: () => void;
 }

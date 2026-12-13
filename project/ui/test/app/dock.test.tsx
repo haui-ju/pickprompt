@@ -15,6 +15,7 @@ const mount = () =>
       host={document.getElementById('host')!}
       capture={vi.fn()}
       openHistory={openHistory}
+      preview={vi.fn()}
       connection={{
         sendEvent,
         sendPicks: vi.fn(),

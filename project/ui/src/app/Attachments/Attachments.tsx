@@ -2,9 +2,9 @@ import { useRef } from 'preact/hooks';
 
 import { Chip } from '../../components/Chip';
 import { IconAction } from '../../components/IconAction';
-import { openImage } from './openImage';
 import { attachFiles, captureTarget, removeAttachment } from '../store/attachFiles';
 import { requestStore } from '../store/requestStore';
+import { session } from '../store/session';
 import { useStore } from '../store/useStore';
 
 export const AttachButtons = () => {
@@ -29,16 +29,16 @@ export const AttachmentChips = () => {
   if (!attachments.length) return null;
   return (
     <div class="attachments">
-      {attachments.map(({ name, mime, data }, index) => (
+      {attachments.map((attachment, index) => (
         <Chip key={index}>
-          {mime.startsWith('image/') ? (
-            <button type="button" onClick={() => openImage(mime, data)}>
-              {name}
+          {attachment.mime.startsWith('image/') ? (
+            <button type="button" onClick={() => void session.preview(attachment)}>
+              {attachment.name}
             </button>
           ) : (
-            name
+            attachment.name
           )}
-          <button type="button" aria-label={`Quitar ${name}`} onClick={() => removeAttachment(index)}>
+          <button type="button" aria-label={`Quitar ${attachment.name}`} onClick={() => removeAttachment(index)}>
             ×
           </button>
         </Chip>

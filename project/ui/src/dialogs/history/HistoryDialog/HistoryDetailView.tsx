@@ -1,8 +1,8 @@
 import type { HistoryDetail } from '@pickprompt/common/historyView';
 
-import { Badge } from '../../components/Badge';
-import { Button } from '../../components/Button';
-import { AnswerBlocks } from '../../app/AnswerPanel/blocks/AnswerBlocks';
+import { Badge } from '../../../components/Badge';
+import { Button } from '../../../components/Button';
+import { AnswerBlocks } from '../../../app/AnswerPanel/blocks/AnswerBlocks';
 import { STATE_LABEL, STATE_TONE } from '../stateLabels';
 
 export const HistoryDetailView = ({ detail, onBack }: { detail: HistoryDetail; onBack: () => void }) => (

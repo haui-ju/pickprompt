@@ -1,7 +1,7 @@
 import type { HistoryDetail, HistoryPageView } from '@pickprompt/common/historyView';
 import type { TemplateSummary } from '@pickprompt/common/templateSummary';
 
-import type { Connection } from '../connection/Connection';
+import type { Connection } from '../../connection/Connection';
 
 export interface HistoryQuery {
   types: string[];
