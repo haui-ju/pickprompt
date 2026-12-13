@@ -133,11 +133,13 @@ describe('historial: guardar', () => {
     await call(`/agent/ack/${id}`, {});
     await call('/agent/activity', { text: 'Leyendo app/page.tsx' });
     await call('/agent/activity', { text: 'Editando app/page.tsx' });
+    await call('/agent/activity', { text: 'Editar app/page.tsx', waiting: true });
     const [entry] = entries();
     expect(entry.state).toBe('delivered');
     expect(entry.exchanges[0].steps.map((step: { text: string }) => step.text)).toEqual([
       'Leyendo app/page.tsx',
       'Editando app/page.tsx',
+      'Editar app/page.tsx',
     ]);
   });
 

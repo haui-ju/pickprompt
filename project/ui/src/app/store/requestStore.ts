@@ -81,7 +81,7 @@ const startLive = (id: string) =>
 
 const endedLive = (id: string) => {
   const { live, liveId } = requestStore.getState();
-  return live && liveId === id ? { ...live, endedAt: Date.now() } : live;
+  return live && liveId === id ? { ...live, waiting: undefined, endedAt: Date.now() } : live;
 };
 
 const openInThread = ({ id, question, template, element, target }: SentRequest) => {

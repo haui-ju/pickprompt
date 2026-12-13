@@ -1,3 +1,6 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { poll } from '../../../src/commands/poll/poll';
@@ -88,6 +91,40 @@ describe('poll', () => {
     await env.api(`/events/${id}/reply`, { status: 'done', message: 'ok' });
     await until(() => lines.length === 2);
     expect(JSON.parse(lines[1]).position).toBeUndefined();
+  });
+
+  it('imprime el modelo de la plantilla solo cuando lo define, leído en cada entrega', async () => {
+    env = await setup();
+    const template = (model: string) =>
+      writeFileSync(
+        join(env.cwd, '.pickprompt/templates/barata.md'),
+        `---\nname: Barata\norder: 9\n${model}---\nCambia solo textos.\n`,
+      );
+    mkdirSync(join(env.cwd, '.pickprompt/templates'), { recursive: true });
+    template('model: haiku\n');
+    const { lines } = start();
+    await until(async () => (await (await env.api('/health')).json()).agentConnected);
+    const answerLast = async (count: number) => {
+      const { id } = JSON.parse(lines[count - 1]);
+      await env.api(`/events/${id}/reply`, { status: 'done', message: 'ok' });
+    };
+    await env.api('/events', { prompt: 'uno', template: 'barata' });
+    await until(() => lines.length === 1);
+    expect(JSON.parse(lines[0]).model).toBe('haiku');
+    template('model: sonnet\n');
+    await answerLast(1);
+    await env.api('/events', { prompt: 'dos', template: 'barata' });
+    await until(() => lines.length === 2);
+    expect(JSON.parse(lines[1]).model).toBe('sonnet');
+    await answerLast(2);
+    await env.api('/events', { prompt: 'tres', template: 'standard' });
+    await until(() => lines.length === 3);
+    expect(JSON.parse(lines[2]).model).toBeUndefined();
+    template('');
+    await answerLast(3);
+    await env.api('/events', { prompt: 'cuatro', template: 'barata' });
+    await until(() => lines.length === 4);
+    expect('model' in JSON.parse(lines[3])).toBe(false);
   });
 
   it('entrega en orden los eventos creados antes de conectar', async () => {

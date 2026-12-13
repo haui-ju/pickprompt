@@ -17,7 +17,8 @@ export const agentController = (app: Hono, agent: AgentService, templates: Templ
           void stream.write(': ok\n\n');
           const detach = agent.attach({
             send: event => {
-              const data = JSON.stringify({ ...event, rules: templates.rulesFor(event.template) });
+              const model = templates.modelFor(event.template);
+              const data = JSON.stringify({ ...event, rules: templates.rulesFor(event.template), model });
               void stream.writeSSE({ event: 'prompt', data });
             },
             close: resolve,

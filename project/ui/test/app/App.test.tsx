@@ -221,4 +221,41 @@ describe('App', () => {
     act(() => handler({ type: 'reply', id: 'evt-1', status: 'done', message: 'línea uno\nlínea dos' }));
     expect(document.querySelector('.status')?.textContent).toBe('Hecho: línea uno\nlínea dos');
   });
+
+  describe('aprobación pendiente', () => {
+    const waiting = () =>
+      act(() => handler({ type: 'activity', id: 'evt-1', text: 'Editar app/page.tsx', waiting: true }));
+
+    it('deja de decir que trabaja y dice qué se espera', async () => {
+      mount();
+      await pickButton();
+      await sendPrompt();
+      expect(document.body.textContent).toContain('Claude está trabajando');
+      waiting();
+      expect(screen.getByText('Esperando tu aprobación en el editor')).toBeTruthy();
+      expect(screen.getByText('Editar app/page.tsx')).toBeTruthy();
+      expect(document.body.textContent).not.toContain('Claude está trabajando');
+    });
+
+    it('conserva el primer detalle si llega otro aviso y lo retira el siguiente paso', async () => {
+      mount();
+      await pickButton();
+      await sendPrompt();
+      waiting();
+      act(() => handler({ type: 'activity', id: 'evt-1', text: 'Usar Edit', waiting: true }));
+      expect(screen.getByText('Editar app/page.tsx')).toBeTruthy();
+      act(() => handler({ type: 'activity', id: 'evt-1', text: 'Leyendo lib/a.ts' }));
+      expect(screen.queryByText('Esperando tu aprobación en el editor')).toBeNull();
+      expect(document.body.textContent).toContain('Claude está trabajando');
+    });
+
+    it('no queda aviso cuando Claude responde', async () => {
+      mount();
+      await pickButton();
+      await sendPrompt();
+      waiting();
+      act(() => handler({ type: 'reply', id: 'evt-1', status: 'done', message: 'listo' }));
+      expect(screen.queryByText('Esperando tu aprobación en el editor')).toBeNull();
+    });
+  });
 });

@@ -192,6 +192,16 @@ describe('actividad de Claude', () => {
     await waitFor(() => messages.length === 2);
     expect(messages[1]).toEqual({ type: 'activity', id, text: 'Leyendo a.ts' });
   });
+
+  it('un aviso de aprobación llega al panel marcado como espera', async () => {
+    const { messages } = openSocket(server.token);
+    await waitFor(() => messages.length === 1);
+    const { id } = await (await post('/events', { prompt: 'hola' })).json();
+    await post(`/agent/ack/${id}`, {});
+    await post('/agent/activity', { text: 'Editar app/page.tsx', waiting: true });
+    await waitFor(() => messages.length === 2);
+    expect(messages[1]).toEqual({ type: 'activity', id, text: 'Editar app/page.tsx', waiting: true });
+  });
 });
 
 describe('cola en el canal en vivo', () => {

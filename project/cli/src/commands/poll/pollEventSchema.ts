@@ -6,6 +6,7 @@ export const pollEventSchema = z.object({
   prompt: z.string(),
   template: z.string(),
   rules: z.string(),
+  model: z.string().optional(),
   page: z.string().optional(),
   replyTo: newEventSchema.shape.replyTo,
   position: newEventSchema.shape.position,

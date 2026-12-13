@@ -33,3 +33,19 @@ it('vacía el registro cuando crece demasiado', () => {
   logHook(cwd, { hook_event_name: 'PreToolUse', tool_name: 'Read' }, 'enviado');
   expect(readFileSync(log(), 'utf8').length).toBeLessThan(200);
 });
+
+it('anota el tipo y el mensaje de un aviso de aprobación para comprobar el hook', () => {
+  mkdirSync(join(cwd, '.pickprompt'));
+  logHook(
+    cwd,
+    {
+      hook_event_name: 'Notification',
+      notification_type: 'permission_prompt',
+      message: 'Claude needs your permission to use Edit',
+    },
+    'enviado',
+  );
+  expect(readFileSync(log(), 'utf8')).toContain(
+    'Notification  permission_prompt: Claude needs your permission to use Edit -> enviado',
+  );
+});

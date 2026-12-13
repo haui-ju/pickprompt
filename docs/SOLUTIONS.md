@@ -64,7 +64,7 @@ Dentro de `project/`:
 | Estilos del overlay | CSS propio con variables; tema claro y oscuro con el mismo degradado de azul, violeta, fucsia y rosa | Control total del look; retemable con los tokens de cada proyecto |
 | Servidor | Hono con `@hono/node-server` + `ws`, en módulos de controlador y servicio | Ligero y con helper de SSE; tiempo real con el panel |
 | Poll para Claude | Script Node, un JSON por línea | Lo que `Monitor` entiende |
-| Actividad en vivo | Hook `PreToolUse` declarado en la skill | Se ve qué hace Claude sin gastar tokens |
+| Actividad en vivo y aprobación pendiente | Hooks `PreToolUse`, `PermissionRequest` y `Notification` (permiso) declarados en la skill | Se ve qué hace Claude sin gastar tokens |
 | Formato de respuestas | Componentes propios sobre un subconjunto de Markdown | Una librería completa pesa demasiado |
 | Captura | `modern-screenshot` | Funciona en el navegador sin extensión |
 | Archivo y línea | Adaptador en el panel y traductores en el servidor (ver abajo) | Exacto en React 18 y 19 con Vite y Next, sin dependencias |
@@ -159,7 +159,7 @@ Las preferencias viven en `.pickprompt/config.yaml`, que se comparte por git:
 | `theme` | `system` | `system`, `light` o `dark`; lo cambia el botón del panel |
 | `deliverQueued` | `false` | Guarda lo enviado sin agente y lo ejecuta después |
 
-Los tipos de pedido viven en `.pickprompt/templates/`, un `.md` por tipo con `name`, `icon`, `default` y `order`, más `common.md` para todos. `init` crea Normal, Preguntar e Insertar sin sobrescribir; el servidor los lee en cada pedido y sus reglas viajan con él. Si a un pedido le falta un dato, Claude responde `question`: el panel muestra las opciones y la respuesta vuelve como pedido nuevo con `replyTo`. Con Insertar, la posición elegida viaja en `position`.
+Los tipos de pedido viven en `.pickprompt/templates/`, un `.md` por tipo con `name`, `icon`, `default` y `order`, más `common.md` para todos. `init` crea Normal, Preguntar e Insertar sin sobrescribir; el servidor los lee en cada pedido y sus reglas viajan con él. Si a un pedido le falta un dato, Claude responde `question`: el panel muestra las opciones y la respuesta vuelve como pedido nuevo con `replyTo`. Con Insertar, la posición elegida viaja en `position`. Una plantilla con `model` hace que la sesión delegue ese pedido a un subagente con ese modelo.
 
 El historial vive en `.pickprompt/history/<AAAAMMDD>-<HHMM>-<id>/` (`entry.json` es la fuente y `entry.md` la vista). `pickprompt history` lo busca y `pickprompt history clear` lo limpia; `history.retentionDays` en `config.yaml` lo poda solo.
 

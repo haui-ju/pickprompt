@@ -17,7 +17,7 @@ export const parseServerMessage = (raw: string): ServerMessage | undefined => {
   }
   if (data.type === 'interrupted' && typeof data.id === 'string') return { type: 'interrupted', id: data.id };
   if (data.type === 'activity' && typeof data.id === 'string' && typeof data.text === 'string') {
-    return { type: 'activity', id: data.id, text: data.text };
+    return { type: 'activity', id: data.id, text: data.text, waiting: data.waiting === true ? true : undefined };
   }
   if (
     data.type === 'reply' &&

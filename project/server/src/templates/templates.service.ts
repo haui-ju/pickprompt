@@ -18,6 +18,10 @@ export class TemplatesService {
     return defaultOf(readTemplates(this.cwd).templates).key;
   }
 
+  modelFor(key: string) {
+    return readTemplates(this.cwd).templates.find(template => template.key === key)?.model;
+  }
+
   rulesFor(key: string) {
     const { common, templates } = readTemplates(this.cwd);
     const rules = templates.find(template => template.key === key)?.rules;

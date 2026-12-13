@@ -15,6 +15,17 @@ hooks:
         - type: command
           command: pnpm exec pickprompt activity
           async: true
+  PermissionRequest:
+    - hooks:
+        - type: command
+          command: pnpm exec pickprompt activity
+          async: true
+  Notification:
+    - matcher: 'permission_prompt'
+      hooks:
+        - type: command
+          command: pnpm exec pickprompt activity
+          async: true
 ---
 
 # pickprompt

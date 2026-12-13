@@ -19,9 +19,11 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","page":"/rooms","replyTo":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
 
 `page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`: si ese pedido terminó en `question`, el `prompt` es la respuesta del usuario a tu pregunta.
+
+`model` solo viene si la plantilla del tipo lo define: ve a [Delegar según el modelo](#delegar-según-el-modelo).
 
 `position` solo viene si el usuario la eligió en un pedido de Insertar: `top`, `bottom`, `left`, `right` o `center`, respecto al elemento. Si falta, deduce el lugar de lo escrito.
 
@@ -63,6 +65,17 @@ Cambié el texto del botón.
 - components/SuiteCard.tsx:11 — el botón
 RESPUESTA
 ```
+
+## Delegar según el modelo
+
+Si el evento trae `model`, el trabajo lo hace un subagente con ese modelo y no tú:
+
+1. Lanza un subagente con la herramienta `Agent`, con `model` igual al valor del evento (`sonnet`, `opus` o `haiku`).
+2. Pásale el `prompt`, las `rules`, el `element` y la `page`. Dile que no ejecute comandos de git, que no use `pickprompt reply` y que termine con una frase de lo que hizo y la lista `## Archivos` con `- ruta:línea — qué hace`.
+3. Con lo que devuelva, envía tú la única respuesta con `reply`, en el formato que piden las reglas. Sigues siendo quien responde.
+4. Si el subagente falla o el modelo no existe, responde `error` con el motivo corto.
+
+Sin `model`, haz el trabajo tú: es lo más rápido.
 
 ## Formato de una respuesta larga
 

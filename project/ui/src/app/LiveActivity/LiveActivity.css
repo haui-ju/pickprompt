@@ -11,3 +11,16 @@
   color: var(--pickprompt-muted);
   font: 12px/1.6 var(--pickprompt-font-mono);
 }
+
+.live-waiting {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 8px;
+  border-left: 3px solid var(--pickprompt-warning);
+}
+
+.live-waiting span {
+  color: var(--pickprompt-muted);
+  font: 12px/1.4 var(--pickprompt-font-mono);
+}

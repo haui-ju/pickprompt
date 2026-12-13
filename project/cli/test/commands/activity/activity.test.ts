@@ -32,6 +32,40 @@ describe('toActivity', () => {
   });
 });
 
+describe('toActivity: aprobación pendiente', () => {
+  const permission = (extra: object) => hook({ hook_event_name: 'PermissionRequest', ...extra });
+
+  it('una edición pendiente dice qué archivo, con ruta relativa', () => {
+    const input = permission({ tool_name: 'Edit', tool_input: { file_path: '/app/app/page.tsx' } });
+    expect(toActivity(input)?.activity).toEqual({ text: 'Editar app/page.tsx', waiting: true });
+  });
+
+  it('un comando pendiente muestra su descripción y nunca el comando', () => {
+    const input = permission({
+      tool_name: 'Bash',
+      tool_input: { command: 'cat .env', description: 'Lee la configuración' },
+    });
+    expect(toActivity(input)?.activity).toEqual({ text: 'Lee la configuración', waiting: true });
+    const bare = permission({ tool_name: 'Bash', tool_input: { command: 'cat .env' } });
+    expect(toActivity(bare)?.activity.text).toBe('Ejecutar un comando');
+    expect(JSON.stringify(toActivity(bare))).not.toContain('.env');
+  });
+
+  it('otra herramienta se nombra y los comandos de pickprompt no avisan', () => {
+    expect(toActivity(permission({ tool_name: 'WebFetch' }))?.activity.text).toBe('Usar WebFetch');
+    const own = permission({ tool_name: 'Bash', tool_input: { command: 'pnpm exec pickprompt reply x done' } });
+    expect(toActivity(own)).toBeUndefined();
+  });
+
+  it('un aviso de permiso de Notification se muestra y los demás se ignoran', () => {
+    const notice = (type: string, message: string) =>
+      hook({ hook_event_name: 'Notification', notification_type: type, message });
+    const permissionNotice = notice('permission_prompt', 'Claude needs your permission to use Edit');
+    expect(toActivity(permissionNotice)?.activity).toEqual({ text: 'Usar Edit', waiting: true });
+    expect(toActivity(notice('idle_prompt', 'Claude is waiting for your input'))).toBeUndefined();
+  });
+});
+
 describe('sendActivity', () => {
   it('no hace nada cuando no hay servidor', async () => {
     const input = JSON.stringify(hook({ tool_name: 'Read', tool_input: { file_path: '/app/a.ts' } }));
