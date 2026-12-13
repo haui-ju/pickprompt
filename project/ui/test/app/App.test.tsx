@@ -19,7 +19,7 @@ const mount = () =>
   render(
     <App
       host={host}
-      connection={{ sendEvent, getEvent, locate, open, saveTheme, remove, giveUp, templates }}
+      connection={{ sendEvent, sendPicks: vi.fn(), getEvent, locate, open, saveTheme, remove, giveUp, templates }}
       subscribe={fn => {
         handler = fn;
         return () => {};

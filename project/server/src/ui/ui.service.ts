@@ -53,6 +53,7 @@ export class UiService {
       status: event.state as ReplyStatus,
       message: event.message ?? event.reason,
       blocks: event.blocks,
+      pickResults: event.pickResults,
     });
   }
 

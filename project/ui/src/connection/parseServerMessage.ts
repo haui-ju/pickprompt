@@ -30,6 +30,7 @@ export const parseServerMessage = (raw: string): ServerMessage | undefined => {
       status: data.status as ReplyStatus,
       message: typeof data.message === 'string' ? data.message : undefined,
       blocks: Array.isArray(data.blocks) ? data.blocks : undefined,
+      pickResults: Array.isArray(data.pickResults) ? data.pickResults : undefined,
     };
   }
   return undefined;

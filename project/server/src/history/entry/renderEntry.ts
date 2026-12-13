@@ -1,7 +1,7 @@
 import type { AnswerBlock, Span } from '@pickprompt/common/answerBlock';
 
 import { formatStamp } from '../store/formatStamp';
-import type { HistoryEntry, HistoryExchange } from './HistoryEntry';
+import type { HistoryEntry, HistoryExchange, HistoryPick } from './HistoryEntry';
 
 const plain = (spans: Span[]) => spans.map(span => span.text).join('');
 
@@ -26,13 +26,23 @@ const renderers: { [Type in AnswerBlock['type']]: (block: Extract<AnswerBlock, {
 
 const renderBlock = (block: AnswerBlock) => (renderers[block.type] as (value: AnswerBlock) => string)(block);
 
-const renderExchange = (exchange: HistoryExchange) => {
+const renderPick = ({ index, prompt, template, position, element, status, message }: HistoryPick) => {
+  const kind = [template, position].filter(Boolean).join(', ');
+  const where = [element.source?.file, element.source?.line].filter(Boolean).join(':');
+  const outcome = [status, message].filter(Boolean).join(' — ');
+  const detail = [`${element.tag}${element.selector ? ` (${element.selector})` : ''}`, where].filter(Boolean);
+  return `${index}. **${prompt}** [${kind}]${outcome ? ` · ${outcome}` : ''}\n   ${detail.join(' · ')}`;
+};
+
+const renderExchange = (exchange: HistoryExchange, multi: boolean) => {
   const seconds = exchange.responseMs === undefined ? '' : ` · ${(exchange.responseMs / 1000).toFixed(1)} s`;
   const answer = exchange.blocks?.length
     ? exchange.blocks.map(block => renderBlock(block as AnswerBlock)).join('\n\n')
     : (exchange.message ?? '');
   const steps = exchange.steps.length ? `**Pasos**\n\n${exchange.steps.map(step => `- ${step.text}`).join('\n')}` : '';
-  return [`## ${exchange.prompt}`, `Estado: ${exchange.state}${seconds}`, steps, answer].filter(Boolean).join('\n\n');
+  return [`## ${multi ? 'Respuesta' : exchange.prompt}`, `Estado: ${exchange.state}${seconds}`, steps, answer]
+    .filter(Boolean)
+    .join('\n\n');
 };
 
 export const renderEntry = (entry: HistoryEntry) => {
@@ -40,7 +50,7 @@ export const renderEntry = (entry: HistoryEntry) => {
   const source = entry.element?.source;
   const where = [source?.file, source?.line].filter(Boolean).join(':');
   const header = [
-    `# ${entry.exchanges[0].prompt}`,
+    `# ${entry.picks ? `${entry.picks.length} picks` : entry.exchanges[0].prompt}`,
     `- Fecha: ${date} ${time}`,
     `- Tipo: ${entry.template}`,
     `- Estado: ${entry.state}`,
@@ -49,5 +59,9 @@ export const renderEntry = (entry: HistoryEntry) => {
     entry.element?.text && `- Texto: ${entry.element.text}`,
     where && `- Código: ${where}`,
   ].filter(Boolean);
-  return `${header.join('\n')}\n\n${entry.exchanges.map(renderExchange).join('\n\n')}\n`;
+  const picks = entry.picks ? `## Picks\n\n${entry.picks.map(renderPick).join('\n')}` : '';
+  const body = [picks, ...entry.exchanges.map(exchange => renderExchange(exchange, Boolean(entry.picks)))]
+    .filter(Boolean)
+    .join('\n\n');
+  return `${header.join('\n')}\n\n${body}\n`;
 };

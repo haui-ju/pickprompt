@@ -29,6 +29,7 @@ const ask = async (question: string) => {
       host={document.getElementById('host')!}
       connection={{
         sendEvent,
+        sendPicks: vi.fn(),
         getEvent: vi.fn(),
         locate: vi.fn(),
         open,

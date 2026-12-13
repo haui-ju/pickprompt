@@ -5,6 +5,7 @@ import { collectFrames } from '../../element-source/collectFrames';
 import { MAX_ASIDE } from '../../pick/createLayers';
 import { describeElement } from '../../pick/describeElement';
 import { startPick } from '../../pick/startPick';
+import { draftStore } from './draftStore';
 import { serverStore } from './serverStore';
 import { session } from './session';
 import { threadStore } from './threadStore';
@@ -45,6 +46,7 @@ const hover = (element?: Element, aside: Element[] = []) => {
 const select = (element: Element) => {
   const described = describeElement(element);
   threadStore.getState().close();
+  draftStore.setState({ editing: undefined });
   const locating = locate(element);
   pickStore.setState({ picked: element, target: described, picking: false, composing: true, locating });
   void locating?.then(source => {
@@ -64,6 +66,7 @@ export const pickStore = createStore<PickState>()((set, get) => ({
   },
   cancel: () => {
     get().stop?.();
+    draftStore.setState({ editing: undefined });
     set({ picking: false, composing: false, hovered: undefined });
   },
 }));

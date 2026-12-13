@@ -1,6 +1,7 @@
 import type { AnswerBlock } from '../answer/AnswerBlock';
 import type { InsertPosition } from '../templates/insertPositions';
 import type { NewEvent } from './newEventSchema';
+import type { PickResult } from './pickResult';
 import type { ReplyStatus } from './replyStatus';
 
 export type EventState = 'pending' | 'delivered' | 'interrupted' | ReplyStatus;
@@ -15,6 +16,8 @@ export interface PromptEvent {
   retryOf?: string;
   position?: InsertPosition;
   element?: NewEvent['element'];
+  picks?: NewEvent['picks'];
+  pickResults?: PickResult[];
   state: EventState;
   message?: string;
   blocks?: AnswerBlock[];

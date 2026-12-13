@@ -19,7 +19,7 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","position":"right","picks":[…],"element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
 
 `page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`: si ese pedido terminó en `question`, el `prompt` es la respuesta del usuario a tu pregunta.
 
@@ -65,6 +65,32 @@ Cambié el texto del botón.
 - components/SuiteCard.tsx:11 — el botón
 RESPUESTA
 ```
+
+## Varios picks en un evento
+
+Si el evento trae `picks`, el usuario eligió varios elementos y los envió juntos. Cada pick tiene su `prompt`, `template`, `position` y `element`, con el mismo formato de un pedido suelto; el `prompt` de arriba es solo el resumen numerado. `rules` trae las reglas comunes y las de cada tipo con su número (`Pick 2 (insert)`).
+
+1. Lee el contexto del proyecto una vez y atiende todos los picks en el orden dado, cada uno con las reglas de su tipo.
+2. Si dos picks tocan el mismo elemento o archivo, combínalos en una sola edición.
+3. Responde una sola vez con `reply` y, en el mensaje, un bloque `picks` con una línea por pick: `N estado | qué hiciste`, con estado `done`, `error` o `answer`. Un pick que no pudiste hacer va en `error` con el motivo corto y no frena a los demás.
+
+````bash
+pnpm exec pickprompt reply <id> done --stdin <<'RESPUESTA'
+Hice dos de tres cambios.
+
+```picks
+1 done | Cambié el texto del botón
+2 error | No encontré el icono en el código
+3 done | Añadí el precio a la derecha
+```
+
+## Archivos
+
+- components/SuiteCard.tsx:11 — botón y precio
+RESPUESTA
+````
+
+El panel marca cada elemento con su número y su estado, y el estado general sale solo: todos `done` es `done`, una mezcla es `partial` y todos `error` es `error`. Sin el bloque, vale el estado que envíes. Con `model` en el evento, el subagente atiende todos los picks juntos.
 
 ## Delegar según el modelo
 

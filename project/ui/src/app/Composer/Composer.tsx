@@ -10,6 +10,8 @@ import { Tooltip } from '../../components/Tooltip';
 import { formatTarget } from '../../pick/formatTarget';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
+import { addDraft } from '../store/addDraft';
+import { draftStore } from '../store/draftStore';
 import { pickStore } from '../store/pickStore';
 import { requestStore } from '../store/requestStore';
 import { selectedTemplate, templateStore } from '../store/templateStore';
@@ -22,7 +24,10 @@ const PLACEHOLDER = '¿Qué quieres cambiar?';
 
 const WIDTH = 420;
 
-const close = () => pickStore.setState({ composing: false });
+const close = () => {
+  draftStore.setState({ editing: undefined });
+  pickStore.setState({ composing: false });
+};
 
 export const Composer = () => {
   const composing = useStore(pickStore, state => state.composing);
@@ -68,6 +73,11 @@ export const Composer = () => {
         </Chip>
         <TypePicker onChoose={focusField} />
         {template === INSERT_TEMPLATE && <PositionPicker />}
+        <Tooltip text="Guardar y elegir otro">
+          <Button size="icon" variant="ghost" aria-label="Añadir otro" onClick={addDraft} disabled={!text.trim()}>
+            <Icon name="plus" />
+          </Button>
+        </Tooltip>
         <Tooltip text="Enviar">
           <Button size="icon" variant="solid" tone="brand" aria-label="Enviar" onClick={send} disabled={!text.trim()}>
             <Icon name="send" />

@@ -1,3 +1,5 @@
+import { elementSchema } from '@pickprompt/common/elementSchema';
+import { PICK_STATUSES } from '@pickprompt/common/pickResult';
 import { sourceLocationSchema } from '@pickprompt/common/sourceLocationSchema';
 import { z } from 'zod';
 
@@ -12,6 +14,7 @@ export const HISTORY_STATES = [
   'error',
   'answer',
   'question',
+  'partial',
 ] as const;
 
 const exchangeSchema = z.object({
@@ -33,6 +36,16 @@ const exchangeSchema = z.object({
   files: z.array(fileSchema),
 });
 
+const pickEntrySchema = z.object({
+  index: z.number(),
+  prompt: z.string(),
+  template: z.string().optional(),
+  position: z.string().optional(),
+  element: elementSchema,
+  status: z.enum(PICK_STATUSES).optional(),
+  message: z.string().optional(),
+});
+
 export const historyEntrySchema = z.object({
   id: z.string(),
   createdAt: z.number(),
@@ -46,10 +59,12 @@ export const historyEntrySchema = z.object({
       source: sourceLocationSchema.optional(),
     })
     .optional(),
+  picks: z.array(pickEntrySchema).optional(),
   state: z.enum(HISTORY_STATES),
   exchanges: z.array(exchangeSchema).min(1),
 });
 
+export type HistoryPick = z.infer<typeof pickEntrySchema>;
 export type HistoryExchange = z.infer<typeof exchangeSchema>;
 export type HistoryEntry = z.infer<typeof historyEntrySchema>;
 export type HistoryState = (typeof HISTORY_STATES)[number];

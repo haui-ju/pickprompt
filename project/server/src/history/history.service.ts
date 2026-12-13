@@ -1,6 +1,7 @@
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 
 import { buildExchange } from './entry/buildExchange';
+import { buildPickEntries } from './entry/buildPickEntries';
 import type { HistoryEntry, HistoryExchange } from './entry/HistoryEntry';
 import { writeEntry } from './store/writeEntry';
 
@@ -17,6 +18,7 @@ export class HistoryService {
     const entry = this.entryFor(event);
     const exchange = entry.exchanges.find(item => item.id === event.id);
     const next = buildExchange(event, exchange);
+    if (event.picks) entry.picks = buildPickEntries(event);
     entry.exchanges = exchange
       ? entry.exchanges.map(item => (item === exchange ? next : item))
       : [...entry.exchanges, next];

@@ -22,6 +22,7 @@ const send = async (text: string) => {
 const mount = async () => {
   const connection = {
     sendEvent,
+    sendPicks: vi.fn(),
     remove,
     giveUp,
     templates: vi.fn().mockResolvedValue([]),

@@ -9,6 +9,7 @@ import { Tooltip } from '../../components/Tooltip';
 import { readPosition, toStyle } from '../../drag/position';
 import { startDrag } from '../../drag/startDrag';
 import { AgentNotice } from '../AgentNotice';
+import { DraftList } from '../DraftList';
 import { OriginNotice } from '../OriginNotice';
 import { QueueList } from '../QueueList';
 import { dockStore } from '../store/dockStore';
@@ -32,6 +33,7 @@ export const Dock = () => {
         <OriginNotice />
         <AgentNotice />
         <QueueList />
+        <DraftList />
       </div>
       <div class="surface dock">
         <button

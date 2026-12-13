@@ -20,6 +20,7 @@ const compose = async () => {
       host={document.getElementById('host')!}
       connection={{
         sendEvent,
+        sendPicks: vi.fn(),
         open,
         templates,
         getEvent: vi.fn(),

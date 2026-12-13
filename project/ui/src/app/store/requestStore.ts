@@ -1,6 +1,8 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
+import type { PickResult } from '@pickprompt/common/pickResult';
+import { summarizePicks } from '@pickprompt/common/summarizePicks';
 import type { ReplyStatus } from '@pickprompt/common/replyStatus';
 import type { InsertPosition } from '@pickprompt/common/insertPositions';
 import { ASK_TEMPLATE, INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
@@ -9,6 +11,9 @@ import { createStore } from 'zustand/vanilla';
 import { recoverInflight } from '../../connection/recoverInflight';
 import { addActivity, type Live } from '../LiveActivity/addActivity';
 import type { BusMessage } from './BusMessage';
+import type { ThreadEntry } from '../AnswerPanel/ThreadEntry';
+import { currentDraft } from './currentDraft';
+import { collectPicks, draftStore, type Draft } from './draftStore';
 import { pickStore } from './pickStore';
 import { serverStore } from './serverStore';
 import { session } from './session';
@@ -19,6 +24,13 @@ interface Reply {
   status: ReplyStatus;
   message?: string;
   blocks?: AnswerBlock[];
+  pickResults?: PickResult[];
+}
+
+export interface NumberedMark {
+  element: Element;
+  label: string;
+  state: 'insert' | 'done' | 'error';
 }
 
 export interface SentRequest {
@@ -28,6 +40,7 @@ export interface SentRequest {
   question: string;
   template?: string;
   position?: InsertPosition;
+  picks?: Draft[];
   interrupted?: boolean;
 }
 
@@ -39,12 +52,14 @@ interface RequestState {
   live?: Live;
   liveId?: string;
   mark?: { status: ReplyStatus; element: Element };
+  pickMarks?: NumberedMark[];
   cardElement?: Element;
   markTimer?: ReturnType<typeof setTimeout>;
   requests: SentRequest[];
   queue: { active?: string; waiting: string[] };
   earlyReplies: Map<string, Reply>;
   send: () => void;
+  sendDrafts: () => void;
   followUp: (question: string) => Promise<boolean>;
   cancel: (id: string) => Promise<void>;
   giveUp: (id: string) => Promise<void>;
@@ -61,6 +76,7 @@ const REPLY_LABEL: Record<ReplyStatus, string> = {
   answer: 'Respuesta',
   question: 'Pregunta',
   error: 'Error',
+  partial: 'Parcial',
 };
 
 const WINDOW_MESSAGE: Partial<Record<ReplyStatus, string>> = { answer: 'Respuesta lista', question: 'Claude pregunta' };
@@ -89,12 +105,22 @@ const openInThread = ({ id, question, template, element, target }: SentRequest) 
   threadStore.getState().addQuestion({ id, question, template }, element, target);
 };
 
+const marksOf = (request: SentRequest, results: PickResult[] = []): NumberedMark[] | undefined => {
+  if (!request.picks || !results.length) return undefined;
+  return request.picks.map((draft, index) => ({
+    element: draft.element,
+    label: String(index + 1),
+    state: results.find(result => result.index === index + 1)?.status === 'error' ? 'error' : 'done',
+  }));
+};
+
 const showReply = (id: string, reply: Reply) => {
   const { earlyReplies, markTimer } = requestStore.getState();
   const request = findRequest(id);
   if (!request) return void earlyReplies.set(id, reply);
   dropRequest(id);
   const { status, message = '' } = reply;
+  const pickMarks = marksOf(request, reply.pickResults);
   const inWindow = status === 'answer' || status === 'question';
   if (inWindow || (status === 'error' && request.template === ASK_TEMPLATE)) openInThread(request);
   threadStore.getState().showAnswer(id, reply);
@@ -106,9 +132,13 @@ const showReply = (id: string, reply: Reply) => {
       blocks: status === 'done' ? reply.blocks : undefined,
     },
     live: endedLive(id),
-    mark: { status, element: request.element },
+    mark: pickMarks ? undefined : { status, element: request.element },
+    pickMarks,
     cardElement: request.element,
-    markTimer: setTimeout(() => requestStore.setState({ mark: undefined }), session.markDurationMs),
+    markTimer: setTimeout(
+      () => requestStore.setState({ mark: undefined, pickMarks: undefined }),
+      session.markDurationMs,
+    ),
   });
 };
 
@@ -136,6 +166,24 @@ interface Submission {
   retryOf?: string;
 }
 
+const track = (sent: SentRequest, previous?: ThreadEntry) => {
+  const { requests, queue, earlyReplies, text } = requestStore.getState();
+  const alone = requests.every(request => request.interrupted);
+  requestStore.setState({
+    requests: [...requests, sent],
+    text: text === sent.question || sent.picks ? '' : text,
+    position: undefined,
+    result: { status: 'sent', message: 'Enviado, esperando a Claude…' },
+  });
+  pickStore.setState({ composing: false });
+  if (alone || queue.active === sent.id) startLive(sent.id);
+  if (previous && previous.template === sent.template) openInThread(sent);
+  const early = earlyReplies.get(sent.id);
+  if (!early) return;
+  earlyReplies.delete(sent.id);
+  showReply(sent.id, early);
+};
+
 const submit = async (
   question: string,
   element: Element,
@@ -152,21 +200,45 @@ const submit = async (
     const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
     const target = source ? { ...described, source } : described;
     const id = await session.connection.sendEvent(question, target, { template, replyTo, position, retryOf });
-    const { requests, queue, earlyReplies, text } = requestStore.getState();
-    const alone = requests.every(request => request.interrupted);
-    requestStore.setState({
-      requests: [...requests, { id, element, target, question, template, position }],
-      text: text === question ? '' : text,
-      position: undefined,
-      result: { status: 'sent', message: 'Enviado, esperando a Claude…' },
-    });
-    pickStore.setState({ composing: false });
-    if (alone || queue.active === id) startLive(id);
-    if (previous && previous.template === template) openInThread({ id, question, template, element, target });
-    const early = earlyReplies.get(id);
-    if (!early) return true;
-    earlyReplies.delete(id);
-    showReply(id, early);
+    track({ id, element, target, question, template, position }, previous);
+    return true;
+  } catch (error) {
+    requestStore.setState({ result: { status: 'failed', message: sendFailure(error) } });
+    return false;
+  } finally {
+    requestStore.setState({ sending: false });
+  }
+};
+
+const submitPicks = async (picks: Draft[], retryOf?: string) => {
+  if (requestStore.getState().sending) return false;
+  requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
+  try {
+    const targets = await Promise.all(
+      picks.map(async ({ target, locating }) => {
+        const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
+        return source ? { ...target, source } : target;
+      }),
+    );
+    const body = picks.map(({ text, template, position }, index) => ({
+      prompt: text,
+      template,
+      position,
+      element: targets[index],
+    }));
+    const [first] = body;
+    const id =
+      body.length === 1
+        ? await session.connection.sendEvent(first.prompt, first.element, {
+            template: first.template,
+            position: first.position,
+            retryOf,
+          })
+        : await session.connection.sendPicks(body, retryOf);
+    draftStore.setState({ drafts: [], editing: undefined });
+    templateStore.setState({ chosen: undefined });
+    const question = summarizePicks(body);
+    track({ id, element: picks[0].element, target: targets[0], question, picks: body.length > 1 ? picks : undefined });
     return true;
   } catch (error) {
     requestStore.setState({ result: { status: 'failed', message: sendFailure(error) } });
@@ -188,12 +260,14 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
   queue: { waiting: [] },
   earlyReplies: new Map(),
   send: () => {
+    if (draftStore.getState().drafts.length) return void submitPicks(collectPicks(currentDraft()));
     const { picked, target } = pickStore.getState();
     if (!picked || !target) return;
     const template = selectedTemplate(templateStore.getState())?.key;
     const position = template === INSERT_TEMPLATE ? get().position : undefined;
     void submit(get().text, picked, target, { template, position });
   },
+  sendDrafts: () => void submitPicks(collectPicks()),
   followUp: async question => {
     const { thread } = threadStore.getState();
     if (!thread) return false;
@@ -213,6 +287,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     const request = findRequest(id);
     if (!request) return;
     dropRequest(id);
+    if (request.picks) return void submitPicks(request.picks, id);
     void submit(request.question, request.element, request.target, {
       template: request.template,
       position: request.position,

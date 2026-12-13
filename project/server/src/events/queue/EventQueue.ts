@@ -21,6 +21,7 @@ export class EventQueue {
       retryOf: input.retryOf,
       position: input.position,
       element: input.element,
+      picks: input.picks,
       state: 'pending',
       createdAt: now,
     };

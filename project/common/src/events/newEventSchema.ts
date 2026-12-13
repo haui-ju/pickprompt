@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 import { INSERT_POSITIONS } from '../templates/insertPositions';
-import { sourceLocationSchema } from '../element-source/sourceLocationSchema';
+import { elementSchema } from './elementSchema';
+import { MAX_PICKS, MIN_PICKS, pickSchema } from './pickSchema';
 
 export const newEventSchema = z.object({
   prompt: z.string().trim().min(1),
@@ -13,15 +14,8 @@ export const newEventSchema = z.object({
   replyTo: z.string().optional(),
   retryOf: z.string().optional(),
   position: z.enum(INSERT_POSITIONS).optional(),
-  element: z
-    .object({
-      tag: z.string(),
-      selector: z.string().optional(),
-      text: z.string().max(200).optional(),
-      classes: z.array(z.string()).max(20).optional(),
-      source: sourceLocationSchema.optional(),
-    })
-    .optional(),
+  element: elementSchema.optional(),
+  picks: z.array(pickSchema).min(MIN_PICKS).max(MAX_PICKS).optional(),
 });
 
 export type NewEvent = z.infer<typeof newEventSchema>;

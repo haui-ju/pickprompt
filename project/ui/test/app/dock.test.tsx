@@ -14,6 +14,7 @@ const mount = () =>
       host={document.getElementById('host')!}
       connection={{
         sendEvent,
+        sendPicks: vi.fn(),
         remove: vi.fn(),
         giveUp: vi.fn(),
         templates: vi.fn().mockResolvedValue([]),

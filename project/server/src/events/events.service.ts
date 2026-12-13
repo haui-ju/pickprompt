@@ -1,8 +1,12 @@
 import type { Activity } from '@pickprompt/common/activity';
 import type { NewEvent } from '@pickprompt/common/newEventSchema';
+import type { PromptEvent } from '@pickprompt/common/promptEvent';
 import type { ReplyBody } from '@pickprompt/common/replySchema';
+import type { ReplyStatus } from '@pickprompt/common/replyStatus';
 
 import { parseAnswer } from '../answer/parseAnswer';
+import { parsePickResults } from '../answer/parsePickResults';
+import { resolvePickStatus } from '../answer/resolvePickStatus';
 import type { AgentService } from '../agent/agent.service';
 import type { HistoryService } from '../history/history.service';
 import type { TemplatesService } from '../templates/templates.service';
@@ -23,8 +27,10 @@ export class EventsService {
 
   create(input: NewEvent) {
     if (!this.agent.connected && !this.deliverQueued) return undefined;
-    const template = input.template ?? this.templates.defaultKey();
-    const event = this.queue.create({ ...input, template }, this.now());
+    const fallback = this.templates.defaultKey();
+    const picks = input.picks?.map(pick => ({ ...pick, template: pick.template ?? fallback }));
+    const template = picks?.[0].template ?? input.template ?? fallback;
+    const event = this.queue.create({ ...input, picks, template }, this.now());
     this.history.record(event);
     this.advance();
     return event;
@@ -44,6 +50,7 @@ export class EventsService {
   reply(id: string, body: ReplyBody) {
     try {
       const event = this.queue.reply(id, body, this.now());
+      if (event.picks) this.applyPickResults(event);
       if (event.state !== 'error') event.blocks = parseAnswer(event.message ?? '');
       this.history.record(event);
       this.ui.announceReply(event);
@@ -84,6 +91,13 @@ export class EventsService {
       this.history.step(event.id, activity.text);
       this.ui.announceActivity(event.id, activity);
     });
+  }
+
+  private applyPickResults(event: PromptEvent) {
+    const { results, message } = parsePickResults(event.message ?? '');
+    event.message = message;
+    event.pickResults = results;
+    event.state = resolvePickStatus(event.state as ReplyStatus, results);
   }
 
   private advance() {

@@ -30,6 +30,7 @@ import { questionBlockCss } from './AnswerPanel/blocks/QuestionBlock';
 import { composerCss } from './Composer';
 import { dockCss } from './Dock';
 import { dockStatusCss } from './Dock/DockStatus';
+import { draftListCss } from './DraftList';
 import { elementCardCss } from './ElementCard';
 import { liveActivityCss } from './LiveActivity';
 import { positionPickerCss } from './PositionPicker';
@@ -78,4 +79,5 @@ export const STYLES = [
   dockStatusCss,
   elementCardCss,
   queueListCss,
+  draftListCss,
 ].join('');

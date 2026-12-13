@@ -1,6 +1,9 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
 import type { InsertPosition } from '@pickprompt/common/insertPositions';
+import type { PickRequest } from '@pickprompt/common/pickSchema';
+import { summarizePicks } from '@pickprompt/common/summarizePicks';
+import type { PickResult } from '@pickprompt/common/pickResult';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
@@ -39,6 +42,7 @@ export interface EventView {
   message?: string;
   reason?: string;
   blocks?: AnswerBlock[];
+  pickResults?: PickResult[];
 }
 
 export class Connection {
@@ -87,6 +91,16 @@ export class Connection {
     const response = await this.authorized('/events', {
       method: 'POST',
       body: JSON.stringify({ prompt, element, page: location.pathname, ...options }),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.code);
+    return body.id as string;
+  }
+
+  async sendPicks(picks: PickRequest[], retryOf?: string) {
+    const response = await this.authorized('/events', {
+      method: 'POST',
+      body: JSON.stringify({ prompt: summarizePicks(picks), picks, page: location.pathname, retryOf }),
     });
     const body = await response.json();
     if (!response.ok) throw new Error(body.code);

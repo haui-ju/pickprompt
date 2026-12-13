@@ -17,6 +17,7 @@
 }
 
 .status.error,
+.status.partial,
 .status.failed {
   color: var(--pickprompt-text);
   border-left: 3px solid var(--pickprompt-error);
