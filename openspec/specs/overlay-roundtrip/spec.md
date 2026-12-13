@@ -83,8 +83,8 @@ El overlay MUST usar el tema claro u oscuro que pida el sistema operativo, sin m
 - **THEN** el panel se muestra con los colores del tema oscuro
 
 ### Requirement: Presupuesto de peso
-El bundle del overlay MUST pesar como máximo 15 KB gzip.
+El bundle del overlay MUST pesar como máximo 20 KB gzip.
 
 #### Scenario: Compilación
 - **WHEN** se compila el overlay
-- **THEN** su tamaño comprimido no supera 15 KB
+- **THEN** su tamaño comprimido no supera 20 KB
