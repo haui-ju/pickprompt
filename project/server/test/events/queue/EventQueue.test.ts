@@ -56,15 +56,22 @@ describe('EventQueue', () => {
     expect(queue.get(event.id)?.state).toBe('done');
   });
 
-  it('marca timeout solo los eventos entregados sin respuesta', () => {
+  it('interrumpe solo lo que espera respuesta y admite la respuesta tardía', () => {
+    const { queue, event } = make();
+    queue.markDelivered(event.id, 1000);
+    expect(queue.interrupt(event.id)).toBe(true);
+    expect(queue.interrupt(event.id)).toBe(false);
+    queue.reply(event.id, { status: 'done' }, 2000);
+    expect(queue.get(event.id)?.state).toBe('done');
+  });
+
+  it('quita solo lo que sigue en cola', () => {
     const { queue, event } = make();
     const waiting = queue.create({ prompt: 'espera' }, 1000);
     queue.markDelivered(event.id, 1000);
-    queue.expire(1500, 1000);
-    expect(queue.get(event.id)?.state).toBe('delivered');
-    queue.expire(2000, 1000);
-    expect(queue.get(event.id)).toMatchObject({ state: 'error', reason: 'timeout' });
-    expect(queue.get(waiting.id)?.state).toBe('pending');
+    expect(queue.remove(event.id)).toBe(false);
+    expect(queue.remove(waiting.id)).toBe(true);
+    expect(queue.get(waiting.id)).toBeUndefined();
   });
 
   it('calcula medianas, máximos y conteos', () => {
@@ -78,9 +85,9 @@ describe('EventQueue', () => {
     queue.markDelivered(c.id, 20);
     queue.reply(a.id, { status: 'done' }, 110);
     queue.reply(b.id, { status: 'done' }, 130);
-    queue.expire(100_000, 1000);
+    queue.interrupt(c.id);
     const stats = queue.stats();
-    expect(stats).toMatchObject({ total: 4, pending: 1, delivered: 3, replied: 2, timedOut: 1, lost: 2 });
+    expect(stats).toMatchObject({ total: 4, pending: 1, delivered: 3, replied: 2, interrupted: 1, lost: 2 });
     expect(stats.deliveryMs).toEqual({ median: 20, max: 30 });
     expect(stats.replyMs).toEqual({ median: 100, max: 100 });
     expect(stats.roundTripMs).toEqual({ median: 120, max: 130 });

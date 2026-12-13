@@ -49,7 +49,7 @@ export class EventQueue {
   reply(id: string, body: ReplyBody, now: number) {
     const event = this.events.get(id);
     if (!event) throw new QueueError('not_found');
-    if (event.state !== 'pending' && event.state !== 'delivered') {
+    if (!['pending', 'delivered', 'interrupted'].includes(event.state)) {
       throw new QueueError('already_answered');
     }
     event.deliveredAt ??= now;
@@ -59,15 +59,16 @@ export class EventQueue {
     return event;
   }
 
-  expire(now: number, timeoutMs: number) {
-    const expired = [...this.events.values()].filter(
-      event => event.state === 'delivered' && now - (event.activeAt ?? event.deliveredAt!) >= timeoutMs,
-    );
-    expired.forEach(event => {
-      event.state = 'error';
-      event.reason = 'timeout';
-    });
-    return expired;
+  remove(id: string) {
+    if (this.events.get(id)?.state !== 'pending') return false;
+    return this.events.delete(id);
+  }
+
+  interrupt(id: string) {
+    const event = this.events.get(id);
+    if (!event || (event.state !== 'pending' && event.state !== 'delivered')) return false;
+    event.state = 'interrupted';
+    return true;
   }
 
   stats() {
@@ -78,8 +79,8 @@ export class EventQueue {
       pending: events.filter(event => event.state === 'pending').length,
       delivered: events.filter(event => event.deliveredAt !== undefined).length,
       replied: replied.length,
-      timedOut: events.filter(event => event.reason === 'timeout').length,
-      lost: events.filter(event => event.state === 'pending' || event.reason === 'timeout').length,
+      interrupted: events.filter(event => event.state === 'interrupted').length,
+      lost: events.filter(event => event.state === 'pending' || event.state === 'interrupted').length,
       deliveryMs: summarize(
         events.filter(event => event.deliveredAt !== undefined).map(event => event.deliveredAt! - event.createdAt),
       ),

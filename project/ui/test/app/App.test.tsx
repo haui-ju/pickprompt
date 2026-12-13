@@ -9,6 +9,8 @@ const getEvent = vi.fn();
 const locate = vi.fn();
 const open = vi.fn();
 const saveTheme = vi.fn();
+const remove = vi.fn();
+const giveUp = vi.fn();
 let button: HTMLElement;
 let host: HTMLElement;
 
@@ -16,7 +18,7 @@ const mount = () =>
   render(
     <App
       host={host}
-      connection={{ sendEvent, getEvent, locate, open, saveTheme }}
+      connection={{ sendEvent, getEvent, locate, open, saveTheme, remove, giveUp }}
       subscribe={fn => {
         handler = fn;
         return () => {};
@@ -46,6 +48,8 @@ beforeEach(() => {
   locate.mockReset().mockResolvedValue(undefined);
   open.mockReset().mockResolvedValue(true);
   saveTheme.mockReset().mockResolvedValue(true);
+  remove.mockReset().mockResolvedValue(true);
+  giveUp.mockReset().mockResolvedValue(true);
 });
 
 afterEach(() => cleanup());
@@ -190,13 +194,13 @@ describe('App', () => {
     await vi.waitFor(() => expect(screen.getByText('Hecho: llegó durante el corte')).toBeTruthy());
   });
 
-  it('al reconectar marca error si el servidor ya no conoce el evento', async () => {
+  it('al reconectar marca interrumpido lo que el servidor ya no conoce', async () => {
     getEvent.mockResolvedValue(undefined);
     mount();
     await pickButton();
     await sendPrompt();
     await act(async () => handler({ type: 'reconnected' }));
-    await vi.waitFor(() => expect(screen.getByText('Error: Servidor reiniciado')).toBeTruthy());
+    await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy());
   });
 
   it('muestra la actividad mientras espera y la respuesta de varias líneas', async () => {

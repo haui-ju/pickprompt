@@ -10,6 +10,7 @@ interface PollOptions {
   out?: (line: string) => void;
   signal?: AbortSignal;
   backoffMs?: number;
+  giveUpMs?: number;
 }
 
 interface Connection {
@@ -32,10 +33,21 @@ const listenOnce = async ({ session, takeover, out, signal, onConnected }: Conne
   return 'closed';
 };
 
-export const poll = async ({ cwd, takeover, out = console.log, signal, backoffMs = 500 }: PollOptions) => {
+export const poll = async ({
+  cwd,
+  takeover,
+  out = console.log,
+  signal,
+  backoffMs = 500,
+  giveUpMs = 30_000,
+}: PollOptions) => {
   let attempt = 0;
   let firstConnection = true;
-  const onConnected = () => (attempt = 0);
+  let downSince: number | undefined;
+  const onConnected = () => {
+    attempt = 0;
+    downSince = undefined;
+  };
 
   while (!signal?.aborted) {
     const session = readSession(cwd);
@@ -51,6 +63,11 @@ export const poll = async ({ cwd, takeover, out = console.log, signal, backoffMs
     }
     if (signal?.aborted) return 0;
     firstConnection = false;
+    downSince ??= Date.now();
+    if (Date.now() - downSince >= giveUpMs) {
+      out(errorLine('server_unavailable'));
+      return 1;
+    }
     await new Promise(resolve => setTimeout(resolve, Math.min(backoffMs * 2 ** attempt++, 5000)));
   }
   return 0;

@@ -31,6 +31,8 @@ Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","mode":"change","r
 
 Sin `source`, busca en el código por `text`, `classes` y `selector`.
 
+Los pedidos llegan de uno en uno: el siguiente no llega hasta que respondes el anterior, así que responde siempre, aunque sea con `error`. El usuario ve en la página los que esperan.
+
 Para cada línea, mira `mode` y responde con un solo comando `reply`.
 
 ## Modo `change`: hacer el cambio
@@ -92,7 +94,7 @@ Dentro del texto solo se ven la **negrita** y el `código`.
 ## Líneas de error del poll
 
 - `{"type":"error","code":"agent_already_listening"}`: otra sesión ya escucha este proyecto. Díselo al usuario y ofrece `pnpm exec pickprompt poll --takeover` solo si lo confirma.
-- `{"type":"error","code":"server_unavailable"}`: el servidor no está en marcha. Repite los pasos 2 y 3 del arranque.
+- `{"type":"error","code":"server_unavailable"}`: el servidor no está en marcha, o `poll` lo perdió y no volvió en 30 s. Repite los pasos 2 y 3 del arranque.
 
 ## Reglas
 

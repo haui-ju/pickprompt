@@ -10,5 +10,5 @@ export const startSession = (next: Session) => {
   pickStore.setState(pickStore.getInitialState(), true);
   threadStore.setState(threadStore.getInitialState(), true);
   serverStore.setState(serverStore.getInitialState(), true);
-  requestStore.setState({ ...requestStore.getInitialState(), inflight: new Map(), earlyReplies: new Map() }, true);
+  requestStore.setState({ ...requestStore.getInitialState(), earlyReplies: new Map() }, true);
 };

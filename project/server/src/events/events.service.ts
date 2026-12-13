@@ -14,12 +14,13 @@ export class EventsService {
     private readonly agent: AgentService,
     private readonly ui: UiService,
     private readonly now: () => number,
-    private readonly timeoutMs: number,
+    private readonly deliverQueued: boolean,
   ) {}
 
   create(input: NewEvent) {
+    if (!this.agent.connected && !this.deliverQueued) return undefined;
     const event = this.queue.create(input, this.now());
-    this.agent.push(event);
+    this.advance();
     return event;
   }
 
@@ -27,11 +28,19 @@ export class EventsService {
     return this.queue.get(id);
   }
 
+  snapshot() {
+    const delivered = this.queue.delivered().map(event => event.id);
+    const pending = this.queue.pending().map(event => event.id);
+    const active = delivered[0] ?? (this.agent.listening ? pending[0] : undefined);
+    return { active, waiting: pending.filter(id => id !== active) };
+  }
+
   reply(id: string, body: ReplyBody) {
     try {
       const event = this.queue.reply(id, body, this.now());
       if (event.mode === 'ask' && event.state === 'answer') event.blocks = parseAnswer(event.message ?? '');
       this.ui.announceReply(event);
+      this.advance();
       return event;
     } catch (error) {
       if (!(error instanceof QueueError) || error.code !== 'already_answered') throw error;
@@ -39,14 +48,33 @@ export class EventsService {
     }
   }
 
-  report(activity: Activity) {
-    this.queue.delivered().forEach(event => {
-      event.activeAt = this.now();
-      this.ui.announceActivity(event.id, activity);
-    });
+  remove(id: string) {
+    const removed = this.queue.remove(id);
+    if (removed) this.advance();
+    return removed;
   }
 
-  expire() {
-    this.queue.expire(this.now(), this.timeoutMs).forEach(event => this.ui.announceReply(event));
+  interrupt(id: string) {
+    const interrupted = this.queue.interrupt(id);
+    if (!interrupted) return false;
+    this.ui.announceInterrupted(id);
+    this.advance();
+    return true;
+  }
+
+  agentLost() {
+    const abandoned = this.deliverQueued
+      ? this.queue.delivered()
+      : [...this.queue.delivered(), ...this.queue.pending()];
+    abandoned.forEach(event => this.interrupt(event.id));
+  }
+
+  report(activity: Activity) {
+    this.queue.delivered().forEach(event => this.ui.announceActivity(event.id, activity));
+  }
+
+  private advance() {
+    this.agent.dispatch();
+    this.ui.announceQueue();
   }
 }

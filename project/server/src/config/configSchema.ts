@@ -12,6 +12,7 @@ export const configSchema = z.object({
     .array(z.string().regex(ORIGIN_PATTERN, 'usa esquema://host:puerto, con * solo como puerto o como valor completo'))
     .default(DEFAULT_ORIGINS),
   theme: z.enum(THEMES).default('system'),
+  deliverQueued: z.boolean().default(false),
 });
 
 export type Config = z.infer<typeof configSchema>;

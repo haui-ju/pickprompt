@@ -21,7 +21,7 @@ import { writeSession } from './session/writeSession';
 export interface ServerOptions {
   cwd: string;
   port?: number;
-  timeoutMs?: number;
+  graceMs?: number;
   now?: () => number;
   overlayFile?: string;
   launch?: LaunchEditor;
@@ -32,7 +32,7 @@ const DEFAULT_OVERLAY_FILE = fileURLToPath(new URL('../../ui/dist/overlay.js', i
 export const startServer = async ({
   cwd,
   port,
-  timeoutMs = 60_000,
+  graceMs = 15_000,
   now = Date.now,
   overlayFile = DEFAULT_OVERLAY_FILE,
   launch = launchEditor,
@@ -42,10 +42,17 @@ export const startServer = async ({
   const isReadable = (origin: string) => isLocalOrigin(origin) || listed(origin);
   const queue = new EventQueue();
   const token = randomBytes(24).toString('hex');
-  const ui: UiService = new UiService(token, () => agent.connected);
-  const agent = new AgentService(queue, now, () => ui.announceAgent());
-  const events = new EventsService(queue, agent, ui, now, timeoutMs);
-  const expireEvents = () => events.expire();
+  const ui: UiService = new UiService(
+    token,
+    () => agent.connected,
+    () => events.snapshot(),
+  );
+  const agent: AgentService = new AgentService(queue, now, graceMs, {
+    presence: () => ui.announceAgent(),
+    delivered: () => ui.announceQueue(),
+    lost: () => events.agentLost(),
+  });
+  const events: EventsService = new EventsService(queue, agent, ui, now, config.deliverQueued);
 
   const elementSource = new ElementSourceService(cwd, fetch, isReadable);
 
@@ -75,17 +82,12 @@ export const startServer = async ({
   const boundPort = typeof address === 'object' && address ? address.port : 0;
   writeSession(cwd, { port: boundPort, token, pid: process.pid });
 
-  const timer = setInterval(expireEvents, Math.min(1000, timeoutMs));
-  timer.unref();
-
   return {
     port: boundPort,
     token,
     origins: config.origins,
-    expireNow: expireEvents,
     close: () =>
       new Promise<void>(resolve => {
-        clearInterval(timer);
         agent.close();
         ui.close();
         removeSession(cwd);

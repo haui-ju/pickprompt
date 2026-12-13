@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -13,6 +13,8 @@ afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 describe('bloques de una respuesta', () => {
   it('se guardan en el evento solo para preguntas respondidas', async () => {
     cwd = mkdtempSync(join(tmpdir(), 'pickprompt-answer-'));
+    mkdirSync(join(cwd, '.pickprompt'), { recursive: true });
+    writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'deliverQueued: true\n');
     const server = await startServer({ cwd, port: 0 });
     const call = async (path: string, body?: unknown) =>
       (

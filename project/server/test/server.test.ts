@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -24,7 +24,9 @@ const post = (path: string, body: unknown, token?: string | null) =>
 beforeEach(async () => {
   clock = 1000;
   cwd = mkdtempSync(join(tmpdir(), 'pickprompt-'));
-  server = await startServer({ cwd, port: 0, timeoutMs: 1000, now: () => clock });
+  mkdirSync(join(cwd, '.pickprompt'));
+  writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'deliverQueued: true\n');
+  server = await startServer({ cwd, port: 0, now: () => clock });
 });
 
 afterEach(async () => {
@@ -98,18 +100,10 @@ describe('token y acceso local', () => {
   });
 });
 
-describe('/health y timeout', () => {
+describe('/health', () => {
   it('indica sin agente y con pendientes', async () => {
     await post('/events', { prompt: 'x' });
     expect(await (await call('/health')).json()).toEqual({ ok: true, agentConnected: false, pending: 1 });
-  });
-
-  it('marca error por timeout un evento entregado sin respuesta', async () => {
-    const { id } = await (await post('/events', { prompt: 'x' })).json();
-    await post(`/agent/ack/${id}`, {});
-    clock += 5000;
-    server.expireNow();
-    expect(await (await call(`/events/${id}`)).json()).toMatchObject({ state: 'error', reason: 'timeout' });
   });
 });
 

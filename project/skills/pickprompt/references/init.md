@@ -30,6 +30,8 @@ Termina tu turno en la pregunta y espera. Pregunta siempre, aunque haya una sola
 
 ## 2. Preguntar cómo instalarlo
 
+Si ya estaba instalado (el `package.json` tiene `pickprompt` y el layout carga `overlay.js`), es una actualización: no preguntes nada de este paso ni del de permisos. Cierra `pickprompt serve` si está en marcha, sigue con la instalación y ejecuta `pickprompt init` sin opciones. Se conserva lo que ya estaba configurado.
+
 Con `AskUserQuestion` (si no la tienes, con una tabla), las cuatro preguntas juntas. Sin respuesta a todas, no continúes. No leas archivos `.env`.
 
 | Pregunta | Opción recomendada | Otras opciones |

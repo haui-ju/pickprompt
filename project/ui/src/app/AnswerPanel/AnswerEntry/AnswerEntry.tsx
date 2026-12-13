@@ -10,10 +10,12 @@ export interface AnswerEntryProps {
   onOpen: (file: string, line?: number) => void;
 }
 
-export const AnswerEntry = ({ entry: { question, status, message, blocks }, onOpen }: AnswerEntryProps) => {
+export const AnswerEntry = ({ entry: { id, question, status, message, blocks }, onOpen }: AnswerEntryProps) => {
   const live = useStore(requestStore, state => state.live);
+  const liveId = useStore(requestStore, state => state.liveId);
 
   const answer = () => {
+    if (!status && liveId !== id) return <p class="answer-text">En cola…</p>;
     if (!status) return live && <LiveActivity live={live} />;
     if (status === 'error') return <Notice tone="error">{message}</Notice>;
     if (!blocks) return <p class="answer-text">{message}</p>;

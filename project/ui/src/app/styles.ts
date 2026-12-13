@@ -28,6 +28,7 @@ import { composerCss } from './Composer';
 import { liveActivityCss } from './LiveActivity';
 import layoutCss from './panel.css';
 import { pickBarCss } from './PickBar';
+import { queueListCss } from './QueueList';
 import { requestStatusCss } from './RequestStatus';
 
 export const STYLES = [
@@ -64,4 +65,5 @@ export const STYLES = [
   pickBarCss,
   composerCss,
   requestStatusCss,
+  queueListCss,
 ].join('');

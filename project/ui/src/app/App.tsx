@@ -7,6 +7,7 @@ import { Composer } from './Composer';
 import { ElementMark } from './ElementMark';
 import { OriginNotice } from './OriginNotice';
 import { PickBar } from './PickBar';
+import { QueueList } from './QueueList';
 import { RequestStatus } from './RequestStatus';
 import type { BusMessage } from './store/BusMessage';
 import { pickStore } from './store/pickStore';
@@ -35,6 +36,7 @@ export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppP
         <PickBar />
         <Composer />
         <RequestStatus />
+        <QueueList />
       </Panel>
       <ElementMark />
       <AnswerPanel />

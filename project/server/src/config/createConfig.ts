@@ -21,6 +21,7 @@ export const createConfig = (cwd: string, { port, origins }: InitialConfig = {})
     ' Preferencias de pickprompt. Se comparte por git.',
     ' origins: direcciones de la app; * como puerto permite cualquiera. Un "*" solo permite cualquier web.',
     ' theme: system, light o dark.',
+    ' deliverQueued: true guarda lo enviado sin agente y lo ejecuta después.',
   ].join('\n');
   mkdirSync(pickpromptDir(cwd), { recursive: true });
   writeFileSync(configPath(cwd), document.toString());

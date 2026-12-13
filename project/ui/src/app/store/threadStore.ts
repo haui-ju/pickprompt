@@ -18,6 +18,7 @@ interface ThreadState {
   thread?: Thread;
   addQuestion: (entry: ThreadEntry, element: Element, target: PickedElement) => void;
   showAnswer: (id: string, answer: Partial<ThreadEntry>) => void;
+  removeEntry: (id: string) => void;
   close: () => void;
   openFile: (file: string, line?: number) => Promise<boolean>;
 }
@@ -33,6 +34,11 @@ export const threadStore = createStore<ThreadState>()((set, get) => ({
     if (!thread?.entries.some(entry => entry.id === id)) return;
     const entries = thread.entries.map(entry => (entry.id === id ? { ...entry, ...answer } : entry));
     set({ thread: { ...thread, rect: rectOf(thread.element), open: true, entries } });
+  },
+  removeEntry: id => {
+    const { thread } = get();
+    if (!thread) return;
+    set({ thread: { ...thread, entries: thread.entries.filter(entry => entry.id !== id) } });
   },
   close: () => {
     const { thread } = get();

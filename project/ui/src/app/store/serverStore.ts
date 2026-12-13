@@ -6,6 +6,7 @@ import { session } from './session';
 interface ServerState {
   agentConnected?: boolean;
   rejectedOrigin?: string;
+  down?: boolean;
   theme: Theme;
   applyTheme: (theme: Theme) => void;
   chooseTheme: (theme: Theme) => void;

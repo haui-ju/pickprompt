@@ -12,7 +12,9 @@ export const eventsController = (app: Hono, events: EventsService) => {
   app.post('/events', async c => {
     const parsed = newEventSchema.safeParse(await readBody(c));
     if (!parsed.success) return c.json({ code: ERROR_CODES.invalid, issues: parsed.error.issues }, 400);
-    return c.json({ id: events.create(parsed.data).id }, 201);
+    const event = events.create(parsed.data);
+    if (!event) return c.json({ code: ERROR_CODES.agentAbsent }, 409);
+    return c.json({ id: event.id }, 201);
   });
 
   app.post('/agent/activity', async c => {
@@ -26,6 +28,16 @@ export const eventsController = (app: Hono, events: EventsService) => {
     const event = events.find(c.req.param('id'));
     if (!event) return c.json({ code: ERROR_CODES.notFound }, 404);
     return c.json(event);
+  });
+
+  app.delete('/events/:id', c => {
+    if (!events.remove(c.req.param('id'))) return c.json({ code: ERROR_CODES.notQueued }, 409);
+    return c.body(null, 204);
+  });
+
+  app.post('/events/:id/interrupt', c => {
+    if (!events.interrupt(c.req.param('id'))) return c.json({ code: ERROR_CODES.notQueued }, 409);
+    return c.body(null, 204);
   });
 
   app.post('/events/:id/reply', async c => {

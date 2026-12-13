@@ -78,6 +78,16 @@ Dentro de `project/`:
 | Publicación | Changesets + GitHub Actions | Instalable desde GitHub hoy; npm cuando madure |
 | Licencia | MIT | Reutilizable en cualquier proyecto |
 
+## Entrega de pedidos
+
+```
+pending --de uno en uno--> delivered --reply--> done | answer | error
+   |                           |
+   +--quitar                   +--escucha perdida 15 s / dejar de esperar--> interrupted (admite respuesta tardía)
+```
+
+Un pedido no caduca. `AgentService` da por presente al agente 15 s después de perderlo, para cubrir el re-armado de `Monitor`.
+
 ## De un elemento a su archivo
 
 ```
@@ -134,6 +144,7 @@ Las preferencias viven en `.pickprompt/config.yaml`, que se comparte por git:
 | `port` | `4300` | Puerto del servidor |
 | `origins` | `localhost` y `127.0.0.1`, cualquier puerto | Quién recibe el token; `*` permite cualquier web |
 | `theme` | `system` | `system`, `light` o `dark`; lo cambia el botón del panel |
+| `deliverQueued` | `false` | Guarda lo enviado sin agente y lo ejecuta después |
 
 Se ignoran en git solo `session.json`, `history/` y `hooks.log`.
 

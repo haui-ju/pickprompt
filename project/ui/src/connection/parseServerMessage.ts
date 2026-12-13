@@ -11,6 +11,11 @@ export const parseServerMessage = (raw: string): ServerMessage | undefined => {
   if (data.type === 'agent' && typeof data.connected === 'boolean') {
     return { type: 'agent', connected: data.connected };
   }
+  if (data.type === 'queue' && Array.isArray(data.waiting)) {
+    const active = typeof data.active === 'string' ? data.active : undefined;
+    return { type: 'queue', active, waiting: data.waiting.filter(id => typeof id === 'string') };
+  }
+  if (data.type === 'interrupted' && typeof data.id === 'string') return { type: 'interrupted', id: data.id };
   if (data.type === 'activity' && typeof data.id === 'string' && typeof data.text === 'string') {
     return { type: 'activity', id: data.id, text: data.text };
   }

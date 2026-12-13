@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -16,6 +16,8 @@ const auth = () => ({ 'x-pickprompt-token': server.token });
 beforeEach(async () => {
   cwd = mkdtempSync(join(tmpdir(), 'pickprompt-http-'));
   writeFileSync(join(cwd, 'overlay.js'), 'overlay');
+  mkdirSync(join(cwd, '.pickprompt'), { recursive: true });
+  writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'deliverQueued: true\n');
   server = await startServer({ cwd, port: 0, overlayFile: join(cwd, 'overlay.js') });
 });
 
@@ -51,7 +53,7 @@ describe('contrato HTTP', () => {
     expect(Object.fromEntries(res.headers)).toMatchObject({
       'access-control-allow-origin': LOCAL,
       'access-control-allow-headers': 'content-type, x-pickprompt-token',
-      'access-control-allow-methods': 'GET, POST, PUT, OPTIONS',
+      'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS',
       vary: 'Origin',
     });
   });

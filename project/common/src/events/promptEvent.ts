@@ -3,7 +3,7 @@ import type { NewEvent } from './newEventSchema';
 import type { ReplyStatus } from './replyStatus';
 import type { RequestMode } from './requestMode';
 
-export type EventState = 'pending' | 'delivered' | ReplyStatus;
+export type EventState = 'pending' | 'delivered' | 'interrupted' | ReplyStatus;
 
 export interface PromptEvent {
   id: string;
@@ -18,6 +18,5 @@ export interface PromptEvent {
   reason?: string;
   createdAt: number;
   deliveredAt?: number;
-  activeAt?: number;
   repliedAt?: number;
 }

@@ -87,7 +87,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.27 | Sistema de diseño | `docs/DESIGN.md` con colores, tipografía y espaciados, y los componentes reutilizables del overlay sacados de la maqueta aprobada: botón, selector segmentado, campo, texto, casilla, selector múltiple, panel, tarjeta, diálogo, desplegable, plegable, aviso, toast, tooltip, indicador de carga, capa de resaltado, chip, insignia, punto de estado, pin, tecla, fila, bloque de código, tabla, estado vacío, separador, icono y logo. Comparten los tonos y variantes. El logo es `docs/design/logo.svg` (un cursor haciendo clic); es el icono del botón Pick y el del botón de reposo; el multi-pick usa la mira |
 | F1.28 | Tema claro u oscuro | `theme` en `config.yaml`: `system` (por defecto, sigue al sistema), `dark` o `light`. Un botón de la barra lo cambia y lo guarda en `config.yaml`. Los dos temas usan el mismo color principal, un degradado de azul, violeta, fucsia y rosa (`#3b82f6`, `#7c3aed`, `#d946ef`, `#fb7185`); solo cambian fondo y texto |
 | F1.29 | Servidor apagado | El panel distingue "Servidor apagado" (rojo) de "Sin agente" (ámbar), porque se arreglan distinto, y se reconecta solo |
-| F1.30 | Pedidos en cola | Si se envía otro pedido mientras Claude trabaja, el panel lo muestra "en cola", con cuántos hay, y permite quitarlo |
+| F1.30 | Pedidos en cola | Si se envía otro pedido mientras Claude trabaja, el panel lo muestra "en cola", con cuántos hay, y permite quitarlo. Los pedidos se entregan de uno en uno; el usuario puede dejar de esperar el que está en curso, para que uno sin respuesta no bloquee la cola |
 
 ---
 

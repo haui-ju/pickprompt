@@ -24,6 +24,7 @@ export interface ConnectionOptions {
   onReconnected?: () => void;
   onTheme?: (theme: Theme) => void;
   onRejected?: (origin: string) => void;
+  onServer?: (up: boolean) => void;
   fetchFn?: typeof fetch;
   createSocket?: (url: string) => SocketLike;
   schedule?: (callback: () => void, delayMs: number) => unknown;
@@ -62,7 +63,8 @@ export class Connection {
       if (!response.ok) throw new Error('handshake');
       this.token = body.token;
       if (body.theme) this.options.onTheme?.(body.theme);
-    } catch {
+    } catch (error) {
+      if (error instanceof TypeError) this.options.onServer?.(false);
       return this.retry();
     }
     this.openSocket();
@@ -78,7 +80,17 @@ export class Connection {
       method: 'POST',
       body: JSON.stringify({ prompt, element, ...options }),
     });
-    return (await response.json()).id as string;
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.code);
+    return body.id as string;
+  }
+
+  async remove(id: string) {
+    return (await this.authorized(`/events/${id}`, { method: 'DELETE' })).ok;
+  }
+
+  async giveUp(id: string) {
+    return (await this.authorized(`/events/${id}/interrupt`, { method: 'POST' })).ok;
   }
 
   async saveTheme(theme: Theme) {
@@ -116,13 +128,17 @@ export class Connection {
       const reconnected = this.opened;
       this.opened = true;
       this.attempt = 0;
+      this.options.onServer?.(true);
       if (reconnected) this.options.onReconnected?.();
     };
     socket.onmessage = event => {
       const message = parseServerMessage(String(event.data));
       if (message) this.options.onMessage(message);
     };
-    socket.onclose = () => this.retry();
+    socket.onclose = () => {
+      if (!this.closed) this.options.onServer?.(false);
+      this.retry();
+    };
   }
 
   private retry() {

@@ -24,6 +24,7 @@ Los requisitos, la instalación a mano y **los pasos que debe seguir un agente**
 | `/pickprompt init` | Instala pickprompt y prepara el proyecto, una sola vez |
 | `/pickprompt live` | Levanta el servidor y escucha los prompts del navegador |
 | `/pickprompt stop` | Deja de escuchar y apaga lo que levantó `live` |
+| `/pickprompt remove` | Quita pickprompt del proyecto |
 
 La app se levanta aparte con `pnpm dev`. Después: Pick, clic en un elemento, escribir y Enviar.
 
@@ -32,7 +33,7 @@ La app se levanta aparte con `pnpm dev`. Después: Pick, clic en un elemento, es
 | Carpeta | Contenido |
 | --- | --- |
 | [`docs/`](docs/) | Documentación de diseño y planificación |
-| [`project/`](project/) | Código: `cli`, `server`, `overlay` y la skill distribuible en `skills/` |
+| [`project/`](project/) | Código: `cli`, `server`, `ui`, `common` y la skill distribuible en `skills/` |
 | `openspec/` | Specs y changes de OpenSpec |
 | `.claude/` | Skills de Claude Code para desarrollar este repo |
 

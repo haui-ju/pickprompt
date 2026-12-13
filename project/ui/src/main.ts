@@ -26,6 +26,7 @@ const connection = new Connection({
   onReconnected: () => emit({ type: 'reconnected' }),
   onTheme: theme => emit({ type: 'theme', theme }),
   onRejected: origin => emit({ type: 'rejected', origin }),
+  onServer: up => emit({ type: 'server', up }),
 });
 
 render(

@@ -14,7 +14,7 @@
 
 - [x] 3.1 Ampliar `pickprompt init` con `--port`, `--origin` y `--env`, `config.yaml` y `.gitignore`; verificar primer init, repetido, condición propia y proyecto no compatible
 - [x] 3.2 Añadir `pickprompt remove`; verificar que deja los archivos como antes y que no toca una línea cambiada a mano
-- [ ] 3.3 Reescribir `references/init.md`, añadir `references/remove.md` y el subcomando; verificar en la app de pruebas el formulario, los permisos y la desinstalación
+- [x] 3.3 Reescribir `references/init.md`, añadir `references/remove.md` y el subcomando; verificar en la app de pruebas el formulario, los permisos y la desinstalación
 
 ## 4. Tema
 

@@ -10,10 +10,9 @@ export const AnswerFooter = () => {
   const followUp = useStore(requestStore, state => state.followUp);
   const [text, setText] = useState('');
 
-  const ask = () => {
+  const ask = async () => {
     if (!text.trim()) return;
-    followUp(text);
-    setText('');
+    if (await followUp(text)) setText('');
   };
 
   return (

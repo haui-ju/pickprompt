@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { RESTART_MESSAGE, recoverInflight } from '../../src/connection/recoverInflight';
+import { recoverInflight } from '../../src/connection/recoverInflight';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
 
 const run = async (events: Record<string, unknown>) => {
@@ -17,8 +17,11 @@ it('emite la respuesta de un evento que se respondió durante el corte', async (
   ]);
 });
 
-it('marca error "servidor reiniciado" si el evento ya no existe', async () => {
-  expect(await run({ b: undefined })).toEqual([{ type: 'reply', id: 'b', status: 'error', message: RESTART_MESSAGE }]);
+it('marca interrumpido lo que el servidor ya no conoce o dio por perdido', async () => {
+  expect(await run({ b: undefined, d: { id: 'd', state: 'interrupted' } })).toEqual([
+    { type: 'interrupted', id: 'b' },
+    { type: 'interrupted', id: 'd' },
+  ]);
 });
 
 it('no emite nada mientras el evento sigue en curso', async () => {

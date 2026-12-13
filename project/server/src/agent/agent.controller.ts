@@ -6,7 +6,7 @@ import type { AgentService } from './agent.service';
 
 export const agentController = (app: Hono, agent: AgentService) => {
   app.get('/agent/stream', c => {
-    if (agent.connected && c.req.query('takeover') === undefined) {
+    if (agent.listening && c.req.query('takeover') === undefined) {
       return c.json({ code: ERROR_CODES.alreadyListening }, 409);
     }
     return streamSSE(

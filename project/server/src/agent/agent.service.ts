@@ -7,43 +7,72 @@ export interface AgentListener {
   close: () => void;
 }
 
+export interface AgentHooks {
+  presence: () => void;
+  delivered: () => void;
+  lost: () => void;
+}
+
 export class AgentService {
   private current?: { listener: AgentListener; sent: Set<string> };
+  private grace?: ReturnType<typeof setTimeout>;
 
   constructor(
     private readonly queue: EventQueue,
     private readonly now: () => number,
-    private readonly onChange: () => void,
+    private readonly graceMs: number,
+    private readonly hooks: AgentHooks,
   ) {}
 
   get connected() {
+    return !!this.current || !!this.grace;
+  }
+
+  get listening() {
     return !!this.current;
   }
 
   attach(listener: AgentListener) {
     this.current?.listener.close();
+    this.stopGrace();
     const attached = { listener, sent: new Set<string>() };
     this.current = attached;
-    this.onChange();
-    this.queue.pending().forEach(event => this.push(event));
+    this.hooks.presence();
+    this.dispatch();
     return () => {
       if (this.current !== attached) return;
       this.current = undefined;
-      this.onChange();
+      this.grace = setTimeout(() => {
+        this.grace = undefined;
+        this.hooks.lost();
+        this.hooks.presence();
+      }, this.graceMs);
     };
   }
 
-  push(event: PromptEvent) {
-    if (!this.current || this.current.sent.has(event.id)) return;
-    this.current.sent.add(event.id);
-    this.current.listener.send(event);
+  dispatch() {
+    if (!this.current || this.queue.delivered().length) return;
+    const next = this.queue.pending()[0];
+    if (!next || this.current.sent.has(next.id)) return;
+    this.current.sent.add(next.id);
+    this.current.listener.send(next);
   }
 
   acknowledge(id: string) {
-    return this.queue.get(id) && this.queue.markDelivered(id, this.now());
+    if (!this.queue.get(id)) return undefined;
+    const event = this.queue.markDelivered(id, this.now());
+    this.hooks.delivered();
+    return event;
   }
 
   close() {
     this.current?.listener.close();
+    this.current = undefined;
+    this.stopGrace();
+  }
+
+  private stopGrace() {
+    clearTimeout(this.grace);
+    this.grace = undefined;
   }
 }

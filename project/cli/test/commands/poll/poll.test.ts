@@ -80,8 +80,11 @@ describe('poll', () => {
       ids.push((await (await env.api('/events', { prompt })).json()).id);
     }
     const { lines } = start();
-    await until(() => lines.length === 3);
-    expect(lines.map(line => JSON.parse(line).id)).toEqual(ids);
+    for (const [index, id] of ids.entries()) {
+      await until(() => lines.length === index + 1);
+      expect(JSON.parse(lines[index]).id).toBe(id);
+      await env.api(`/events/${id}/reply`, { status: 'done' });
+    }
   });
 
   it('un evento sin confirmar sigue pending y se reenvía al reconectar', async () => {
@@ -111,6 +114,8 @@ describe('poll', () => {
     await until(async () => (await (await env.api('/health')).json()).agentConnected, 8000);
     const first = (await (await env.api('/events', { prompt: 'a' })).json()).id;
     const second = (await (await env.api('/events', { prompt: 'b' })).json()).id;
+    await until(() => lines.length === 1);
+    await env.api(`/events/${first}/reply`, { status: 'done' });
     await until(() => lines.length === 2);
     expect(lines.map(line => JSON.parse(line).id)).toEqual([first, second]);
   });
@@ -135,6 +140,15 @@ describe('poll', () => {
     expect(JSON.parse(second.lines[0]).id).toBe(id);
     expect(await first.done).toBe(1);
     expect(first.lines.map(line => JSON.parse(line).code)).toEqual(['agent_already_listening']);
+  });
+
+  it('si pierde el servidor y no vuelve, lo dice y termina', async () => {
+    env = await setup();
+    const { lines, done } = start({ giveUpMs: 200 });
+    await until(async () => (await (await env.api('/health')).json()).agentConnected);
+    await env.server.close();
+    expect(await done).toBe(1);
+    expect(lines.map(line => JSON.parse(line))).toEqual([{ type: 'error', code: 'server_unavailable' }]);
   });
 
   it('sin servidor imprime server_unavailable y devuelve 1', async () => {

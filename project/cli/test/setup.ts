@@ -1,12 +1,14 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { startServer } from '@pickprompt/server/startServer';
 
-export const setup = async (timeoutMs = 60_000) => {
+export const setup = async () => {
   const cwd = mkdtempSync(join(tmpdir(), 'pickprompt-cli-'));
-  let server = await startServer({ cwd, port: 0, timeoutMs });
+  mkdirSync(join(cwd, '.pickprompt'));
+  writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'deliverQueued: true\n');
+  let server = await startServer({ cwd, port: 0, graceMs: 50 });
   const api = (path: string, body?: unknown, method = body ? 'POST' : 'GET') =>
     fetch(`http://127.0.0.1:${server.port}${path}`, {
       method,
@@ -21,7 +23,7 @@ export const setup = async (timeoutMs = 60_000) => {
     },
     restart: async () => {
       await server.close();
-      server = await startServer({ cwd, port: 0, timeoutMs });
+      server = await startServer({ cwd, port: 0, graceMs: 50 });
     },
     cleanup: async () => {
       await server.close();

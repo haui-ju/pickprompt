@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -17,9 +17,13 @@ const base = () => `http://127.0.0.1:${server.port}`;
 const openSocket = (token: string) => {
   const ws = new WebSocket(`ws://127.0.0.1:${server.port}/overlay/socket?token=${token}`);
   const messages: Record<string, unknown>[] = [];
-  ws.on('message', data => messages.push(JSON.parse(String(data))));
+  const queues: Record<string, unknown>[] = [];
+  ws.on('message', data => {
+    const message = JSON.parse(String(data));
+    (message.type === 'queue' ? queues : messages).push(message);
+  });
   sockets.push(ws);
-  return { ws, messages };
+  return { ws, messages, queues };
 };
 
 const waitFor = async (condition: () => boolean) => {
@@ -36,7 +40,9 @@ const startListening = async () => {
 beforeEach(async () => {
   cwd = mkdtempSync(join(tmpdir(), 'pickprompt-'));
   writeFileSync(join(cwd, 'overlay.js'), 'console.log("overlay")');
-  server = await startServer({ cwd, port: 0, overlayFile: join(cwd, 'overlay.js') });
+  mkdirSync(join(cwd, '.pickprompt'), { recursive: true });
+  writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'deliverQueued: true\n');
+  server = await startServer({ cwd, port: 0, graceMs: 50, overlayFile: join(cwd, 'overlay.js') });
 });
 
 afterEach(async () => {
@@ -181,5 +187,20 @@ describe('actividad de Claude', () => {
     expect((await post('/agent/activity', { text: 'Leyendo a.ts' })).status).toBe(204);
     await waitFor(() => messages.length === 2);
     expect(messages[1]).toEqual({ type: 'activity', id, text: 'Leyendo a.ts' });
+  });
+});
+
+describe('cola en el canal en vivo', () => {
+  it('se envía al conectar y cada vez que cambia', async () => {
+    const overlay = openSocket(server.token);
+    await waitFor(() => overlay.queues.length === 1);
+    const create = await fetch(`${base()}/events`, {
+      method: 'POST',
+      headers: { 'x-pickprompt-token': server.token, 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: 'x' }),
+    });
+    const { id } = await create.json();
+    await waitFor(() => overlay.queues.length === 2);
+    expect(overlay.queues[1]).toEqual({ type: 'queue', waiting: [id] });
   });
 });

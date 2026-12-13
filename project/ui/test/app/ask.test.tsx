@@ -27,7 +27,15 @@ const ask = async (question: string) => {
   render(
     <App
       host={document.getElementById('host')!}
-      connection={{ sendEvent, getEvent: vi.fn(), locate: vi.fn(), open, saveTheme: vi.fn() }}
+      connection={{
+        sendEvent,
+        getEvent: vi.fn(),
+        locate: vi.fn(),
+        open,
+        saveTheme: vi.fn(),
+        remove: vi.fn(),
+        giveUp: vi.fn(),
+      }}
       subscribe={fn => {
         handler = fn;
         return () => {};

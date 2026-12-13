@@ -14,6 +14,7 @@ export class UiService {
   constructor(
     readonly token: string,
     private readonly isAgentConnected: () => boolean,
+    private readonly queueSnapshot: () => { active?: string; waiting: string[] },
   ) {}
 
   upgrade(req: IncomingMessage, socket: Duplex, head: Buffer) {
@@ -25,11 +26,20 @@ export class UiService {
     }
     this.wss.handleUpgrade(req, socket, head, ws => {
       ws.send(JSON.stringify(this.agentMessage()));
+      ws.send(JSON.stringify({ type: 'queue', ...this.queueSnapshot() }));
     });
   }
 
   announceAgent() {
     this.broadcast(this.agentMessage());
+  }
+
+  announceQueue() {
+    this.broadcast({ type: 'queue', ...this.queueSnapshot() });
+  }
+
+  announceInterrupted(id: string) {
+    this.broadcast({ type: 'interrupted', id });
   }
 
   announceActivity(id: string, activity: Activity) {
