@@ -5,6 +5,7 @@ export interface TemplateSummary {
   name: string;
   icon: TemplateIcon;
   default: boolean;
+  styles?: string[];
 }
 
 export const ASK_TEMPLATE = 'ask';

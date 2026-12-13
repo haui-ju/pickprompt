@@ -19,3 +19,8 @@ export const templateStore = createStore<TemplateState>()(set => ({
 
 export const selectedTemplate = ({ templates, chosen }: TemplateState) =>
   templates.find(template => template.key === chosen) ?? templates.find(template => template.default);
+
+export const stylesFor = (template?: string) => {
+  const { templates } = templateStore.getState();
+  return templates.find(item => (template ? item.key === template : item.default))?.styles;
+};

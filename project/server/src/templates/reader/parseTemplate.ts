@@ -1,3 +1,4 @@
+import { resolveStyleProperties } from '@pickprompt/common/styleProperties';
 import { TEMPLATE_ICONS } from '@pickprompt/common/templateIcons';
 import { parse } from 'yaml';
 import { z } from 'zod';
@@ -8,6 +9,10 @@ const headerSchema = z.object({
   default: z.boolean().default(false),
   order: z.number().default(Number.MAX_SAFE_INTEGER),
   model: z.string().optional(),
+  styles: z
+    .union([z.boolean(), z.string(), z.array(z.string())])
+    .optional()
+    .transform(resolveStyleProperties),
 });
 
 const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;

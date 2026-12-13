@@ -107,6 +107,17 @@ describe('envío con varios picks', () => {
   });
 });
 
+describe('estilos computados', () => {
+  it('el evento conserva element.styles, también en cada pick', async () => {
+    const styles = { color: 'rgb(255, 0, 0)', 'font-size': '16px' };
+    const single = await call('/events', { prompt: 'x', element: { tag: 'p', styles } });
+    expect((await call(`/events/${single.body.id}`)).body.element.styles).toEqual(styles);
+    const many = [{ ...pick('a'), element: { tag: 'p', styles } }, pick('b')];
+    const { body } = await call('/events', { prompt: 'x', picks: many });
+    expect((await call(`/events/${body.id}`)).body.picks[0].element.styles).toEqual(styles);
+  });
+});
+
 describe('reglas y modelo de un envío con picks', () => {
   const write = (name: string, fields: string) => {
     mkdirSync(join(cwd, '.pickprompt/templates'), { recursive: true });

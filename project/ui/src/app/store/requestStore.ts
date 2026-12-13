@@ -17,7 +17,8 @@ import { collectPicks, draftStore, type Draft } from './draftStore';
 import { pickStore } from './pickStore';
 import { serverStore } from './serverStore';
 import { session } from './session';
-import { selectedTemplate, templateStore } from './templateStore';
+import { readStyles } from '../../pick/readStyles';
+import { selectedTemplate, stylesFor, templateStore } from './templateStore';
 import { threadStore } from './threadStore';
 
 interface Reply {
@@ -166,6 +167,16 @@ interface Submission {
   retryOf?: string;
 }
 
+const completeTarget = (
+  described: PickedElement,
+  element: Element,
+  template?: string,
+  source?: PickedElement['source'],
+) => {
+  const styles = readStyles(element, stylesFor(template));
+  return { ...described, ...(source && { source }), ...(styles && { styles }) };
+};
+
 const track = (sent: SentRequest, previous?: ThreadEntry) => {
   const { requests, queue, earlyReplies, text } = requestStore.getState();
   const alone = requests.every(request => request.interrupted);
@@ -198,7 +209,7 @@ const submit = async (
   requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
   try {
     const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
-    const target = source ? { ...described, source } : described;
+    const target = completeTarget(described, element, template, source);
     const id = await session.connection.sendEvent(question, target, { template, replyTo, position, retryOf });
     track({ id, element, target, question, template, position }, previous);
     return true;
@@ -215,9 +226,9 @@ const submitPicks = async (picks: Draft[], retryOf?: string) => {
   requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
   try {
     const targets = await Promise.all(
-      picks.map(async ({ target, locating }) => {
+      picks.map(async ({ element, target, template, locating }) => {
         const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
-        return source ? { ...target, source } : target;
+        return completeTarget(target, element, template, source);
       }),
     );
     const body = picks.map(({ text, template, position }, index) => ({

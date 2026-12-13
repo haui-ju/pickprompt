@@ -168,3 +168,72 @@ describe('multi-pick', () => {
     expect(document.querySelector('.highlight-error .highlight-label')?.textContent).toBe('2');
   });
 });
+
+describe('estilos computados', () => {
+  const withStyles = (styles: string[] | undefined) => [
+    { key: 'standard', name: 'Normal', icon: 'edit', default: true, styles },
+    { key: 'insert', name: 'Insertar', icon: 'insert', default: false },
+  ];
+
+  const mountWith = async (templates: unknown) => {
+    render(
+      <App
+        host={document.getElementById('host')!}
+        connection={{
+          sendEvent,
+          sendPicks,
+          open: vi.fn(),
+          templates: vi.fn().mockResolvedValue(templates),
+          getEvent: vi.fn(),
+          locate: vi.fn(),
+          saveTheme: vi.fn(),
+          remove: vi.fn(),
+          giveUp: vi.fn(),
+        }}
+        subscribe={fn => {
+          handler = fn;
+          return () => {};
+        }}
+      />,
+      { container: document.getElementById('host')! },
+    );
+    await act(async () => handler({ type: 'server', up: true }));
+    fireEvent.click(screen.getByText('Pick'));
+  };
+
+  it('envía los valores reales de las propiedades que pide el tipo', async () => {
+    document.getElementById('uno')!.style.color = 'rgb(255, 0, 0)';
+    document.getElementById('uno')!.style.fontSize = '20px';
+    await mountWith(withStyles(['color', 'font-size', 'no-existe']));
+    await pickElement('uno');
+    write('más grande');
+    await press('Enviar');
+    await waitFor(() => expect(sendEvent).toHaveBeenCalled());
+    expect(sendEvent.mock.calls[0][1].styles).toEqual({ color: 'rgb(255, 0, 0)', 'font-size': '20px' });
+  });
+
+  it('si el tipo no pide estilos, el elemento no lleva styles', async () => {
+    await mountWith(withStyles(undefined));
+    await pickElement('uno');
+    write('cámbialo');
+    await press('Enviar');
+    await waitFor(() => expect(sendEvent).toHaveBeenCalled());
+    expect(sendEvent.mock.calls[0][1]).not.toHaveProperty('styles');
+  });
+
+  it('en un envío múltiple cada pick usa la lista de su tipo', async () => {
+    document.getElementById('uno')!.style.color = 'rgb(0, 0, 255)';
+    document.getElementById('dos')!.style.color = 'rgb(0, 128, 0)';
+    await mountWith(withStyles(['color']));
+    await draft('uno', 'primero');
+    await pickElement('dos');
+    await act(async () => screen.getByRole('button', { name: 'Normal' }).click());
+    await act(async () => screen.getByRole('menuitemradio', { name: 'Insertar' }).click());
+    write('segundo');
+    await press('Enviar');
+    await waitFor(() => expect(sendPicks).toHaveBeenCalled());
+    const [picks] = sendPicks.mock.calls[0];
+    expect(picks[0].element.styles).toEqual({ color: 'rgb(0, 0, 255)' });
+    expect(picks[1].element).not.toHaveProperty('styles');
+  });
+});

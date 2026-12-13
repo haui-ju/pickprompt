@@ -12,7 +12,7 @@ export class TemplatesService {
   list(): TemplateSummary[] {
     const { templates } = readTemplates(this.cwd);
     const { key: defaultKey } = defaultOf(templates);
-    return templates.map(({ key, name, icon }) => ({ key, name, icon, default: key === defaultKey }));
+    return templates.map(({ key, name, icon, styles }) => ({ key, name, icon, styles, default: key === defaultKey }));
   }
 
   defaultKey() {

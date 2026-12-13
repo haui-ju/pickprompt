@@ -83,3 +83,17 @@ describe('plantillas', () => {
     await server.close();
   });
 });
+
+describe('plantillas que piden estilos', () => {
+  it('el resumen trae la lista resuelta de cada plantilla', () => {
+    write('a.md', header('name: A\nstyles: true'));
+    write('b.md', header('name: B\nstyles: color, padding; x'));
+    write('c.md', header('name: C\nstyles:\n  - font-size\n  - margin'));
+    write('d.md', header('name: D'));
+    const byKey = Object.fromEntries(new TemplatesService(cwd).list().map(item => [item.key, item.styles]));
+    expect(byKey.a).toContain('background-color');
+    expect(byKey.b).toEqual(['color']);
+    expect(byKey.c).toEqual(['font-size', 'margin']);
+    expect(byKey.d).toBeUndefined();
+  });
+});

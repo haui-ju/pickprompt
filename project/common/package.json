@@ -21,6 +21,7 @@
     "./serverMessage": "./src/protocol/serverMessage.ts",
     "./shortcut": "./src/preferences/shortcut.ts",
     "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
+    "./styleProperties": "./src/templates/styleProperties.ts",
     "./summarizePicks": "./src/events/summarizePicks.ts",
     "./templateIcons": "./src/templates/templateIcons.ts",
     "./templateSummary": "./src/templates/templateSummary.ts",

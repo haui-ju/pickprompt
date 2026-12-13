@@ -6,4 +6,5 @@ export interface PickedElement {
   text?: string;
   classes?: string[];
   source?: SourceLocation;
+  styles?: Record<string, string>;
 }

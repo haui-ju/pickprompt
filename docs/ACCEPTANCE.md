@@ -36,3 +36,4 @@ node project/cli/dist/index.js check
 | 7 | Tipo "Insertar" con una posición | El cambio aparece en el lado elegido del elemento |
 | 8 | Tres picks en un envío (Normal, Insertar con posición y Preguntar) | Un solo evento; Claude responde con el bloque `picks`; cada elemento se marca con su número y estado |
 | 9 | Un pick imposible de hacer entre varios | Estado general `partial`: el fallido en rojo, los demás en verde, y una sola entrada del historial con los picks numerados |
+| 10 | Una plantilla con `styles: true` (o una lista) y un pedido de estilo, como "hazlo más grande" | `element.styles` llega con los valores reales y Claude los usa en vez de adivinar desde las clases |
