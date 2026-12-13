@@ -26,7 +26,7 @@ Los requisitos, la instalación a mano y **los pasos que debe seguir un agente**
 | `/pickprompt stop` | Deja de escuchar y apaga lo que levantó `live` |
 | `/pickprompt remove` | Quita pickprompt del proyecto |
 
-La app se levanta aparte con `pnpm dev`. Después: Pick, clic en un elemento, escribir y Enviar.
+La app se levanta aparte con `pnpm dev`. Después: doble clic en el botón (o `Alt + P`), clic en un elemento, escribir y Enviar.
 
 ## Estructura
 

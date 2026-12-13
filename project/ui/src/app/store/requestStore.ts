@@ -5,9 +5,7 @@ import type { ReplyStatus } from '@pickprompt/common/replyStatus';
 import type { RequestMode } from '@pickprompt/common/requestMode';
 import { createStore } from 'zustand/vanilla';
 
-import type { Rect } from '../../components/Highlight';
 import { recoverInflight } from '../../connection/recoverInflight';
-import { rectOf } from '../../pick/rectOf';
 import { addActivity, type Live } from '../LiveActivity/addActivity';
 import type { BusMessage } from './BusMessage';
 import { pickStore } from './pickStore';
@@ -37,7 +35,8 @@ interface RequestState {
   result?: { status: ReplyStatus | 'sent' | 'sending' | 'failed'; message: string };
   live?: Live;
   liveId?: string;
-  mark?: { status: ReplyStatus; rect: Rect };
+  mark?: { status: ReplyStatus; element: Element };
+  cardElement?: Element;
   markTimer?: ReturnType<typeof setTimeout>;
   requests: SentRequest[];
   queue: { active?: string; waiting: string[] };
@@ -47,6 +46,8 @@ interface RequestState {
   cancel: (id: string) => Promise<void>;
   giveUp: (id: string) => Promise<void>;
   retry: (id: string) => void;
+  dismiss: () => void;
+  clearFinished: () => void;
   receive: (message: BusMessage) => void;
 }
 
@@ -61,7 +62,12 @@ const findRequest = (id: string) => requestStore.getState().requests.find(reques
 const dropRequest = (id: string) =>
   requestStore.setState(state => ({ requests: state.requests.filter(request => request.id !== id) }));
 
-const startLive = (id: string) => requestStore.setState({ liveId: id, live: { startedAt: Date.now(), steps: [] } });
+const startLive = (id: string) =>
+  requestStore.setState({
+    liveId: id,
+    live: { startedAt: Date.now(), steps: [] },
+    cardElement: findRequest(id)?.element,
+  });
 
 const endedLive = (id: string) => {
   const { live, liveId } = requestStore.getState();
@@ -80,7 +86,8 @@ const showReply = (id: string, reply: Reply) => {
   requestStore.setState({
     result: { status, message: inWindow ? 'Respuesta lista' : `${REPLY_LABEL[status]}: ${message}`.trim() },
     live: endedLive(id),
-    mark: { status, rect: rectOf(request.element) },
+    mark: { status, element: request.element },
+    cardElement: request.element,
     markTimer: setTimeout(() => requestStore.setState({ mark: undefined }), session.markDurationMs),
   });
 };
@@ -93,6 +100,7 @@ const showInterrupted = (id: string) => {
     requests: state.requests.map(item => (item.id === id ? { ...item, interrupted: true } : item)),
     live: endedLive(id),
     result: { status: 'failed', message: INTERRUPTED },
+    cardElement: request.element,
   }));
 };
 
@@ -118,6 +126,7 @@ const submit = async (question: string, element: Element, described: PickedEleme
       text: text === question ? '' : text,
       result: { status: 'sent', message: 'Enviado, esperando a Claude…' },
     });
+    pickStore.setState({ composing: false });
     if (alone || queue.active === id) startLive(id);
     if (mode === 'ask') threadStore.getState().addQuestion({ id, question }, element, target);
     const early = earlyReplies.get(id);
@@ -166,6 +175,10 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     if (!request) return;
     dropRequest(id);
     void submit(request.question, request.element, request.target, request.mode);
+  },
+  dismiss: () => set({ result: undefined, live: undefined, cardElement: undefined }),
+  clearFinished: () => {
+    if (!get().requests.length) get().dismiss();
   },
   receive: message => {
     if (message.type === 'agent') {

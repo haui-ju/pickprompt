@@ -24,9 +24,7 @@ export const QueueList = () => {
     <>
       {running && (
         <Tooltip text="Claude puede seguir trabajando">
-          <Button variant="ghost" onClick={() => giveUp(running.id)}>
-            Dejar de esperar
-          </Button>
+          <Button onClick={() => giveUp(running.id)}>Dejar de esperar</Button>
         </Tooltip>
       )}
       {requests.map(request => {

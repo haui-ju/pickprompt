@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { placeNear } from '../../src/app/AnswerPanel/placeNear';
+import { placeNear } from '../../../src/app/geometry/placeNear';
 
 const view = { width: 1000, height: 800 };
 

@@ -182,7 +182,6 @@ describe('App', () => {
     await sendPrompt();
     await vi.waitFor(() => expect(sendEvent).toHaveBeenCalled());
     expect(sendEvent.mock.calls[0][1]).not.toHaveProperty('source');
-    expect(screen.getByText('<button> #save')).toBeTruthy();
   });
 
   it('al reconectar recupera el resultado de un evento en vuelo', async () => {

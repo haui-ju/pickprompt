@@ -37,7 +37,12 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 describe('init', () => {
   it('inserta la línea, crea config.yaml e ignora los archivos propios', () => {
     write('app/layout.tsx', LAYOUT);
-    expect(init(root).changed).toEqual(['app/layout.tsx', '.pickprompt/config.yaml', '.gitignore']);
+    expect(init(root).changed).toEqual([
+      'app/layout.tsx',
+      '.pickprompt/config.yaml',
+      '.pickprompt/shortcuts.yaml',
+      '.gitignore',
+    ]);
     expect(read('app/layout.tsx')).toContain(`<body>{children}${TAG}</body>`);
     expect(read('.pickprompt/config.yaml')).toContain('port: 4300');
     expect(read('.gitignore')).toBe(IGNORED);
@@ -79,7 +84,10 @@ describe('init', () => {
 
   it('con manual no toca el layout y devuelve la línea', () => {
     write('app/layout.tsx', LAYOUT);
-    expect(init(root, { manual: true })).toEqual({ changed: ['.pickprompt/config.yaml', '.gitignore'], tag: TAG });
+    expect(init(root, { manual: true })).toEqual({
+      changed: ['.pickprompt/config.yaml', '.pickprompt/shortcuts.yaml', '.gitignore'],
+      tag: TAG,
+    });
     expect(read('app/layout.tsx')).toBe(LAYOUT);
   });
 

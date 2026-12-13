@@ -71,7 +71,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | Bloque | Resultado |
 | --- | --- |
 | Robustez | Servidor con reconexión y cola con identificadores (F1.1); poll que no se queda mudo (F1.2) |
-| Rendimiento | Loader menor a 1 KB y overlay bajo demanda (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
+| Rendimiento | Cargador menor a 1 KB y panel bajo demanda, de 25 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
 | Aislamiento | Overlay en Shadow DOM (F1.4) |
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
@@ -96,7 +96,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | 3b | `phase1-ask-interface` | F2.2, F2.25, F2.26, F2.27 | Archivado |
 | 4 | `phase1-config-origins-and-init` | F1.14, F1.15, F1.22, F1.23, F1.28 | Archivado |
 | 5 | `phase1-delivery-rules` | F1.1, F1.2, F1.16, F1.21, F1.29, F1.30 | Archivado |
-| 6 | `phase1-loader-and-pick` | F1.3–F1.7, F1.10–F1.12 | Pendiente |
+| 6 | `phase1-loader-and-pick` | F1.3–F1.7, F1.10–F1.12, F2.8, F2.9 | Aplicado, falta probar en la app |
 
 El change 3 empieza con una prueba corta en Next, con componentes de servidor y de cliente, porque es lo más incierto de la fase. Puede hacerse mientras se revisa la maqueta.
 

@@ -1,3 +1,4 @@
+import { dockStore } from './dockStore';
 import { pickStore } from './pickStore';
 import { requestStore } from './requestStore';
 import { serverStore } from './serverStore';
@@ -7,7 +8,9 @@ import { threadStore } from './threadStore';
 export const startSession = (next: Session) => {
   Object.assign(session, next);
   clearTimeout(requestStore.getState().markTimer);
+  pickStore.getState().stop?.();
   pickStore.setState(pickStore.getInitialState(), true);
+  dockStore.setState(dockStore.getInitialState(), true);
   threadStore.setState(threadStore.getInitialState(), true);
   serverStore.setState(serverStore.getInitialState(), true);
   requestStore.setState({ ...requestStore.getInitialState(), earlyReplies: new Map() }, true);

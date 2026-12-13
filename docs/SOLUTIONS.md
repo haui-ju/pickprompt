@@ -29,7 +29,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Aislado | Shadow DOM: sin relayout ni choque de estilos |
 | Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
 
-Metas medibles (Playwright): loader <1 KB gzip, overlay 20 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
+Metas medibles (Playwright): loader <1 KB gzip, panel 25 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
 ## Estructura del repo
 
@@ -77,6 +77,15 @@ Dentro de `project/`:
 | Lint y formato | oxlint + Prettier | `typescript-eslint` no admite TypeScript 7 |
 | Publicación | Changesets + GitHub Actions | Instalable desde GitHub hoy; npm cuando madure |
 | Licencia | MIT | Reutilizable en cualquier proyecto |
+
+## Carga bajo demanda
+
+```
+overlay.js  cargador sin librerías, menos de 1 KB: botón de reposo y atajo de Pick
+app.js      panel; se descarga al activarlo
+```
+
+La línea insertada en la app sigue apuntando a `/overlay.js`. El atajo sale de `.pickprompt/shortcuts.yaml` y el servidor lo escribe ya traducido al principio del cargador. La posición se guarda en `localStorage` y "barra abierta" en `sessionStorage`.
 
 ## Entrega de pedidos
 

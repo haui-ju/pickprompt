@@ -14,6 +14,9 @@ import { EditorService, type LaunchEditor } from './editor/editor.service';
 import { ElementSourceService } from './element-source/element-source.service';
 import { EventQueue } from './events/queue/EventQueue';
 import { EventsService } from './events/events.service';
+import { readShortcuts } from './shortcuts/readShortcuts';
+import { DEFAULT_PICK } from './shortcuts/shortcutsSchema';
+import { shortcutSignature } from './shortcuts/shortcutSignature';
 import { UiService } from './ui/ui.service';
 import { removeSession } from './session/removeSession';
 import { writeSession } from './session/writeSession';
@@ -38,6 +41,8 @@ export const startServer = async ({
   launch = launchEditor,
 }: ServerOptions) => {
   const config = readConfig(cwd);
+  const { pick } = readShortcuts(cwd);
+  const loaderPrefix = pick === DEFAULT_PICK ? '' : `window.__ppKey=${JSON.stringify(shortcutSignature(pick))};`;
   const listed = createOriginMatcher(config.origins.filter(origin => origin !== '*'));
   const isReadable = (origin: string) => isLocalOrigin(origin) || listed(origin);
   const queue = new EventQueue();
@@ -69,6 +74,7 @@ export const startServer = async ({
     cwd,
     origins: config.origins,
     readTheme: () => readConfig(cwd).theme,
+    loaderPrefix,
   });
   const server = createAdaptorServer({ fetch: app.fetch, overrideGlobalObjects: false }) as Server;
   server.on('upgrade', (req, socket, head) => ui.upgrade(req, socket, head));

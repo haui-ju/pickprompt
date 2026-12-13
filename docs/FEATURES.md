@@ -70,7 +70,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.3 | Loader optimizado | Script <1 KB, `async`, que no bloquea el render y descarga el overlay solo al activarlo. En reposo solo se ve un botón pequeño: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo |
 | F1.4 | Overlay en Shadow DOM | Interfaz del picker aislada: no choca con Tailwind, MUI ni los estilos de la app |
 | F1.5 | Modo Pick | Al activarlo, el cursor resalta el elemento bajo el puntero con su etiqueta |
-| F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; sin observadores ni listeners globales en reposo |
+| F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; en reposo sin observadores ni listeners globales, salvo el del teclado para el atajo de Pick |
 | F1.7 | Barra de prompt | Campo de texto junto al elemento seleccionado para escribir qué cambiar y enviarlo. Todo campo que escribe al agente es de varias líneas: crece hasta un alto máximo y luego tiene scroll; `Enter` envía y `Shift + Enter` salta de línea |
 | F1.8 | Resolver ruta y componente propio | Del elemento llega al archivo y línea del **componente del proyecto más cercano**, saltando marcos de librerías (Radix, MUI, etc.). Va detrás de una interfaz de adaptadores que detectan solos qué framework hay en cada elemento, sin configurarlo; el resultado indica su precisión. En la fase 1 solo existe el de React |
 | F1.9 | Doble estrategia de fuente | Usa los dos mecanismos internos de React (`_debugSource` y `_debugStack`) y, si fallan, busca clases y texto en el código |
@@ -102,8 +102,8 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F2.5 | Velo de carga sobre el componente | Mientras Claude trabaja, el elemento seleccionado muestra un fondo con animación de carga |
 | F2.6 | Estado de error en rojo | Si falla, el elemento se tiñe de rojo unos segundos y la barra explica el motivo |
 | F2.7 | Estado de éxito en verde | Al terminar bien, el elemento se tiñe de verde unos segundos y desaparece |
-| F2.8 | Mover la barra | Se arrastra desde su asa para que no estorbe. Ni la barra ni el botón de reposo pueden salirse de la ventana, tampoco al cambiar su tamaño |
-| F2.9 | Posición recordada | La barra reaparece donde la dejaste, por proyecto |
+| F2.8 | Mover la barra | Se arrastra desde su asa para que no estorbe. Ni la barra ni el botón de reposo pueden salirse de la ventana, tampoco al cambiar su tamaño. Adelantada al MVP 1 |
+| F2.9 | Posición recordada | La barra reaparece donde la dejaste, por proyecto. Adelantada al MVP 1 |
 | F2.10 | Skill `/pickprompt` | Comando para Claude Code con `init`, `live`, `stop` y `history`; define cómo trabaja el agente |
 | F2.11 | Lectura de reglas del proyecto | La skill obliga a leer `CLAUDE.md` y `.claude/rules/` antes de editar |
 | F2.12 | Línea de instalación fija | La línea inyectada no cambia entre sesiones; el layout no queda modificado en git |

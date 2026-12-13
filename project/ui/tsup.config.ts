@@ -22,13 +22,15 @@ const minifiedCss: Plugin = {
   },
 };
 
-export default defineConfig({
-  entry: { overlay: 'src/main.ts' },
-  format: ['iife'],
-  platform: 'browser',
+const shared = {
+  format: ['iife' as const],
+  platform: 'browser' as const,
   minify: true,
   noExternal: [/.*/],
   outExtension: () => ({ js: '.js' }),
-  esbuildPlugins: [minifiedCss],
-  clean: true,
-});
+};
+
+export default defineConfig([
+  { ...shared, entry: { overlay: 'src/loader/loader.ts' }, tsconfig: 'tsconfig.loader.json' },
+  { ...shared, entry: { app: 'src/main.ts' }, esbuildPlugins: [minifiedCss] },
+]);

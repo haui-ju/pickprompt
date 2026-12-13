@@ -80,3 +80,47 @@ describe('startPick', () => {
     expect(appClick).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('apuntar', () => {
+  const frames: FrameRequestCallback[] = [];
+
+  const setup = () => {
+    document.body.innerHTML = '<div id="host"></div><p id="a">a</p><p id="b">b</p>';
+    frames.length = 0;
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => frames.push(callback));
+    const hover = vi.fn();
+    const cancel = vi.fn();
+    const stop = startPick(document, document.getElementById('host')!, () => {}, { hover, cancel });
+    stops.push(stop);
+    const move = (id: string) =>
+      document.getElementById(id)!.dispatchEvent(new Event('pointermove', { bubbles: true }));
+    return { hover, cancel, move, stop };
+  };
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('pide un solo cuadro por tanda de movimientos y avisa del último elemento', () => {
+    const { hover, move } = setup();
+    move('a');
+    move('b');
+    expect(frames).toHaveLength(1);
+    frames[0](0);
+    expect(hover).toHaveBeenCalledTimes(1);
+    expect(hover).toHaveBeenCalledWith(document.getElementById('b'));
+  });
+
+  it('no resalta el propio overlay', () => {
+    const { hover, move } = setup();
+    move('host');
+    frames[0](0);
+    expect(hover).toHaveBeenCalledWith(undefined);
+  });
+
+  it('Escape cancela y deja de escuchar', () => {
+    const { cancel, move } = setup();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(cancel).toHaveBeenCalled();
+    move('a');
+    expect(frames).toHaveLength(0);
+  });
+});

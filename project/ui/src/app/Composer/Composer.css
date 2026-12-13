@@ -1,13 +1,33 @@
 .composer {
+  position: fixed;
+  z-index: 2147483647;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 10px;
+  outline: 0;
 }
 
-.composer > .segmented {
-  align-self: flex-start;
+.composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-bar > .button {
+  margin-left: auto;
 }
 
 .composer-input {
+  display: flex;
   align-items: flex-end;
+  gap: 8px;
+}
+
+.target {
+  padding-top: 6px;
+  border-top: 1px solid var(--pickprompt-border);
+  color: var(--pickprompt-muted);
+  font: 11px/1.4 var(--pickprompt-font-mono);
+  word-break: break-all;
 }

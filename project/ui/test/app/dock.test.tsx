@@ -1,0 +1,76 @@
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/preact';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { App } from '../../src/app/App';
+import { dockStore } from '../../src/app/store/dockStore';
+
+let button: HTMLElement;
+const minimize = vi.fn();
+const sendEvent = vi.fn();
+
+const mount = () =>
+  render(
+    <App
+      host={document.getElementById('host')!}
+      connection={{
+        sendEvent,
+        remove: vi.fn(),
+        giveUp: vi.fn(),
+        getEvent: vi.fn(),
+        locate: vi.fn(),
+        open: vi.fn(),
+        saveTheme: vi.fn(),
+      }}
+      minimize={minimize}
+      subscribe={() => () => {}}
+    />,
+  );
+
+const pick = async () => {
+  act(() => screen.getByRole('button', { name: 'Pick' }).click());
+  await act(() => button.click());
+};
+
+beforeEach(() => {
+  document.body.innerHTML = '<div id="host"></div><button id="save">Guardar</button>';
+  button = document.getElementById('save')!;
+  sendEvent.mockReset().mockResolvedValue('evt-1');
+  minimize.mockReset();
+});
+
+afterEach(() => cleanup());
+
+describe('barra y caja', () => {
+  it('muestra Pick con su atajo y el estado del agente', () => {
+    mount();
+    expect(screen.getByRole('button', { name: 'Pick' }).textContent).toContain('Alt P');
+    expect(screen.getByRole('img', { name: 'Claude' })).toBeTruthy();
+  });
+
+  it('la caja se abre al elegir, se cierra con Esc y tras enviar', async () => {
+    mount();
+    await pick();
+    const field = screen.getByPlaceholderText('¿Qué quieres cambiar?');
+    expect(screen.getByRole('group', { name: 'Pedido' })).toBeTruthy();
+    act(() => void fireEvent.keyDown(document, { key: 'Escape' }));
+    expect(screen.queryByRole('group', { name: 'Pedido' })).toBeNull();
+    expect(field.isConnected).toBe(false);
+
+    await pick();
+    fireEvent.input(screen.getByPlaceholderText('¿Qué quieres cambiar?'), { target: { value: 'x' } });
+    await act(async () => void screen.getByRole('button', { name: 'Enviar' }).click());
+    expect(screen.queryByRole('group', { name: 'Pedido' })).toBeNull();
+    expect(screen.getByText(/Enviado/)).toBeTruthy();
+  });
+
+  it('minimizar oculta todo y avisa al cargador; el atajo la vuelve a abrir con Pick', () => {
+    mount();
+    act(() => screen.getByRole('button', { name: 'Minimizar' }).click());
+    expect(minimize).toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: 'Pick' })).toBeNull();
+    act(() => dockStore.getState().toggle());
+    expect(screen.getByRole('button', { name: 'Pick' }).getAttribute('aria-pressed')).toBe('true');
+    act(() => dockStore.getState().toggle());
+    expect(screen.getByRole('button', { name: 'Pick' }).getAttribute('aria-pressed')).toBe('false');
+  });
+});

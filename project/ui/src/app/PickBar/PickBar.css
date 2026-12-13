@@ -1,7 +1,0 @@
-.target {
-  flex: 1;
-  min-width: 0;
-  font: 11px/1.4 var(--pickprompt-font-mono);
-  word-break: break-all;
-  color: var(--pickprompt-muted);
-}

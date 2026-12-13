@@ -1,19 +1,18 @@
 import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 
-import { Panel } from '../components/Panel';
-import { AgentNotice } from './AgentNotice';
 import { AnswerPanel } from './AnswerPanel';
 import { Composer } from './Composer';
+import { Dock } from './Dock';
+import { ElementCard } from './ElementCard';
 import { ElementMark } from './ElementMark';
-import { OriginNotice } from './OriginNotice';
-import { PickBar } from './PickBar';
-import { QueueList } from './QueueList';
-import { RequestStatus } from './RequestStatus';
+import { HoverHighlight } from './HoverHighlight';
 import type { BusMessage } from './store/BusMessage';
+import { dockStore } from './store/dockStore';
 import { pickStore } from './store/pickStore';
 import { requestStore } from './store/requestStore';
 import type { Session } from './store/session';
 import { startSession } from './store/startSession';
+import { useStore } from './store/useStore';
 
 export type { BusMessage };
 
@@ -22,23 +21,22 @@ export interface AppProps extends Omit<Session, 'markDurationMs'> {
   markDurationMs?: number;
 }
 
-export const App = ({ host, connection, subscribe, markDurationMs = 3000 }: AppProps) => {
-  useState(() => startSession({ host, connection, markDurationMs }));
+export const App = ({ host, connection, subscribe, minimize, markDurationMs = 3000 }: AppProps) => {
+  useState(() => startSession({ host, connection, minimize, markDurationMs }));
+  const open = useStore(dockStore, state => state.open);
 
   useLayoutEffect(() => subscribe(requestStore.getState().receive), []);
   useEffect(() => () => pickStore.getState().stop?.(), []);
 
+  if (!open) return null;
+
   return (
     <>
-      <Panel>
-        <OriginNotice />
-        <AgentNotice />
-        <PickBar />
-        <Composer />
-        <RequestStatus />
-        <QueueList />
-      </Panel>
+      <Dock />
+      <HoverHighlight />
       <ElementMark />
+      <Composer />
+      <ElementCard />
       <AnswerPanel />
     </>
   );

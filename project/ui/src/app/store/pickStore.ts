@@ -8,11 +8,14 @@ import { session } from './session';
 
 interface PickState {
   picking: boolean;
+  composing: boolean;
+  hovered?: { element: Element; label: string };
   picked?: Element;
   target?: PickedElement;
   locating?: Promise<PickedElement['source']>;
   stop?: () => void;
   togglePick: () => void;
+  cancel: () => void;
 }
 
 const locate = (element: Element) => {
@@ -21,10 +24,18 @@ const locate = (element: Element) => {
   return session.connection.locate(frames).catch(() => undefined);
 };
 
+const hover = (element?: Element) => {
+  if (element && pickStore.getState().hovered?.element === element) return;
+  if (!element) return pickStore.setState({ hovered: undefined });
+  const component = collectFrames(element)[0]?.component;
+  const label = [element.tagName.toLowerCase(), component].filter(Boolean).join(' · ');
+  pickStore.setState({ hovered: { element, label } });
+};
+
 const select = (element: Element) => {
   const described = describeElement(element);
   const locating = locate(element);
-  pickStore.setState({ picked: element, target: described, picking: false, locating });
+  pickStore.setState({ picked: element, target: described, picking: false, composing: true, locating });
   void locating?.then(source => {
     if (source && pickStore.getState().picked === element) pickStore.setState({ target: { ...described, source } });
   });
@@ -32,11 +43,14 @@ const select = (element: Element) => {
 
 export const pickStore = createStore<PickState>()((set, get) => ({
   picking: false,
+  composing: false,
   togglePick: () => {
-    if (get().picking) {
-      get().stop?.();
-      return set({ picking: false });
-    }
-    set({ picking: true, stop: startPick(document, session.host, select) });
+    if (get().picking) return get().cancel();
+    const stop = startPick(document, session.host, select, { hover, cancel: () => set({ picking: false }) });
+    set({ picking: true, composing: false, stop });
+  },
+  cancel: () => {
+    get().stop?.();
+    set({ picking: false, composing: false, hovered: undefined });
   },
 }));

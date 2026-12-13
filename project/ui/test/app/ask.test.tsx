@@ -66,9 +66,12 @@ describe('preguntar', () => {
     answer('a-1');
     const dialog = screen.getByRole('dialog', { name: 'Respuesta' });
     ['¿de dónde sale?', 'Total', 'Base', 'const a = 1;', 'uno', 'No se llamó', '… 2 filas más', '… 1 archivos más']
-      .concat(['app/page.tsx:16', 'Lo pinta', 'Respuesta lista'])
+      .concat(['app/page.tsx:16', 'Lo pinta'])
       .forEach(text => expect(document.body.textContent).toContain(text));
     expect(dialog.querySelector('strong')).toBeTruthy();
+    expect(document.querySelector('.element-card')).toBeNull();
+    act(() => screen.getByRole('button', { name: 'Cerrar' }).click());
+    expect(screen.getByText('Respuesta lista')).toBeTruthy();
   });
 
   it('abre el archivo en su línea y avisa si no se puede', async () => {

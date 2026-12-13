@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { createConfig, type InitialConfig } from '@pickprompt/server/createConfig';
+import { createShortcuts } from '@pickprompt/server/createShortcuts';
 import { readConfig } from '@pickprompt/server/readConfig';
 
 import { CliError } from '../client/CliError';
@@ -35,6 +36,7 @@ export const init = (root: string, { port, origins, condition, manual }: InitOpt
   const layout = !manual && insertIntoLayout(root, tag);
   if (layout) changed.push(layout);
   if (createConfig(root, { port, origins })) changed.push('.pickprompt/config.yaml');
+  if (createShortcuts(root)) changed.push('.pickprompt/shortcuts.yaml');
 
   const gitignorePath = join(root, '.gitignore');
   const current = existsSync(gitignorePath) ? readFileSync(gitignorePath, 'utf8') : '';

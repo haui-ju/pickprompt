@@ -1,44 +1,53 @@
 import { render, h } from 'preact';
 
-import { Connection } from './connection/Connection';
 import { App, type BusMessage } from './app/App';
+import { dockStore } from './app/store/dockStore';
 import { STYLES } from './app/styles';
+import { Connection } from './connection/Connection';
+import type { Bridge } from './loader/Bridge';
 
-const script = document.currentScript ?? document.querySelector('script[src$="/overlay.js"]');
-const baseUrl = new URL((script as HTMLScriptElement).src).origin;
+const start = (bridge: Bridge) => {
+  const handlers = new Set<(message: BusMessage) => void>();
+  const emit = (message: BusMessage) => handlers.forEach(handler => handler(message));
 
-const handlers = new Set<(message: BusMessage) => void>();
-const emit = (message: BusMessage) => handlers.forEach(handler => handler(message));
+  const host = document.createElement('div');
+  host.setAttribute('data-pickprompt', '');
+  const shadow = host.attachShadow({ mode: 'open' });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(STYLES);
+  shadow.adoptedStyleSheets = [sheet];
+  const root = document.createElement('div');
+  shadow.append(root);
+  document.body.append(host);
 
-const host = document.createElement('div');
-host.setAttribute('data-pickprompt', '');
-const shadow = host.attachShadow({ mode: 'open' });
-const sheet = new CSSStyleSheet();
-sheet.replaceSync(STYLES);
-shadow.adoptedStyleSheets = [sheet];
-const root = document.createElement('div');
-shadow.append(root);
-document.body.append(host);
+  const connection = new Connection({
+    baseUrl: bridge.url,
+    onMessage: emit,
+    onReconnected: () => emit({ type: 'reconnected' }),
+    onTheme: theme => emit({ type: 'theme', theme }),
+    onRejected: origin => emit({ type: 'rejected', origin }),
+    onServer: up => emit({ type: 'server', up }),
+  });
 
-const connection = new Connection({
-  baseUrl,
-  onMessage: emit,
-  onReconnected: () => emit({ type: 'reconnected' }),
-  onTheme: theme => emit({ type: 'theme', theme }),
-  onRejected: origin => emit({ type: 'rejected', origin }),
-  onServer: up => emit({ type: 'server', up }),
-});
+  render(
+    h(App, {
+      host,
+      connection,
+      minimize: bridge.minimize,
+      subscribe: handler => {
+        handlers.add(handler);
+        return () => handlers.delete(handler);
+      },
+    }),
+    root,
+  );
 
-render(
-  h(App, {
-    host,
-    connection,
-    subscribe: handler => {
-      handlers.add(handler);
-      return () => handlers.delete(handler);
-    },
-  }),
-  root,
-);
+  bridge.panel = {
+    open: pick => dockStore.getState().show(pick),
+    toggle: () => dockStore.getState().toggle(),
+  };
+  if (bridge.pick) dockStore.getState().show(true);
+  void connection.start();
+};
 
-void connection.start();
+if (window.__pp && !window.__pp.panel) start(window.__pp);

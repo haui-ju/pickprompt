@@ -1,10 +1,10 @@
 import { useDismiss } from '../../components/common';
+import { placeNear } from '../geometry/placeNear';
 import { threadStore } from '../store/threadStore';
 import { useStore } from '../store/useStore';
 import { AnswerFooter } from './AnswerFooter';
 import { AnswerHeader } from './AnswerHeader';
 import { AnswerThread } from './AnswerThread';
-import { placeNear } from './placeNear';
 
 export const AnswerPanel = () => {
   const thread = useStore(threadStore, state => state.thread);

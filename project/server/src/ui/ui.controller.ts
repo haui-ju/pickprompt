@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import type { Theme } from '@pickprompt/common/theme';
-import type { Hono } from 'hono';
+import type { Context, Hono } from 'hono';
 
 import { corsHeaders } from '../http/corsHeaders';
 import type { createOriginMatcher } from '../http/createOriginMatcher';
@@ -12,14 +13,19 @@ export interface UiControllerOptions {
   overlayFile: string;
   isAllowed: ReturnType<typeof createOriginMatcher>;
   readTheme: () => Theme;
+  loaderPrefix: string;
 }
 
-export const uiController = (app: Hono, { token, overlayFile, isAllowed, readTheme }: UiControllerOptions) => {
-  app.get('/overlay.js', async c => {
-    const bundle = await readFile(overlayFile, 'utf8').catch(() => undefined);
+export const uiController = (app: Hono, options: UiControllerOptions) => {
+  const { token, overlayFile, isAllowed, readTheme, loaderPrefix } = options;
+  const serve = async (c: Context, file: string, prefix = '') => {
+    const bundle = await readFile(file, 'utf8').catch(() => undefined);
     if (bundle === undefined) return c.json({ code: ERROR_CODES.notFound }, 404);
-    return c.body(bundle, 200, { 'content-type': 'text/javascript' });
-  });
+    return c.body(prefix + bundle, 200, { 'content-type': 'text/javascript' });
+  };
+
+  app.get('/overlay.js', c => serve(c, overlayFile, loaderPrefix));
+  app.get('/app.js', c => serve(c, join(dirname(overlayFile), 'app.js')));
 
   app.get('/handshake', c => {
     const origin = c.req.header('origin');

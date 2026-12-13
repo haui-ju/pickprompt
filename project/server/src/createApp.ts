@@ -27,6 +27,7 @@ interface AppDependencies {
   cwd: string;
   origins: string[];
   readTheme: () => Config['theme'];
+  loaderPrefix: string;
   elementSource: ElementSourceService;
   editor: EditorService;
 }
@@ -42,11 +43,12 @@ export const createApp = ({
   cwd,
   origins,
   readTheme,
+  loaderPrefix,
 }: AppDependencies) => {
   const app = new Hono();
   const isAllowed = createOriginMatcher(origins);
   app.use('*', originCors(isAllowed));
-  uiController(app, { token, overlayFile, isAllowed, readTheme });
+  uiController(app, { token, overlayFile, isAllowed, readTheme, loaderPrefix });
   app.use('*', requireToken(token));
   eventsController(app, events);
   elementSourceController(app, elementSource);

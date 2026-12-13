@@ -1,0 +1,8 @@
+.dock-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  color: var(--pickprompt-muted);
+  font-size: 12px;
+}

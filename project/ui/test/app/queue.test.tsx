@@ -13,6 +13,8 @@ const emit = (message: BusMessage) => act(() => handler(message));
 const press = (name: string) => act(async () => void fireEvent.click(screen.getByRole('button', { name })));
 
 const send = async (text: string) => {
+  fireEvent.click(screen.getByText('Pick'));
+  await act(() => button.click());
   fireEvent.input(screen.getByPlaceholderText('¿Qué quieres cambiar?'), { target: { value: text } });
   await press('Enviar');
 };
@@ -37,8 +39,6 @@ const mount = async () => {
       }}
     />,
   );
-  fireEvent.click(screen.getByText('Pick'));
-  await act(() => button.click());
 };
 
 beforeEach(() => {

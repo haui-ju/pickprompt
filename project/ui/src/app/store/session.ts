@@ -4,6 +4,7 @@ export interface Session {
   host: Element;
   connection: Pick<Connection, 'sendEvent' | 'getEvent' | 'locate' | 'open' | 'saveTheme' | 'remove' | 'giveUp'>;
   markDurationMs: number;
+  minimize?: () => void;
 }
 
 export const session = {} as Session;

@@ -21,7 +21,7 @@ overlay.js (cargador, sin Preact)          app.js (panel)
 | Dos archivos: el cargador conserva el nombre `overlay.js` | La línea de la app es fija | Cambiar la línea en cada proyecto |
 | Cargador en TypeScript sin librerías | Menos de 1 KB | Preact: ya pesa 5,8 KB |
 | El panel se carga con una etiqueta `script` | Funciona con CSP estricta | `import()`: exige módulos y CORS |
-| El servidor escribe el atajo dentro del cargador | El cargador no tiene token para pedirlo | Pedirlo con una ruta pública aparte |
+| El servidor escribe el atajo ya traducido al principio del cargador | El cargador no tiene token, y así no interpreta texto | Pedirlo con una ruta pública aparte |
 | Un solo oyente de teclado en reposo | `Alt + P` tiene que encender Pick sin abrir nada antes | Atajo solo con la barra abierta |
 | Posición en `localStorage` y "barra abierta" en `sessionStorage` | Son preferencias de este navegador, no del equipo | `config.yaml`: se compartiría por git |
 | El resaltado usa `pointermove` y un solo `requestAnimationFrame`, solo con Pick activo | F1.6 | Capa a pantalla completa: rompe los efectos de la app |
