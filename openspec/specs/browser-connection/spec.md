@@ -66,3 +66,10 @@ Cuando el origen de la app no está permitido, el panel MUST decir cuál es y d�
 #### Scenario: App en otra dirección
 - **WHEN** el overlay pide el token desde un origen que no está en la lista
 - **THEN** el panel muestra ese origen y que se añade a `origins`
+
+### Requirement: Varias pestañas
+Con varias pestañas abiertas, cada una MUST mostrar solo las respuestas y la cola de sus propios pedidos, y todas MUST reflejar el estado del agente.
+
+#### Scenario: Dos pestañas
+- **WHEN** dos pestañas envían un pedido cada una
+- **THEN** cada respuesta aparece solo en la pestaña que la pidió

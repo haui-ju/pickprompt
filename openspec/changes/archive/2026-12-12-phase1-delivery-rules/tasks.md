@@ -10,7 +10,7 @@
 ## 2. CLI y skill
 
 - [x] 2.1 `poll` termina con `server_unavailable` tras 30 s sin reconectar; verificar con servidor apagado y reiniciado
-- [ ] 2.2 Actualizar `references/live.md`; verificar en la app de pruebas que Claude recibe los pedidos de uno en uno y re-arma la escucha
+- [x] 2.2 Actualizar `references/live.md`; verificar en la app de pruebas que Claude recibe los pedidos de uno en uno y re-arma la escucha
 
 ## 3. Panel
 

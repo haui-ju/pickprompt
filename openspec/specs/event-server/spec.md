@@ -61,11 +61,15 @@ El servidor MUST calcular, por evento y en agregado, la latencia entre creación
 - **THEN** la respuesta incluye mediana y máximo de cada latencia y el número de eventos perdidos
 
 ### Requirement: Eventos sin respuesta
-El servidor MUST marcar como `error` con motivo `timeout` un evento entregado que no recibe respuesta en el plazo configurado (60 s por defecto).
+El servidor MUST NOT caducar un evento por tiempo. MUST marcarlo `interrupted` cuando se pierde la escucha sin que vuelva en 15 s, o cuando el usuario deja de esperarlo.
 
 #### Scenario: Agente que no responde
-- **WHEN** un evento entregado supera el plazo sin respuesta
-- **THEN** el servidor lo marca `error` con motivo `timeout` y la consulta del evento lo refleja
+- **WHEN** un evento entregado lleva mucho tiempo sin respuesta y el agente sigue conectado
+- **THEN** sigue en estado `delivered`
+
+#### Scenario: Agente que desaparece
+- **WHEN** el agente se desconecta y no vuelve
+- **THEN** el evento queda `interrupted`
 
 ### Requirement: Entrega del bundle del overlay
 El servidor MUST servir el bundle del overlay por HTTP desde una ruta pública que no exija token, y el bundle MUST NOT contener el token de la sesión.

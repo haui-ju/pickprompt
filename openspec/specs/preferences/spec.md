@@ -34,3 +34,10 @@ El panel MUST permitir elegir entre sistema, claro y oscuro, y la elección MUST
 #### Scenario: Instalación anterior
 - **WHEN** `.gitignore` contiene `.pickprompt/`
 - **THEN** la línea se sustituye por las tres entradas
+
+### Requirement: Entrega de pendientes
+`config.yaml` MUST admitir `deliverQueued`, desactivado por defecto.
+
+#### Scenario: Sin indicarlo
+- **WHEN** `config.yaml` no define `deliverQueued`
+- **THEN** se comporta como desactivado

@@ -17,11 +17,11 @@ Canal entre el servidor local y la sesión de Claude Code: entrega los eventos c
 - **THEN** no imprime ninguna línea
 
 ### Requirement: Entrega sin pérdidas
-Los eventos en estado `pending` MUST conservarse y entregarse en orden de creación cuando `poll` se conecte o se reconecte; un evento solo pasa a `delivered` tras imprimirse y confirmarse.
+Los eventos en estado `pending` MUST conservarse y entregarse en orden de creación, de uno en uno: el siguiente solo se entrega cuando el anterior tiene respuesta, se interrumpe o se quita. Un evento solo pasa a `delivered` tras imprimirse y confirmarse.
 
 #### Scenario: Eventos durante una desconexión
-- **WHEN** llegan tres eventos mientras no hay `poll` y luego `poll` se conecta
-- **THEN** imprime los tres en orden de creación
+- **WHEN** hay tres eventos pendientes y `poll` se conecta
+- **THEN** imprime el primero, y cada uno de los otros tras responder al anterior
 
 #### Scenario: Reconexión tras caída del servidor
 - **WHEN** el servidor se reinicia con `poll` activo
@@ -55,3 +55,10 @@ El servidor MUST aceptar un único `poll` conectado a la vez. Un segundo `poll` 
 #### Scenario: Servidor apagado
 - **WHEN** se ejecuta `pickprompt reply` y no hay servidor
 - **THEN** el comando termina con código distinto de cero indicando cómo arrancarlo
+
+### Requirement: Pérdida del servidor
+Si `poll` no logra reconectar en 30 s, MUST imprimir una línea de error `server_unavailable` y terminar.
+
+#### Scenario: Servidor apagado
+- **WHEN** el servidor se apaga y no vuelve
+- **THEN** `poll` lo dice y termina con error

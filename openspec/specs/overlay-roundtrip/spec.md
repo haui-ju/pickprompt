@@ -39,7 +39,7 @@ Cuando llegue la respuesta del evento, el overlay MUST mostrar el mensaje y MUST
 - **THEN** el overlay muestra el motivo y marca el elemento en rojo
 
 ### Requirement: Aviso de agente ausente
-El overlay MUST avisar "sin agente conectado" mientras el servidor indique que no hay oyente, y MUST retirar el aviso cuando haya uno.
+El overlay MUST avisar "sin agente conectado" mientras el servidor indique que no hay oyente, y "servidor apagado" mientras no pueda conectar con él, con colores distintos, y MUST retirar cada aviso cuando se resuelva.
 
 #### Scenario: Sin oyente
 - **WHEN** el overlay se abre y no hay una sesión de Claude escuchando
@@ -47,7 +47,11 @@ El overlay MUST avisar "sin agente conectado" mientras el servidor indique que n
 
 #### Scenario: Oyente que aparece
 - **WHEN** una sesión de Claude empieza a escuchar con el overlay abierto
-- **THEN** el overlay retira el aviso sin recargar la página
+- **THEN** el aviso desaparece
+
+#### Scenario: Servidor apagado
+- **WHEN** el servidor se apaga con el overlay abierto
+- **THEN** el overlay muestra "servidor apagado" y, al volver, lo retira solo
 
 ### Requirement: Aislamiento de la aplicación
 El overlay MUST renderizarse dentro de un Shadow DOM, MUST NOT modificar el DOM ni los estilos de la aplicación anfitriona, y MUST NOT hacer peticiones a destinos que no sean el servidor local.
