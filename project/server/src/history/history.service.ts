@@ -4,6 +4,8 @@ import type { PromptEvent } from '@pickprompt/common/promptEvent';
 import { buildExchange } from './entry/buildExchange';
 import { buildPickEntries } from './entry/buildPickEntries';
 import type { HistoryEntry, HistoryExchange } from './entry/HistoryEntry';
+import { listHistory, type HistoryPage } from './query/listHistory';
+import { readEntries } from './store/readEntries';
 import { saveAttachments } from './attachments/saveAttachments';
 import { entryDir } from './store/entryDir';
 import { writeEntry } from './store/writeEntry';
@@ -32,6 +34,14 @@ export class HistoryService {
   attach(event: PromptEvent, inputs: AttachmentInput[]) {
     const entry = this.entryFor(event);
     return saveAttachments(this.cwd, entryDir(this.cwd, entry), inputs);
+  }
+
+  list(page: HistoryPage) {
+    return listHistory(readEntries(this.cwd), page);
+  }
+
+  find(id: string) {
+    return readEntries(this.cwd).find(({ entry }) => entry.id === id)?.entry;
   }
 
   step(id: string, text: string) {

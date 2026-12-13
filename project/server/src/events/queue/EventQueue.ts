@@ -19,6 +19,7 @@ export class EventQueue {
       page: input.page,
       replyTo: input.replyTo,
       retryOf: input.retryOf,
+      rerunOf: input.rerunOf,
       position: input.position,
       element: input.element,
       picks: input.picks,

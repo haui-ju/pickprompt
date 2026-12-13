@@ -1,9 +1,7 @@
 import { useRef } from 'preact/hooks';
 
-import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
-import { Icon } from '../../components/Icon';
-import { Tooltip } from '../../components/Tooltip';
+import { IconAction } from '../../components/IconAction';
 import { attachFiles, captureTarget, removeAttachment } from '../store/attachFiles';
 import { requestStore } from '../store/requestStore';
 import { useStore } from '../store/useStore';
@@ -19,16 +17,8 @@ export const AttachButtons = () => {
   return (
     <>
       <input type="file" multiple hidden ref={input} onChange={pick} />
-      <Tooltip text="Adjuntar archivos">
-        <Button size="icon" variant="ghost" aria-label="Adjuntar" onClick={() => input.current?.click()}>
-          <Icon name="attach" />
-        </Button>
-      </Tooltip>
-      <Tooltip text="Capturar el elemento">
-        <Button size="icon" variant="ghost" aria-label="Capturar" onClick={captureTarget}>
-          <Icon name="camera" />
-        </Button>
-      </Tooltip>
+      <IconAction label="Adjuntar" icon="attach" onClick={() => input.current?.click()} />
+      <IconAction label="Capturar" icon="camera" onClick={captureTarget} />
     </>
   );
 };

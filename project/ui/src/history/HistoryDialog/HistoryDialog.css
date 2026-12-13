@@ -1,0 +1,43 @@
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-filters,
+.history-row,
+.history-exchange > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-filters > .text-input {
+  flex: 1;
+}
+
+.history-row > .list-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-prompt {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-detail,
+.history-exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-picks,
+.history-attachments {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--pickprompt-muted);
+}

@@ -6,6 +6,8 @@ import { agentController } from './agent/agent.controller';
 import type { AgentService } from './agent/agent.service';
 import { configController } from './config/config.controller';
 import type { Config } from './config/configSchema';
+import { historyController } from './history/history.controller';
+import type { HistoryService } from './history/history.service';
 import { editorController } from './editor/editor.controller';
 import type { EditorService } from './editor/editor.service';
 import { elementSourceController } from './element-source/element-source.controller';
@@ -35,6 +37,7 @@ interface AppDependencies {
   elementSource: ElementSourceService;
   editor: EditorService;
   templates: TemplatesService;
+  history: HistoryService;
 }
 
 export const createApp = ({
@@ -51,6 +54,7 @@ export const createApp = ({
   loaderPrefix,
   through,
   templates,
+  history,
 }: AppDependencies) => {
   const app = new Hono();
   const isAllowed = createOriginMatcher(origins);
@@ -64,6 +68,7 @@ export const createApp = ({
   statusController(app, queue, agent);
   agentController(app, agent, templates);
   templatesController(app, templates);
+  historyController(app, history, events);
   app.notFound(c => c.json({ code: ERROR_CODES.notFound }, 404));
   app.onError((_error, c) => c.json({ code: ERROR_CODES.internal }, 500));
   return app;

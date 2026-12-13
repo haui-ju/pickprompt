@@ -10,6 +10,7 @@
     "./attachmentSchema": "./src/events/attachmentSchema.ts",
     "./elementSchema": "./src/events/elementSchema.ts",
     "./errorCodes": "./src/protocol/errorCodes.ts",
+    "./historyView": "./src/history/historyView.ts",
     "./insertPositions": "./src/templates/insertPositions.ts",
     "./newEventSchema": "./src/events/newEventSchema.ts",
     "./overlaySocketPath": "./src/protocol/overlaySocketPath.ts",

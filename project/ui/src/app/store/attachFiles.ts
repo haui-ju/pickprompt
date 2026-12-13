@@ -5,8 +5,6 @@ import { pickStore } from './pickStore';
 import { requestStore } from './requestStore';
 import { session } from './session';
 
-const MEGABYTES = MAX_ATTACHMENT_BYTES / 1024 / 1024;
-
 const toBase64 = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
@@ -20,7 +18,7 @@ const fail = (message: string) => requestStore.setState({ result: { status: 'fai
 const add = async (blob: Blob, name: string) => {
   const { attachments } = requestStore.getState();
   if (attachments.length >= MAX_ATTACHMENTS) return fail(`Máximo ${MAX_ATTACHMENTS} adjuntos`);
-  if (blob.size > MAX_ATTACHMENT_BYTES) return fail(`${name} pasa de ${MEGABYTES} MB`);
+  if (blob.size > MAX_ATTACHMENT_BYTES) return fail(`${name} pasa de ${MAX_ATTACHMENT_BYTES >> 20} MB`);
   const next: AttachmentInput = { name, mime: blob.type, data: await toBase64(blob) };
   requestStore.setState(state => ({ attachments: [...state.attachments, next], result: undefined }));
 };

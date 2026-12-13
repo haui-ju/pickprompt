@@ -7,6 +7,7 @@ export interface Session {
     'sendEvent' | 'sendPicks' | 'getEvent' | 'locate' | 'open' | 'saveTheme' | 'remove' | 'giveUp' | 'templates'
   >;
   capture: (element: Element) => Promise<Blob>;
+  openHistory: () => Promise<void>;
   markDurationMs: number;
   minimize?: () => void;
 }

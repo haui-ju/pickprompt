@@ -19,6 +19,8 @@ const mount = () =>
   render(
     <App
       host={host}
+      capture={vi.fn()}
+      openHistory={vi.fn()}
       connection={{ sendEvent, sendPicks: vi.fn(), getEvent, locate, open, saveTheme, remove, giveUp, templates }}
       subscribe={fn => {
         handler = fn;

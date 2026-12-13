@@ -159,7 +159,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 1 | `fase3-multi-pick-y-envio-unico` | F3.1–F3.6 | Archivado; prueba manual en el cierre del MVP |
 | 2 | `fase3-estilos-computados` | F3.9 | Archivado; prueba manual en el cierre del MVP |
 | 3 | `fase3-adjuntos-y-captura` | F3.7, F3.8 | Archivado; prueba manual en el cierre del MVP |
-| 4 | `fase3-dialogo-de-historial` | F3.12 | Pendiente |
+| 4 | `fase3-dialogo-de-historial` | F3.12 | Archivado; prueba manual en el cierre del MVP |
 
 ---
 

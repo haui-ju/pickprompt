@@ -15,6 +15,7 @@ export interface PromptEvent {
   page?: string;
   replyTo?: string;
   retryOf?: string;
+  rerunOf?: string;
   position?: InsertPosition;
   element?: NewEvent['element'];
   picks?: NewEvent['picks'];

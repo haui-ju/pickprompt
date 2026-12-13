@@ -79,6 +79,7 @@ export const startServer = async ({
     elementSource,
     editor,
     templates,
+    history,
     cwd,
     origins: config.origins,
     readTheme: () => readConfig(cwd).theme,

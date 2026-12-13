@@ -15,6 +15,7 @@ export const newEventSchema = z.object({
     .optional(),
   replyTo: z.string().optional(),
   retryOf: z.string().optional(),
+  rerunOf: z.string().optional(),
   position: z.enum(INSERT_POSITIONS).optional(),
   element: elementSchema.optional(),
   attachments: z.array(attachmentSchema).max(MAX_ATTACHMENTS).optional(),

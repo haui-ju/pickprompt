@@ -1,6 +1,5 @@
 import { Button } from '../../components/Button';
-import { Icon } from '../../components/Icon';
-import { Tooltip } from '../../components/Tooltip';
+import { IconAction } from '../../components/IconAction';
 import { editDraft } from '../store/editDraft';
 import { draftStore } from '../store/draftStore';
 import { requestStore } from '../store/requestStore';
@@ -30,18 +29,8 @@ export const DraftList = () => {
             </small>
             {draft.text}
           </button>
-          {index > 0 && (
-            <Tooltip text="Subir">
-              <Button size="icon" variant="ghost" aria-label={`Subir pick ${index + 1}`} onClick={() => moveUp(index)}>
-                <Icon name="chevron" />
-              </Button>
-            </Tooltip>
-          )}
-          <Tooltip text="Quitar">
-            <Button size="icon" variant="ghost" aria-label={`Quitar pick ${index + 1}`} onClick={() => remove(index)}>
-              <Icon name="close" />
-            </Button>
-          </Tooltip>
+          {index > 0 && <IconAction label={`Subir pick ${index + 1}`} icon="chevron" onClick={() => moveUp(index)} />}
+          <IconAction label={`Quitar pick ${index + 1}`} icon="close" onClick={() => remove(index)} />
         </div>
       ))}
       <Button variant="solid" tone="brand" onClick={sendDrafts}>

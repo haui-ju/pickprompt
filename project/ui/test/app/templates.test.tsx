@@ -18,6 +18,8 @@ const compose = async () => {
   render(
     <App
       host={document.getElementById('host')!}
+      capture={vi.fn()}
+      openHistory={vi.fn()}
       connection={{
         sendEvent,
         sendPicks: vi.fn(),

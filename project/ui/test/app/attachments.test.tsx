@@ -38,6 +38,7 @@ const mount = async () => {
         giveUp: vi.fn(),
       }}
       capture={capture}
+      openHistory={vi.fn()}
       subscribe={fn => {
         handler = fn;
         return () => {};

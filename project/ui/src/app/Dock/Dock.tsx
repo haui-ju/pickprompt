@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Button } from '../../components/Button';
 import { Divider } from '../../components/Divider';
 import { Icon } from '../../components/Icon';
+import { IconAction } from '../../components/IconAction';
 import { Kbd } from '../../components/Kbd';
 import { Logo } from '../../components/Logo';
 import { Tooltip } from '../../components/Tooltip';
@@ -13,6 +14,7 @@ import { DraftList } from '../DraftList';
 import { OriginNotice } from '../OriginNotice';
 import { QueueList } from '../QueueList';
 import { dockStore } from '../store/dockStore';
+import { session } from '../store/session';
 import { pickStore } from '../store/pickStore';
 import { useStore } from '../store/useStore';
 import { ThemeButton } from '../ThemeButton';
@@ -52,6 +54,7 @@ export const Dock = () => {
         <Divider orientation="vertical" />
         <DockStatus />
         <ThemeButton />
+        <IconAction label="Historial" icon="history" onClick={() => void session.openHistory()} />
         <Tooltip text="Minimizar">
           <Button size="icon" variant="ghost" aria-label="Minimizar" onClick={minimize}>
             <Icon name="minimize" />

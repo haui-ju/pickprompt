@@ -3,6 +3,7 @@ import { relative } from 'node:path';
 import type { HistoryState } from '../entry/HistoryEntry';
 import { formatStamp } from '../store/formatStamp';
 import type { StoredEntry } from '../store/readEntries';
+import { haystack } from './haystack';
 
 export interface HistoryFilters {
   status?: HistoryState;
@@ -23,22 +24,6 @@ export interface HistoryLine {
   files: string[];
   path: string;
 }
-
-const haystack = ({ entry }: StoredEntry) =>
-  [
-    entry.page,
-    entry.element?.tag,
-    entry.element?.selector,
-    entry.element?.text,
-    ...entry.exchanges.flatMap(exchange => [
-      exchange.prompt,
-      exchange.summary,
-      ...exchange.files.map(file => file.file),
-    ]),
-  ]
-    .filter(Boolean)
-    .join('\n')
-    .toLowerCase();
 
 const toLine = (cwd: string, { entry, dir }: StoredEntry): HistoryLine => {
   const { date, time } = formatStamp(entry.createdAt);

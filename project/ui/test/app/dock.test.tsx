@@ -7,11 +7,14 @@ import { dockStore } from '../../src/app/store/dockStore';
 let button: HTMLElement;
 const minimize = vi.fn();
 const sendEvent = vi.fn();
+const openHistory = vi.fn();
 
 const mount = () =>
   render(
     <App
       host={document.getElementById('host')!}
+      capture={vi.fn()}
+      openHistory={openHistory}
       connection={{
         sendEvent,
         sendPicks: vi.fn(),
@@ -38,11 +41,19 @@ beforeEach(() => {
   button = document.getElementById('save')!;
   sendEvent.mockReset().mockResolvedValue('evt-1');
   minimize.mockReset();
+  openHistory.mockReset().mockResolvedValue(undefined);
 });
 
 afterEach(() => cleanup());
 
 describe('barra y caja', () => {
+  it('el botón Historial abre el diálogo de historial', () => {
+    mount();
+    expect(openHistory).not.toHaveBeenCalled();
+    act(() => screen.getByRole('button', { name: 'Historial' }).click());
+    expect(openHistory).toHaveBeenCalledTimes(1);
+  });
+
   it('muestra Pick con su atajo y el estado del agente', () => {
     mount();
     expect(screen.getByRole('button', { name: 'Pick' }).textContent).toContain('Alt P');

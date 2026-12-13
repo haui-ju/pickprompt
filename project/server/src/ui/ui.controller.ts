@@ -29,6 +29,7 @@ export const uiController = (app: Hono, options: UiControllerOptions) => {
   app.get('/overlay.js', c => serve(c, overlayFile, loaderPrefix));
   app.get('/app.js', c => serve(c, join(dirname(overlayFile), 'app.js')));
   app.get('/capture.js', c => serve(c, join(dirname(overlayFile), 'capture.js')));
+  app.get('/history.js', c => serve(c, join(dirname(overlayFile), 'history.js')));
 
   app.get('/handshake', c => {
     const origin = c.req.header('origin');

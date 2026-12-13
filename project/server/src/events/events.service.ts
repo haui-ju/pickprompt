@@ -1,5 +1,6 @@
 import type { Activity } from '@pickprompt/common/activity';
-import type { NewEvent } from '@pickprompt/common/newEventSchema';
+import type { SavedAttachment } from '@pickprompt/common/attachmentSchema';
+import { newEventSchema, type NewEvent } from '@pickprompt/common/newEventSchema';
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 import type { ReplyBody } from '@pickprompt/common/replySchema';
 import type { ReplyStatus } from '@pickprompt/common/replyStatus';
@@ -8,6 +9,7 @@ import { parseAnswer } from '../answer/parseAnswer';
 import { parsePickResults } from '../answer/parsePickResults';
 import { resolvePickStatus } from '../answer/resolvePickStatus';
 import type { AgentService } from '../agent/agent.service';
+import type { HistoryEntry } from '../history/entry/HistoryEntry';
 import type { HistoryService } from '../history/history.service';
 import type { TemplatesService } from '../templates/templates.service';
 import type { UiService } from '../ui/ui.service';
@@ -25,7 +27,7 @@ export class EventsService {
     private readonly history: HistoryService,
   ) {}
 
-  create(input: NewEvent) {
+  create(input: NewEvent, saved?: SavedAttachment[]) {
     if (!this.agent.connected && !this.deliverQueued) return undefined;
     const fallback = this.templates.defaultKey();
     const picks = input.picks?.map(pick => ({ ...pick, template: pick.template ?? fallback }));
@@ -33,9 +35,24 @@ export class EventsService {
     const { attachments, ...request } = input;
     const event = this.queue.create({ ...request, picks, template }, this.now());
     if (attachments?.length) event.attachments = this.history.attach(event, attachments);
+    else if (saved?.length) event.attachments = saved;
     this.history.record(event);
     this.advance();
     return event;
+  }
+
+  rerun(entry: HistoryEntry) {
+    const [first] = entry.exchanges;
+    const parsed = newEventSchema.safeParse({
+      prompt: first.prompt,
+      template: entry.template,
+      position: first.position,
+      page: entry.page,
+      element: entry.element,
+      picks: entry.picks?.map(({ prompt, template, position, element }) => ({ prompt, template, position, element })),
+      rerunOf: entry.id,
+    });
+    return parsed.success ? this.create(parsed.data, entry.attachments) : undefined;
   }
 
   find(id: string) {

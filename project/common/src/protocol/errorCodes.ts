@@ -8,4 +8,5 @@ export const ERROR_CODES = {
   internal: 'internal_error',
   agentAbsent: 'agent_absent',
   notQueued: 'not_queued',
+  notRerunnable: 'not_rerunnable',
 } as const;

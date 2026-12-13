@@ -147,7 +147,7 @@ export class Connection {
     return response.ok ? response.json() : undefined;
   }
 
-  private authorized(path: string, init: RequestInit = {}) {
+  authorized(path: string, init: RequestInit = {}) {
     return this.fetchFn(`${this.options.baseUrl}${path}`, {
       ...init,
       headers: { 'content-type': 'application/json', [TOKEN_HEADER]: this.token },

@@ -17,23 +17,21 @@ import { useStore } from './store/useStore';
 
 export type { BusMessage };
 
-export interface AppProps extends Omit<Session, 'markDurationMs' | 'capture'> {
-  capture?: Session['capture'];
+export interface AppProps extends Omit<Session, 'markDurationMs'> {
   subscribe: (handler: (message: BusMessage) => void) => () => void;
   markDurationMs?: number;
 }
-
-const NO_CAPTURE = () => Promise.reject(new Error('capture'));
 
 export const App = ({
   host,
   connection,
   subscribe,
   minimize,
-  capture = NO_CAPTURE,
+  capture,
+  openHistory,
   markDurationMs = 3000,
 }: AppProps) => {
-  useState(() => startSession({ host, connection, minimize, capture, markDurationMs }));
+  useState(() => startSession({ host, connection, minimize, capture, openHistory, markDurationMs }));
   const open = useStore(dockStore, state => state.open);
 
   useLayoutEffect(() => subscribe(requestStore.getState().receive), []);

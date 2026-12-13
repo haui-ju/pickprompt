@@ -6,6 +6,7 @@ import { Chip } from '../../components/Chip';
 import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
+import { IconAction } from '../../components/IconAction';
 import { Tooltip } from '../../components/Tooltip';
 import { formatTarget } from '../../pick/formatTarget';
 import { placeNear } from '../geometry/placeNear';
@@ -76,11 +77,7 @@ export const Composer = () => {
         <TypePicker onChoose={focusField} />
         {template === INSERT_TEMPLATE && <PositionPicker />}
         <AttachButtons />
-        <Tooltip text="Guardar y elegir otro">
-          <Button size="icon" variant="ghost" aria-label="Añadir otro" onClick={addDraft} disabled={!text.trim()}>
-            <Icon name="plus" />
-          </Button>
-        </Tooltip>
+        <IconAction label="Añadir otro" icon="plus" disabled={!text.trim()} onClick={addDraft} />
         <Tooltip text="Enviar">
           <Button size="icon" variant="solid" tone="brand" aria-label="Enviar" onClick={send} disabled={!text.trim()}>
             <Icon name="send" />
