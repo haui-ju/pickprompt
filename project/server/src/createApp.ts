@@ -1,4 +1,5 @@
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
+import type { Shortcut } from '@pickprompt/common/shortcut';
 import { Hono } from 'hono';
 
 import { agentController } from './agent/agent.controller';
@@ -28,6 +29,7 @@ interface AppDependencies {
   origins: string[];
   readTheme: () => Config['theme'];
   loaderPrefix: string;
+  through: Shortcut;
   elementSource: ElementSourceService;
   editor: EditorService;
 }
@@ -44,11 +46,12 @@ export const createApp = ({
   origins,
   readTheme,
   loaderPrefix,
+  through,
 }: AppDependencies) => {
   const app = new Hono();
   const isAllowed = createOriginMatcher(origins);
   app.use('*', originCors(isAllowed));
-  uiController(app, { token, overlayFile, isAllowed, readTheme, loaderPrefix });
+  uiController(app, { token, overlayFile, isAllowed, readTheme, loaderPrefix, through });
   app.use('*', requireToken(token));
   eventsController(app, events);
   elementSourceController(app, elementSource);

@@ -185,6 +185,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
       return serverStore.setState({ agentConnected: message.connected, rejectedOrigin: undefined });
     }
     if (message.type === 'theme') return serverStore.getState().applyTheme(message.theme);
+    if (message.type === 'shortcuts') return serverStore.setState({ through: message.through });
     if (message.type === 'rejected') return serverStore.setState({ rejectedOrigin: message.origin });
     if (message.type === 'server') return serverStore.setState({ down: !message.up });
     if (message.type === 'queue') return receiveQueue(message.active, message.waiting);

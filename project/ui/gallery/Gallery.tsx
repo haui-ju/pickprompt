@@ -116,7 +116,7 @@ export const Gallery = () => {
         <Spinner size="large" />
       </Section>
       <Section title="Highlight">
-        {(['hover', 'loading', 'done', 'error', 'insert'] as const).map(state => (
+        {(['hover', 'loading', 'done', 'error', 'insert', 'aside'] as const).map(state => (
           <div key={state} class="gallery-frame gallery-target">
             <button type="button" class="gallery-under">
               Reservar ahora

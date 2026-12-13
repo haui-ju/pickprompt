@@ -16,6 +16,7 @@
     "./replyStatus": "./src/events/replyStatus.ts",
     "./requestMode": "./src/events/requestMode.ts",
     "./serverMessage": "./src/protocol/serverMessage.ts",
+    "./shortcut": "./src/preferences/shortcut.ts",
     "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
     "./theme": "./src/preferences/theme.ts",
     "./tokenHeader": "./src/protocol/tokenHeader.ts"

@@ -36,7 +36,11 @@ describe('orígenes del servidor', () => {
     const handshake = (origin: string) => fetch(`${url}/handshake`, { headers: { origin } });
 
     const allowed = await handshake('http://mi-app.test:8080');
-    expect(await allowed.json()).toEqual({ token: server.token, theme: 'dark' });
+    expect(await allowed.json()).toEqual({
+      token: server.token,
+      theme: 'dark',
+      shortcuts: { through: { name: 'Tab', signature: '0000Tab' } },
+    });
 
     const rejected = await handshake('http://localhost:3000');
     expect(rejected.status).toBe(403);

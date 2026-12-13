@@ -88,6 +88,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.28 | Tema claro u oscuro | `theme` en `config.yaml`: `system` (por defecto, sigue al sistema), `dark` o `light`. Un botón de la barra lo cambia y lo guarda en `config.yaml`. Los dos temas usan el mismo color principal, un degradado de azul, violeta, fucsia y rosa (`#3b82f6`, `#7c3aed`, `#d946ef`, `#fb7185`); solo cambian fondo y texto |
 | F1.29 | Servidor apagado | El panel distingue "Servidor apagado" (rojo) de "Sin agente" (ámbar), porque se arreglan distinto, y se reconecta solo |
 | F1.30 | Pedidos en cola | Si se envía otro pedido mientras Claude trabaja, el panel lo muestra "en cola", con cuántos hay, y permite quitarlo. Los pedidos se entregan de uno en uno; el usuario puede dejar de esperar el que está en curso, para que uno sin respuesta no bloquee la cola |
+| F1.31 | Elegir debajo de una capa | Con Pick activo, `Tab` aparta lo que está encima bajo el puntero y deja elegir lo de debajo, hasta dos niveles; el siguiente `Tab` o salir de esa zona lo restaura. Lo apartado se ve punteado y la etiqueta indica el nivel. No modifica la app |
 
 ---
 

@@ -17,6 +17,8 @@
 - [x] 3.2 Caja junto al elemento; verificar en los bordes, `Esc` y el foco
 - [x] 3.3 Brillo de carga, actividad, resultado, interrumpido y cola junto al elemento y la barra; verificar al desplazar la página
 
+- [x] 3.4 Apartar capas con `Tab` (F1.31); verificar dos niveles, clic, salida del área y que no se modifica la app
+
 ## 4. Comprobación
 
 - [x] 4.1 Prueba de que no hay peticiones externas ni mensajes en consola

@@ -121,14 +121,14 @@ describe('apuntar', () => {
     expect(frames).toHaveLength(1);
     frames[0](0);
     expect(hover).toHaveBeenCalledTimes(1);
-    expect(hover).toHaveBeenCalledWith(document.getElementById('b'));
+    expect(hover).toHaveBeenCalledWith(document.getElementById('b'), []);
   });
 
   it('no resalta el propio overlay', () => {
     const { hover, move } = setup();
     move('host');
     frames[0](0);
-    expect(hover).toHaveBeenCalledWith(undefined);
+    expect(hover).toHaveBeenCalledWith(undefined, []);
   });
 
   it('Escape cancela y deja de escuchar', () => {
@@ -137,5 +137,74 @@ describe('apuntar', () => {
     expect(cancel).toHaveBeenCalled();
     move('a');
     expect(frames).toHaveLength(0);
+  });
+});
+
+describe('apartar capas', () => {
+  const frames: FrameRequestCallback[] = [];
+
+  const box = (left: number, top: number, right: number, bottom: number) => () =>
+    ({ left, top, right, bottom, width: right - left, height: bottom - top }) as DOMRect;
+
+  const setup = () => {
+    document.body.innerHTML =
+      '<div id="host"></div><div id="z"></div><div id="y"></div><div id="x"><b id="in">x</b></div>';
+    const [x, y, z, inner] = ['x', 'y', 'z', 'in'].map(id => document.getElementById(id)!);
+    [x, y, z].forEach(element => (element.getBoundingClientRect = box(0, 0, 100, 100)));
+    document.elementsFromPoint = () => [inner, x, y, z, document.body, document.documentElement];
+    frames.length = 0;
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => frames.push(callback));
+    const hover = vi.fn();
+    const onPick = vi.fn();
+    stops.push(startPick(document, document.getElementById('host')!, onPick, { hover, through: '0000Tab' }));
+    const move = (clientX: number) => {
+      x.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX, clientY: 50 }));
+      frames.splice(0).forEach(frame => frame(0));
+    };
+    const tab = () => {
+      const event = new KeyboardEvent('keydown', { key: 'Tab', code: 'Tab', cancelable: true });
+      document.dispatchEvent(event);
+      return event;
+    };
+    const shown = () => [hover.mock.lastCall![0].id, hover.mock.lastCall![1].length];
+    return { x, y, z, hover, onPick, move, tab, shown };
+  };
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('Tab baja hasta dos niveles y el tercero vuelve a lo normal', () => {
+    const { move, tab, shown } = setup();
+    move(50);
+    expect(shown()).toEqual(['x', 0]);
+    expect(tab().defaultPrevented).toBe(true);
+    expect(shown()).toEqual(['y', 1]);
+    tab();
+    expect(shown()).toEqual(['z', 2]);
+    tab();
+    expect(shown()).toEqual(['x', 0]);
+  });
+
+  it('el clic elige lo que está resaltado, no lo que cubre', () => {
+    const { x, y, onPick, move, tab } = setup();
+    move(50);
+    tab();
+    x.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 50, clientY: 50 }));
+    expect(onPick).toHaveBeenCalledWith(y);
+  });
+
+  it('salir del área de lo apartado vuelve a lo normal', () => {
+    const { move, tab, shown } = setup();
+    move(50);
+    tab();
+    move(500);
+    expect(shown()).toEqual(['x', 0]);
+  });
+
+  it('sin nada debajo no queda ningún nivel apartado', () => {
+    const { x, move, tab, shown } = setup();
+    document.elementsFromPoint = () => [x, document.body, document.documentElement];
+    move(50);
+    tab();
+    expect(shown()).toEqual(['x', 0]);
   });
 });

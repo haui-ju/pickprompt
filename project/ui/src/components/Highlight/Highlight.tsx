@@ -7,7 +7,14 @@ export interface Rect {
   height: number;
 }
 
-const STATE_TONE = { hover: 'brand', loading: 'brand', done: 'success', error: 'error', insert: 'brand' } as const;
+const STATE_TONE = {
+  hover: 'brand',
+  loading: 'brand',
+  done: 'success',
+  error: 'error',
+  insert: 'brand',
+  aside: 'neutral',
+} as const;
 
 export type HighlightState = keyof typeof STATE_TONE;
 

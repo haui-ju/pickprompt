@@ -4,6 +4,7 @@ import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { RequestMode } from '@pickprompt/common/requestMode';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
+import type { Shortcut } from '@pickprompt/common/shortcut';
 import type { SourceLocation } from '@pickprompt/common/sourceLocationSchema';
 import type { Theme } from '@pickprompt/common/theme';
 import { TOKEN_HEADER } from '@pickprompt/common/tokenHeader';
@@ -23,6 +24,7 @@ export interface ConnectionOptions {
   onMessage: (message: ServerMessage) => void;
   onReconnected?: () => void;
   onTheme?: (theme: Theme) => void;
+  onShortcuts?: (shortcuts: { through: Shortcut }) => void;
   onRejected?: (origin: string) => void;
   onServer?: (up: boolean) => void;
   fetchFn?: typeof fetch;
@@ -63,6 +65,7 @@ export class Connection {
       if (!response.ok) throw new Error('handshake');
       this.token = body.token;
       if (body.theme) this.options.onTheme?.(body.theme);
+      if (body.shortcuts) this.options.onShortcuts?.(body.shortcuts);
     } catch (error) {
       if (error instanceof TypeError) this.options.onServer?.(false);
       return this.retry();

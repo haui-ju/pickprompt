@@ -24,16 +24,18 @@ afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 
 describe('shortcuts.yaml', () => {
   it('usa Alt+P por defecto y crea el archivo una sola vez', () => {
-    expect(readShortcuts(cwd)).toEqual({ pick: 'Alt+P' });
+    expect(readShortcuts(cwd)).toEqual({ pick: 'Alt+P', through: 'Tab' });
     expect(createShortcuts(cwd)).toBe(true);
     expect(createShortcuts(cwd)).toBe(false);
-    expect(readShortcuts(cwd)).toEqual({ pick: 'Alt+P' });
+    expect(readShortcuts(cwd)).toEqual({ pick: 'Alt+P', through: 'Tab' });
   });
 
   it.each([
     ['Alt+P', '1000KeyP'],
     ['shift+ctrl+1', '0110Digit1'],
     ['Meta+F2', '0001F2'],
+    ['Tab', '0000Tab'],
+    ['F4', '0000F4'],
     ['P', undefined],
     ['Ctrl+C', undefined],
     ['Meta+C', undefined],

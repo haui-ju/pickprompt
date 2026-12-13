@@ -87,6 +87,10 @@ app.js      panel; se descarga al activarlo
 
 La línea insertada en la app sigue apuntando a `/overlay.js`. El atajo sale de `.pickprompt/shortcuts.yaml` y el servidor lo escribe ya traducido al principio del cargador. La posición se guarda en `localStorage` y "barra abierta" en `sessionStorage`.
 
+## Elegir debajo de una capa
+
+Con Pick activo, el panel pide al navegador todo lo que hay bajo el puntero (`elementsFromPoint`) y salta lo apartado, sin tocar la app. Lo marcado con `pointer-events: none` no cuenta como capa.
+
 ## Entrega de pedidos
 
 ```

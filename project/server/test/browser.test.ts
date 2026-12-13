@@ -56,7 +56,11 @@ describe('GET /handshake', () => {
   it('entrega el token a un origen local con CORS de ese origen', async () => {
     const res = await fetch(`${base()}/handshake`, { headers: { origin: LOCAL } });
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ token: server.token, theme: 'system' });
+    expect(await res.json()).toEqual({
+      token: server.token,
+      theme: 'system',
+      shortcuts: { through: { name: 'Tab', signature: '0000Tab' } },
+    });
     expect(res.headers.get('access-control-allow-origin')).toBe(LOCAL);
   });
 

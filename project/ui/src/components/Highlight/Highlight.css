@@ -28,6 +28,13 @@
   background: var(--pickprompt-tone-soft);
 }
 
+.highlight-aside {
+  border-style: dashed;
+  border-color: var(--pickprompt-muted);
+  background: color-mix(in srgb, var(--pickprompt-muted) 10%, transparent);
+  opacity: 0.6;
+}
+
 .highlight-label {
   position: absolute;
   left: -2px;

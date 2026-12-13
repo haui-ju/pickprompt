@@ -41,7 +41,7 @@ export const startServer = async ({
   launch = launchEditor,
 }: ServerOptions) => {
   const config = readConfig(cwd);
-  const { pick } = readShortcuts(cwd);
+  const { pick, through } = readShortcuts(cwd);
   const loaderPrefix = pick === DEFAULT_PICK ? '' : `window.__ppKey=${JSON.stringify(shortcutSignature(pick))};`;
   const listed = createOriginMatcher(config.origins.filter(origin => origin !== '*'));
   const isReadable = (origin: string) => isLocalOrigin(origin) || listed(origin);
@@ -75,6 +75,7 @@ export const startServer = async ({
     origins: config.origins,
     readTheme: () => readConfig(cwd).theme,
     loaderPrefix,
+    through: { name: through, signature: shortcutSignature(through)! },
   });
   const server = createAdaptorServer({ fetch: app.fetch, overrideGlobalObjects: false }) as Server;
   server.on('upgrade', (req, socket, head) => ui.upgrade(req, socket, head));

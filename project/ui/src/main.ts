@@ -25,6 +25,7 @@ const start = (bridge: Bridge) => {
     onMessage: emit,
     onReconnected: () => emit({ type: 'reconnected' }),
     onTheme: theme => emit({ type: 'theme', theme }),
+    onShortcuts: ({ through }) => emit({ type: 'shortcuts', through }),
     onRejected: origin => emit({ type: 'rejected', origin }),
     onServer: up => emit({ type: 'server', up }),
   });
