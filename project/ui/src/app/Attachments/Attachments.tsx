@@ -2,6 +2,7 @@ import { useRef } from 'preact/hooks';
 
 import { Chip } from '../../components/Chip';
 import { IconAction } from '../../components/IconAction';
+import { openImage } from './openImage';
 import { attachFiles, captureTarget, removeAttachment } from '../store/attachFiles';
 import { requestStore } from '../store/requestStore';
 import { useStore } from '../store/useStore';
@@ -28,15 +29,16 @@ export const AttachmentChips = () => {
   if (!attachments.length) return null;
   return (
     <div class="attachments">
-      {attachments.map(({ name }, index) => (
+      {attachments.map(({ name, mime, data }, index) => (
         <Chip key={index}>
-          {name}
-          <button
-            type="button"
-            class="attachment-remove"
-            aria-label={`Quitar ${name}`}
-            onClick={() => removeAttachment(index)}
-          >
+          {mime.startsWith('image/') ? (
+            <button type="button" onClick={() => openImage(mime, data)}>
+              {name}
+            </button>
+          ) : (
+            name
+          )}
+          <button type="button" aria-label={`Quitar ${name}`} onClick={() => removeAttachment(index)}>
             ×
           </button>
         </Chip>

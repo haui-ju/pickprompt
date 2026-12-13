@@ -22,16 +22,15 @@ export const ICON_PATHS = {
   text: 'M5 6V4h14v2M12 4v16M9 20h6',
   a11y: 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z M5 9h14M12 9v5M12 14l-4 6M12 14l4 6',
   bug: 'M12 7a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4Z M12 11v8M4 9l4 2M20 9l-4 2M4 19l4-2M20 19l-4-2M9 4l2 3M15 4l-2 3',
-  layout: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M3 10h18M9 10v10',
+  layout: 'M3 4h18v16H3Z M3 10h18M9 10v10',
   data: 'M12 2a8 3 0 1 0 0 6 8 3 0 0 0 0-6Z M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
   speed: 'M13 3 5 14h6l-1 7 8-11h-6Z',
-  insert: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z M12 8v8M8 12h8',
-  positionTop: 'M4 4h16M8 9h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z',
-  positionBottom: 'M8 4h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M4 20h16',
-  positionLeft: 'M4 4v16M11 6h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z',
-  positionRight: 'M6 6h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z M20 4v16',
-  positionCenter:
-    'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M10 9h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z',
+  insert: 'M3 3h18v18H3Z M12 8v8M8 12h8',
+  positionTop: 'M4 4h16M6 9h12v11H6Z',
+  positionBottom: 'M6 4h12v11H6Z M4 20h16',
+  positionLeft: 'M4 4v16M9 6h11v12H9Z',
+  positionRight: 'M4 6h11v12H4Z M20 4v16',
+  positionCenter: 'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M9 9h6v6H9Z',
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;
