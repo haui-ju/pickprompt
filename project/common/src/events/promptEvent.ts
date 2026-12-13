@@ -12,6 +12,7 @@ export interface PromptEvent {
   template: string;
   page?: string;
   replyTo?: string;
+  retryOf?: string;
   position?: InsertPosition;
   element?: NewEvent['element'];
   state: EventState;

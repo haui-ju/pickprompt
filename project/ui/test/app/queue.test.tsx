@@ -74,6 +74,7 @@ describe('cola e interrupción', () => {
     expect(screen.getByText('Pedido interrumpido')).toBeTruthy();
     await press('Reintentar');
     expect(sendEvent.mock.calls[1][0]).toBe('primero');
+    expect(sendEvent.mock.calls[1][2]).toMatchObject({ retryOf: 'a' });
     expect(screen.queryByRole('button', { name: 'Reintentar' })).toBeNull();
   });
 

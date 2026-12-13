@@ -29,7 +29,16 @@ describe('config.yaml', () => {
       origins: ['http://localhost:*', 'http://127.0.0.1:*'],
       theme: 'system',
       deliverQueued: false,
+      history: { retentionDays: null },
     });
+  });
+
+  it('lee history.retentionDays y rechaza valores no positivos', () => {
+    mkdirSync(join(cwd, '.pickprompt'), { recursive: true });
+    writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'history:\n  retentionDays: 10\n');
+    expect(readConfig(cwd).history.retentionDays).toBe(10);
+    writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'history:\n  retentionDays: 0\n');
+    expect(() => readConfig(cwd)).toThrow(/history/);
   });
 
   it('respeta el puerto de un config.json anterior', () => {

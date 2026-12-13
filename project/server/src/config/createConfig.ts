@@ -22,6 +22,7 @@ export const createConfig = (cwd: string, { port, origins }: InitialConfig = {})
     ' origins: direcciones de la app; * como puerto permite cualquiera. Un "*" solo permite cualquier web.',
     ' theme: system, light o dark.',
     ' deliverQueued: true guarda lo enviado sin agente y lo ejecuta después.',
+    ' history.retentionDays: días que se conserva el historial; null no borra nunca.',
   ].join('\n');
   mkdirSync(pickpromptDir(cwd), { recursive: true });
   writeFileSync(configPath(cwd), document.toString());

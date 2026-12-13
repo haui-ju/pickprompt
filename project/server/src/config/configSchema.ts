@@ -13,6 +13,9 @@ export const configSchema = z.object({
     .default(DEFAULT_ORIGINS),
   theme: z.enum(THEMES).default('system'),
   deliverQueued: z.boolean().default(false),
+  history: z
+    .object({ retentionDays: z.number().int().positive().nullable().default(null) })
+    .default({ retentionDays: null }),
 });
 
 export type Config = z.infer<typeof configSchema>;

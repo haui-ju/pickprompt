@@ -133,13 +133,14 @@ const sendFailure = (error: unknown) => {
 interface Submission {
   template?: string;
   position?: InsertPosition;
+  retryOf?: string;
 }
 
 const submit = async (
   question: string,
   element: Element,
   described: PickedElement,
-  { template, position }: Submission,
+  { template, position, retryOf }: Submission,
 ) => {
   if (!question.trim() || requestStore.getState().sending) return false;
   const { thread } = threadStore.getState();
@@ -150,7 +151,7 @@ const submit = async (
   try {
     const source = locating && (await Promise.race([locating, wait(LOCATE_WAIT_MS)]));
     const target = source ? { ...described, source } : described;
-    const id = await session.connection.sendEvent(question, target, { template, replyTo, position });
+    const id = await session.connection.sendEvent(question, target, { template, replyTo, position, retryOf });
     const { requests, queue, earlyReplies, text } = requestStore.getState();
     const alone = requests.every(request => request.interrupted);
     requestStore.setState({
@@ -212,7 +213,11 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     const request = findRequest(id);
     if (!request) return;
     dropRequest(id);
-    void submit(request.question, request.element, request.target, request);
+    void submit(request.question, request.element, request.target, {
+      template: request.template,
+      position: request.position,
+      retryOf: id,
+    });
   },
   dismiss: () => set({ result: undefined, live: undefined, cardElement: undefined }),
   clearFinished: () => {

@@ -18,6 +18,7 @@ export class EventQueue {
       template: input.template,
       page: input.page,
       replyTo: input.replyTo,
+      retryOf: input.retryOf,
       position: input.position,
       element: input.element,
       state: 'pending',

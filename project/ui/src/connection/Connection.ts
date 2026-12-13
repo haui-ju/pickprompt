@@ -82,7 +82,7 @@ export class Connection {
   async sendEvent(
     prompt: string,
     element: PickedElement,
-    options: { template?: string; replyTo?: string; position?: InsertPosition },
+    options: { template?: string; replyTo?: string; position?: InsertPosition; retryOf?: string },
   ) {
     const response = await this.authorized('/events', {
       method: 'POST',

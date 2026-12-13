@@ -11,6 +11,7 @@ export const newEventSchema = z.object({
     .transform(path => path.split(/[?#]/)[0])
     .optional(),
   replyTo: z.string().optional(),
+  retryOf: z.string().optional(),
   position: z.enum(INSERT_POSITIONS).optional(),
   element: z
     .object({

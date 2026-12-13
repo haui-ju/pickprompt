@@ -12,7 +12,11 @@
     "./configError": "./src/config/ConfigError.ts",
     "./createShortcuts": "./src/shortcuts/createShortcuts.ts",
     "./createTemplates": "./src/templates/createTemplates.ts",
-    "./readTemplates": "./src/templates/reader/readTemplates.ts"
+    "./readTemplates": "./src/templates/reader/readTemplates.ts",
+    "./readEntries": "./src/history/store/readEntries.ts",
+    "./searchHistory": "./src/history/query/searchHistory.ts",
+    "./clearHistory": "./src/history/query/clearHistory.ts",
+    "./historyEntry": "./src/history/entry/HistoryEntry.ts"
   },
   "scripts": {
     "build": "tsup",

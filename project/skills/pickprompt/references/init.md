@@ -85,6 +85,7 @@ Solo si respondió `Sí`: añade estas reglas a `permissions.allow` de `<raíz>/
   "Bash(pnpm exec pickprompt stats)",
   "Bash(pnpm exec pickprompt poll*)",
   "Bash(pnpm exec pickprompt reply*)",
+  "Bash(pnpm exec pickprompt history*)",
   "Bash(pnpm exec pickprompt activity)"
 ]
 ```

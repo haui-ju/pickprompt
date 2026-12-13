@@ -4,6 +4,7 @@ import type { ReplyBody } from '@pickprompt/common/replySchema';
 
 import { parseAnswer } from '../answer/parseAnswer';
 import type { AgentService } from '../agent/agent.service';
+import type { HistoryService } from '../history/history.service';
 import type { TemplatesService } from '../templates/templates.service';
 import type { UiService } from '../ui/ui.service';
 import type { EventQueue } from './queue/EventQueue';
@@ -17,12 +18,14 @@ export class EventsService {
     private readonly templates: TemplatesService,
     private readonly now: () => number,
     private readonly deliverQueued: boolean,
+    private readonly history: HistoryService,
   ) {}
 
   create(input: NewEvent) {
     if (!this.agent.connected && !this.deliverQueued) return undefined;
     const template = input.template ?? this.templates.defaultKey();
     const event = this.queue.create({ ...input, template }, this.now());
+    this.history.record(event);
     this.advance();
     return event;
   }
@@ -42,6 +45,7 @@ export class EventsService {
     try {
       const event = this.queue.reply(id, body, this.now());
       if (event.state !== 'error') event.blocks = parseAnswer(event.message ?? '');
+      this.history.record(event);
       this.ui.announceReply(event);
       this.advance();
       return event;
@@ -53,6 +57,7 @@ export class EventsService {
 
   remove(id: string) {
     const removed = this.queue.remove(id);
+    if (removed) this.history.cancel(id);
     if (removed) this.advance();
     return removed;
   }
@@ -60,6 +65,7 @@ export class EventsService {
   interrupt(id: string) {
     const interrupted = this.queue.interrupt(id);
     if (!interrupted) return false;
+    this.history.record(this.queue.get(id)!);
     this.ui.announceInterrupted(id);
     this.advance();
     return true;
@@ -73,7 +79,11 @@ export class EventsService {
   }
 
   report(activity: Activity) {
-    this.queue.delivered().forEach(event => this.ui.announceActivity(event.id, activity));
+    this.queue.delivered().forEach(event => {
+      this.history.record(event);
+      this.history.step(event.id, activity.text);
+      this.ui.announceActivity(event.id, activity);
+    });
   }
 
   private advance() {

@@ -5,6 +5,8 @@ import { cac } from 'cac';
 
 import { CliError } from './client/CliError';
 import { activity } from './commands/activity/activity';
+import { history } from './commands/history/history';
+import { historyClear } from './commands/history/historyClear';
 import { poll } from './commands/poll/poll';
 import { reply } from './commands/reply';
 import { serve } from './commands/serve';
@@ -59,6 +61,21 @@ cli.command('remove [dir]', 'Deshace lo que hizo init').action((dir = '.') => {
   warnings.forEach(warning => console.warn(warning));
   console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que quitar');
 });
+
+cli
+  .command('history [action]', 'Busca en el historial de pedidos, o lo limpia con "clear"')
+  .option('--status <state>', 'Solo las entradas con ese estado (done, error, answer, interrupted…)')
+  .option('--text <text>', 'Solo las que mencionan el texto')
+  .option('--since <date>', 'Solo desde esa fecha, AAAA-MM-DD')
+  .option('--limit <count>', 'Máximo de entradas; por defecto 20')
+  .option('--older-than <days>', 'Con clear: borra lo de más de esos días')
+  .option('--all', 'Con clear: borra todo')
+  .option('--dry-run', 'Con clear: cuenta sin borrar')
+  .action((action, options) => {
+    if (action === undefined) return history(cwd, options);
+    if (action === 'clear') return historyClear(cwd, options, Date.now());
+    throw new CliError(`Acción desconocida "${action}". Usa: clear`);
+  });
 
 cli.command('activity', 'Lo usan los hooks de la skill para mostrar la actividad').action(() => activity(cwd));
 

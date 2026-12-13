@@ -12,6 +12,9 @@ import { createOriginMatcher } from './http/createOriginMatcher';
 import { isLocalOrigin } from './http/isLocalOrigin';
 import { EditorService, type LaunchEditor } from './editor/editor.service';
 import { ElementSourceService } from './element-source/element-source.service';
+import { HistoryService } from './history/history.service';
+import { interruptStale } from './history/lifecycle/interruptStale';
+import { scheduleRetention } from './history/lifecycle/scheduleRetention';
 import { EventQueue } from './events/queue/EventQueue';
 import { EventsService } from './events/events.service';
 import { readShortcuts } from './shortcuts/readShortcuts';
@@ -59,7 +62,9 @@ export const startServer = async ({
     lost: () => events.agentLost(),
   });
   const templates = new TemplatesService(cwd);
-  const events: EventsService = new EventsService(queue, agent, ui, templates, now, config.deliverQueued);
+  interruptStale(cwd);
+  const history = new HistoryService(cwd, now);
+  const events: EventsService = new EventsService(queue, agent, ui, templates, now, config.deliverQueued, history);
 
   const elementSource = new ElementSourceService(cwd, fetch, isReadable);
 
@@ -91,6 +96,7 @@ export const startServer = async ({
   const address = server.address();
   const boundPort = typeof address === 'object' && address ? address.port : 0;
   writeSession(cwd, { port: boundPort, token, pid: process.pid });
+  const stopRetention = scheduleRetention(cwd, config.history.retentionDays, now);
 
   return {
     port: boundPort,
@@ -98,6 +104,7 @@ export const startServer = async ({
     origins: config.origins,
     close: () =>
       new Promise<void>(resolve => {
+        stopRetention();
         agent.close();
         ui.close();
         removeSession(cwd);
