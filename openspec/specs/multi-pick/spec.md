@@ -6,34 +6,46 @@ Reunir varios picks de la página en un solo envío para que Claude los atienda 
 
 ## Requirements
 
-### Requirement: Borrador de picks
-El panel MUST permitir guardar el pick actual en un borrador con su texto, su tipo y su posición, y seguir eligiendo elementos. Cada pick del borrador MUST llevar un número y marcarse en la página con él. El usuario MUST poder abrir, mover antes y quitar cada pick antes de enviar.
+### Requirement: Pines y bandeja de picks
+La barra MUST tener un botón de multi-pick junto a Pick. Con él activo el modo pick MUST seguir activo tras cada clic y cada elemento elegido MUST marcarse con un pin numerado en su esquina superior derecha, vacío mientras no tenga texto. El usuario MUST poder abrir cada pick desde su pin, cambiar su texto y su tipo, quitarlo y ocultar los pines antes de enviar. Una bandeja sobre la barra MUST mostrar la cantidad de picks y ofrecer abrir la lista, vaciar y enviar todo.
 
-#### Scenario: Añadir otro pick
-- **WHEN** el usuario escribe un pedido y pulsa "Añadir otro"
-- **THEN** el pick queda en el borrador con el número 1 y el panel vuelve a Pick
+#### Scenario: Elegir varios elementos
+- **WHEN** el usuario activa el multi-pick y hace clic en tres elementos
+- **THEN** quedan tres pines numerados 1, 2 y 3 vacíos y el modo pick sigue activo
+
+#### Scenario: Escribir un pick desde su pin
+- **WHEN** el usuario pasa el cursor por el pin 2 y escribe un texto
+- **THEN** se abre la caja de ese pick con su número y su elemento, y al guardarla el pin deja de verse vacío
 
 #### Scenario: Cada pick con su tipo
-- **WHEN** el usuario cambia el tipo del pick actual
-- **THEN** los picks ya guardados conservan el suyo
+- **WHEN** el usuario cambia el tipo de un pick en su caja o en la lista
+- **THEN** los demás picks conservan el suyo
 
 #### Scenario: Quitar un pick
-- **WHEN** el usuario quita el pick 1 de tres
-- **THEN** los otros dos pasan a ser 1 y 2 y su marca en la página cambia
+- **WHEN** el usuario quita el pick 1 de tres desde la lista
+- **THEN** los otros dos pasan a ser 1 y 2 y sus pines cambian de número
 
-#### Scenario: Editar un pick
-- **WHEN** el usuario abre una ficha del borrador
-- **THEN** el compositor muestra su texto, tipo y posición, y al guardar lo actualiza en su lugar
+#### Scenario: Ocultar pines
+- **WHEN** el usuario pulsa el botón de ojo
+- **THEN** los pines se ocultan y el botón pasa a "Mostrar pines"
+
+#### Scenario: Salir del modo
+- **WHEN** el usuario pulsa Escape o vuelve a pulsar el botón multi-pick
+- **THEN** el modo termina y los picks se vacían
 
 ### Requirement: Envío único
-"Enviar" MUST mandar el pick actual y los del borrador en un solo evento con la lista `picks`, y MUST vaciar el borrador. Con un solo pick MUST mandar el evento de siempre.
+"Enviar todo" MUST mandar los picks con texto en un solo evento con la lista `picks`, y MUST vaciar el borrador. Con un solo pick con texto MUST mandar el evento de siempre.
 
 #### Scenario: Tres picks en un evento
-- **WHEN** hay dos picks en el borrador y el usuario envía un tercero
+- **WHEN** hay tres picks con texto y el usuario pulsa "Enviar todo"
 - **THEN** el servidor recibe un solo evento con tres `picks` en orden
 
+#### Scenario: Pick sin texto
+- **WHEN** uno de tres picks está vacío y el usuario envía
+- **THEN** el evento lleva solo los dos picks con texto
+
 #### Scenario: Un solo pick
-- **WHEN** no hay borrador y el usuario envía
+- **WHEN** hay un único pick con texto
 - **THEN** el evento no lleva `picks`
 
 #### Scenario: Máximo de picks

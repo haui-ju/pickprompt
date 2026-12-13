@@ -6,6 +6,8 @@ import { Dock } from './Dock';
 import { ElementCard } from './ElementCard';
 import { ElementMark } from './ElementMark';
 import { HoverHighlight } from './HoverHighlight';
+import { PickList } from './PickList';
+import { PinMarks } from './PinMarks';
 import { SlotMark } from './SlotMark';
 import type { BusMessage } from './store/BusMessage';
 import { dockStore } from './store/dockStore';
@@ -46,7 +48,9 @@ export const App = ({
       <HoverHighlight />
       <ElementMark />
       <SlotMark />
+      <PinMarks />
       <Composer />
+      <PickList />
       <ElementCard />
       <AnswerPanel />
     </>

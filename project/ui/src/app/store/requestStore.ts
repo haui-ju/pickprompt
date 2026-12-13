@@ -13,8 +13,7 @@ import { recoverInflight } from '../../connection/recoverInflight';
 import { addActivity, type Live } from '../LiveActivity/addActivity';
 import type { BusMessage } from './BusMessage';
 import type { ThreadEntry } from '../AnswerPanel/ThreadEntry';
-import { currentDraft } from './currentDraft';
-import { collectPicks, draftStore, type Draft } from './draftStore';
+import { draftStore, writtenDrafts, type Draft } from './draftStore';
 import { pickStore } from './pickStore';
 import { serverStore } from './serverStore';
 import { session } from './session';
@@ -233,7 +232,7 @@ const submit = async (
 };
 
 const submitPicks = async (picks: Draft[], retryOf?: string) => {
-  if (requestStore.getState().sending) return false;
+  if (!picks.length || requestStore.getState().sending) return false;
   requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
   try {
     const targets = await Promise.all(
@@ -261,7 +260,8 @@ const submitPicks = async (picks: Draft[], retryOf?: string) => {
           retryOf,
           attachments,
         });
-    draftStore.setState({ drafts: [], editing: undefined });
+    pickStore.getState().cancel();
+    draftStore.setState({ drafts: [], editing: undefined, listOpen: false });
     templateStore.setState({ chosen: undefined });
     const question = summarizePicks(body);
     track({
@@ -294,14 +294,13 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
   queue: { waiting: [] },
   earlyReplies: new Map(),
   send: () => {
-    if (draftStore.getState().drafts.length) return void submitPicks(collectPicks(currentDraft()));
     const { picked, target } = pickStore.getState();
     if (!picked || !target) return;
     const template = selectedTemplate(templateStore.getState())?.key;
     const position = template === INSERT_TEMPLATE ? get().position : undefined;
     void submit(get().text, picked, target, { template, position, attachments: get().attachments });
   },
-  sendDrafts: () => void submitPicks(collectPicks()),
+  sendDrafts: () => void submitPicks(writtenDrafts()),
   followUp: async question => {
     const { thread } = threadStore.getState();
     if (!thread) return false;

@@ -8,6 +8,8 @@ export const ICON_PATHS = {
   attach: 'M20 11l-9 9a5 5 0 0 1-7-7l9-9a3 3 0 0 1 4 4l-9 9a1 1 0 0 1-2-2l8-8',
   history: 'M12 7v5l3 2M3 12a9 9 0 1 0 3-7M3 4v4h4',
   camera: 'M3 7h4l2-3h6l2 3h4v12H3ZM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+  multi: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z M12 2v5M12 17v5M2 12h5M17 12h5',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
   chevron: 'M6 9l6 6 6-6',
   copy: 'M9 9h11v11H9Z M5 15H4V4h11v1',
   monitor: 'M3 4h18v12H3Z M8 20h8M12 16v4',

@@ -10,10 +10,11 @@ import { Tooltip } from '../../components/Tooltip';
 import { readPosition, toStyle } from '../../drag/position';
 import { startDrag } from '../../drag/startDrag';
 import { AgentNotice } from '../AgentNotice';
-import { DraftList } from '../DraftList';
 import { OriginNotice } from '../OriginNotice';
+import { PickTray } from '../PickTray';
 import { QueueList } from '../QueueList';
 import { dockStore } from '../store/dockStore';
+import { draftStore } from '../store/draftStore';
 import { session } from '../store/session';
 import { pickStore } from '../store/pickStore';
 import { useStore } from '../store/useStore';
@@ -22,7 +23,10 @@ import { DockStatus } from './DockStatus';
 
 export const Dock = () => {
   const picking = useStore(pickStore, state => state.picking);
+  const multi = useStore(pickStore, state => state.multi);
   const togglePick = useStore(pickStore, state => state.togglePick);
+  const toggleMulti = useStore(pickStore, state => state.toggleMulti);
+  const pinsHidden = useStore(draftStore, state => state.pinsHidden);
   const minimize = useStore(dockStore, state => state.minimize);
   const area = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -35,7 +39,7 @@ export const Dock = () => {
         <OriginNotice />
         <AgentNotice />
         <QueueList />
-        <DraftList />
+        <PickTray />
       </div>
       <div class="surface dock">
         <button
@@ -46,15 +50,25 @@ export const Dock = () => {
         >
           <Icon name="grip" />
         </button>
-        <Button variant="ghost" active={picking} aria-label="Pick" onClick={togglePick}>
+        <Button variant="ghost" active={picking && !multi} aria-label="Pick" onClick={togglePick}>
           <Logo />
           <span>Pick</span>
           <Kbd>Alt P</Kbd>
         </Button>
+        <IconAction label="Multi-pick" icon="multi" on={multi} onClick={toggleMulti} />
+        <Divider orientation="vertical" />
+        <IconAction label="Historial" icon="history" onClick={() => void session.openHistory()} />
+        {multi && (
+          <IconAction
+            label={pinsHidden ? 'Mostrar pines' : 'Ocultar pines'}
+            icon="eye"
+            on={pinsHidden}
+            onClick={() => draftStore.setState({ pinsHidden: !pinsHidden })}
+          />
+        )}
+        <ThemeButton />
         <Divider orientation="vertical" />
         <DockStatus />
-        <ThemeButton />
-        <IconAction label="Historial" icon="history" onClick={() => void session.openHistory()} />
         <Tooltip text="Minimizar">
           <Button size="icon" variant="ghost" aria-label="Minimizar" onClick={minimize}>
             <Icon name="minimize" />

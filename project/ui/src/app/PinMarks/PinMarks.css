@@ -1,0 +1,17 @@
+.pin-mark {
+  position: fixed;
+  z-index: 2147483646;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pin-mark .pin {
+  border: 1.5px solid var(--pickprompt-surface);
+  box-shadow: 0 4px 14px var(--pickprompt-glow);
+}
+
+.pin-mark .pin.pin-empty {
+  border: 1.5px dashed var(--pickprompt-tone);
+}

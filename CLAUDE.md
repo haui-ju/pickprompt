@@ -24,5 +24,6 @@ Las reglas de código viven en `.claude/rules/` y no se negocian:
 
 - Se trabaja por changes de OpenSpec; cada change cita los IDs de `docs/FEATURES.md` que implementa.
 - No se agregan funciones que no estén en `docs/FEATURES.md`; primero se agregan allí.
+- La maqueta `docs/design/mockup.html` manda: lo que ya está definido en ella se respeta tal cual. Si algo debe cambiar o hay una pieza que la maqueta no tiene, se pregunta al usuario antes de construirla.
 - Git lo maneja el usuario: no ejecutar commits, ramas ni push.
 - Idioma: código en inglés, textos para el usuario en español, nombres de archivos y carpetas en inglés.

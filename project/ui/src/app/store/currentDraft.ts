@@ -8,7 +8,7 @@ import { selectedTemplate, templateStore } from './templateStore';
 export const currentDraft = (): Draft | undefined => {
   const { picked, target, locating } = pickStore.getState();
   const { text, position, attachments } = requestStore.getState();
-  if (!picked || !target || !text.trim()) return undefined;
+  if (!picked || !target) return undefined;
   const template = selectedTemplate(templateStore.getState())?.key;
   return {
     element: picked,

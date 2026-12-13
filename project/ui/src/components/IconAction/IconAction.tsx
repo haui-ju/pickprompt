@@ -7,12 +7,21 @@ export interface IconActionProps {
   label: string;
   icon: IconName;
   disabled?: boolean;
+  on?: boolean;
   onClick: () => void;
 }
 
-export const IconAction = ({ label, icon, disabled, onClick }: IconActionProps) => (
+export const IconAction = ({ label, icon, disabled, on, onClick }: IconActionProps) => (
   <Tooltip text={label}>
-    <Button size="icon" variant="ghost" aria-label={label} disabled={disabled} onClick={onClick}>
+    <Button
+      size="icon"
+      variant={on ? 'solid' : 'ghost'}
+      tone={on ? 'brand' : 'neutral'}
+      aria-label={label}
+      disabled={disabled}
+      aria-pressed={on}
+      onClick={onClick}
+    >
       <Icon name={icon} />
     </Button>
   </Tooltip>

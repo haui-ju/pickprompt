@@ -1,5 +1,4 @@
 import { Highlight } from '../../components/Highlight';
-import { draftStore } from '../store/draftStore';
 import { useElementRect } from '../geometry/useElementRect';
 import { pickStore } from '../store/pickStore';
 import { requestStore, type NumberedMark as NumberedMarkProps } from '../store/requestStore';
@@ -21,7 +20,6 @@ export const ElementMark = () => {
   const selected = useElementRect(composing ? picked : undefined);
   const loading = useElementRect(live && !live.endedAt ? working : undefined);
   const marked = useElementRect(mark?.element);
-  const drafts = useStore(draftStore, state => state.drafts);
   const pickMarks = useStore(requestStore, state => state.pickMarks);
 
   return (
@@ -29,9 +27,6 @@ export const ElementMark = () => {
       {selected && <Highlight rect={selected} state="hover" />}
       {loading && <Highlight rect={loading} state="loading" />}
       {mark && marked && <Highlight rect={marked} state={MARK_STATE[mark.status]} />}
-      {drafts.map(({ element }, index) => (
-        <NumberedMark key={index} element={element} label={String(index + 1)} state="insert" />
-      ))}
       {pickMarks?.map(item => (
         <NumberedMark key={item.label} {...item} />
       ))}

@@ -47,14 +47,21 @@ const mount = async () => {
   fireEvent.click(screen.getByText('Pick'));
 };
 
-const draft = async (id: string, text: string) => {
-  await pickElement(id);
+const startMulti = () => press('Multi-pick');
+const pinOf = (index: number) => screen.getByRole('button', { name: `Pick ${index}` });
+const writePick = async (index: number, text: string, type?: string) => {
+  await act(async () => void fireEvent.pointerEnter(pinOf(index)));
+  if (type) {
+    await act(async () => screen.getByRole('button', { name: 'Normal' }).click());
+    await act(async () => screen.getByRole('menuitemradio', { name: type }).click());
+  }
   write(text);
-  await press('Añadir otro');
+  await press('Guardar pick');
 };
+const pins = (ids: string[]) => ids.reduce((chain, id) => chain.then(() => pickElement(id)), Promise.resolve());
 
 beforeEach(() => {
-  draftStore.setState({ drafts: [], editing: undefined });
+  draftStore.setState({ drafts: [], editing: undefined, pinsHidden: false, listOpen: false });
   document.body.innerHTML =
     '<div id="host"></div><button id="uno">Uno</button><p id="dos">Dos</p><h1 id="tres">Tres</h1>';
   sendEvent.mockReset().mockResolvedValue('single-1');
@@ -63,24 +70,42 @@ beforeEach(() => {
 
 afterEach(() => cleanup());
 
+const mountMulti = async (ids = ['uno', 'dos', 'tres']) => {
+  await mount();
+  await startMulti();
+  await pins(ids);
+};
+
 describe('multi-pick', () => {
-  it('añadir otro guarda el pick con su número, lo marca en la página y vuelve a Pick', async () => {
+  it('con el multi-pick activo cada clic deja un pin vacío y el modo sigue activo', async () => {
     await mount();
-    await draft('uno', 'cambia el color');
-    expect(screen.getByText('cambia el color')).toBeTruthy();
-    expect(screen.getByText('Pick 1 · Normal')).toBeTruthy();
-    expect(document.querySelector('.highlight-label')?.textContent).toBe('1');
+    expect(screen.queryByRole('button', { name: 'Multi-pick' })?.getAttribute('aria-pressed')).toBe('false');
+    await startMulti();
+    await pins(['uno', 'dos', 'tres']);
+    expect(screen.getByRole('button', { name: 'Multi-pick' }).getAttribute('aria-pressed')).toBe('true');
+    expect([1, 2, 3].map(index => pinOf(index).textContent)).toEqual(['1', '2', '3']);
+    expect(document.querySelectorAll('.pin-empty')).toHaveLength(3);
     expect(screen.queryByPlaceholderText(/¿Qué quieres/)).toBeNull();
-    expect(screen.getByRole('button', { name: 'Pick' }).getAttribute('aria-pressed') ?? 'true').toBeTruthy();
+    expect(sendEvent).not.toHaveBeenCalled();
   });
 
-  it('envía los picks del borrador y el actual en un solo evento, en orden', async () => {
-    await mount();
-    await draft('uno', 'primero');
-    await draft('dos', 'segundo');
-    await pickElement('tres');
-    write('tercero');
-    await press('Enviar');
+  it('pasar por un pin abre la caja de ese pick y al guardar el pin deja de verse vacío', async () => {
+    await mountMulti();
+    await act(async () => void fireEvent.pointerEnter(pinOf(2)));
+    expect(screen.getByText('2 · p')).toBeTruthy();
+    write('segundo');
+    await press('Guardar pick');
+    expect(screen.queryByPlaceholderText(/¿Qué quieres/)).toBeNull();
+    expect(draftStore.getState().drafts.map(item => item.text)).toEqual(['', 'segundo', '']);
+    expect(document.querySelectorAll('.pin-empty')).toHaveLength(2);
+  });
+
+  it('Enviar todo manda los picks en un solo evento, en orden, y sale del modo', async () => {
+    await mountMulti();
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo');
+    await writePick(3, 'tercero');
+    await press('Enviar todo');
     expect(sendEvent).not.toHaveBeenCalled();
     expect(sendPicks).toHaveBeenCalledTimes(1);
     const [picks] = sendPicks.mock.calls[0];
@@ -90,69 +115,80 @@ describe('multi-pick', () => {
       ['tercero', 'h1'],
     ]);
     await waitFor(() => expect(draftStore.getState().drafts).toEqual([]));
+    expect(screen.getByRole('button', { name: 'Multi-pick' }).getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('cada pick conserva su tipo y el siguiente arranca con el de por defecto', async () => {
-    await mount();
-    await pickElement('uno');
-    await act(async () => screen.getByRole('button', { name: 'Normal' }).click());
-    await act(async () => screen.getByRole('menuitemradio', { name: 'Insertar' }).click());
-    write('un precio');
-    await press('Añadir otro');
-    await pickElement('dos');
-    expect(screen.getByRole('button', { name: 'Normal' })).toBeTruthy();
-    write('otro');
-    await press('Enviar');
+  it('un pick sin texto no viaja y Enviar todo se desactiva si ninguno tiene texto', async () => {
+    await mountMulti();
+    expect((screen.getByRole('button', { name: 'Enviar todo' }) as HTMLButtonElement).disabled).toBe(true);
+    await writePick(1, 'primero');
+    await writePick(3, 'tercero');
+    await press('Enviar todo');
     const [picks] = sendPicks.mock.calls[0];
-    expect(picks.map((item: { template: string }) => item.template)).toEqual(['insert', 'standard']);
+    expect(picks.map((item: { prompt: string }) => item.prompt)).toEqual(['primero', 'tercero']);
   });
 
-  it('quitar un pick renumera los demás', async () => {
-    await mount();
-    await draft('uno', 'primero');
-    await draft('dos', 'segundo');
-    await press('Quitar pick 1');
-    expect(screen.queryByText('primero')).toBeNull();
-    expect(screen.getByText('Pick 1 · Normal')).toBeTruthy();
-    expect(screen.getByText('segundo')).toBeTruthy();
-  });
-
-  it('subir cambia el orden del envío', async () => {
-    await mount();
-    await draft('uno', 'primero');
-    await draft('dos', 'segundo');
-    await press('Subir pick 2');
-    await press('Enviar 2 picks');
-    await waitFor(() => expect(sendPicks).toHaveBeenCalled());
-    const [picks] = sendPicks.mock.calls[0];
-    expect(picks.map((item: { prompt: string }) => item.prompt)).toEqual(['segundo', 'primero']);
-  });
-
-  it('abrir una ficha permite editarla en su lugar', async () => {
-    await mount();
-    await draft('uno', 'primero');
-    await draft('dos', 'segundo');
-    await press('Editar pick 1');
-    expect((field() as HTMLTextAreaElement).value).toBe('primero');
-    write('primero editado');
-    await press('Añadir otro');
-    expect(draftStore.getState().drafts.map(item => item.text)).toEqual(['primero editado', 'segundo']);
-  });
-
-  it('con un solo pick en el borrador se envía como un pedido normal', async () => {
-    await mount();
-    await draft('uno', 'solo uno');
-    await press('Enviar el pick');
+  it('con un solo pick con texto se envía como un pedido normal', async () => {
+    await mountMulti(['uno', 'dos']);
+    await writePick(1, 'solo uno');
+    await press('Enviar todo');
     await waitFor(() => expect(sendEvent).toHaveBeenCalled());
     expect(sendPicks).not.toHaveBeenCalled();
     expect(sendEvent.mock.calls[0][0]).toBe('solo uno');
   });
 
+  it('cada pick conserva su tipo, desde su caja o desde la lista', async () => {
+    await mountMulti();
+    await writePick(1, 'un precio', 'Insertar');
+    await writePick(2, 'segundo');
+    await writePick(3, 'tercero');
+    await press('3 picks ▴');
+    const types = screen.getAllByRole('button', { name: 'Normal' });
+    await act(async () => types[1].click());
+    await act(async () => screen.getByRole('menuitemradio', { name: 'Insertar' }).click());
+    await press('Enviar todo');
+    const [picks] = sendPicks.mock.calls[0];
+    expect(picks.map((item: { template: string }) => item.template)).toEqual(['insert', 'standard', 'insert']);
+  });
+
+  it('la lista edita el texto y quitar un pick renumera los demás', async () => {
+    await mountMulti(['uno', 'dos']);
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo');
+    await press('2 picks ▴');
+    const area = screen.getAllByPlaceholderText('¿Qué cambiar o preguntar?')[1];
+    fireEvent.input(area, { target: { value: 'segundo editado' } });
+    expect(draftStore.getState().drafts[1].text).toBe('segundo editado');
+    await press('Quitar pick 1');
+    expect(draftStore.getState().drafts.map(item => item.text)).toEqual(['segundo editado']);
+    expect(pinOf(1).textContent).toBe('1');
+    expect(screen.queryByRole('button', { name: 'Pick 2' })).toBeNull();
+  });
+
+  it('el ojo oculta y vuelve a mostrar los pines', async () => {
+    await mountMulti(['uno', 'dos']);
+    await press('Ocultar pines');
+    expect(document.querySelectorAll('.pin')).toHaveLength(0);
+    await press('Mostrar pines');
+    expect(document.querySelectorAll('.pin')).toHaveLength(2);
+  });
+
+  it('Escape y Vaciar salen del modo y quitan los picks', async () => {
+    await mountMulti(['uno', 'dos']);
+    await press('Vaciar');
+    expect(draftStore.getState().drafts).toEqual([]);
+    await startMulti();
+    await pins(['uno']);
+    act(() => void fireEvent.keyDown(document, { key: 'Escape' }));
+    expect(draftStore.getState().drafts).toEqual([]);
+    expect(screen.getByRole('button', { name: 'Multi-pick' }).getAttribute('aria-pressed')).toBe('false');
+  });
+
   it('un resultado parcial marca cada elemento con su estado', async () => {
-    await mount();
-    await draft('uno', 'primero');
-    await draft('dos', 'segundo');
-    await press('Enviar 2 picks');
+    await mountMulti(['uno', 'dos']);
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo');
+    await press('Enviar todo');
     await waitFor(() => expect(sendPicks).toHaveBeenCalled());
     await act(async () =>
       handler({
@@ -231,12 +267,11 @@ describe('estilos computados', () => {
     document.getElementById('uno')!.style.color = 'rgb(0, 0, 255)';
     document.getElementById('dos')!.style.color = 'rgb(0, 128, 0)';
     await mountWith(withStyles(['color']));
-    await draft('uno', 'primero');
-    await pickElement('dos');
-    await act(async () => screen.getByRole('button', { name: 'Normal' }).click());
-    await act(async () => screen.getByRole('menuitemradio', { name: 'Insertar' }).click());
-    write('segundo');
-    await press('Enviar');
+    await startMulti();
+    await pins(['uno', 'dos']);
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo', 'Insertar');
+    await press('Enviar todo');
     await waitFor(() => expect(sendPicks).toHaveBeenCalled());
     const [picks] = sendPicks.mock.calls[0];
     expect(picks[0].element.styles).toEqual({ color: 'rgb(0, 0, 255)' });

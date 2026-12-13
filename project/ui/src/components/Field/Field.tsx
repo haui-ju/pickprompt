@@ -6,7 +6,7 @@ export interface FieldProps {
   value: string;
   placeholder: string;
   onChange: (value: string) => void;
-  onSubmit: () => void;
+  onSubmit?: () => void;
 }
 
 export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) => {
@@ -24,7 +24,7 @@ export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) =>
   }, [value]);
 
   const submitOnEnter = (event: KeyboardEvent) => {
-    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    if (!onSubmit || event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
     event.preventDefault();
     onSubmit();
   };

@@ -34,7 +34,7 @@ node project/cli/dist/index.js check
 | 5 | Plantilla con `model` en el encabezado | Claude delega en un subagente con ese modelo |
 | 6 | Tipo "Preguntar" con una pregunta de opciones | El panel muestra las opciones y la respuesta llega como evento con `replyTo` |
 | 7 | Tipo "Insertar" con una posición | El cambio aparece en el lado elegido del elemento |
-| 8 | Tres picks en un envío (Normal, Insertar con posición y Preguntar) | Un solo evento; Claude responde con el bloque `picks`; cada elemento se marca con su número y estado |
+| 8 | Pulsar el botón multi-pick (la mira) y hacer clic en tres elementos; pasar por cada pin y escribir (Normal, Insertar con posición y Preguntar); pulsar Enviar todo | Un solo evento; Claude responde con el bloque `picks`; cada elemento se marca con su número y estado |
 | 9 | Un pick imposible de hacer entre varios | Estado general `partial`: el fallido en rojo, los demás en verde, y una sola entrada del historial con los picks numerados |
 | 10 | Una plantilla con `styles: true` (o una lista) y un pedido de estilo, como "hazlo más grande" | `element.styles` llega con los valores reales y Claude los usa en vez de adivinar desde las clases |
 | 11 | Adjuntar un JSON y una imagen a un pedido y pedirle algo que dependa de ellos | El evento lleva `attachments`; Claude abre los archivos y se nota que los usó |

@@ -19,7 +19,7 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","position":"right","picks":[…],"element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","rerunOf":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}},"picks":[…],"attachments":[{"name":"…","kind":"image","path":"…"}]}`
 
 `page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`: si ese pedido terminó en `question`, el `prompt` es la respuesta del usuario a tu pregunta.
 

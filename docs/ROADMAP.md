@@ -71,7 +71,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | Bloque | Resultado |
 | --- | --- |
 | Robustez | Servidor con reconexión y cola con identificadores (F1.1); poll que no se queda mudo (F1.2) |
-| Rendimiento | Cargador de 1,6 KB como máximo y panel bajo demanda, de 25 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
+| Rendimiento | Cargador de 1,6 KB como máximo y panel bajo demanda, de 27 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
 | Aislamiento | Overlay en Shadow DOM (F1.4) |
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
@@ -160,6 +160,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 2 | `fase3-estilos-computados` | F3.9 | Archivado; prueba manual en el cierre del MVP |
 | 3 | `fase3-adjuntos-y-captura` | F3.7, F3.8 | Archivado; prueba manual en el cierre del MVP |
 | 4 | `fase3-dialogo-de-historial` | F3.12 | Archivado; prueba manual en el cierre del MVP |
+| 5 | `fase3-multi-pick-del-dock` | F3.1 (según la maqueta) | Archivado; prueba manual en el cierre del MVP |
 
 ---
 

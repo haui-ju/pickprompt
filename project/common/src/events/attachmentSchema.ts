@@ -13,9 +13,11 @@ export const attachmentSchema = z.object({
 
 export type AttachmentInput = z.infer<typeof attachmentSchema>;
 
-export interface SavedAttachment {
-  name: string;
-  kind: 'image' | 'file';
-  path: string;
-  pick?: number;
-}
+export const savedAttachmentSchema = z.object({
+  name: z.string(),
+  kind: z.enum(['image', 'file']),
+  path: z.string(),
+  pick: z.number().int().positive().optional(),
+});
+
+export type SavedAttachment = z.infer<typeof savedAttachmentSchema>;

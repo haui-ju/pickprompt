@@ -12,6 +12,7 @@ import { iconCss } from '../components/Icon';
 import { kbdCss } from '../components/Kbd';
 import { listItemCss } from '../components/ListItem';
 import { logoCss } from '../components/Logo';
+import { pinCss } from '../components/Pin';
 import { noticeCss } from '../components/Notice';
 import { statusDotCss } from '../components/StatusDot';
 import { tableCss } from '../components/Table';
@@ -31,9 +32,11 @@ import { attachmentsCss } from './Attachments';
 import { composerCss } from './Composer';
 import { dockCss } from './Dock';
 import { dockStatusCss } from './Dock/DockStatus';
-import { draftListCss } from './DraftList';
 import { elementCardCss } from './ElementCard';
 import { liveActivityCss } from './LiveActivity';
+import { pickListCss } from './PickList';
+import { pickTrayCss } from './PickTray';
+import { pinMarksCss } from './PinMarks';
 import { positionPickerCss } from './PositionPicker';
 import { queueListCss } from './QueueList';
 import { requestStatusCss } from './RequestStatus';
@@ -54,6 +57,7 @@ export const STYLES = [
   highlightCss,
   liveActivityCss,
   chipCss,
+  pinCss,
   cardCss,
   codeBlockCss,
   collapsibleCss,
@@ -80,6 +84,8 @@ export const STYLES = [
   dockStatusCss,
   elementCardCss,
   queueListCss,
-  draftListCss,
+  pickTrayCss,
+  pickListCss,
+  pinMarksCss,
   attachmentsCss,
 ].join('');

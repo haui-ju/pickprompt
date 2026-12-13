@@ -3,14 +3,19 @@ import { useLayoutEffect, useState } from 'preact/hooks';
 import { Button } from '../../components/Button';
 import { useDismiss } from '../../components/common';
 import { Icon } from '../../components/Icon';
-import { selectedTemplate, templateStore } from '../store/templateStore';
+import { templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
 
 const BOTTOM_SPACE = 90;
 
-export const TypePicker = ({ onChoose }: { onChoose: () => void }) => {
+export interface TypePickerProps {
+  chosen?: string;
+  onChoose: (key: string) => void;
+}
+
+export const TypePicker = ({ chosen, onChoose }: TypePickerProps) => {
   const templates = useStore(templateStore, state => state.templates);
-  const selected = useStore(templateStore, selectedTemplate);
+  const selected = templates.find(item => item.key === chosen) ?? templates.find(item => item.default);
   const [open, setOpen] = useState(false);
   const [above, setAbove] = useState(false);
   const box = useDismiss(open, () => setOpen(false));
@@ -28,9 +33,8 @@ export const TypePicker = ({ onChoose }: { onChoose: () => void }) => {
   };
 
   const choose = (key: string) => {
-    templateStore.setState({ chosen: key });
     setOpen(false);
-    onChoose();
+    onChoose(key);
   };
 
   if (!selected) return <span class="type-picker" />;

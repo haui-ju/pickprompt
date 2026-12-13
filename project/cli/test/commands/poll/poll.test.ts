@@ -52,6 +52,24 @@ describe('poll', () => {
     await until(async () => (await stateOf(id)) === 'delivered');
   });
 
+  it('imprime los picks y los adjuntos guardados del evento', async () => {
+    env = await setup();
+    const { lines } = start();
+    await until(async () => (await (await env.api('/health')).json()).agentConnected);
+    const picks = [
+      { prompt: 'uno', template: 'standard', element: { tag: 'h1' } },
+      { prompt: 'dos', template: 'ask', element: { tag: 'p' } },
+    ];
+    const attachments = [{ name: 'a.json', mime: 'application/json', data: btoa('{}'), pick: 2 }];
+    await env.api('/events', { prompt: '1. uno\n2. dos', picks, attachments });
+    await until(() => lines.length === 1);
+    const event = JSON.parse(lines[0]);
+    expect(event.picks).toEqual(picks);
+    expect(event.attachments).toEqual([
+      { name: 'a.json', kind: 'file', path: expect.stringMatching(/files\/pick2-1-a\.json$/), pick: 2 },
+    ]);
+  });
+
   it('imprime el texto, las clases y la ubicación del elemento', async () => {
     env = await setup();
     const { lines } = start();

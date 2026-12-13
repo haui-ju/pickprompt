@@ -6,12 +6,14 @@ import { MAX_ASIDE } from '../../pick/createLayers';
 import { describeElement } from '../../pick/describeElement';
 import { startPick } from '../../pick/startPick';
 import { draftStore } from './draftStore';
+import { saveEditing } from './saveEditing';
 import { serverStore } from './serverStore';
 import { session } from './session';
 import { threadStore } from './threadStore';
 
 interface PickState {
   picking: boolean;
+  multi: boolean;
   composing: boolean;
   hovered?: { element: Element; label: string; aside: Element[] };
   picked?: Element;
@@ -19,6 +21,7 @@ interface PickState {
   locating?: Promise<PickedElement['source']>;
   stop?: () => void;
   togglePick: () => void;
+  toggleMulti: () => void;
   cancel: () => void;
 }
 
@@ -54,19 +57,47 @@ const select = (element: Element) => {
   });
 };
 
+const pin = (element: Element) => {
+  saveEditing();
+  draftStore.setState(state => ({
+    drafts: [
+      ...state.drafts,
+      { element, target: describeElement(element), text: '', attachments: [], locating: locate(element) },
+    ],
+  }));
+  pickStore.setState({ composing: false });
+  begin(true);
+};
+
+const begin = (multi: boolean) => {
+  const { cancel } = pickStore.getState();
+  const through = serverStore.getState().through.signature;
+  const stop = startPick(document, session.host, multi ? pin : select, {
+    hover,
+    cancel: multi ? cancel : () => pickStore.setState({ picking: false }),
+    through,
+  });
+  pickStore.setState({ picking: true, multi, stop });
+};
+
 export const pickStore = createStore<PickState>()((set, get) => ({
   picking: false,
+  multi: false,
   composing: false,
   togglePick: () => {
-    if (get().picking) return get().cancel();
-    const cancel = () => set({ picking: false });
-    const through = serverStore.getState().through.signature;
-    const stop = startPick(document, session.host, select, { hover, cancel, through });
-    set({ picking: true, composing: false, stop });
+    if (get().picking && !get().multi) return get().cancel();
+    get().cancel();
+    begin(false);
+    set({ composing: false });
+  },
+  toggleMulti: () => {
+    if (get().multi) return get().cancel();
+    get().cancel();
+    begin(true);
   },
   cancel: () => {
     get().stop?.();
-    draftStore.setState({ editing: undefined });
-    set({ picking: false, composing: false, hovered: undefined });
+    draftStore.setState(get().multi ? { drafts: [], editing: undefined, listOpen: false } : { editing: undefined });
+    set({ picking: false, multi: false, composing: false, hovered: undefined });
   },
 }));

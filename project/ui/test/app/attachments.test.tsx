@@ -54,7 +54,7 @@ const mount = async () => {
 };
 
 beforeEach(() => {
-  draftStore.setState({ drafts: [], editing: undefined });
+  draftStore.setState({ drafts: [], editing: undefined, pinsHidden: false, listOpen: false });
   document.body.innerHTML = '<div id="host"></div><button id="uno">Uno</button><p id="dos">Dos</p>';
   sendEvent.mockReset().mockResolvedValue('single-1');
   sendPicks.mockReset().mockResolvedValue('multi-1');
@@ -135,15 +135,20 @@ describe('adjuntos', () => {
 
   it('en un envío múltiple cada adjunto lleva el número de su pick', async () => {
     await mount();
+    await press('Multi-pick');
+    await pickElement('uno');
+    await pickElement('dos');
+    await act(async () => void fireEvent.pointerEnter(screen.getByRole('button', { name: 'Pick 1' })));
     await attach(file('uno.txt'));
     await screen.findByText('uno.txt');
     write('primero');
-    await press('Añadir otro');
-    await pickElement('dos');
+    await press('Guardar pick');
+    await act(async () => void fireEvent.pointerEnter(screen.getByRole('button', { name: 'Pick 2' })));
     await attach(file('dos.txt'));
     await screen.findByText('dos.txt');
     write('segundo');
-    await press('Enviar');
+    await press('Guardar pick');
+    await press('Enviar todo');
     await waitFor(() => expect(sendPicks).toHaveBeenCalled());
     const attachments = sendPicks.mock.calls[0][2];
     expect(attachments.map((item: { name: string; pick: number }) => [item.name, item.pick])).toEqual([

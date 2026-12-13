@@ -16,24 +16,19 @@ export interface Draft {
 interface DraftState {
   drafts: Draft[];
   editing?: number;
+  pinsHidden: boolean;
+  listOpen: boolean;
+  update: (index: number, changes: Partial<Draft>) => void;
   remove: (index: number) => void;
-  moveUp: (index: number) => void;
 }
 
 export const draftStore = createStore<DraftState>()(set => ({
   drafts: [],
+  pinsHidden: false,
+  listOpen: false,
+  update: (index, changes) =>
+    set(state => ({ drafts: state.drafts.map((draft, item) => (item === index ? { ...draft, ...changes } : draft)) })),
   remove: index => set(state => ({ drafts: state.drafts.filter((_, item) => item !== index), editing: undefined })),
-  moveUp: index =>
-    set(state => {
-      const drafts = [...state.drafts];
-      [drafts[index - 1], drafts[index]] = [drafts[index], drafts[index - 1]];
-      return { drafts, editing: undefined };
-    }),
 }));
 
-export const collectPicks = (current?: Draft) => {
-  const { drafts, editing } = draftStore.getState();
-  if (!current) return drafts;
-  if (editing === undefined) return [...drafts, current];
-  return drafts.map((draft, index) => (index === editing ? current : draft));
-};
+export const writtenDrafts = () => draftStore.getState().drafts.filter(draft => draft.text.trim());

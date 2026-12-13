@@ -26,9 +26,9 @@ export const Button = ({
   return (
     <button
       type="button"
+      aria-pressed={active}
       {...native}
       class={`button${sizeClass} ${lookClass(variant, tone, active)}`}
-      aria-pressed={active}
     >
       {children}
     </button>

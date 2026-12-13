@@ -6,15 +6,15 @@ import { Chip } from '../../components/Chip';
 import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
-import { IconAction } from '../../components/IconAction';
 import { Tooltip } from '../../components/Tooltip';
 import { formatTarget } from '../../pick/formatTarget';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
 import { AttachButtons, AttachmentChips } from '../Attachments';
-import { addDraft } from '../store/addDraft';
+import { closeComposer } from '../store/closeComposer';
 import { draftStore } from '../store/draftStore';
 import { pickStore } from '../store/pickStore';
+import { pinHover } from '../store/pinHover';
 import { requestStore } from '../store/requestStore';
 import { selectedTemplate, templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
@@ -26,11 +26,6 @@ const PLACEHOLDER = '¿Qué quieres cambiar?';
 
 const WIDTH = 420;
 
-const close = () => {
-  draftStore.setState({ editing: undefined });
-  pickStore.setState({ composing: false });
-};
-
 export const Composer = () => {
   const composing = useStore(pickStore, state => state.composing);
   const picked = useStore(pickStore, state => state.picked);
@@ -40,7 +35,9 @@ export const Composer = () => {
   const send = useStore(requestStore, state => state.send);
   const result = useStore(requestStore, state => state.result);
   const rect = useElementRect(composing ? picked : undefined);
-  const box = useDismiss(composing, close);
+  const editing = useStore(draftStore, state => state.editing);
+  const chosen = useStore(templateStore, state => state.chosen);
+  const box = useDismiss(composing, closeComposer);
 
   useLayoutEffect(() => {
     if (!composing) return;
@@ -62,25 +59,39 @@ export const Composer = () => {
       tabIndex={-1}
       ref={box}
       style={placeNear(rect, view, WIDTH)}
+      onPointerEnter={editing === undefined ? undefined : pinHover.hold}
+      onPointerLeave={editing === undefined ? undefined : pinHover.release}
     >
       <Field
         value={text}
         placeholder={PLACEHOLDERS[template] ?? PLACEHOLDER}
         onChange={value => requestStore.setState({ text: value })}
-        onSubmit={send}
+        onSubmit={editing === undefined ? send : closeComposer}
       />
       <AttachmentChips />
       <div class="composer-bar">
         <Chip tone="brand" variant="soft-outline">
-          {target.tag}
+          {editing === undefined ? target.tag : `${editing + 1} · ${target.tag}`}
         </Chip>
-        <TypePicker onChoose={focusField} />
+        <TypePicker
+          chosen={chosen}
+          onChoose={key => {
+            templateStore.setState({ chosen: key });
+            focusField();
+          }}
+        />
         {template === INSERT_TEMPLATE && <PositionPicker />}
         <AttachButtons />
-        <IconAction label="Añadir otro" icon="plus" disabled={!text.trim()} onClick={addDraft} />
-        <Tooltip text="Enviar">
-          <Button size="icon" variant="solid" tone="brand" aria-label="Enviar" onClick={send} disabled={!text.trim()}>
-            <Icon name="send" />
+        <Tooltip text={editing === undefined ? 'Enviar' : 'Guardar pick'}>
+          <Button
+            size="icon"
+            variant="solid"
+            tone="brand"
+            aria-label={editing === undefined ? 'Enviar' : 'Guardar pick'}
+            onClick={editing === undefined ? send : closeComposer}
+            disabled={editing === undefined && !text.trim()}
+          >
+            <Icon name={editing === undefined ? 'send' : 'check'} />
           </Button>
         </Tooltip>
       </div>

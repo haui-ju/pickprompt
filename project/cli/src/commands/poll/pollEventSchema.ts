@@ -1,3 +1,4 @@
+import { savedAttachmentSchema } from '@pickprompt/common/attachmentSchema';
 import { newEventSchema } from '@pickprompt/common/newEventSchema';
 import { z } from 'zod';
 
@@ -9,6 +10,9 @@ export const pollEventSchema = z.object({
   model: z.string().optional(),
   page: z.string().optional(),
   replyTo: newEventSchema.shape.replyTo,
+  rerunOf: newEventSchema.shape.rerunOf,
   position: newEventSchema.shape.position,
   element: newEventSchema.shape.element,
+  picks: newEventSchema.shape.picks,
+  attachments: z.array(savedAttachmentSchema).optional(),
 });
