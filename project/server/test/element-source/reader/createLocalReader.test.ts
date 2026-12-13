@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,11 +8,6 @@ import { isLocalOrigin } from '../../../src/http/isLocalOrigin';
 import { createLocalReader } from '../../../src/element-source/reader/createLocalReader';
 
 let root: string;
-
-const write = (path: string) => {
-  mkdirSync(dirname(join(root, path)), { recursive: true });
-  writeFileSync(join(root, path), 'export {};\n');
-};
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'pickprompt-source-'));

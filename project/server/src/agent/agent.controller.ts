@@ -2,9 +2,10 @@ import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import type { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
 
+import type { TemplatesService } from '../templates/templates.service';
 import type { AgentService } from './agent.service';
 
-export const agentController = (app: Hono, agent: AgentService) => {
+export const agentController = (app: Hono, agent: AgentService, templates: TemplatesService) => {
   app.get('/agent/stream', c => {
     if (agent.listening && c.req.query('takeover') === undefined) {
       return c.json({ code: ERROR_CODES.alreadyListening }, 409);
@@ -15,7 +16,10 @@ export const agentController = (app: Hono, agent: AgentService) => {
         new Promise<void>(resolve => {
           void stream.write(': ok\n\n');
           const detach = agent.attach({
-            send: event => void stream.writeSSE({ event: 'prompt', data: JSON.stringify(event) }),
+            send: event => {
+              const data = JSON.stringify({ ...event, rules: templates.rulesFor(event.template) });
+              void stream.writeSSE({ event: 'prompt', data });
+            },
             close: resolve,
           });
           stream.onAbort(() => {

@@ -44,8 +44,8 @@ describe('poll', () => {
     await until(async () => (await (await env.api('/health')).json()).agentConnected);
     const { id } = await (await env.api('/events', { prompt: 'di hola', element: { tag: 'h1' } })).json();
     await until(() => lines.length === 1);
-    const event = { type: 'prompt', id, prompt: 'di hola', mode: 'change', element: { tag: 'h1' } };
-    expect(JSON.parse(lines[0])).toEqual(event);
+    const event = { type: 'prompt', id, prompt: 'di hola', template: 'standard', element: { tag: 'h1' } };
+    expect(JSON.parse(lines[0])).toEqual({ ...event, rules: expect.stringContaining('Haz el cambio') });
     await until(async () => (await stateOf(id)) === 'delivered');
   });
 
@@ -68,9 +68,10 @@ describe('poll', () => {
     env = await setup();
     const { lines } = start();
     await until(async () => (await (await env.api('/health')).json()).agentConnected);
-    await env.api('/events', { prompt: '¿y eso?', mode: 'ask', replyTo: 'anterior' });
+    await env.api('/events', { prompt: '¿y eso?', template: 'ask', page: '/rooms?id=5#precio', replyTo: 'anterior' });
     await until(() => lines.length === 1);
-    expect(JSON.parse(lines[0])).toMatchObject({ mode: 'ask', replyTo: 'anterior' });
+    expect(JSON.parse(lines[0])).toMatchObject({ template: 'ask', page: '/rooms', replyTo: 'anterior' });
+    expect(JSON.parse(lines[0]).rules).toContain('No modifiques ningún archivo');
   });
 
   it('entrega en orden los eventos creados antes de conectar', async () => {

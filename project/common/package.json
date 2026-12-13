@@ -14,10 +14,11 @@
     "./rawFrameSchema": "./src/element-source/rawFrameSchema.ts",
     "./replySchema": "./src/events/replySchema.ts",
     "./replyStatus": "./src/events/replyStatus.ts",
-    "./requestMode": "./src/events/requestMode.ts",
     "./serverMessage": "./src/protocol/serverMessage.ts",
     "./shortcut": "./src/preferences/shortcut.ts",
     "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
+    "./templateIcons": "./src/templates/templateIcons.ts",
+    "./templateSummary": "./src/templates/templateSummary.ts",
     "./theme": "./src/preferences/theme.ts",
     "./tokenHeader": "./src/protocol/tokenHeader.ts"
   },

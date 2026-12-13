@@ -41,11 +41,13 @@ describe('init', () => {
       'app/layout.tsx',
       '.pickprompt/config.yaml',
       '.pickprompt/shortcuts.yaml',
+      '.pickprompt/templates/',
       '.gitignore',
     ]);
     expect(read('app/layout.tsx')).toContain(`<body>{children}${TAG}</body>`);
     expect(read('.pickprompt/config.yaml')).toContain('port: 4300');
     expect(read('.gitignore')).toBe(IGNORED);
+    expect(read('.pickprompt/templates/ask.md')).toContain('name: Preguntar');
   });
 
   it('usa el puerto, los orígenes y la condición indicados', () => {
@@ -85,7 +87,7 @@ describe('init', () => {
   it('con manual no toca el layout y devuelve la línea', () => {
     write('app/layout.tsx', LAYOUT);
     expect(init(root, { manual: true })).toEqual({
-      changed: ['.pickprompt/config.yaml', '.pickprompt/shortcuts.yaml', '.gitignore'],
+      changed: ['.pickprompt/config.yaml', '.pickprompt/shortcuts.yaml', '.pickprompt/templates/', '.gitignore'],
       tag: TAG,
     });
     expect(read('app/layout.tsx')).toBe(LAYOUT);

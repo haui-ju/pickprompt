@@ -16,6 +16,7 @@ const mount = () =>
         sendEvent,
         remove: vi.fn(),
         giveUp: vi.fn(),
+        templates: vi.fn().mockResolvedValue([]),
         getEvent: vi.fn(),
         locate: vi.fn(),
         open: vi.fn(),

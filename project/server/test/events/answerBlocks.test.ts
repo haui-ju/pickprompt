@@ -11,7 +11,7 @@ let cwd: string;
 afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 
 describe('bloques de una respuesta', () => {
-  it('se guardan en el evento solo para preguntas respondidas', async () => {
+  it('se guardan en el evento en toda respuesta que no sea un error', async () => {
     cwd = mkdtempSync(join(tmpdir(), 'pickprompt-answer-'));
     mkdirSync(join(cwd, '.pickprompt'), { recursive: true });
     writeFileSync(join(cwd, '.pickprompt/config.yaml'), 'deliverQueued: true\n');
@@ -24,16 +24,16 @@ describe('bloques de una respuesta', () => {
           body: body ? JSON.stringify(body) : undefined,
         })
       ).json();
-    const answered = async (mode: string | undefined, status: string) => {
-      const { id } = await call('/events', { prompt: 'x', mode });
+    const answered = async (template: string | undefined, status: string) => {
+      const { id } = await call('/events', { prompt: 'x', template });
       await call(`/events/${id}/reply`, { status, message: '> sí' });
       return call(`/events/${id}`);
     };
 
     expect((await answered('ask', 'answer')).blocks).toEqual([{ type: 'conclusion', content: [{ text: 'sí' }] }]);
-    expect((await answered('change', 'answer')).blocks).toBeUndefined();
+    expect((await answered('standard', 'done')).blocks).toEqual([{ type: 'conclusion', content: [{ text: 'sí' }] }]);
     expect((await answered('ask', 'error')).blocks).toBeUndefined();
-    expect((await answered(undefined, 'done')).mode).toBe('change');
+    expect((await answered(undefined, 'done')).template).toBe('standard');
     await server.close();
   });
 });

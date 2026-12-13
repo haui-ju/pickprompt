@@ -16,6 +16,8 @@ import type { EventsService } from './events/events.service';
 import { createOriginMatcher } from './http/createOriginMatcher';
 import { originCors } from './http/originCors';
 import { requireToken } from './http/requireToken';
+import { templatesController } from './templates/templates.controller';
+import type { TemplatesService } from './templates/templates.service';
 import { uiController } from './ui/ui.controller';
 import { statusController } from './status/status.controller';
 
@@ -32,6 +34,7 @@ interface AppDependencies {
   through: Shortcut;
   elementSource: ElementSourceService;
   editor: EditorService;
+  templates: TemplatesService;
 }
 
 export const createApp = ({
@@ -47,6 +50,7 @@ export const createApp = ({
   readTheme,
   loaderPrefix,
   through,
+  templates,
 }: AppDependencies) => {
   const app = new Hono();
   const isAllowed = createOriginMatcher(origins);
@@ -58,7 +62,8 @@ export const createApp = ({
   editorController(app, editor);
   configController(app, cwd);
   statusController(app, queue, agent);
-  agentController(app, agent);
+  agentController(app, agent, templates);
+  templatesController(app, templates);
   app.notFound(c => c.json({ code: ERROR_CODES.notFound }, 404));
   app.onError((_error, c) => c.json({ code: ERROR_CODES.internal }, 500));
   return app;

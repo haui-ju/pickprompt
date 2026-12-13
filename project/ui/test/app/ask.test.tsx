@@ -35,6 +35,10 @@ const ask = async (question: string) => {
         saveTheme: vi.fn(),
         remove: vi.fn(),
         giveUp: vi.fn(),
+        templates: vi.fn().mockResolvedValue([
+          { key: 'standard', name: 'Normal', icon: 'edit', default: true },
+          { key: 'ask', name: 'Preguntar', icon: 'ask', default: false },
+        ]),
       }}
       subscribe={fn => {
         handler = fn;
@@ -42,9 +46,11 @@ const ask = async (question: string) => {
       }}
     />,
   );
+  await act(async () => handler({ type: 'server', up: true }));
   fireEvent.click(screen.getByText('Pick'));
   await act(() => button.click());
-  act(() => screen.getByRole('radio', { name: 'Preguntar' }).click());
+  act(() => screen.getByRole('button', { name: 'Normal' }).click());
+  await act(async () => screen.getByRole('menuitemradio', { name: 'Preguntar' }).click());
   fireEvent.input(screen.getByPlaceholderText('¿Qué quieres saber?'), { target: { value: question } });
   await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Enviar' })));
 };
@@ -61,7 +67,7 @@ afterEach(() => cleanup());
 describe('preguntar', () => {
   it('envía en modo pregunta y abre la ventana con todos los bloques', async () => {
     await ask('¿de dónde sale?');
-    expect(sendEvent.mock.calls[0][2]).toEqual({ mode: 'ask', replyTo: undefined });
+    expect(sendEvent.mock.calls[0][2]).toEqual({ template: 'ask', replyTo: undefined });
     expect(screen.queryByRole('dialog')).toBeNull();
     answer('a-1');
     const dialog = screen.getByRole('dialog', { name: 'Respuesta' });
@@ -88,7 +94,7 @@ describe('preguntar', () => {
     answer('a-1');
     fireEvent.input(screen.getByPlaceholderText('Seguir preguntando…'), { target: { value: 'segunda' } });
     await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Preguntar más' })));
-    expect(sendEvent.mock.calls[1][2]).toEqual({ mode: 'ask', replyTo: 'a-1' });
+    expect(sendEvent.mock.calls[1][2]).toEqual({ template: 'ask', replyTo: 'a-1' });
     answer('a-2', [{ type: 'text', content: [{ text: 'otra respuesta' }] }]);
     const questions = [...document.querySelectorAll('.answer-question')].map(node => node.textContent);
     expect(questions).toEqual(['primera', 'segunda']);

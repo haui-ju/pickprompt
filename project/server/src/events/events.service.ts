@@ -4,6 +4,7 @@ import type { ReplyBody } from '@pickprompt/common/replySchema';
 
 import { parseAnswer } from '../answer/parseAnswer';
 import type { AgentService } from '../agent/agent.service';
+import type { TemplatesService } from '../templates/templates.service';
 import type { UiService } from '../ui/ui.service';
 import type { EventQueue } from './queue/EventQueue';
 import { QueueError } from './queue/QueueError';
@@ -13,13 +14,15 @@ export class EventsService {
     private readonly queue: EventQueue,
     private readonly agent: AgentService,
     private readonly ui: UiService,
+    private readonly templates: TemplatesService,
     private readonly now: () => number,
     private readonly deliverQueued: boolean,
   ) {}
 
   create(input: NewEvent) {
     if (!this.agent.connected && !this.deliverQueued) return undefined;
-    const event = this.queue.create(input, this.now());
+    const template = input.template ?? this.templates.defaultKey();
+    const event = this.queue.create({ ...input, template }, this.now());
     this.advance();
     return event;
   }
@@ -38,7 +41,7 @@ export class EventsService {
   reply(id: string, body: ReplyBody) {
     try {
       const event = this.queue.reply(id, body, this.now());
-      if (event.mode === 'ask' && event.state === 'answer') event.blocks = parseAnswer(event.message ?? '');
+      if (event.state !== 'error') event.blocks = parseAnswer(event.message ?? '');
       this.ui.announceReply(event);
       this.advance();
       return event;

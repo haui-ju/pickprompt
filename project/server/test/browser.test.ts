@@ -173,7 +173,7 @@ describe('WebSocket /overlay/socket', () => {
       body: JSON.stringify({ status: 'done', message: 'listo' }),
     });
     await waitFor(() => messages.length === 2);
-    expect(messages[1]).toEqual({ type: 'reply', id, status: 'done', message: 'listo' });
+    expect(messages[1]).toMatchObject({ type: 'reply', id, status: 'done', message: 'listo' });
   });
 });
 

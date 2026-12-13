@@ -17,6 +17,7 @@ import { EventsService } from './events/events.service';
 import { readShortcuts } from './shortcuts/readShortcuts';
 import { DEFAULT_PICK } from './shortcuts/shortcutsSchema';
 import { shortcutSignature } from './shortcuts/shortcutSignature';
+import { TemplatesService } from './templates/templates.service';
 import { UiService } from './ui/ui.service';
 import { removeSession } from './session/removeSession';
 import { writeSession } from './session/writeSession';
@@ -57,7 +58,8 @@ export const startServer = async ({
     delivered: () => ui.announceQueue(),
     lost: () => events.agentLost(),
   });
-  const events: EventsService = new EventsService(queue, agent, ui, now, config.deliverQueued);
+  const templates = new TemplatesService(cwd);
+  const events: EventsService = new EventsService(queue, agent, ui, templates, now, config.deliverQueued);
 
   const elementSource = new ElementSourceService(cwd, fetch, isReadable);
 
@@ -71,6 +73,7 @@ export const startServer = async ({
     overlayFile,
     elementSource,
     editor,
+    templates,
     cwd,
     origins: config.origins,
     readTheme: () => readConfig(cwd).theme,

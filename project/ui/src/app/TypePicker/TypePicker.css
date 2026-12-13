@@ -1,0 +1,59 @@
+.type-picker {
+  margin-left: auto;
+}
+
+.type-picker > .button {
+  gap: 5px;
+  color: var(--pickprompt-muted);
+}
+
+.type-grid {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 104px);
+  gap: 2px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+  outline: 0;
+}
+
+.type-grid-above {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.type-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+button.type-tile:hover,
+.type-tile[aria-checked='true'] {
+  background: var(--pickprompt-raised);
+}
+
+.type-tile[aria-checked='true'] {
+  color: var(--pickprompt-accent);
+}
+
+.type-tile > .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.type-add {
+  border: 1px dashed var(--pickprompt-border);
+  color: var(--pickprompt-muted);
+}

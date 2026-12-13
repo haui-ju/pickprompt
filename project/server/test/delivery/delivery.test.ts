@@ -38,6 +38,13 @@ const listen = async () => {
   const response = await request('/agent/stream');
   const reader = response.body!.getReader();
   const received: string[] = [];
+  const receive = async (frame: string) => {
+    const data = frame.split('\n').find(line => line.startsWith('data: '));
+    if (!data) return;
+    const event = JSON.parse(data.slice(6));
+    received.push(event.prompt);
+    await request(`/agent/ack/${event.id}`, 'POST', {});
+  };
   controller.signal.addEventListener('abort', () => void reader.cancel());
   void (async () => {
     const decoder = new TextDecoder();
@@ -48,13 +55,7 @@ const listen = async () => {
       buffer += decoder.decode(value, { stream: true });
       const frames = buffer.split('\n\n');
       buffer = frames.pop() ?? '';
-      for (const frame of frames) {
-        const data = frame.split('\n').find(line => line.startsWith('data: '));
-        if (!data) continue;
-        const event = JSON.parse(data.slice(6));
-        received.push(event.prompt);
-        await request(`/agent/ack/${event.id}`, 'POST', {});
-      }
+      for (const frame of frames) await receive(frame);
     }
   })().catch(() => undefined);
   return { received, stop: () => controller.abort() };

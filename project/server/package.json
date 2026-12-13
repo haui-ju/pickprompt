@@ -10,7 +10,9 @@
     "./createConfig": "./src/config/createConfig.ts",
     "./configSchema": "./src/config/configSchema.ts",
     "./configError": "./src/config/ConfigError.ts",
-    "./createShortcuts": "./src/shortcuts/createShortcuts.ts"
+    "./createShortcuts": "./src/shortcuts/createShortcuts.ts",
+    "./createTemplates": "./src/templates/createTemplates.ts",
+    "./readTemplates": "./src/templates/reader/readTemplates.ts"
   },
   "scripts": {
     "build": "tsup",

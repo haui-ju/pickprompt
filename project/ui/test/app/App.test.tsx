@@ -11,6 +11,7 @@ const open = vi.fn();
 const saveTheme = vi.fn();
 const remove = vi.fn();
 const giveUp = vi.fn();
+const templates = vi.fn();
 let button: HTMLElement;
 let host: HTMLElement;
 
@@ -18,7 +19,7 @@ const mount = () =>
   render(
     <App
       host={host}
-      connection={{ sendEvent, getEvent, locate, open, saveTheme, remove, giveUp }}
+      connection={{ sendEvent, getEvent, locate, open, saveTheme, remove, giveUp, templates }}
       subscribe={fn => {
         handler = fn;
         return () => {};
@@ -50,6 +51,7 @@ beforeEach(() => {
   saveTheme.mockReset().mockResolvedValue(true);
   remove.mockReset().mockResolvedValue(true);
   giveUp.mockReset().mockResolvedValue(true);
+  templates.mockReset().mockResolvedValue([]);
 });
 
 afterEach(() => cleanup());
@@ -66,7 +68,7 @@ describe('App', () => {
     await pickButton();
     await sendPrompt();
     const element = { tag: 'button', selector: '#save', text: 'Guardar', classes: ['primary'] };
-    expect(sendEvent).toHaveBeenCalledWith('cambia el color', element, { mode: 'change', replyTo: undefined });
+    expect(sendEvent).toHaveBeenCalledWith('cambia el color', element, { template: undefined, replyTo: undefined });
     expect(locate).not.toHaveBeenCalled();
     expect(screen.getByText(/Enviado/)).toBeTruthy();
   });
@@ -89,7 +91,6 @@ describe('App', () => {
 
   it.each([
     ['done', 'Hecho: listo', 'done'],
-    ['answer', 'Respuesta: es azul', 'done'],
     ['error', 'Error: no pude', 'error'],
   ])('muestra la respuesta %s y marca el elemento y la marca expira', async (status, label, markState) => {
     mount();
@@ -102,6 +103,15 @@ describe('App', () => {
     expect(screen.getByText(label).className).toContain(status);
     expect(document.querySelector('.highlight-' + markState)).toBeTruthy();
     await vi.waitFor(() => expect(document.querySelector('.highlight')).toBeNull());
+  });
+
+  it('abre la ventana cuando un pedido de cambio recibe una respuesta', async () => {
+    mount();
+    await pickButton();
+    await sendPrompt();
+    act(() => handler({ type: 'reply', id: 'evt-1', status: 'answer', message: 'es azul' }));
+    expect(screen.getByRole('dialog', { name: 'Respuesta' }).textContent).toContain('es azul');
+    expect(document.querySelector('.highlight-done')).toBeTruthy();
   });
 
   it('no cambia atributos ni estilos del elemento al marcarlo', async () => {
@@ -208,7 +218,7 @@ describe('App', () => {
     await sendPrompt();
     act(() => handler({ type: 'activity', id: 'evt-1', text: 'Leyendo app/page.tsx' }));
     expect(screen.getByText('Leyendo app/page.tsx')).toBeTruthy();
-    act(() => handler({ type: 'reply', id: 'evt-1', status: 'answer', message: 'línea uno\nlínea dos' }));
-    expect(document.querySelector('.status')?.textContent).toBe('Respuesta: línea uno\nlínea dos');
+    act(() => handler({ type: 'reply', id: 'evt-1', status: 'done', message: 'línea uno\nlínea dos' }));
+    expect(document.querySelector('.status')?.textContent).toBe('Hecho: línea uno\nlínea dos');
   });
 });

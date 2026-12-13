@@ -1,4 +1,3 @@
-import type { RequestMode } from '@pickprompt/common/requestMode';
 import { useLayoutEffect } from 'preact/hooks';
 
 import { Button } from '../../components/Button';
@@ -6,21 +5,18 @@ import { Chip } from '../../components/Chip';
 import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
-import { SegmentedControl } from '../../components/SegmentedControl';
 import { Tooltip } from '../../components/Tooltip';
 import { formatTarget } from '../../pick/formatTarget';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
 import { pickStore } from '../store/pickStore';
 import { requestStore } from '../store/requestStore';
+import { selectedTemplate, templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
+import { TypePicker } from '../TypePicker';
 
-const MODES: { value: RequestMode; label: string }[] = [
-  { value: 'change', label: 'Normal' },
-  { value: 'ask', label: 'Preguntar' },
-];
-
-const PLACEHOLDER: Record<RequestMode, string> = { change: '¿Qué quieres cambiar?', ask: '¿Qué quieres saber?' };
+const PLACEHOLDERS: Record<string, string> = { ask: '¿Qué quieres saber?', insert: '¿Qué quieres insertar?' };
+const PLACEHOLDER = '¿Qué quieres cambiar?';
 
 const WIDTH = 420;
 
@@ -31,7 +27,7 @@ export const Composer = () => {
   const picked = useStore(pickStore, state => state.picked);
   const target = useStore(pickStore, state => state.target);
   const text = useStore(requestStore, state => state.text);
-  const mode = useStore(requestStore, state => state.mode);
+  const template = useStore(templateStore, state => selectedTemplate(state)?.key ?? '');
   const send = useStore(requestStore, state => state.send);
   const result = useStore(requestStore, state => state.result);
   const rect = useElementRect(composing ? picked : undefined);
@@ -45,6 +41,7 @@ export const Composer = () => {
 
   if (!composing || !target || !rect) return null;
 
+  const focusField = () => box.current?.querySelector('textarea')?.focus({ preventScroll: true });
   const view = { width: window.innerWidth, height: window.innerHeight };
   const problem = result?.status === 'failed' || result?.status === 'sending';
 
@@ -57,27 +54,17 @@ export const Composer = () => {
       ref={box}
       style={placeNear(rect, view, WIDTH)}
     >
+      <Field
+        value={text}
+        placeholder={PLACEHOLDERS[template] ?? PLACEHOLDER}
+        onChange={value => requestStore.setState({ text: value })}
+        onSubmit={send}
+      />
       <div class="composer-bar">
         <Chip tone="brand" variant="soft-outline">
           {target.tag}
         </Chip>
-        <SegmentedControl
-          label="Modo"
-          options={MODES}
-          value={mode}
-          onChange={value => requestStore.setState({ mode: value as RequestMode })}
-        />
-        <Button size="icon" variant="ghost" aria-label="Cancelar" onClick={close}>
-          <Icon name="close" />
-        </Button>
-      </div>
-      <div class="composer-input">
-        <Field
-          value={text}
-          placeholder={PLACEHOLDER[mode]}
-          onChange={value => requestStore.setState({ text: value })}
-          onSubmit={send}
-        />
+        <TypePicker onChoose={focusField} />
         <Tooltip text="Enviar">
           <Button size="icon" variant="solid" tone="brand" aria-label="Enviar" onClick={send} disabled={!text.trim()}>
             <Icon name="send" />

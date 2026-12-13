@@ -159,6 +159,8 @@ Las preferencias viven en `.pickprompt/config.yaml`, que se comparte por git:
 | `theme` | `system` | `system`, `light` o `dark`; lo cambia el botón del panel |
 | `deliverQueued` | `false` | Guarda lo enviado sin agente y lo ejecuta después |
 
+Los tipos de pedido viven en `.pickprompt/templates/`, un `.md` por tipo con `name`, `icon`, `default` y `order`, más `common.md` para todos. `init` crea Normal, Preguntar e Insertar sin sobrescribir; el servidor los lee en cada pedido y sus reglas viajan con él.
+
 Se ignoran en git solo `session.json`, `history/` y `hooks.log`.
 
 ## Flujo de uso

@@ -10,12 +10,13 @@ import { summarize } from '../metrics/summarize';
 export class EventQueue {
   private events = new Map<string, PromptEvent>();
 
-  create(input: NewEvent, now: number) {
+  create(input: NewEvent & { template: string }, now: number) {
     const event: PromptEvent = {
       id: randomUUID(),
       type: 'prompt',
       prompt: input.prompt,
-      mode: input.mode ?? 'change',
+      template: input.template,
+      page: input.page,
       replyTo: input.replyTo,
       element: input.element,
       state: 'pending',

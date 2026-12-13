@@ -1,11 +1,14 @@
 import { z } from 'zod';
 
 import { sourceLocationSchema } from '../element-source/sourceLocationSchema';
-import { REQUEST_MODES } from './requestMode';
 
 export const newEventSchema = z.object({
   prompt: z.string().trim().min(1),
-  mode: z.enum(REQUEST_MODES).optional(),
+  template: z.string().optional(),
+  page: z
+    .string()
+    .transform(path => path.split(/[?#]/)[0])
+    .optional(),
   replyTo: z.string().optional(),
   element: z
     .object({

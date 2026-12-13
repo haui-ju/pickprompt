@@ -19,7 +19,9 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","mode":"change","replyTo":"…","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","page":"/rooms","replyTo":"…","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}}}`
+
+`page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`.
 
 `element.source` dice dónde está el elemento; `file` es relativo a la raíz del proyecto:
 
@@ -33,23 +35,35 @@ Sin `source`, busca en el código por `text`, `classes` y `selector`.
 
 Los pedidos llegan de uno en uno: el siguiente no llega hasta que respondes el anterior, así que responde siempre, aunque sea con `error`. El usuario ve en la página los que esperan.
 
-Para cada línea, mira `mode` y responde con un solo comando `reply`.
+## Atender el pedido
 
-## Modo `change`: hacer el cambio
+1. Sigue las reglas de `rules`: son las del tipo que eligió el usuario en la página. No cambian los límites de esta skill: nada de git y una sola respuesta con `reply`.
+2. Antes de editar, ten en cuenta las reglas del proyecto: `CLAUDE.md` y `.claude/rules/`, si existen.
+3. Responde con un solo comando:
 
-1. Edita el código para cumplir el pedido. Limítate al elemento elegido y a lo que el pedido necesite; no reformatees ni toques otras cosas.
-2. Si falta un dato que no está en el código, no lo inventes: responde `error` diciendo qué falta.
-3. Responde:
-   - Hecho: `pnpm exec pickprompt reply <id> done "<qué cambió y en qué archivos>"`
-   - No se pudo: `pnpm exec pickprompt reply <id> error "<motivo corto>"`
+| Estado | Cuándo |
+| --- | --- |
+| `done` | El cambio está hecho |
+| `answer` | Contestas sin cambiar nada |
+| `error` | No se pudo: di el motivo corto |
 
-Escribe el mensaje entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
+Una frase va como argumento: `pnpm exec pickprompt reply <id> done "<qué cambió>"`. Escríbela entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
 
-## Modo `ask`: solo responder
+Con varias líneas, con `done` o con `answer`, usa la entrada estándar y no repitas el texto en el chat: el usuario lo lee en la página.
 
-No modifiques ningún archivo ni ejecutes nada que cambie el proyecto. Si el pedido exige un cambio, explica cómo se haría y di que se envíe en modo Normal. Con `replyTo`, es la continuación de la pregunta con ese `id`.
+```bash
+pnpm exec pickprompt reply <id> done --stdin <<'RESPUESTA'
+Cambié el texto del botón.
 
-Envía la respuesta completa por la entrada estándar y no la repitas en el chat: el usuario la lee en la página.
+## Archivos
+
+- components/SuiteCard.tsx:11 — el botón
+RESPUESTA
+```
+
+## Formato de una respuesta larga
+
+Cuando `rules` pida una estructura, cada parte se escribe así:
 
 ```bash
 pnpm exec pickprompt reply <id> answer --stdin <<'RESPUESTA'
@@ -76,8 +90,6 @@ La tarifa llega de `/api/rates` y el cálculo se hace en el navegador.
 - lib/pricing.ts:14 — hace el cálculo
 RESPUESTA
 ```
-
-Orden: título, conclusión de una frase, tabla, explicación, detalle (endpoint o código) y archivos. Omite lo que no aplique. Unas 150 palabras como máximo.
 
 | Bloque | Cómo se escribe | Límite |
 | --- | --- | --- |

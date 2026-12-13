@@ -21,3 +21,15 @@
   border-left: 3px solid var(--pickprompt-error);
   padding-left: 8px;
 }
+
+.status-formatted {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: normal;
+}
+
+.status-formatted p,
+.status-formatted h3 {
+  margin: 0;
+}

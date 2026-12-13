@@ -24,6 +24,7 @@ const mount = async () => {
     sendEvent,
     remove,
     giveUp,
+    templates: vi.fn().mockResolvedValue([]),
     getEvent: vi.fn(),
     locate: vi.fn(),
     open: vi.fn(),

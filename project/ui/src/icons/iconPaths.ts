@@ -12,6 +12,17 @@ export const ICON_PATHS = {
   moon: 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z',
   grip: 'M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01',
   minimize: 'M6 12h12',
+  plus: 'M12 5v14M5 12h14',
+  edit: 'M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16Z',
+  ask: 'M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z M10 10a2 2 0 1 1 3 1.7V13M13 16h.01',
+  style: 'M9 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z M15 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z',
+  text: 'M5 6V4h14v2M12 4v16M9 20h6',
+  a11y: 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z M5 9h14M12 9v5M12 14l-4 6M12 14l4 6',
+  bug: 'M12 7a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4Z M12 11v8M4 9l4 2M20 9l-4 2M4 19l4-2M20 19l-4-2M9 4l2 3M15 4l-2 3',
+  layout: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M3 10h18M9 10v10',
+  data: 'M12 2a8 3 0 1 0 0 6 8 3 0 0 0 0-6Z M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  speed: 'M13 3 5 14h6l-1 7 8-11h-6Z',
+  insert: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z M12 8v8M8 12h8',
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

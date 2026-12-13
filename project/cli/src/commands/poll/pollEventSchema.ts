@@ -4,7 +4,9 @@ import { z } from 'zod';
 export const pollEventSchema = z.object({
   id: z.string(),
   prompt: z.string(),
-  mode: newEventSchema.shape.mode,
+  template: z.string(),
+  rules: z.string(),
+  page: z.string().optional(),
   replyTo: newEventSchema.shape.replyTo,
   element: newEventSchema.shape.element,
 });

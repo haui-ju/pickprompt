@@ -120,9 +120,19 @@ El change 3 empieza con una prueba corta en Next, con componentes de servidor y 
 | Respuestas y modelos | Modelo por plantilla (F2.28); la actividad en vivo (F2.29) ya está construida |
 | Historial | Carpeta por prompt (F2.18), detalle que aporta Claude (F2.19), consultar y limpiar con `/pickprompt history` (F2.20, F2.21) |
 
-**Criterio de salida:** instalado en Rupert: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git. Aquí ya reemplaza a Impeccable en el trabajo diario.
+**Criterio de salida:** instalado en la app de pruebas: Pick, prompt, edición, HMR y animación verde; `layout.tsx` queda sin cambios en git. Aquí ya reemplaza a Impeccable en el trabajo diario.
 
-**Changes sugeridos:** `fase2-contexto-y-edicion-directa`, `fase2-estados-visuales`, `fase2-barra-movible`, `fase2-skill-y-reglas`, `fase2-instalacion-segura-y-check`, `fase2-historial-de-prompts`, `fase2-plantillas-y-tipos`.
+Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con formato, estados sobre el elemento, barra movible, línea fija, token y puerto). El historial se consulta en el MVP 2 desde Claude; su ventana en la página es del MVP 3 (F3.12).
+
+**Changes, en este orden:**
+
+| # | Change | Características | Estado |
+| --- | --- | --- | --- |
+| 1 | `phase2-templates-and-types` | F2.22, F2.23, F2.24, F2.11, F2.3 | Aplicado; falta probarlo en la app de pruebas |
+| 2 | `phase2-questions-and-insert` | F2.31, F2.30, F2.27 (bloque de pregunta) | Pendiente |
+| 3 | `phase2-history` | F2.18–F2.21, F2.10 | Pendiente |
+| 4 | `phase2-claude-integration` | F2.32, F2.28 (empieza con una prueba de los hooks) | Pendiente |
+| 5 | `phase2-check-and-close` | F2.15, F2.17 | Pendiente |
 
 ---
 

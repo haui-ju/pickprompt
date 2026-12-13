@@ -1,7 +1,6 @@
 import type { AnswerBlock } from '../answer/AnswerBlock';
 import type { NewEvent } from './newEventSchema';
 import type { ReplyStatus } from './replyStatus';
-import type { RequestMode } from './requestMode';
 
 export type EventState = 'pending' | 'delivered' | 'interrupted' | ReplyStatus;
 
@@ -9,7 +8,8 @@ export interface PromptEvent {
   id: string;
   type: 'prompt';
   prompt: string;
-  mode: RequestMode;
+  template: string;
+  page?: string;
   replyTo?: string;
   element?: NewEvent['element'];
   state: EventState;

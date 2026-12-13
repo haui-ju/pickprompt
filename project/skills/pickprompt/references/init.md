@@ -1,6 +1,6 @@
 # Init
 
-Instala pickprompt en una app Next (App Router, pnpm) y la prepara. No ejecutes comandos de git. El layout, `.gitignore` y `.pickprompt/config.yaml` los cambia `pickprompt init`: no los edites a mano.
+Instala pickprompt en una app Next (App Router, pnpm) y la prepara. No ejecutes comandos de git. El layout, `.gitignore` y la carpeta `.pickprompt/` los cambia `pickprompt init`: no los edites a mano.
 
 ## 1. Confirmar antes de tocar nada
 
@@ -73,6 +73,8 @@ Repite `--origin` por cada dirección; con la opción recomendada no lo pases. A
 
 Si la instalación o `init` fallan, muestra el error tal cual y termina. Cuando `init` no puede editar el layout imprime la línea para añadirla a mano; enséñasela al usuario.
 
+`init` crea en `.pickprompt/templates/` los tipos de pedido (`standard.md`, `ask.md`, `insert.md` y `common.md`) sin tocar los que ya existan.
+
 ## 5. Permisos
 
 Solo si respondió `Sí`: añade estas reglas a `permissions.allow` de `<raíz>/.claude/settings.local.json`, sin quitar nada de lo que haya.
@@ -93,3 +95,5 @@ Resume qué archivos cambiaron y dile, con la ruta real:
 
 1. En una terminal, en la raíz: `pnpm dev`
 2. En una sesión de Claude Code abierta en la raíz: `/pickprompt live`
+
+Añade que puede cambiar las reglas o crear un tipo con un `.md` en `.pickprompt/templates/`.

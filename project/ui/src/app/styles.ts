@@ -13,7 +13,6 @@ import { kbdCss } from '../components/Kbd';
 import { listItemCss } from '../components/ListItem';
 import { logoCss } from '../components/Logo';
 import { noticeCss } from '../components/Notice';
-import { segmentedControlCss } from '../components/SegmentedControl';
 import { statusDotCss } from '../components/StatusDot';
 import { tableCss } from '../components/Table';
 import { tooltipCss } from '../components/Tooltip';
@@ -34,6 +33,7 @@ import { elementCardCss } from './ElementCard';
 import { liveActivityCss } from './LiveActivity';
 import { queueListCss } from './QueueList';
 import { requestStatusCss } from './RequestStatus';
+import { typePickerCss } from './TypePicker';
 
 export const STYLES = [
   tokensCss,
@@ -49,7 +49,6 @@ export const STYLES = [
   fieldCss,
   highlightCss,
   liveActivityCss,
-  segmentedControlCss,
   chipCss,
   cardCss,
   codeBlockCss,
@@ -65,6 +64,7 @@ export const STYLES = [
   answerEntryCss,
   answerFooterCss,
   composerCss,
+  typePickerCss,
   requestStatusCss,
   badgeCss,
   dividerCss,
