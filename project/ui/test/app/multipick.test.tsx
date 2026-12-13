@@ -61,7 +61,14 @@ const writePick = async (index: number, text: string, type?: string) => {
 const pins = (ids: string[]) => ids.reduce((chain, id) => chain.then(() => pickElement(id)), Promise.resolve());
 
 beforeEach(() => {
-  draftStore.setState({ drafts: [], editing: undefined, pinsHidden: false, listOpen: false });
+  draftStore.setState({
+    drafts: [],
+    editing: undefined,
+    pinsHidden: false,
+    listOpen: false,
+    mode: 'each',
+    message: '',
+  });
   document.body.innerHTML =
     '<div id="host"></div><button id="uno">Uno</button><p id="dos">Dos</p><h1 id="tres">Tres</h1>';
   sendEvent.mockReset().mockResolvedValue('single-1');
@@ -205,6 +212,51 @@ describe('multi-pick', () => {
     expect(screen.getByText('Parcial: Uno falló')).toBeTruthy();
     expect(document.querySelectorAll('.highlight-done .highlight-label')).toHaveLength(1);
     expect(document.querySelector('.highlight-error .highlight-label')?.textContent).toBe('2');
+  });
+});
+
+describe('mensaje único o por elemento', () => {
+  const useSingle = () => draftStore.setState({ mode: 'single' });
+
+  it('con mensaje único un solo texto sirve para todos y el evento lleva el mensaje en el prompt', async () => {
+    await mountMulti();
+    useSingle();
+    await act(async () => void fireEvent.pointerEnter(pinOf(1)));
+    write('hazlos más grandes');
+    await press('Guardar pick');
+    expect(document.querySelectorAll('.pin-empty')).toHaveLength(0);
+    await press('Enviar todo');
+    const [picks, prompt] = sendPicks.mock.calls[0];
+    expect(prompt).toBe('hazlos más grandes');
+    expect(picks.map((item: { prompt?: string }) => item.prompt)).toEqual([undefined, undefined, undefined]);
+  });
+
+  it('el interruptor une los mensajes con saltos de línea al pasar a único y no pierde texto', async () => {
+    await mountMulti(['uno', 'dos']);
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo');
+    await press('2 picks ▴');
+    await act(async () => void fireEvent.click(screen.getByRole('switch')));
+    expect((screen.getByPlaceholderText('Mensaje para todos los elementos') as HTMLTextAreaElement).value).toBe(
+      'primero\nsegundo',
+    );
+  });
+
+  it('al pasar a un mensaje por elemento el mensaje único queda en el primero', async () => {
+    await mountMulti(['uno', 'dos']);
+    useSingle();
+    draftStore.setState({ message: 'para todos' });
+    await press('2 picks ▴');
+    await act(async () => void fireEvent.click(screen.getByRole('switch')));
+    const areas = screen.getAllByPlaceholderText('¿Qué cambiar o preguntar?') as HTMLTextAreaElement[];
+    expect(areas.map(area => area.value)).toEqual(['para todos', '']);
+  });
+
+  it('el desplegable de tipo de la lista se abre', async () => {
+    await mountMulti(['uno', 'dos']);
+    await press('2 picks ▴');
+    await act(async () => screen.getAllByRole('button', { name: 'Normal' })[0].click());
+    expect(screen.getByRole('menuitemradio', { name: 'Insertar' })).toBeTruthy();
   });
 });
 

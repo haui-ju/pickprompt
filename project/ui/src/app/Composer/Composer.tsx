@@ -7,7 +7,6 @@ import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Tooltip } from '../../components/Tooltip';
-import { formatTarget } from '../../pick/formatTarget';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
 import { AttachButtons, AttachmentChips } from '../Attachments';
@@ -19,6 +18,7 @@ import { requestStore } from '../store/requestStore';
 import { selectedTemplate, templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
 import { PositionPicker } from '../PositionPicker';
+import { TargetLabel } from '../TargetLabel';
 import { TypePicker } from '../TypePicker';
 
 const PLACEHOLDERS: Record<string, string> = { ask: '¿Qué quieres saber?', insert: '¿Qué quieres insertar?' };
@@ -96,7 +96,9 @@ export const Composer = () => {
         </Tooltip>
       </div>
       {problem && <div class={`status ${result.status}`}>{result.message}</div>}
-      <div class="target">{formatTarget(target)}</div>
+      <div class="target">
+        <TargetLabel target={target} element={picked} />
+      </div>
     </div>
   );
 };

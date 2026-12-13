@@ -31,7 +31,8 @@ const renderPick = ({ index, prompt, template, position, element, status, messag
   const where = [element.source?.file, element.source?.line].filter(Boolean).join(':');
   const outcome = [status, message].filter(Boolean).join(' — ');
   const detail = [`${element.tag}${element.selector ? ` (${element.selector})` : ''}`, where].filter(Boolean);
-  return `${index}. **${prompt}** [${kind}]${outcome ? ` · ${outcome}` : ''}\n   ${detail.join(' · ')}`;
+  const title = prompt ? `**${prompt}** ` : '';
+  return `${index}. ${title}[${kind}]${outcome ? ` · ${outcome}` : ''}\n   ${detail.join(' · ')}`;
 };
 
 const renderExchange = (exchange: HistoryExchange, multi: boolean) => {

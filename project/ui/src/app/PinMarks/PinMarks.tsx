@@ -1,6 +1,6 @@
 import { Pin } from '../../components/Pin';
 import { useElementRect } from '../geometry/useElementRect';
-import { draftStore } from '../store/draftStore';
+import { draftStore, textOf } from '../store/draftStore';
 import { editDraft } from '../store/editDraft';
 import { pinHover } from '../store/pinHover';
 import { useStore } from '../store/useStore';
@@ -9,6 +9,7 @@ const PIN_OFFSET = 12;
 
 const PinMark = ({ index }: { index: number }) => {
   const draft = useStore(draftStore, state => state.drafts[index]);
+  const text = useStore(draftStore, state => textOf(state, index));
   const rect = useElementRect(draft.element);
   if (!rect) return null;
   return (
@@ -23,7 +24,7 @@ const PinMark = ({ index }: { index: number }) => {
       }}
       onPointerLeave={pinHover.release}
     >
-      <Pin empty={!draft.text.trim()}>{index + 1}</Pin>
+      <Pin empty={!text.trim()}>{index + 1}</Pin>
     </button>
   );
 };

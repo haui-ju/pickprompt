@@ -27,6 +27,13 @@ describe('picks del evento', () => {
   });
 });
 
+describe('un mensaje para todos los picks', () => {
+  it('acepta picks sin texto propio cuando el evento trae el mensaje común', () => {
+    const bare = { element: { tag: 'p' } };
+    expect(newEventSchema.safeParse({ prompt: 'hazlos más grandes', picks: [bare, bare] }).success).toBe(true);
+  });
+});
+
 describe('summarizePicks', () => {
   it('numera los picks en orden', () => {
     expect(summarizePicks([pick('uno'), pick('dos')])).toBe('1. uno\n2. dos');

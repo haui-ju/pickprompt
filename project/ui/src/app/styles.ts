@@ -15,6 +15,7 @@ import { logoCss } from '../components/Logo';
 import { pinCss } from '../components/Pin';
 import { noticeCss } from '../components/Notice';
 import { statusDotCss } from '../components/StatusDot';
+import { switchCss } from '../components/Switch';
 import { tableCss } from '../components/Table';
 import { tooltipCss } from '../components/Tooltip';
 import baseCss from '../theme/base.css';
@@ -40,6 +41,7 @@ import { pinMarksCss } from './PinMarks';
 import { positionPickerCss } from './PositionPicker';
 import { queueListCss } from './QueueList';
 import { requestStatusCss } from './RequestStatus';
+import { targetLabelCss } from './TargetLabel';
 import { typePickerCss } from './TypePicker';
 
 export const STYLES = [
@@ -80,10 +82,12 @@ export const STYLES = [
   dividerCss,
   kbdCss,
   statusDotCss,
+  switchCss,
   dockCss,
   dockStatusCss,
   elementCardCss,
   queueListCss,
+  targetLabelCss,
   pickTrayCss,
   pickListCss,
   pinMarksCss,

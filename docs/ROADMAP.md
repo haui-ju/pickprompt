@@ -9,7 +9,7 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.13 |
 | 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.30, y F2.25–F2.27 adelantadas |
 | 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.32 |
-| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y estilos computados | Fase 2 | Medio | F3.1–F3.9, F3.12 |
+| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y estilos computados | Fase 2 | Medio | F3.1–F3.9, F3.12–F3.14 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
 | 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.9 |
 
@@ -161,6 +161,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 3 | `fase3-adjuntos-y-captura` | F3.7, F3.8 | Archivado; prueba manual en el cierre del MVP |
 | 4 | `fase3-dialogo-de-historial` | F3.12 | Archivado; prueba manual en el cierre del MVP |
 | 5 | `fase3-multi-pick-del-dock` | F3.1 (según la maqueta) | Archivado; prueba manual en el cierre del MVP |
+| 6 | `fase3-multi-pick-ajustes` | F3.13, F3.14 | Archivado; prueba manual en el cierre del MVP |
 
 ---
 

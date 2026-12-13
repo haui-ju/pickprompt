@@ -42,6 +42,7 @@ export interface SentRequest {
   template?: string;
   position?: InsertPosition;
   picks?: Draft[];
+  message?: string;
   attachments?: AttachmentInput[];
   interrupted?: boolean;
 }
@@ -231,7 +232,7 @@ const submit = async (
   }
 };
 
-const submitPicks = async (picks: Draft[], retryOf?: string) => {
+const submitPicks = async (picks: Draft[], message?: string, retryOf?: string) => {
   if (!picks.length || requestStore.getState().sending) return false;
   requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
   try {
@@ -242,7 +243,7 @@ const submitPicks = async (picks: Draft[], retryOf?: string) => {
       }),
     );
     const body = picks.map(({ text, template, position }, index) => ({
-      prompt: text,
+      prompt: message ? undefined : text,
       template,
       position,
       element: targets[index],
@@ -252,9 +253,10 @@ const submitPicks = async (picks: Draft[], retryOf?: string) => {
     const attachments = picks.flatMap((draft, index) =>
       draft.attachments.map(attachment => (multi ? { ...attachment, pick: index + 1 } : attachment)),
     );
+    const question = message ?? summarizePicks(body);
     const id = multi
-      ? await session.connection.sendPicks(body, retryOf, attachments)
-      : await session.connection.sendEvent(first.prompt, first.element, {
+      ? await session.connection.sendPicks(body, question, retryOf, attachments)
+      : await session.connection.sendEvent(message ?? first.prompt ?? '', first.element, {
           template: first.template,
           position: first.position,
           retryOf,
@@ -263,13 +265,13 @@ const submitPicks = async (picks: Draft[], retryOf?: string) => {
     pickStore.getState().cancel();
     draftStore.setState({ drafts: [], editing: undefined, listOpen: false });
     templateStore.setState({ chosen: undefined });
-    const question = summarizePicks(body);
     track({
       id,
       element: picks[0].element,
       target: targets[0],
       question,
       picks: multi ? picks : undefined,
+      message,
       attachments,
     });
     return true;
@@ -300,7 +302,10 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     const position = template === INSERT_TEMPLATE ? get().position : undefined;
     void submit(get().text, picked, target, { template, position, attachments: get().attachments });
   },
-  sendDrafts: () => void submitPicks(writtenDrafts()),
+  sendDrafts: () => {
+    const { mode, message } = draftStore.getState();
+    void submitPicks(writtenDrafts(), mode === 'single' ? message : undefined);
+  },
   followUp: async question => {
     const { thread } = threadStore.getState();
     if (!thread) return false;
@@ -320,7 +325,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     const request = findRequest(id);
     if (!request) return;
     dropRequest(id);
-    if (request.picks) return void submitPicks(request.picks, id);
+    if (request.picks) return void submitPicks(request.picks, request.message, id);
     void submit(request.question, request.element, request.target, {
       template: request.template,
       position: request.position,

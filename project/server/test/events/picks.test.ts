@@ -52,6 +52,18 @@ afterEach(async () => {
 });
 
 describe('envío con varios picks', () => {
+  it('con un mensaje común los picks viajan sin texto propio y el historial los lista', async () => {
+    const bare = { element: { tag: 'p', selector: '#a' } };
+    const created = await call('/events', { prompt: 'hazlos más grandes', picks: [bare, bare] });
+    expect(created.status).toBe(201);
+    const { body } = await call(`/events/${created.body.id}`);
+    expect(body.prompt).toBe('hazlos más grandes');
+    expect(body.picks).toHaveLength(2);
+    const markdown = readFileSync(join(historyDir(), 'entry.md'), 'utf8');
+    expect(markdown).toContain('# 2 picks');
+    expect(markdown).toContain('1. [standard]');
+  });
+
   it('guarda los picks en un solo evento, con el tipo por defecto en los que no lo traen', async () => {
     const id = await sendPicks([pick('uno'), pick('dos', 'insert')]);
     const { body } = await call(`/events/${id}`);

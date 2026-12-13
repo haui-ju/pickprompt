@@ -30,7 +30,7 @@ export interface HistoryDetail {
   id: string;
   state: string;
   exchanges: HistoryExchangeView[];
-  picks?: { index: number; prompt: string; status?: string; message?: string }[];
+  picks?: { index: number; prompt?: string; status?: string; message?: string }[];
   attachments?: SavedAttachment[];
 }
 

@@ -28,6 +28,30 @@
   top: calc(100% + 6px);
 }
 
-.tooltip:is(:hover, :focus-within):not(:has(:disabled)) .tooltip-text {
+.tooltip:is(:hover, :has(:focus-visible)):not(:has(:disabled)) .tooltip-text {
   visibility: visible;
+}
+
+.tooltip .tooltip-rich {
+  position: fixed;
+  inset-block: auto;
+  translate: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  max-height: 200px;
+  overflow: auto;
+  padding: 6px 8px;
+  pointer-events: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font: 11px/1.4 var(--pickprompt-font-mono);
+  scrollbar-width: thin;
+}
+
+.tooltip-rich > strong {
+  color: var(--pickprompt-accent);
+  font-weight: 600;
 }

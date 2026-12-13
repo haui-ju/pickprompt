@@ -45,7 +45,7 @@ const attachmentEntrySchema = z.object({
 
 const pickEntrySchema = z.object({
   index: z.number(),
-  prompt: z.string(),
+  prompt: z.string().optional(),
   template: z.string().optional(),
   position: z.string().optional(),
   element: elementSchema,

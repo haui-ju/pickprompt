@@ -1,0 +1,11 @@
+.target-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tooltip:has(> .target-label) {
+  display: flex;
+  min-width: 0;
+}

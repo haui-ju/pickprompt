@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 
 import { Button } from '../../components/Button';
 import { useDismiss } from '../../components/common';
@@ -7,6 +7,7 @@ import { templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
 
 const BOTTOM_SPACE = 90;
+const GAP = 8;
 
 export interface TypePickerProps {
   chosen?: string;
@@ -17,13 +18,16 @@ export const TypePicker = ({ chosen, onChoose }: TypePickerProps) => {
   const templates = useStore(templateStore, state => state.templates);
   const selected = templates.find(item => item.key === chosen) ?? templates.find(item => item.default);
   const [open, setOpen] = useState(false);
-  const [above, setAbove] = useState(false);
+  const [place, setPlace] = useState<{ top?: string; bottom?: string; right?: string }>({});
+  const anchor = useRef<HTMLDivElement>(null);
   const box = useDismiss(open, () => setOpen(false));
 
   useLayoutEffect(() => {
-    if (!open || !box.current) return;
-    const anchor = box.current.offsetParent?.getBoundingClientRect().bottom ?? 0;
-    setAbove(anchor + box.current.offsetHeight > window.innerHeight - BOTTOM_SPACE);
+    if (!open || !box.current || !anchor.current) return;
+    const rect = anchor.current.getBoundingClientRect();
+    const above = rect.bottom + GAP + box.current.offsetHeight > window.innerHeight - BOTTOM_SPACE;
+    const vertical = above ? { bottom: `${window.innerHeight - rect.top + GAP}px` } : { top: `${rect.bottom + GAP}px` };
+    setPlace({ ...vertical, right: `${window.innerWidth - rect.right}px` });
     box.current.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
   }, [open, templates]);
 
@@ -40,19 +44,13 @@ export const TypePicker = ({ chosen, onChoose }: TypePickerProps) => {
   if (!selected) return <span class="type-picker" />;
 
   return (
-    <div class="type-picker">
+    <div class="type-picker" ref={anchor}>
       <Button variant="ghost" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
         {selected.name}
         <Icon name="chevron" />
       </Button>
       {open && (
-        <div
-          class={`surface type-grid ${above ? 'type-grid-above' : ''}`}
-          role="menu"
-          aria-label="Tipo de pedido"
-          tabIndex={-1}
-          ref={box}
-        >
+        <div class="surface type-grid" style={place} role="menu" aria-label="Tipo de pedido" tabIndex={-1} ref={box}>
           {templates.map(({ key, name, icon }) => (
             <button
               key={key}

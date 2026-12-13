@@ -54,7 +54,14 @@ const mount = async () => {
 };
 
 beforeEach(() => {
-  draftStore.setState({ drafts: [], editing: undefined, pinsHidden: false, listOpen: false });
+  draftStore.setState({
+    drafts: [],
+    editing: undefined,
+    pinsHidden: false,
+    listOpen: false,
+    mode: 'each',
+    message: '',
+  });
   document.body.innerHTML = '<div id="host"></div><button id="uno">Uno</button><p id="dos">Dos</p>';
   sendEvent.mockReset().mockResolvedValue('single-1');
   sendPicks.mockReset().mockResolvedValue('multi-1');
@@ -150,7 +157,7 @@ describe('adjuntos', () => {
     await press('Guardar pick');
     await press('Enviar todo');
     await waitFor(() => expect(sendPicks).toHaveBeenCalled());
-    const attachments = sendPicks.mock.calls[0][2];
+    const attachments = sendPicks.mock.calls[0][3];
     expect(attachments.map((item: { name: string; pick: number }) => [item.name, item.pick])).toEqual([
       ['uno.txt', 1],
       ['dos.txt', 2],

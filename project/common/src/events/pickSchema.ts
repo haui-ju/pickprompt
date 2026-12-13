@@ -7,7 +7,7 @@ export const MIN_PICKS = 2;
 export const MAX_PICKS = 12;
 
 export const pickSchema = z.object({
-  prompt: z.string().trim().min(1),
+  prompt: z.string().trim().min(1).optional(),
   template: z.string().optional(),
   position: z.enum(INSERT_POSITIONS).optional(),
   element: elementSchema,

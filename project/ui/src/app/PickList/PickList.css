@@ -14,6 +14,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   padding: 8px 8px 8px 14px;
   border-bottom: 1px solid var(--pickprompt-border);
 }
@@ -22,6 +23,7 @@
   max-height: min(330px, 42vh);
   margin: 0;
   padding: 6px;
+  overflow-x: hidden;
   overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
@@ -68,11 +70,17 @@
   border-bottom-color: var(--pickprompt-accent);
 }
 
-.pick-fields > span {
-  display: block;
+.pick-message {
+  padding: 8px 14px 0;
+}
+
+.pick-message > .control {
+  border-radius: 10px;
+}
+
+.pick-fields .target-label {
   color: var(--pickprompt-muted);
   font: 11px var(--pickprompt-font-mono);
-  word-break: break-all;
 }
 
 .pick-fields .type-picker .button {

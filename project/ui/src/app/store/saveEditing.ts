@@ -2,9 +2,13 @@ import { currentDraft } from './currentDraft';
 import { draftStore } from './draftStore';
 
 export const saveEditing = () => {
-  const { editing, update } = draftStore.getState();
+  const { editing, update, mode } = draftStore.getState();
   const draft = currentDraft();
   if (editing === undefined || !draft) return;
-  update(editing, draft);
+  if (mode === 'each') update(editing, draft);
+  else {
+    update(editing, { ...draft, text: '' });
+    draftStore.setState({ message: draft.text });
+  }
   draftStore.setState({ editing: undefined });
 };

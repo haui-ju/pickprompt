@@ -39,6 +39,8 @@ Sin `source`, busca en el código por `text`, `classes` y `selector`.
 
 `element.styles` solo viene si la plantilla del tipo lo pide (`styles:` en su encabezado): son los valores computados que el navegador aplica ahora mismo (`color`, `font-size`, `padding`…). Úsalos como verdad de lo que se ve y no los adivines desde las clases; para cambiarlos edita la fuente (clases, CSS o estilos del componente), no el valor computado.
 
+Con un mensaje único para varios `picks`, el `prompt` del evento es ese mensaje y aplica a todos los `picks`, que pueden venir sin `prompt` propio; si cada pick trae su `prompt`, cada uno es un cambio aparte.
+
 `rerunOf` marca un evento que el usuario reejecuta desde el historial: es el mismo pedido de uno que falló (`error`, `partial` o interrumpido), con sus adjuntos. Vuelve a ubicar el elemento en el código actual con `source`, el selector, el texto y las clases, porque el código pudo cambiar desde entonces. Si ya no existe o hay varios candidatos, responde `error` sin tocar nada.
 
 Los pedidos llegan de uno en uno: el siguiente no llega hasta que respondes el anterior, así que responde siempre, aunque sea con `error`. El usuario ve en la página los que esperan.
