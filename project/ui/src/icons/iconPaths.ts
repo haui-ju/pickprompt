@@ -10,6 +10,7 @@ export const ICON_PATHS = {
   camera: 'M3 7h4l2-3h6l2 3h4v12H3ZM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
   multi: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z M12 2v5M12 17v5M2 12h5M17 12h5',
   eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+  eyeOff: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M3 3l18 18',
   chevron: 'M6 9l6 6 6-6',
   copy: 'M9 9h11v11H9Z M5 15H4V4h11v1',
   monitor: 'M3 4h18v12H3Z M8 20h8M12 16v4',

@@ -164,4 +164,64 @@ test('el tooltip del botón de enviar de la lista no se corta con el borde del p
   const viewport = page.viewportSize()!;
   expect(shown.x).toBeGreaterThanOrEqual(0);
   expect(shown.x + shown.width).toBeLessThanOrEqual(viewport.width);
+  const button = (await list.getByRole('button', { name: 'Enviar picks' }).boundingBox())!;
+  expect(Math.abs(shown.y + shown.height - button.y)).toBeLessThan(16);
+  expect(Math.abs(shown.x + shown.width / 2 - (button.x + button.width / 2))).toBeLessThan(shown.width);
+});
+
+test('el ojo de los pines se tacha al ocultarlos y no queda con fondo de activo', async ({ page }) => {
+  await page.goto('/');
+  await minimizeButton(page).waitFor();
+  await page.getByRole('button', { name: 'Multi-pick' }).click();
+  const visible = page.getByRole('button', { name: 'Ocultar pines' });
+  const idle = await visible.evaluate(node => getComputedStyle(node).backgroundImage);
+  const openPath = await visible.locator('path').first().getAttribute('d');
+  await visible.click();
+  const hidden = page.getByRole('button', { name: 'Mostrar pines' });
+  await hidden.hover({ position: { x: 1, y: 1 } });
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(() => hidden.evaluate(node => getComputedStyle(node).backgroundColor))
+    .toBe(
+      await page.getByRole('button', { name: 'Historial' }).evaluate(node => getComputedStyle(node).backgroundColor),
+    );
+  expect(await hidden.evaluate(node => getComputedStyle(node).backgroundImage)).toBe(idle);
+  expect(
+    await hidden.locator('path').evaluateAll(paths => paths.map(path => path.getAttribute('d')).join(' ')),
+  ).toContain('M3 3l18 18');
+  expect(openPath).not.toContain('M3 3l18 18');
+});
+
+test('un archivo adjunto con nombre muy largo se corta con puntos suspensivos dentro del compositor', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await minimizeButton(page).waitFor();
+  await page.getByRole('button', { name: 'Pick', exact: true }).click();
+  await page.click('#save');
+  const composer = page.locator('.composer');
+  const name = `${'S16_s01-CMMI_DATA_Detalle_Gestion_Analisis_'.repeat(3)}Software.txt`;
+  await composer
+    .locator('input[type=file]')
+    .setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from('hola') });
+  const label = composer.locator('.attachment-name');
+  await expect(label).toBeVisible();
+  const panel = (await composer.boundingBox())!;
+  const chip = (await composer.locator('.attachments .chip').boundingBox())!;
+  expect(chip.x + chip.width).toBeLessThanOrEqual(panel.x + panel.width);
+  expect(await label.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
+});
+
+test('el tooltip del dock sale pegado a su botón', async ({ page }) => {
+  await page.goto('/');
+  await minimizeButton(page).waitFor();
+  await page.getByRole('button', { name: 'Multi-pick' }).click();
+  const eye = page.getByRole('button', { name: 'Ocultar pines' });
+  await eye.hover();
+  const tooltip = page.locator('.tooltip-text').filter({ hasText: 'Ocultar pines' });
+  await expect(tooltip).toBeVisible();
+  const shown = (await tooltip.boundingBox())!;
+  const button = (await eye.boundingBox())!;
+  expect(Math.abs(shown.y + shown.height - button.y)).toBeLessThan(16);
+  expect(Math.abs(shown.x + shown.width / 2 - (button.x + button.width / 2))).toBeLessThan(4);
 });

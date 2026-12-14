@@ -33,12 +33,17 @@ export const AttachmentChips = () => {
         <Chip key={index}>
           {attachment.mime.startsWith('image/') ? (
             <button type="button" onClick={() => void session.preview(attachment)}>
-              {attachment.name}
+              <span class="attachment-name">{attachment.name}</span>
             </button>
           ) : (
-            attachment.name
+            <span class="attachment-name">{attachment.name}</span>
           )}
-          <button type="button" aria-label={`Quitar ${attachment.name}`} onClick={() => removeAttachment(index)}>
+          <button
+            type="button"
+            title={attachment.name}
+            aria-label={`Quitar ${attachment.name}`}
+            onClick={() => removeAttachment(index)}
+          >
             ×
           </button>
         </Chip>

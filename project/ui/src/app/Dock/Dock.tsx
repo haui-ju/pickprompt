@@ -61,8 +61,7 @@ export const Dock = () => {
         {multi && (
           <IconAction
             label={pinsHidden ? 'Mostrar pines' : 'Ocultar pines'}
-            icon="eye"
-            on={pinsHidden}
+            icon={pinsHidden ? 'eyeOff' : 'eye'}
             onClick={() => draftStore.setState({ pinsHidden: !pinsHidden })}
           />
         )}

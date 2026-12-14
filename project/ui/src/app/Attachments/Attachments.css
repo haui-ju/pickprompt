@@ -16,3 +16,20 @@
 .attachments button:last-child {
   margin-left: 4px;
 }
+
+.attachments .chip {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.attachments button:not(:last-child) {
+  min-width: 0;
+}
+
+.attachment-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
