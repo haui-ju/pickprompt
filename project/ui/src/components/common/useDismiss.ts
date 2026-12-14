@@ -32,7 +32,8 @@ export const useDismiss = (open: boolean, onDismiss: () => void) => {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onKeyDown, true);
       const active = root.activeElement;
-      if (!active || active === document.body || element.contains(active)) opener?.focus();
+      if (!active || active === document.body || element.contains(active))
+        opener?.focus({ focusVisible: false } as FocusOptions);
     };
   }, [open]);
 

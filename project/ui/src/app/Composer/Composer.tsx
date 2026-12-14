@@ -99,13 +99,13 @@ export const Composer = () => {
           <PositionPicker value={position} onChange={value => requestStore.setState({ position: value })} />
         )}
         <AttachButtons />
-        <IconAction label="Copiar como markdown" icon="markdown" onClick={copyContext} />
         <IconAction
           label="Adjuntar logs del navegador"
           icon="logs"
           on={logsOn}
           onClick={() => logStore.setState(state => ({ enabled: !state.enabled }))}
         />
+        <IconAction label="Copiar como markdown" icon="markdown" onClick={copyContext} />
         <Tooltip text={editing === undefined ? 'Enviar' : 'Guardar pick'}>
           <Button
             size="icon"

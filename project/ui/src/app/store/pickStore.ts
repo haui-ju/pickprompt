@@ -3,6 +3,7 @@ import { createStore } from 'zustand/vanilla';
 
 import { collectFrames } from '../../element-source/collectFrames';
 import { MAX_ASIDE } from '../../pick/createLayers';
+import { blockPressEvents } from '../../pick/blockPressEvents';
 import { describeElement } from '../../pick/describeElement';
 import { startPick } from '../../pick/startPick';
 import type { Measurable } from '../../pick/rectOf';
@@ -106,10 +107,12 @@ const begin = (multi: boolean) => {
 };
 
 const beginArea = () => {
+  const unblock = blockPressEvents(window, session.host);
   let cancelled = false;
   let stopDrawing: (() => void) | undefined;
   const stop = () => {
     cancelled = true;
+    unblock();
     stopDrawing?.();
   };
   void session
@@ -118,7 +121,12 @@ const beginArea = () => {
       done: found => select(found.element, found),
       cancel: () => pickStore.getState().cancel(),
     })
-    .then(release => (cancelled ? release?.() : (stopDrawing = release)));
+    .then(release => {
+      unblock();
+      if (cancelled) return release?.();
+      if (!release) return pickStore.getState().cancel();
+      stopDrawing = release;
+    });
   pickStore.setState({ picking: true, multi: false, area: true, composing: false, stop });
 };
 

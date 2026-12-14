@@ -195,7 +195,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 4 | `fase4-logs-de-consola` | F4.4, F4.5 | Botón de logs en el compositor con prefijo; solo del cliente, recogidos desde que carga la página; requiere decidir el presupuesto del cargador | ✅ | ✅ | ✅ |
 | 5 | `fase4-copiar-como-markdown` | F4.6 | Botón del compositor que copia el contexto como markdown | ✅ | ✅ | ✅ |
 | 6 | `fase4-atajos-y-temas` | F4.7, F4.8, F4.9 | Diálogo «Atajos» editable, preset de look de Rupert y temas por variables CSS | ✅ | ✅ | ✅ |
-| 7 | `fase4-validacion-con-playwright` | Criterio de salida | Abrir el navegador con Playwright y recorrer el flujo completo: texto, área, animación congelada, logs filtrados y markdown, en la app de pruebas y con el agente conectado | ⏳ | ⏳ | ⏳ |
+| 7 | `fase4-validacion-con-playwright` | Criterio de salida | Abrir el navegador con Playwright y recorrer el flujo completo: texto, área, animación congelada, logs filtrados y markdown, en la app de pruebas y con el agente conectado | ✅ | ✅ | ✅ |
 
 ---
 

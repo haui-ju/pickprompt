@@ -28,15 +28,30 @@
   flex-direction: column;
   gap: 4px;
   width: max-content;
-  max-width: min(320px, 90vw);
-  max-height: 200px;
+  max-width: min(480px, 92vw);
+  max-height: 240px;
   overflow: auto;
   padding: 6px 8px;
   pointer-events: auto;
   white-space: pre-wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   font: 11px/1.4 var(--pickprompt-font-mono);
   scrollbar-width: thin;
+  scrollbar-color: var(--pickprompt-muted) transparent;
+  transition: visibility 0s linear 0.25s;
+}
+
+.tooltip:is(:hover, :has(:focus-visible)) .tooltip-rich {
+  transition-delay: 0s;
+}
+
+.tooltip-rich::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tooltip-rich::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--pickprompt-muted);
 }
 
 .tooltip-rich > strong {

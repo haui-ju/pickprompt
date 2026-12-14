@@ -56,7 +56,7 @@ export const Dock = () => {
         >
           <Icon name="grip" />
         </button>
-        <Button variant="ghost" active={picking && !multi} aria-label="Pick" onClick={togglePick}>
+        <Button variant="ghost" active={picking && !multi && !areaMode} aria-label="Pick" onClick={togglePick}>
           <Logo />
           <span>Pick</span>
           <Kbd>{pickKey}</Kbd>

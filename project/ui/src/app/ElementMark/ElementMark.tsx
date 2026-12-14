@@ -13,7 +13,7 @@ const NumberedMark = ({ element, label, state }: NumberedMarkProps) => {
 };
 
 interface LoadingTarget {
-  element: Element;
+  element: Measurable;
   label?: string;
 }
 
@@ -27,9 +27,9 @@ const WaitingMark = ({ element }: LoadingTarget) => {
   return rect && <Highlight rect={rect} state="aside" />;
 };
 
-const loadingTargets = (request: SentRequest | undefined, fallback: Element | undefined): LoadingTarget[] => {
+const loadingTargets = (request: SentRequest | undefined, fallback: Measurable | undefined): LoadingTarget[] => {
   if (request?.picks) return request.picks.map(({ element }, index) => ({ element, label: String(index + 1) }));
-  const element = request?.element ?? fallback;
+  const element = request?.box ?? request?.element ?? fallback;
   return element ? [{ element }] : [];
 };
 
@@ -47,8 +47,9 @@ const AreaMark = ({ box }: { box: Measurable }) => {
 
 export const ElementMark = () => {
   const mark = useStore(requestStore, state => state.mark);
-  const working = useStore(requestStore, state => state.cardElement);
+  const working = useStore(requestStore, state => state.cardTarget);
   const composing = useStore(pickStore, state => state.composing);
+  const picking = useStore(pickStore, state => state.picking);
   const picked = useStore(pickStore, state => state.picked);
   const range = useStore(pickStore, state => state.range);
   const box = useStore(pickStore, state => state.box);
@@ -63,7 +64,7 @@ export const ElementMark = () => {
 
   return (
     <>
-      {box && <AreaMark box={box} />}
+      {box && (picking || composing) && <AreaMark box={box} />}
       {selected && !range && !box && <Highlight rect={selected} state="hover" />}
       {composing && range && picked && <TextMark range={range} element={picked} />}
       {running && loadingTargets(request, working).map((target, index) => <LoadingMark key={index} {...target} />)}

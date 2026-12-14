@@ -12,6 +12,7 @@ import { createStore } from 'zustand/vanilla';
 
 import { attachedLogs } from './logStore';
 import { recoverInflight } from '../../connection/recoverInflight';
+import type { Measurable } from '../../pick/rectOf';
 import { addActivity, type Live } from '../LiveActivity/addActivity';
 import type { BusMessage } from './BusMessage';
 import type { ThreadEntry } from '../AnswerPanel/ThreadEntry';
@@ -39,6 +40,7 @@ export interface NumberedMark {
 export interface SentRequest {
   id: string;
   element: Element;
+  box?: Measurable;
   target: PickedElement;
   question: string;
   template?: string;
@@ -58,9 +60,9 @@ interface RequestState {
   result?: { status: ReplyStatus | 'sent' | 'sending' | 'failed'; message: string; blocks?: AnswerBlock[] };
   live?: Live;
   liveId?: string;
-  mark?: { status: ReplyStatus; element: Element };
+  mark?: { status: ReplyStatus; element: Measurable };
   pickMarks?: NumberedMark[];
-  cardElement?: Element;
+  cardTarget?: Measurable;
   markTimer?: ReturnType<typeof setTimeout>;
   requests: SentRequest[];
   queue: { active?: string; waiting: string[] };
@@ -90,6 +92,8 @@ const WINDOW_MESSAGE: Partial<Record<ReplyStatus, string>> = { answer: 'Respuest
 
 const wait = (ms: number) => new Promise<undefined>(resolve => setTimeout(resolve, ms));
 
+const markOf = (request?: SentRequest) => request?.box ?? request?.element;
+
 const findRequest = (id: string) => requestStore.getState().requests.find(request => request.id === id);
 
 const dropRequest = (id: string) =>
@@ -99,7 +103,7 @@ const startLive = (id: string) =>
   requestStore.setState({
     liveId: id,
     live: { startedAt: Date.now(), steps: [] },
-    cardElement: findRequest(id)?.element,
+    cardTarget: markOf(findRequest(id)),
   });
 
 const endedLive = (id: string) => {
@@ -107,9 +111,9 @@ const endedLive = (id: string) => {
   return live && liveId === id ? { ...live, waiting: undefined, endedAt: Date.now() } : live;
 };
 
-const openInThread = ({ id, question, template, element, target }: SentRequest) => {
+const openInThread = ({ id, question, template, element, box, target }: SentRequest) => {
   if (threadStore.getState().thread?.entries.some(entry => entry.id === id)) return;
-  threadStore.getState().addQuestion({ id, question, template }, element, target);
+  threadStore.getState().addQuestion({ id, question, template }, element, target, box);
 };
 
 const marksOf = (request: SentRequest, results: PickResult[] = []): NumberedMark[] | undefined => {
@@ -139,9 +143,9 @@ const showReply = (id: string, reply: Reply) => {
       blocks: status === 'done' ? reply.blocks : undefined,
     },
     live: endedLive(id),
-    mark: pickMarks ? undefined : { status, element: request.element },
+    mark: pickMarks ? undefined : { status, element: markOf(request)! },
     pickMarks,
-    cardElement: request.element,
+    cardTarget: markOf(request),
     markTimer: setTimeout(
       () => requestStore.setState({ mark: undefined, pickMarks: undefined }),
       session.markDurationMs,
@@ -158,7 +162,7 @@ const showInterrupted = (id: string) => {
     requests: state.requests.map(item => (item.id === id ? { ...item, interrupted: true } : item)),
     live: endedLive(id),
     result: { status: 'failed', message: INTERRUPTED },
-    cardElement: request.element,
+    cardTarget: markOf(request),
   }));
 };
 
@@ -173,6 +177,7 @@ interface Submission {
   template?: string;
   position?: InsertPosition;
   retryOf?: string;
+  box?: Measurable;
 }
 
 const completeTarget = (
@@ -208,12 +213,12 @@ const submit = async (
   question: string,
   element: Element,
   described: PickedElement,
-  { template, position, retryOf, attachments, logs }: Submission,
+  { template, position, retryOf, attachments, logs, box }: Submission,
 ) => {
   if (!question.trim() || requestStore.getState().sending) return false;
   const { thread } = threadStore.getState();
   const { locating } = pickStore.getState();
-  const previous = thread?.element === element ? thread.entries.at(-1) : undefined;
+  const previous = thread?.element === element && thread.box === box ? thread.entries.at(-1) : undefined;
   const replyTo = previous?.id;
   requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
   try {
@@ -227,7 +232,7 @@ const submit = async (
       attachments,
       logs,
     });
-    track({ id, element, target, question, template, position, attachments, logs }, previous);
+    track({ id, element, box, target, question, template, position, attachments, logs }, previous);
     return true;
   } catch (error) {
     requestStore.setState({ result: { status: 'failed', message: sendFailure(error) } });
@@ -318,7 +323,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
   queue: { waiting: [] },
   earlyReplies: new Map(),
   send: () => {
-    const { picked, target } = pickStore.getState();
+    const { picked, target, box } = pickStore.getState();
     if (!picked || !target) return;
     const template = selectedTemplate(templateStore.getState())?.key;
     const position = template === INSERT_TEMPLATE ? get().position : undefined;
@@ -327,6 +332,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
       position,
       attachments: get().attachments,
       logs: attachedLogs(),
+      box,
     });
   },
   sendDrafts: () => {
@@ -340,6 +346,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     if (!thread) return false;
     return submit(question, thread.element, thread.target, {
       template: thread.entries.at(-1)?.template ?? ASK_TEMPLATE,
+      box: thread.box,
     });
   },
   cancel: async id => {
@@ -360,10 +367,11 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
       position: request.position,
       attachments: request.attachments,
       logs: request.logs,
+      box: request.box,
       retryOf: id,
     });
   },
-  dismiss: () => set({ result: undefined, live: undefined, cardElement: undefined }),
+  dismiss: () => set({ result: undefined, live: undefined, cardTarget: undefined }),
   clearFinished: () => {
     if (!get().requests.length) get().dismiss();
   },

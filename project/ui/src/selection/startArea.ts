@@ -1,6 +1,7 @@
 import { blockPressEvents } from '../pick/blockPressEvents';
 import type { Point } from '../pick/createLayers';
 import type { Measurable } from '../pick/rectOf';
+import { releaseButtonFocus } from '../pick/releaseButtonFocus';
 import { swallowNextClick } from '../pick/swallowNextClick';
 import type { Found } from './Found';
 import { readArea } from './readArea';
@@ -54,6 +55,7 @@ export const startArea = (doc: Document, host: Element, { draw, done, cancel }: 
     event.stopImmediatePropagation();
   };
   const onKey = (event: KeyboardEvent) => {
+    releaseButtonFocus(doc, host);
     if (event.key !== 'Escape') return;
     stop();
     cancel();

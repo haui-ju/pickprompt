@@ -91,7 +91,7 @@ export const startPick = (
   const stop = () => {
     cancelAnimationFrame(frame);
     frame = 0;
-    doc.removeEventListener('pointermove', onMove, true);
+    view.removeEventListener('pointermove', onMove, true);
     view.removeEventListener('click', onClick, true);
     view.removeEventListener('pointerup', onClick, true);
     view.removeEventListener('pointerdown', onPress, true);
@@ -101,7 +101,7 @@ export const startPick = (
     hover?.();
   };
 
-  if (hover) doc.addEventListener('pointermove', onMove, { capture: true, passive: true });
+  if (hover) view.addEventListener('pointermove', onMove, { capture: true, passive: true });
   view.addEventListener('pointerdown', onPress, true);
   view.addEventListener('pointerup', onRelease, true);
   view.addEventListener('click', onClick, true);

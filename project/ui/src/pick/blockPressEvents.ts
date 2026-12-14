@@ -1,6 +1,23 @@
-const EVENTS = ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'mouseup', 'touchend', 'dblclick'];
-const PREVENTED = new Set(['pointerdown', 'mousedown', 'dblclick']);
+const EVENTS = [
+  'pointerdown',
+  'mousedown',
+  'touchstart',
+  'pointerup',
+  'mouseup',
+  'touchend',
+  'click',
+  'dblclick',
+  'contextmenu',
+  'pointermove',
+  'mousemove',
+  'pointerover',
+  'pointerout',
+  'mouseover',
+  'mouseout',
+];
+const PREVENTED = new Set(['pointerdown', 'mousedown', 'dblclick', 'contextmenu']);
 
+/** Keeps the page from reacting to presses, clicks and hovers made outside the overlay; listeners registered earlier still run. */
 export const blockPressEvents = (view: Window, host: Element) => {
   const block = (event: Event) => {
     if (event.composedPath().includes(host)) return;

@@ -11,8 +11,8 @@ export interface TooltipProps {
 
 const EDGE = 8;
 const GAP = 6;
-const RICH_WIDTH = 320;
-const RICH_HEIGHT = 200;
+const RICH_WIDTH = 480;
+const RICH_HEIGHT = 240;
 
 export const Tooltip = ({ text, children, position = 'top', header, beside }: TooltipProps) => {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -43,8 +43,8 @@ export const Tooltip = ({ text, children, position = 'top', header, beside }: To
       return setPlace({ left: 'auto', right: `${edge}px`, top });
     }
     const left = `${Math.max(EDGE, Math.min(rect.left, window.innerWidth - RICH_WIDTH - EDGE))}px`;
-    const above = rect.top > RICH_HEIGHT;
-    setPlace(above ? { left, bottom: `${window.innerHeight - rect.top}px` } : { left, top: `${rect.bottom}px` });
+    const below = window.innerHeight - rect.bottom >= RICH_HEIGHT + EDGE;
+    setPlace(below ? { left, top: `${rect.bottom}px` } : { left, bottom: `${window.innerHeight - rect.top}px` });
   };
 
   return (
