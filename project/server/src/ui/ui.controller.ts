@@ -18,6 +18,8 @@ export interface UiControllerOptions {
   through: Shortcut;
 }
 
+const BUNDLES = ['capture', 'dialogs', 'selection'];
+
 export const uiController = (app: Hono, options: UiControllerOptions) => {
   const { token, overlayFile, isAllowed, readTheme, loaderPrefix, through } = options;
   const serve = async (c: Context, file: string, prefix = '') => {
@@ -28,8 +30,7 @@ export const uiController = (app: Hono, options: UiControllerOptions) => {
 
   app.get('/overlay.js', c => serve(c, overlayFile, loaderPrefix));
   app.get('/app.js', c => serve(c, join(dirname(overlayFile), 'app.js')));
-  app.get('/capture.js', c => serve(c, join(dirname(overlayFile), 'capture.js')));
-  app.get('/dialogs.js', c => serve(c, join(dirname(overlayFile), 'dialogs.js')));
+  BUNDLES.forEach(name => app.get(`/${name}.js`, c => serve(c, join(dirname(overlayFile), `${name}.js`))));
 
   app.get('/handshake', c => {
     const origin = c.req.header('origin');

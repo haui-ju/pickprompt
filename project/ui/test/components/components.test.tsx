@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Button } from '../../src/components/Button';
 import { Logo } from '../../src/components/Logo';
+import { LOGO_MARKUP } from '../../src/icons/logoMarkup';
 import { Notice } from '../../src/components/Notice';
 import { Panel } from '../../src/components/Panel';
 
@@ -43,6 +44,7 @@ describe('componentes', () => {
   });
 
   it('Logo se dibuja con identificadores propios', () => {
+    window.__pp = { logo: LOGO_MARKUP } as never;
     const { container } = render(<Logo />);
     expect(container.querySelector('svg')?.innerHTML).toContain('pp-logo-base');
   });

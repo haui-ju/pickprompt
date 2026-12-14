@@ -14,6 +14,7 @@ const STATE_TONE = {
   error: 'error',
   insert: 'brand',
   aside: 'neutral',
+  text: 'brand',
 } as const;
 
 export type HighlightState = keyof typeof STATE_TONE;

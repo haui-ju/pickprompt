@@ -113,5 +113,7 @@ describe('adjuntos', () => {
     await server?.close();
     server = await startServer({ cwd, port: 0, overlayFile: join(bundle, 'overlay.js') });
     expect(await call('/capture.js')).toMatchObject({ status: 200, body: 'window.x=1' });
+    writeFileSync(join(bundle, 'selection.js'), 'window.y=1');
+    expect(await call('/selection.js')).toMatchObject({ status: 200, body: 'window.y=1' });
   });
 });

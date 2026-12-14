@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 
-import { rectOf } from '../../pick/rectOf';
+import { rectOf, type Measurable } from '../../pick/rectOf';
 
-export const useElementRect = (element?: Element) => {
+export const useElementRect = (element?: Measurable) => {
   const [, setFrame] = useState(0);
 
   useEffect(() => {

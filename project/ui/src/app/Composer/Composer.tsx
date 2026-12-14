@@ -8,6 +8,7 @@ import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Tooltip } from '../../components/Tooltip';
+import { chipLabel } from '../../pick/chipLabel';
 import { toPanelStyle, type PanelPosition } from '../../drag/startPanelDrag';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
@@ -32,13 +33,14 @@ const WIDTH = 420;
 export const Composer = () => {
   const composing = useStore(pickStore, state => state.composing);
   const picked = useStore(pickStore, state => state.picked);
+  const area = useStore(pickStore, state => state.box);
   const target = useStore(pickStore, state => state.target);
   const text = useStore(requestStore, state => state.text);
   const template = useStore(templateStore, state => selectedTemplate(state)?.key ?? '');
   const send = useStore(requestStore, state => state.send);
   const position = useStore(requestStore, state => state.position);
   const result = useStore(requestStore, state => state.result);
-  const rect = useElementRect(composing ? picked : undefined);
+  const rect = useElementRect(composing ? (area ?? picked) : undefined);
   const editing = useStore(draftStore, state => state.editing);
   const chosen = useStore(templateStore, state => state.chosen);
   const box = useDismiss(composing, closeComposer);
@@ -78,7 +80,7 @@ export const Composer = () => {
       <AttachmentChips />
       <div class="composer-bar">
         <Chip tone="brand" variant="soft-outline">
-          {editing === undefined ? target.tag : `${editing + 1} · ${target.tag}`}
+          {editing === undefined ? chipLabel(target) : `${editing + 1} · ${chipLabel(target)}`}
         </Chip>
         <TypePicker
           chosen={chosen}

@@ -5,6 +5,8 @@ import { collectFrames } from '../../element-source/collectFrames';
 import { MAX_ASIDE } from '../../pick/createLayers';
 import { describeElement } from '../../pick/describeElement';
 import { startPick } from '../../pick/startPick';
+import type { Measurable } from '../../pick/rectOf';
+import type { Found } from '../../selection/Found';
 import { draftStore } from './draftStore';
 import { saveEditing } from './saveEditing';
 import { serverStore } from './serverStore';
@@ -14,14 +16,18 @@ import { threadStore } from './threadStore';
 interface PickState {
   picking: boolean;
   multi: boolean;
+  area: boolean;
   composing: boolean;
   hovered?: { element: Element; label: string; aside: Element[] };
   picked?: Element;
+  range?: Range;
+  box?: Measurable;
   target?: PickedElement;
   locating?: Promise<PickedElement['source']>;
   stop?: () => void;
   togglePick: () => void;
   toggleMulti: () => void;
+  toggleArea: () => void;
   cancel: () => void;
 }
 
@@ -46,18 +52,27 @@ const hover = (element?: Element, aside: Element[] = []) => {
   pickStore.setState({ hovered: { element, label, aside } });
 };
 
-const select = (element: Element) => {
-  const described = describeElement(element);
+const select = (element: Element, found?: Found) => {
+  const described = describeElement(element, found?.selection);
   threadStore.getState().close();
   draftStore.setState({ editing: undefined });
   const locating = locate(element);
-  pickStore.setState({ picked: element, target: described, picking: false, composing: true, locating });
+  pickStore.setState({
+    picked: element,
+    range: found?.range,
+    box: found?.box,
+    area: false,
+    target: described,
+    picking: false,
+    composing: true,
+    locating,
+  });
   void locating?.then(source => {
     if (source && pickStore.getState().picked === element) pickStore.setState({ target: { ...described, source } });
   });
 };
 
-const pin = (element: Element) => {
+const pin = (element: Element, found?: Found) => {
   saveEditing();
   const locating = locate(element);
   draftStore.setState(state => ({
@@ -65,7 +80,7 @@ const pin = (element: Element) => {
       ...state.drafts,
       {
         element,
-        target: describeElement(element),
+        target: describeElement(element, found?.selection),
         text: '',
         template: state.mode === 'single' ? state.drafts[0]?.template : undefined,
         attachments: [],
@@ -85,16 +100,35 @@ const begin = (multi: boolean) => {
     hover,
     cancel: multi ? cancel : () => pickStore.setState({ picking: false }),
     through,
+    drag: (start, end) => session.readSelection?.(start, end) ?? Promise.resolve(undefined),
   });
   pickStore.setState({ picking: true, multi, stop });
+};
+
+const beginArea = () => {
+  let cancelled = false;
+  let stopDrawing: (() => void) | undefined;
+  const stop = () => {
+    cancelled = true;
+    stopDrawing?.();
+  };
+  void session
+    .drawArea?.({
+      draw: box => pickStore.setState({ box }),
+      done: found => select(found.element, found),
+      cancel: () => pickStore.getState().cancel(),
+    })
+    .then(release => (cancelled ? release?.() : (stopDrawing = release)));
+  pickStore.setState({ picking: true, multi: false, area: true, composing: false, stop });
 };
 
 export const pickStore = createStore<PickState>()((set, get) => ({
   picking: false,
   multi: false,
+  area: false,
   composing: false,
   togglePick: () => {
-    if (get().picking && !get().multi) return get().cancel();
+    if (get().picking && !get().multi && !get().area) return get().cancel();
     get().cancel();
     begin(false);
     set({ composing: false });
@@ -105,11 +139,24 @@ export const pickStore = createStore<PickState>()((set, get) => ({
     begin(true);
     draftStore.setState({ listOpen: true });
   },
+  toggleArea: () => {
+    if (get().area) return get().cancel();
+    get().cancel();
+    beginArea();
+  },
   cancel: () => {
     get().stop?.();
     draftStore.setState(
       get().multi ? { drafts: [], editing: undefined, listOpen: false, message: '' } : { editing: undefined },
     );
-    set({ picking: false, multi: false, composing: false, hovered: undefined });
+    set({
+      picking: false,
+      multi: false,
+      area: false,
+      composing: false,
+      hovered: undefined,
+      range: undefined,
+      box: undefined,
+    });
   },
 }));

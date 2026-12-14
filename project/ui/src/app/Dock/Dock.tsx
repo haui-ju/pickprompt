@@ -26,6 +26,8 @@ export const Dock = () => {
   const multi = useStore(pickStore, state => state.multi);
   const togglePick = useStore(pickStore, state => state.togglePick);
   const toggleMulti = useStore(pickStore, state => state.toggleMulti);
+  const areaMode = useStore(pickStore, state => state.area);
+  const toggleArea = useStore(pickStore, state => state.toggleArea);
   const pinsHidden = useStore(draftStore, state => state.pinsHidden);
   const minimize = useStore(dockStore, state => state.minimize);
   const area = useRef<HTMLDivElement>(null);
@@ -56,6 +58,7 @@ export const Dock = () => {
           <Kbd>Alt P</Kbd>
         </Button>
         <IconAction label="Multi-pick" icon="multi" on={multi} onClick={toggleMulti} />
+        <IconAction label="Área" icon="area" on={areaMode} onClick={toggleArea} />
         <Divider orientation="vertical" />
         <IconAction label="Historial" icon="history" onClick={() => void session.openHistory()} />
         {multi && (

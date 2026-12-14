@@ -39,6 +39,14 @@ const start = (bridge: Bridge) => {
       connection,
       minimize: bridge.minimize,
       capture: element => loadBundle(bridge, 'capture').then(capture => capture(element)),
+      readSelection: (start, end) =>
+        loadBundle(bridge, 'selection')
+          .then(({ readText }) => readText(document, start, end))
+          .catch(() => undefined),
+      drawArea: handlers =>
+        loadBundle(bridge, 'selection')
+          .then(({ startArea }) => startArea(document, host, handlers))
+          .catch(() => undefined),
       openHistory: () =>
         loadBundle(bridge, 'dialogs')
           .then(dialogs => dialogs.history(connection))

@@ -37,6 +37,7 @@ const bridge: Bridge = (window.__pp = {
   url,
   key: window.__ppKey ?? '1000KeyP',
   pick: false,
+  logo: LOGO_MARKUP,
   minimize: () => {
     sessionStorage[MINIMIZED_KEY] = 1;
     show();

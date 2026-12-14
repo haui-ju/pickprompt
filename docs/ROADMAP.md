@@ -185,16 +185,17 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 
 **Decisiones (2026-12-14):** las piezas nuevas se validan en `docs/design/mockup.html` (grupo «Fase 4»). Los logs son solo del cliente y se recogen desde que carga la página; el panel carga todo lo nuevo bajo demanda para respetar su límite de 29 KB.
 
-**Changes:**
+**Changes:** el estado de cada uno se lleva en tres pasos: propose (artefactos escritos), apply (código y pruebas) y archive.
 
-| # | Change | Features | Estado |
-| --- | --- | --- | --- |
-| 1 | `fase4-seleccion-de-texto` | F4.1 | Pendiente |
-| 2 | `fase4-seleccion-de-area` | F4.2 | Pendiente |
-| 3 | `fase4-pausar-animaciones` | F4.3 | Pendiente |
-| 4 | `fase4-logs-de-consola` | F4.4, F4.5 | Pendiente; requiere decidir el presupuesto del cargador |
-| 5 | `fase4-copiar-como-markdown` | F4.6 | Pendiente |
-| 6 | `fase4-atajos-y-temas` | F4.7, F4.8, F4.9 | Pendiente |
+| # | Change | Features | Qué completa | Propose | Apply | Archive |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `fase4-seleccion-de-texto` | F4.1 | Seleccionar un fragmento y que el pick lleve el texto exacto y su elemento; abre el tipo de selección del protocolo | ✅ | ✅ | ✅ |
+| 2 | `fase4-seleccion-de-area` | F4.2 | Botón «Área» del dock: rectángulo arrastrable con medidas y elementos que cruza | ✅ | ✅ | ✅ |
+| 3 | `fase4-pausar-animaciones` | F4.3 | Botón del dock que congela y reanuda animaciones y transiciones | ⏳ | ⏳ | ⏳ |
+| 4 | `fase4-logs-de-consola` | F4.4, F4.5 | Botón de logs en el compositor con prefijo; solo del cliente, recogidos desde que carga la página; requiere decidir el presupuesto del cargador | ⏳ | ⏳ | ⏳ |
+| 5 | `fase4-copiar-como-markdown` | F4.6 | Botón del compositor que copia el contexto como markdown | ⏳ | ⏳ | ⏳ |
+| 6 | `fase4-atajos-y-temas` | F4.7, F4.8, F4.9 | Diálogo «Atajos» editable, preset de look de Rupert y temas por variables CSS | ⏳ | ⏳ | ⏳ |
+| 7 | `fase4-validacion-con-playwright` | Criterio de salida | Abrir el navegador con Playwright y recorrer el flujo completo: texto, área, animación congelada, logs filtrados y markdown, en la app de pruebas y con el agente conectado | ⏳ | ⏳ | ⏳ |
 
 ---
 

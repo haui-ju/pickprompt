@@ -19,7 +19,7 @@ Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo c
 
 ## Eventos
 
-Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","rerunOf":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"source":{"file":"…","line":12,"component":"…","precision":"line"}},"picks":[…],"attachments":[{"name":"…","kind":"image","path":"…"}]}`
+Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standard","rules":"…","model":"haiku","page":"/rooms","replyTo":"…","rerunOf":"…","position":"right","element":{"tag":"…","selector":"…","text":"…","classes":["…"],"selection":{"kind":"text","text":"…"},"source":{"file":"…","line":12,"component":"…","precision":"line"}},"picks":[…],"attachments":[{"name":"…","kind":"image","path":"…"}]}`
 
 `page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`: si ese pedido terminó en `question`, el `prompt` es la respuesta del usuario a tu pregunta.
 
@@ -36,6 +36,10 @@ Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standa
 | `component` | Busca el componente `component` en el código |
 
 Sin `source`, busca en el código por `text`, `classes` y `selector`.
+
+`element.selection` solo viene si el usuario arrastró sobre un texto: `{"kind":"text","text":"…"}` es el fragmento exacto que señaló dentro de `element`. El pedido se refiere solo a ese fragmento, no a todo el elemento: cámbialo o respóndelo sin tocar el resto del texto.
+
+`element.selection` también puede ser `{"kind":"area","width":320,"height":120,"elements":["#save","#cancel"]}`: el usuario dibujó un rectángulo de esas medidas en píxeles sobre la página. `element` es el contenedor más pequeño que lo envuelve y `elements` son los selectores de lo que el rectángulo cruza (hasta 10). El pedido trata de esa zona: espaciado, alineación o distribución entre esos elementos, no del contenedor entero.
 
 `element.styles` solo viene si la plantilla del tipo lo pide (`styles:` en su encabezado): son los valores computados que el navegador aplica ahora mismo (`color`, `font-size`, `padding`…). Úsalos como verdad de lo que se ve y no los adivines desde las clases; para cambiarlos edita la fuente (clases, CSS o estilos del componente), no el valor computado.
 

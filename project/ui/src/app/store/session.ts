@@ -1,6 +1,9 @@
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 
 import type { Connection } from '../../connection/Connection';
+import type { Point } from '../../pick/createLayers';
+import type { Found } from '../../selection/Found';
+import type { AreaHandlers } from '../../selection/startArea';
 
 export interface Session {
   host: Element;
@@ -9,6 +12,8 @@ export interface Session {
     'sendEvent' | 'sendPicks' | 'getEvent' | 'locate' | 'open' | 'saveTheme' | 'remove' | 'giveUp' | 'templates'
   >;
   capture: (element: Element) => Promise<Blob>;
+  readSelection?: (start: Point, end: Point) => Promise<Found | undefined>;
+  drawArea?: (handlers: AreaHandlers) => Promise<(() => void) | undefined>;
   openHistory: () => Promise<void>;
   preview: (attachment: AttachmentInput) => Promise<void>;
   markDurationMs: number;

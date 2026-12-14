@@ -30,11 +30,25 @@ export const App = ({
   subscribe,
   minimize,
   capture,
+  readSelection,
+  drawArea,
   openHistory,
   preview,
   markDurationMs = 3000,
 }: AppProps) => {
-  useState(() => startSession({ host, connection, minimize, capture, openHistory, preview, markDurationMs }));
+  useState(() =>
+    startSession({
+      host,
+      connection,
+      minimize,
+      capture,
+      readSelection,
+      drawArea,
+      openHistory,
+      preview,
+      markDurationMs,
+    }),
+  );
   const open = useStore(dockStore, state => state.open);
 
   useLayoutEffect(() => subscribe(requestStore.getState().receive), []);

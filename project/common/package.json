@@ -22,6 +22,8 @@
     "./replySchema": "./src/events/replySchema.ts",
     "./replyStatus": "./src/events/replyStatus.ts",
     "./serverMessage": "./src/protocol/serverMessage.ts",
+    "./selectionLimits": "./src/events/selectionLimits.ts",
+    "./selectionSchema": "./src/events/selectionSchema.ts",
     "./shortcut": "./src/preferences/shortcut.ts",
     "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
     "./styleProperties": "./src/templates/styleProperties.ts",

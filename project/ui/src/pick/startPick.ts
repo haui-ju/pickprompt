@@ -2,18 +2,23 @@ import { matchShortcut } from '../shortcuts/matchShortcut';
 import { blockPressEvents } from './blockPressEvents';
 import { createLayers, type Point } from './createLayers';
 import { releaseButtonFocus } from './releaseButtonFocus';
+import { swallowNextClick } from './swallowNextClick';
+import type { Found } from '../selection/Found';
+
+const DRAG_DISTANCE = 6;
 
 export interface PickHandlers {
   hover?: (element?: Element, aside?: Element[]) => void;
   cancel?: () => void;
   through?: string;
+  drag?: (start: Point, end: Point) => Promise<Found | undefined>;
 }
 
 export const startPick = (
   doc: Document,
   host: Element,
-  onPick: (element: Element) => void,
-  { hover, cancel, through }: PickHandlers = {},
+  onPick: (element: Element, found?: Found) => void,
+  { hover, cancel, through, drag }: PickHandlers = {},
 ) => {
   const view = doc.defaultView!;
   const layers = createLayers(doc, host);
@@ -21,6 +26,8 @@ export const startPick = (
   let point: Point = { x: 0, y: 0 };
   let pointed: Element | undefined;
   let current: Element | undefined;
+  let origin: Point | undefined;
+  let dragged = false;
 
   const update = () => {
     current = layers.resolve(point, pointed);
@@ -35,8 +42,32 @@ export const startPick = (
       update();
     });
   };
+  const finishDrag = (end: Point, found?: Found) => {
+    stop();
+    if (dragged) swallowNextClick(view);
+    dragged = false;
+    if (found) return onPick(found.element, found);
+    const under = doc.elementFromPoint(end.x, end.y);
+    if (under) onPick(layers.resolve(end, under) ?? under);
+  };
+  const onPress = (event: PointerEvent) => {
+    origin = event.composedPath().includes(host) ? undefined : { x: event.clientX, y: event.clientY };
+    dragged = false;
+  };
+  const onRelease = (event: PointerEvent) => {
+    const end = { x: event.clientX, y: event.clientY };
+    if (!drag || !origin || Math.hypot(end.x - origin.x, end.y - origin.y) < DRAG_DISTANCE) return;
+    dragged = true;
+    void drag(origin, end).then(found => finishDrag(end, found));
+    origin = undefined;
+  };
   const onClick = (event: MouseEvent) => {
     if (event.composedPath().includes(host)) return;
+    if (dragged && event.type === 'click') {
+      dragged = false;
+      event.preventDefault();
+      return void event.stopImmediatePropagation();
+    }
     if (event.type === 'pointerup' && !(event.target as Element).matches?.(':disabled, :disabled *')) return;
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -63,12 +94,16 @@ export const startPick = (
     doc.removeEventListener('pointermove', onMove, true);
     view.removeEventListener('click', onClick, true);
     view.removeEventListener('pointerup', onClick, true);
+    view.removeEventListener('pointerdown', onPress, true);
+    view.removeEventListener('pointerup', onRelease, true);
     unblock();
     doc.removeEventListener('keydown', onKey, true);
     hover?.();
   };
 
   if (hover) doc.addEventListener('pointermove', onMove, { capture: true, passive: true });
+  view.addEventListener('pointerdown', onPress, true);
+  view.addEventListener('pointerup', onRelease, true);
   view.addEventListener('click', onClick, true);
   view.addEventListener('pointerup', onClick, true);
   const unblock = blockPressEvents(view, host);

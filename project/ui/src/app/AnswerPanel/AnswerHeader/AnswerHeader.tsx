@@ -3,12 +3,13 @@ import type { PickedElement } from '@pickprompt/common/pickedElement';
 import { Button } from '../../../components/Button';
 import { Chip } from '../../../components/Chip';
 import { Icon } from '../../../components/Icon';
+import { chipLabel } from '../../../pick/chipLabel';
 import { describeOrigin } from '../../../pick/describeOrigin';
 
 export const AnswerHeader = ({ target, onClose }: { target: PickedElement; onClose: () => void }) => (
   <header class="answer-header">
     <Chip tone="brand" variant="soft-outline">
-      {target.tag}
+      {chipLabel(target)}
     </Chip>
     <div class="answer-title">
       <strong>{target.text ?? target.selector}</strong>

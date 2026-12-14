@@ -225,3 +225,11 @@ test('el tooltip del dock sale pegado a su botón', async ({ page }) => {
   expect(Math.abs(shown.y + shown.height - button.y)).toBeLessThan(16);
   expect(Math.abs(shown.x + shown.width / 2 - (button.x + button.width / 2))).toBeLessThan(4);
 });
+
+test('un clic sobre un texto sigue siendo el pick del elemento completo', async ({ page }) => {
+  await page.goto('/');
+  await pickElement(page, '#subtitle');
+  const composer = page.getByRole('group', { name: 'Pedido' });
+  await expect(composer.getByText('p', { exact: true })).toBeVisible();
+  await expect(page.locator('.highlight-text')).toHaveCount(0);
+});

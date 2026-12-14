@@ -250,3 +250,65 @@ describe('apartar capas', () => {
     expect(shown()).toEqual(['x', 0]);
   });
 });
+
+describe('startPick: arrastre sobre un texto', () => {
+  const press = (type: string, target: Element, x: number, y = 0) =>
+    target.dispatchEvent(
+      new MouseEvent(type, { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y }),
+    );
+  const drag = (target: Element, from: number, to: number) => {
+    press('pointerdown', target, from);
+    press('pointerup', target, to);
+    return press('click', target, to);
+  };
+  const setup = () => {
+    document.body.innerHTML = '<div id="host"></div><h1 id="title">Bienvenido a tu hotel</h1>';
+    document.elementFromPoint = (() => document.getElementById('title')) as never;
+    return { host: document.getElementById('host')!, title: document.getElementById('title')! };
+  };
+  const selection = {
+    element: document.body,
+    selection: { kind: 'text' as const, text: 'Bienvenido' },
+    range: document.createRange(),
+  };
+
+  it('con texto entre los puntos hace el pick con la selección y no deja pasar el clic', async () => {
+    const { host, title } = setup();
+    const pageClick = vi.fn();
+    document.addEventListener('click', pageClick);
+    const onPick = vi.fn();
+    const found = { ...selection, element: title };
+    stops.push(startPick(document, host, onPick, { drag: () => Promise.resolve(found) }));
+    drag(title, 0, 80);
+    await vi.waitFor(() => expect(onPick).toHaveBeenCalledWith(title, found));
+    document.removeEventListener('click', pageClick);
+    expect(pageClick).not.toHaveBeenCalled();
+  });
+
+  it('sin texto entre los puntos hace el pick normal del elemento bajo el puntero', async () => {
+    const { host, title } = setup();
+    const onPick = vi.fn();
+    stops.push(startPick(document, host, onPick, { drag: () => Promise.resolve(undefined) }));
+    drag(title, 0, 80);
+    await vi.waitFor(() => expect(onPick).toHaveBeenCalledWith(title));
+  });
+
+  it('un clic sin arrastre sigue siendo el pick del elemento y no consulta la selección', () => {
+    const { host, title } = setup();
+    const onPick = vi.fn();
+    const read = vi.fn();
+    stops.push(startPick(document, host, onPick, { drag: read }));
+    drag(title, 10, 12);
+    expect(onPick).toHaveBeenCalledWith(title);
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it('un arrastre que empieza en el panel no se trata como selección', () => {
+    const { host, title } = setup();
+    const read = vi.fn();
+    stops.push(startPick(document, host, vi.fn(), { drag: read }));
+    press('pointerdown', host, 0);
+    press('pointerup', title, 80);
+    expect(read).not.toHaveBeenCalled();
+  });
+});
