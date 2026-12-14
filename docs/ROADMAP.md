@@ -167,6 +167,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 9 | `fase3-avisos-y-envio-en-lista` | F3.17 | Archivado; prueba manual en el cierre del MVP |
 | 10 | `fase3-tipo-con-mensaje-unico` | F3.18 | Archivado; prueba manual en el cierre del MVP |
 | 11 | `fase3-tipo-sigue-al-mensaje-y-cola` | F3.15, F3.19 | Archivado; prueba manual en el cierre del MVP |
+| 12 | `fase3-uso-real-y-aislamiento` | F3.20 | Archivado; prueba manual en el cierre del MVP |
 
 ---
 
@@ -182,7 +183,18 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 
 **Criterio de salida:** un prompt con área, animación congelada y logs filtrados llega completo; el markdown copiado sirve en otra herramienta.
 
-**Changes sugeridos:** `fase4-seleccion-de-area-y-texto`, `fase4-animaciones-y-logs`, `fase4-markdown-atajos-y-temas`.
+**Decisiones (2026-12-14):** las piezas nuevas se validan en `docs/design/mockup.html` (grupo «Fase 4»). Los logs son solo del cliente y se recogen desde que carga la página; el panel carga todo lo nuevo bajo demanda para respetar su límite de 29 KB.
+
+**Changes:**
+
+| # | Change | Features | Estado |
+| --- | --- | --- | --- |
+| 1 | `fase4-seleccion-de-texto` | F4.1 | Pendiente |
+| 2 | `fase4-seleccion-de-area` | F4.2 | Pendiente |
+| 3 | `fase4-pausar-animaciones` | F4.3 | Pendiente |
+| 4 | `fase4-logs-de-consola` | F4.4, F4.5 | Pendiente; requiere decidir el presupuesto del cargador |
+| 5 | `fase4-copiar-como-markdown` | F4.6 | Pendiente |
+| 6 | `fase4-atajos-y-temas` | F4.7, F4.8, F4.9 | Pendiente |
 
 ---
 
@@ -198,7 +210,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | Fuente | Adaptadores para Vue, Nuxt, Svelte y Angular (F5.10); marcado opcional al compilar (F5.11) |
 | Verificación | Instalación limpia en un segundo proyecto (F5.7) |
 
-**Criterio de salida:** Playwright verde con las metas de rendimiento (cargador de 1,6 KB gzip como máximo, panel de 25 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
+**Criterio de salida:** Playwright verde con las metas de rendimiento (cargador de 1,6 KB gzip como máximo, panel de 29 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
 
 **Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`, `fase5-frameworks-y-gestores`, `fase5-adaptadores-de-fuente`.
 

@@ -163,12 +163,12 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | ID | Característica | Qué hace |
 | --- | --- | --- |
 | F4.1 | Selección de texto | Seleccionas una parte de un texto y el prompt se refiere solo a esa parte |
-| F4.2 | Selección de área | Arrastras un rectángulo sobre la página para dar feedback de espaciado entre elementos |
-| F4.3 | Pausar animaciones | Congela transiciones y animaciones CSS para señalar un fotograma concreto |
-| F4.4 | Logs opcionales | Un check habilita adjuntar logs de consola al prompt |
+| F4.2 | Selección de área | Botón del dock (maqueta: «Área»): arrastras un rectángulo sobre la página para dar feedback de espaciado entre elementos; el pick lleva las medidas y los elementos que cruza |
+| F4.3 | Pausar animaciones | Botón del dock que congela transiciones y animaciones CSS para señalar un fotograma concreto; vuelve a pulsarse para reanudar |
+| F4.4 | Logs opcionales | Un botón del compositor habilita adjuntar al prompt los logs de consola del navegador (solo los del cliente, nunca los del servidor). Se recogen desde que carga la página, con una memoria acotada |
 | F4.5 | Filtro de logs por prefijo | Solo se envían los logs que empiezan con el prefijo que elijas; el usuario decide qué sale |
-| F4.6 | Copiar como markdown | Botón opcional que copia el contexto como markdown para pegarlo en otra herramienta |
-| F4.7 | Editor de atajos | Los atajos ya se configuran en `shortcuts.yaml` (F1.10); aquí se pueden cambiar desde la interfaz |
+| F4.6 | Copiar como markdown | Botón del compositor que copia el contexto como markdown para pegarlo en otra herramienta |
+| F4.7 | Editor de atajos | Los atajos ya se configuran en `shortcuts.yaml` (F1.10); aquí se pueden cambiar desde el diálogo «Atajos» de la interfaz, con «Restablecer» |
 | F4.8 | Preset de look de Rupert | Variables de CSS y tema con los tokens `rpx-*` para que el overlay luzca como el producto |
 | F4.9 | Look retemable | Cualquier proyecto puede definir su propio tema mediante variables CSS |
 
