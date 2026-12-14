@@ -115,5 +115,7 @@ describe('adjuntos', () => {
     expect(await call('/capture.js')).toMatchObject({ status: 200, body: 'window.x=1' });
     writeFileSync(join(bundle, 'selection.js'), 'window.y=1');
     expect(await call('/selection.js')).toMatchObject({ status: 200, body: 'window.y=1' });
+    writeFileSync(join(bundle, 'pause.js'), 'window.z=1');
+    expect(await call('/pause.js')).toMatchObject({ status: 200, body: 'window.z=1' });
   });
 });

@@ -13,6 +13,7 @@ export interface Session {
   >;
   capture: (element: Element) => Promise<Blob>;
   readSelection?: (start: Point, end: Point) => Promise<Found | undefined>;
+  togglePause?: () => Promise<boolean | undefined>;
   drawArea?: (handlers: AreaHandlers) => Promise<(() => void) | undefined>;
   openHistory: () => Promise<void>;
   preview: (attachment: AttachmentInput) => Promise<void>;

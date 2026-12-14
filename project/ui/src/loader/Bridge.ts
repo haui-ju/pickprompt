@@ -16,6 +16,7 @@ export interface Bridge {
   logo: string;
   panel?: PanelApi;
   capture?: (element: Element) => Promise<Blob>;
+  pause?: () => boolean;
   selection?: { readText: typeof readTextSelection; startArea: typeof startArea };
   dialogs?: {
     history: (connection: Connection) => void;

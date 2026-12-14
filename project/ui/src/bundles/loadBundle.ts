@@ -1,6 +1,6 @@
 import type { Bridge } from '../loader/Bridge';
 
-type BundleKey = 'capture' | 'dialogs' | 'selection';
+type BundleKey = 'capture' | 'dialogs' | 'selection' | 'pause';
 
 export const loadBundle = <Key extends BundleKey>(bridge: Bridge, key: Key) =>
   new Promise<NonNullable<Bridge[Key]>>((resolve, reject) => {

@@ -8,12 +8,14 @@ let button: HTMLElement;
 const minimize = vi.fn();
 const sendEvent = vi.fn();
 const openHistory = vi.fn();
+const togglePause = vi.fn();
 
 const mount = () =>
   render(
     <App
       host={document.getElementById('host')!}
       capture={vi.fn()}
+      togglePause={togglePause}
       openHistory={openHistory}
       preview={vi.fn()}
       connection={{
@@ -48,6 +50,16 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe('barra y caja', () => {
+  it('el botón de pausa alterna entre pausar y reanudar según lo que responde la página', async () => {
+    togglePause.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+    mount();
+    act(() => screen.getByRole('button', { name: 'Pausar animaciones' }).click());
+    const resume = await screen.findByRole('button', { name: 'Reanudar animaciones' });
+    expect(resume.getAttribute('aria-pressed')).toBe('true');
+    act(() => resume.click());
+    expect(await screen.findByRole('button', { name: 'Pausar animaciones' })).toBeTruthy();
+  });
+
   it('el botón Historial abre el diálogo de historial', () => {
     mount();
     expect(openHistory).not.toHaveBeenCalled();

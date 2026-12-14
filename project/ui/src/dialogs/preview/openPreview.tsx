@@ -1,7 +1,8 @@
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 import { h } from 'preact';
 
-import { mountDialog } from '../mountDialog';
+import { DIALOG_STYLES } from '../dialogStyles';
+import { mountInShadow } from '../../mount/mountInShadow';
 import { ImagePreview } from './ImagePreview';
 
 const toBlob = ({ mime, data }: AttachmentInput) =>
@@ -9,7 +10,7 @@ const toBlob = ({ mime, data }: AttachmentInput) =>
 
 export const openPreview = (attachment: AttachmentInput) => {
   const src = URL.createObjectURL(toBlob(attachment));
-  mountDialog(close =>
+  mountInShadow(DIALOG_STYLES, close =>
     h(ImagePreview, {
       name: attachment.name,
       src,

@@ -30,6 +30,8 @@ export const Dock = () => {
   const toggleArea = useStore(pickStore, state => state.toggleArea);
   const pinsHidden = useStore(draftStore, state => state.pinsHidden);
   const minimize = useStore(dockStore, state => state.minimize);
+  const paused = useStore(dockStore, state => state.paused);
+  const togglePause = useStore(dockStore, state => state.togglePause);
   const area = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
 
@@ -60,6 +62,12 @@ export const Dock = () => {
         <IconAction label="Multi-pick" icon="multi" on={multi} onClick={toggleMulti} />
         <IconAction label="Área" icon="area" on={areaMode} onClick={toggleArea} />
         <Divider orientation="vertical" />
+        <IconAction
+          label={paused ? 'Reanudar animaciones' : 'Pausar animaciones'}
+          icon={paused ? 'play' : 'pause'}
+          on={paused}
+          onClick={togglePause}
+        />
         <IconAction label="Historial" icon="history" onClick={() => void session.openHistory()} />
         {multi && (
           <IconAction

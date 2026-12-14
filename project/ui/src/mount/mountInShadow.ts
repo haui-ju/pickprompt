@@ -1,11 +1,10 @@
 import { render, type ComponentChild } from 'preact';
 
-import { DIALOG_STYLES } from './dialogStyles';
-
-export const mountDialog = (dialog: (close: () => void) => ComponentChild) => {
+/** Mounts a view inside the panel's shadow root with its own styles; returns the function that removes it. */
+export const mountInShadow = (css: string, view: (close: () => void) => ComponentChild) => {
   const shadow = document.querySelector('[data-pickprompt]')!.shadowRoot!;
   const sheet = new CSSStyleSheet();
-  sheet.replaceSync(DIALOG_STYLES);
+  sheet.replaceSync(css);
   const root = document.createElement('div');
   shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, sheet];
   shadow.append(root);
@@ -14,5 +13,6 @@ export const mountDialog = (dialog: (close: () => void) => ComponentChild) => {
     root.remove();
     shadow.adoptedStyleSheets = shadow.adoptedStyleSheets.filter(item => item !== sheet);
   };
-  render(dialog(close), root);
+  render(view(close), root);
+  return close;
 };

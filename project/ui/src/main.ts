@@ -43,6 +43,10 @@ const start = (bridge: Bridge) => {
         loadBundle(bridge, 'selection')
           .then(({ readText }) => readText(document, start, end))
           .catch(() => undefined),
+      togglePause: () =>
+        loadBundle(bridge, 'pause')
+          .then(toggle => toggle())
+          .catch(() => undefined),
       drawArea: handlers =>
         loadBundle(bridge, 'selection')
           .then(({ startArea }) => startArea(document, host, handlers))
