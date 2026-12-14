@@ -76,7 +76,7 @@ RESPUESTA
 
 ## Varios picks en un evento
 
-Si el evento trae `picks`, el usuario eligió varios elementos y los envió juntos. Cada pick tiene su `prompt`, `template`, `position` y `element`, con el mismo formato de un pedido suelto; el `prompt` de arriba es solo el resumen numerado. `rules` trae las reglas comunes y las de cada tipo con su número (`Pick 2 (insert)`).
+Si el evento trae `picks`, el usuario eligió varios elementos y los envió juntos. Cada pick tiene su `template`, `position` y `element`, con el mismo formato de un pedido suelto. Si cada pick trae su `prompt`, el `prompt` de arriba es solo el resumen numerado. Si los picks no traen `prompt`, el usuario escribió un único mensaje: es el `prompt` de arriba y vale para todos los picks, con el mismo `template` en todos. Si el usuario envió los picks uno por uno, cada uno llega como un evento aparte, sin `picks`. `rules` trae las reglas comunes y las de cada tipo con su número (`Pick 2 (insert)`).
 
 1. Lee el contexto del proyecto una vez y atiende todos los picks en el orden dado, cada uno con las reglas de su tipo.
 2. Si dos picks tocan el mismo elemento o archivo, combínalos en una sola edición.

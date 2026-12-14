@@ -1,4 +1,6 @@
 .pick-tray {
+  align-self: center;
+  width: fit-content;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6,4 +8,8 @@
   padding: 6px;
   border-radius: 14px;
   white-space: nowrap;
+}
+
+.pick-tray .button[aria-expanded='false'] .icon {
+  rotate: 180deg;
 }

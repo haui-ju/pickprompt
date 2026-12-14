@@ -64,6 +64,25 @@ describe('envío con varios picks', () => {
     expect(markdown).toContain('1. [standard]');
   });
 
+  it('con un mensaje común y un tipo por pick conserva el tipo y la posición de cada uno', async () => {
+    const bare = (template: string, position?: string) => ({
+      template,
+      position,
+      element: { tag: 'p', selector: '#a' },
+    });
+    const created = await call('/events', {
+      prompt: 'añade un icono',
+      picks: [bare('ask'), bare('insert', 'right')],
+    });
+    expect(created.status).toBe(201);
+    const { body } = await call(`/events/${created.body.id}`);
+    expect(body.prompt).toBe('añade un icono');
+    expect(body.picks.map((item: { template: string; position?: string }) => [item.template, item.position])).toEqual([
+      ['ask', undefined],
+      ['insert', 'right'],
+    ]);
+  });
+
   it('guarda los picks en un solo evento, con el tipo por defecto en los que no lo traen', async () => {
     const id = await sendPicks([pick('uno'), pick('dos', 'insert')]);
     const { body } = await call(`/events/${id}`);

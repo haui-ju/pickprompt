@@ -4,4 +4,7 @@ pnpm-lock.yaml
 test-results
 *.md
 skills
-examples/frameworks
+examples/more
+examples/app/.next
+examples/app/next-env.d.ts
+.pickprompt

@@ -15,7 +15,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 8px 8px 8px 14px;
+  padding: 8px 8px 8px 6px;
   border-bottom: 1px solid var(--pickprompt-border);
 }
 
@@ -58,23 +58,28 @@
 }
 
 .pick-fields > .control {
-  padding: 0 0 4px;
-  border: 0;
-  border-bottom: 1px solid var(--pickprompt-border);
-  border-radius: 0;
-  background: none;
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--pickprompt-border);
+  border-radius: 8px;
+  background: var(--pickprompt-raised);
   box-shadow: none;
 }
 
 .pick-fields > .control:focus {
-  border-bottom-color: var(--pickprompt-accent);
+  border-color: var(--pickprompt-accent);
 }
 
-.pick-message {
-  padding: 8px 14px 0;
+.pick-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid var(--pickprompt-border);
 }
 
-.pick-message > .control {
+.pick-footer > .control {
+  flex: 1;
   border-radius: 10px;
 }
 
@@ -91,4 +96,14 @@
   border-radius: 6px;
   color: var(--pickprompt-accent);
   font-size: 11px;
+}
+
+.pick-empty {
+  margin: 0;
+  padding: 14px;
+  color: var(--pickprompt-muted);
+}
+
+.pick-list header strong {
+  flex: 1;
 }

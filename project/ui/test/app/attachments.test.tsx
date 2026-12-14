@@ -155,7 +155,7 @@ describe('adjuntos', () => {
     await screen.findByText('dos.txt');
     write('segundo');
     await press('Guardar pick');
-    await press('Enviar todo');
+    await press('Enviar tanda completa');
     await waitFor(() => expect(sendPicks).toHaveBeenCalled());
     const attachments = sendPicks.mock.calls[0][3];
     expect(attachments.map((item: { name: string; pick: number }) => [item.name, item.pick])).toEqual([

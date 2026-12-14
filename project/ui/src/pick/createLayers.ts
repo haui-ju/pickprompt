@@ -18,11 +18,19 @@ export const createLayers = (doc: Document, host: Element) => {
   const below = ({ x, y }: Point) =>
     doc.elementsFromPoint(x, y).find(element => !host.contains(element) && !aside.some(item => item.contains(element)));
 
+  const withoutPointer = ({ x, y }: Point, root?: Element) => {
+    if (!root || isBackground(root)) return root;
+    const hidden = [...root.querySelectorAll('*')].filter(
+      element => covers({ x, y }, element) && getComputedStyle(element).pointerEvents === 'none',
+    );
+    return hidden.at(-1) ?? root;
+  };
+
   return {
     aside: () => aside,
     resolve: (point: Point, pointed?: Element) => {
       if (aside.length && !covers(point, aside[0])) aside = [];
-      return aside.length ? below(point) : pointed;
+      return withoutPointer(point, aside.length ? below(point) : pointed);
     },
     peel: (point: Point, current: Element) => {
       if (isBackground(current)) return;

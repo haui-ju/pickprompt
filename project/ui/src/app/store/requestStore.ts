@@ -232,7 +232,13 @@ const submit = async (
   }
 };
 
-const submitPicks = async (picks: Draft[], message?: string, retryOf?: string) => {
+const finishSend = () => {
+  pickStore.getState().cancel();
+  draftStore.setState({ drafts: [], editing: undefined, listOpen: false, message: '' });
+  templateStore.setState({ chosen: undefined });
+};
+
+const submitPicks = async (picks: Draft[], message?: string, retryOf?: string, finish = true) => {
   if (!picks.length || requestStore.getState().sending) return false;
   requestStore.setState({ sending: true, result: { status: 'sending', message: 'Enviando…' } });
   try {
@@ -262,9 +268,7 @@ const submitPicks = async (picks: Draft[], message?: string, retryOf?: string) =
           retryOf,
           attachments,
         });
-    pickStore.getState().cancel();
-    draftStore.setState({ drafts: [], editing: undefined, listOpen: false });
-    templateStore.setState({ chosen: undefined });
+    if (finish) finishSend();
     track({
       id,
       element: picks[0].element,
@@ -281,6 +285,19 @@ const submitPicks = async (picks: Draft[], message?: string, retryOf?: string) =
   } finally {
     requestStore.setState({ sending: false });
   }
+};
+
+const submitQueue = async (drafts: Draft[]) => {
+  for (const [index, draft] of drafts.entries()) {
+    if (await submitPicks([draft], undefined, undefined, false)) continue;
+    if (index) {
+      requestStore.setState(({ result }) => ({
+        result: result && { ...result, message: `${result.message} (se enviaron ${index} de ${drafts.length})` },
+      }));
+    }
+    return;
+  }
+  finishSend();
 };
 
 const receiveQueue = (active: string | undefined, waiting: string[]) => {
@@ -303,8 +320,10 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     void submit(get().text, picked, target, { template, position, attachments: get().attachments });
   },
   sendDrafts: () => {
-    const { mode, message } = draftStore.getState();
-    void submitPicks(writtenDrafts(), mode === 'single' ? message : undefined);
+    const { mode, message, queued } = draftStore.getState();
+    const drafts = writtenDrafts();
+    if (mode === 'each' && queued) return void submitQueue(drafts);
+    void submitPicks(drafts, mode === 'single' ? message : undefined);
   },
   followUp: async question => {
     const { thread } = threadStore.getState();

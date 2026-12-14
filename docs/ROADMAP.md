@@ -9,7 +9,7 @@ Una fase a la vez; cada una termina con su criterio de salida cumplido antes de 
 | 0 | Comunicación con Claude | Demostrar que el mensaje del navegador llega a Claude, Claude responde y el overlay reacciona | Nada | Alto | F0.1–F0.13 |
 | 1 | Núcleo | Pick sólido y contexto correcto: ruta y componente propio | Fase 0 | Medio | F1.1–F1.30, y F2.25–F2.27 adelantadas |
 | 2 | Ciclo completo y experiencia | Reemplazar a Impeccable en el trabajo diario en Rupert | Fase 1 | Medio | F2.1–F2.32 |
-| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y estilos computados | Fase 2 | Medio | F3.1–F3.9, F3.12–F3.14 |
+| 3 | Multi-pick y adjuntos | Varios cambios en un solo envío, con adjuntos y estilos computados | Fase 2 | Medio | F3.1–F3.9, F3.12–F3.20 |
 | 4 | Más formas de capturar contexto | Área, texto, animaciones, logs y markdown | Fase 3 | Bajo | F4.1–F4.9 |
 | 5 | v1.0 | Rendimiento verificado, pruebas completas, documentación y publicación | Fase 4 | Bajo | F5.1–F5.9 |
 
@@ -71,7 +71,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | Bloque | Resultado |
 | --- | --- |
 | Robustez | Servidor con reconexión y cola con identificadores (F1.1); poll que no se queda mudo (F1.2) |
-| Rendimiento | Cargador de 1,6 KB como máximo y panel bajo demanda, de 27 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
+| Rendimiento | Cargador de 1,6 KB como máximo y panel bajo demanda, de 29 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
 | Aislamiento | Overlay en Shadow DOM (F1.4) |
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
@@ -162,6 +162,11 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 4 | `fase3-dialogo-de-historial` | F3.12 | Archivado; prueba manual en el cierre del MVP |
 | 5 | `fase3-multi-pick-del-dock` | F3.1 (según la maqueta) | Archivado; prueba manual en el cierre del MVP |
 | 6 | `fase3-multi-pick-ajustes` | F3.13, F3.14 | Archivado; prueba manual en el cierre del MVP |
+| 7 | `fase3-ajustes-de-uso` | F3.15, F1.3 (barra al iniciar), F1.32 | Archivado; prueba manual en el cierre del MVP |
+| 8 | `fase3-uso-del-multi-pick` | F3.16 | Archivado; prueba manual en el cierre del MVP |
+| 9 | `fase3-avisos-y-envio-en-lista` | F3.17 | Archivado; prueba manual en el cierre del MVP |
+| 10 | `fase3-tipo-con-mensaje-unico` | F3.18 | Archivado; prueba manual en el cierre del MVP |
+| 11 | `fase3-tipo-sigue-al-mensaje-y-cola` | F3.15, F3.19 | Archivado; prueba manual en el cierre del MVP |
 
 ---
 

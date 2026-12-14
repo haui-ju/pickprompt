@@ -3,4 +3,5 @@ packages:
   - server
   - cli
   - ui
-  - examples/*
+  - examples/app
+  - examples/more/basic

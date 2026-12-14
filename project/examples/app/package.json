@@ -1,0 +1,24 @@
+{
+  "name": "@pickprompt/example-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "node dev/writeDevConfig.ts && pickprompt serve",
+    "dev:agent": "node dev/startDevAgent.ts",
+    "dev:web": "next dev -p 3100",
+    "test": "playwright test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@pickprompt/cli": "workspace:*",
+    "@playwright/test": "1.66.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

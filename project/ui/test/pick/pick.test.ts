@@ -86,6 +86,36 @@ describe('startPick', () => {
     expect(onPick).not.toHaveBeenCalled();
   });
 
+  it('elige un elemento deshabilitado aunque el navegador no emita clic sobre él', () => {
+    document.body.innerHTML = '<div id="host"></div><button id="off" disabled>x</button>';
+    const onPick = vi.fn();
+    start(document.getElementById('host')!, onPick);
+    const off = document.getElementById('off')!;
+    off.dispatchEvent(new Event('pointerup', { bubbles: true, cancelable: true }));
+    expect(onPick).toHaveBeenCalledWith(off);
+  });
+
+  it('un pulsar y soltar normal no elige antes del clic', () => {
+    const { host, button } = setup();
+    const onPick = vi.fn();
+    start(host, onPick);
+    button.dispatchEvent(new Event('pointerup', { bubbles: true, cancelable: true }));
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it('elige un elemento con pointer-events none dentro de lo que recibe el clic', () => {
+    document.body.innerHTML =
+      '<div id="host"></div><div id="card"><span id="ghost" style="pointer-events:none">x</span></div>';
+    const ghost = document.getElementById('ghost')!;
+    ghost.getBoundingClientRect = () => ({ left: 0, right: 100, top: 0, bottom: 20 }) as DOMRect;
+    const onPick = vi.fn();
+    start(document.getElementById('host')!, onPick);
+    document
+      .getElementById('card')!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 10, clientY: 10 }));
+    expect(onPick).toHaveBeenCalledWith(ghost);
+  });
+
   it('la función devuelta cancela el Pick y los clics vuelven a la normalidad', () => {
     const { host, button, appClick } = setup();
     const onPick = vi.fn();

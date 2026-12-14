@@ -13,7 +13,7 @@ export const startSession = (next: Session) => {
   pickStore.getState().stop?.();
   pickStore.setState(pickStore.getInitialState(), true);
   dockStore.setState(dockStore.getInitialState(), true);
-  draftStore.setState({ drafts: [], editing: undefined });
+  draftStore.setState({ drafts: [], editing: undefined, message: '' });
   threadStore.setState(threadStore.getInitialState(), true);
   serverStore.setState(serverStore.getInitialState(), true);
   templateStore.setState(templateStore.getInitialState(), true);

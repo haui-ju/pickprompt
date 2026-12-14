@@ -15,6 +15,7 @@ import { logoCss } from '../components/Logo';
 import { pinCss } from '../components/Pin';
 import { noticeCss } from '../components/Notice';
 import { statusDotCss } from '../components/StatusDot';
+import { dragGripCss } from '../components/DragGrip';
 import { switchCss } from '../components/Switch';
 import { tableCss } from '../components/Table';
 import { tooltipCss } from '../components/Tooltip';
@@ -36,6 +37,7 @@ import { dockStatusCss } from './Dock/DockStatus';
 import { elementCardCss } from './ElementCard';
 import { liveActivityCss } from './LiveActivity';
 import { pickListCss } from './PickList';
+import { pickOptionsCss } from './PickOptions';
 import { pickTrayCss } from './PickTray';
 import { pinMarksCss } from './PinMarks';
 import { positionPickerCss } from './PositionPicker';
@@ -83,6 +85,8 @@ export const STYLES = [
   kbdCss,
   statusDotCss,
   switchCss,
+  dragGripCss,
+  pickOptionsCss,
   dockCss,
   dockStatusCss,
   elementCardCss,

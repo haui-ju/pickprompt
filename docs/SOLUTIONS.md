@@ -22,14 +22,14 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Regla | Cómo se cumple |
 | --- | --- |
 | Carga inicial casi nula | Loader `<script async>` de 1,6 KB gzip como máximo |
-| Overlay bajo demanda | Se descarga al primer atajo de teclado o clic, no al abrir la página |
+| Panel al iniciar | El panel se descarga al abrir la página salvo que el usuario haya minimizado la barra en esa pestaña |
 | Cero trabajo en reposo | Sin `MutationObserver`, sin polling, sin listeners globales hasta activar Pick |
 | Costo solo al apuntar | Un único `requestAnimationFrame` durante el hover |
 | Captura solo al enviar | `modern-screenshot` se importa de forma dinámica |
 | Aislado | Shadow DOM: sin relayout ni choque de estilos |
 | Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
 
-Metas medibles (Playwright): loader 1,6 KB gzip como máximo, panel 27 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
+Metas medibles (Playwright): loader 1,6 KB gzip como máximo, panel 29 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
 ## Estructura del repo
 
@@ -50,7 +50,8 @@ Dentro de `project/`:
 | `source` (fase 1) | Del elemento al archivo y línea (React, Vue, Svelte y respaldo por búsqueda en código) |
 | `cli` | `serve`, `poll`, `reply`, `stats`, `init`, `activity`, `history`, `remove` y `check` |
 | `skills/pickprompt/` | Skill distribuible `/pickprompt`: subcomandos `init`, `live` y `stop` |
-| `examples/` | App de prueba local para las pruebas de navegador; no se versiona |
+| `examples/app/` | App Next.js de desarrollo y de pruebas de interfaz (`pnpm dev`); se versiona |
+| `examples/more/` | Pruebas de otros frameworks y de contrato con la página (CSP estricta, loader); no se versiona |
 
 ## Stack
 
@@ -82,7 +83,7 @@ Dentro de `project/`:
 
 ```
 overlay.js  cargador sin librerías, hasta 1,6 KB: botón de reposo y atajo de Pick
-app.js      panel; se descarga al activarlo
+app.js      panel; se descarga al abrir la página, salvo barra minimizada
 capture.js  captura del elemento (dom-to-image-more); se descarga la primera vez que se pide
 dialogs.js  diálogos del historial y de vista previa de imágenes; se descarga al abrir el primero
 ```
@@ -120,7 +121,7 @@ common/src/                   rawFrameSchema y sourceLocationSchema: lo único q
 
 **Añadir un framework** es crear `ui/src/element-source/frameworks/<nombre>Adapter.ts` (cumple `frameworks/FrameworkAdapter`: síncrono, sin red, devuelve `undefined` si el elemento no es suyo) y apuntarlo en `collectFrames.ts`. **Añadir un compilador** es crear `server/src/element-source/translators/<nombre>Translator.ts` (cumple `translators/PositionTranslator`) y apuntarlo en `element-source.service.ts`; lee solo a través de `reader/LocalReader`, que limita a archivos del proyecto y direcciones locales.
 
-La comprobación con apps reales está en `project/examples/basic/test/frameworks.spec.ts` (local), con `PICKPROMPT_FRAMEWORKS=1`.
+La comprobación con apps reales está en `project/examples/more/basic/test/frameworks.spec.ts` (local), con `PICKPROMPT_FRAMEWORKS=1`.
 
 ## De la respuesta de Claude a la ventana
 

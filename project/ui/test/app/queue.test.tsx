@@ -68,6 +68,17 @@ describe('cola e interrupción', () => {
     await vi.waitFor(() => expect(document.body.textContent).not.toContain('En cola'));
   });
 
+  it('marca en la página el elemento de cada pedido que espera su turno', async () => {
+    await mount();
+    await send('primero');
+    await send('segundo');
+    expect(document.querySelector('.highlight-aside')).toBeNull();
+    emit({ type: 'queue', active: 'a', waiting: ['b'] });
+    expect(document.querySelectorAll('.highlight-aside')).toHaveLength(1);
+    emit({ type: 'queue', active: 'b', waiting: [] });
+    expect(document.querySelector('.highlight-aside')).toBeNull();
+  });
+
   it('deja de esperar el pedido en curso y permite reintentarlo', async () => {
     await mount();
     await send('primero');

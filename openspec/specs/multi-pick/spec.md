@@ -107,3 +107,69 @@ En la lista de picks y en la caja de petición el origen MUST mostrar el archivo
 #### Scenario: Con archivo de origen
 - **WHEN** el elemento tiene archivo y línea
 - **THEN** se muestran el archivo y la línea y el tooltip los trae de cabecera
+
+### Requirement: El tipo sigue al mensaje
+El interruptor de mensaje único o por elemento MUST decidir también el tipo: con un mensaje para todos MUST haber un solo tipo y con un mensaje por elemento un tipo por elemento. Al pasar a mensaje único MUST valer el tipo más repetido entre los picks y, si empatan, el primero; al pasar a un mensaje por elemento todos MUST conservar ese tipo. Los picks nuevos MUST heredar el tipo común. El mensaje único y el tipo único MUST escribirse al pie de la lista, con el foco en el mensaje.
+
+#### Scenario: Tipo único por defecto
+- **WHEN** hay dos picks y se abre la lista
+- **THEN** hay un solo selector de tipo, al pie
+
+#### Scenario: Gana el más repetido
+- **WHEN** los tipos son pregunta, normal y normal y se pasa a mensaje único
+- **THEN** los tres quedan en normal
+
+#### Scenario: Foco en el mensaje
+- **WHEN** se abre la lista con mensaje único
+- **THEN** el campo del mensaje tiene el foco
+
+### Requirement: Origen de los picks múltiples
+Cada pick de un multi-pick MUST recibir su archivo y línea al resolverse y mostrarlos en la lista y en su caja.
+
+#### Scenario: Archivo resuelto
+- **WHEN** el servidor encuentra el archivo de un pick ya marcado
+- **THEN** la lista muestra el archivo y la línea
+
+### Requirement: Uso de la lista y la caja de un pick
+Al activar el multi-pick la lista de picks MUST abrirse sola. Vaciar o enviar MUST borrar también el mensaje único. La caja de un pick MUST traer al pie los interruptores del multi-pick. La lista y la caja MUST poder moverse con un asa sin salirse de la ventana.
+
+#### Scenario: Lista al activar
+- **WHEN** el usuario activa el multi-pick
+- **THEN** la lista de picks se muestra
+
+#### Scenario: Vaciar
+- **WHEN** hay un mensaje único guardado y el usuario pulsa Vaciar
+- **THEN** el mensaje queda vacío
+
+#### Scenario: Mover la lista
+- **WHEN** el usuario arrastra el asa de la lista
+- **THEN** la lista se mueve y no se sale de la ventana
+
+### Requirement: Enviar desde la lista
+El pie de la lista de picks MUST tener un botón para enviar todos los picks, junto al mensaje, desactivado mientras no haya mensaje.
+
+#### Scenario: Enviar con el pie
+- **WHEN** hay un mensaje único y el usuario pulsa el botón de enviar de la lista
+- **THEN** se envían todos los picks con ese mensaje
+
+### Requirement: Tipo y posición por pick
+Con un mensaje por elemento el evento MUST llevar, en cada pick, su mensaje, tipo y posición. La lista MUST mostrar el selector de posición en los picks de tipo Insertar.
+
+#### Scenario: Tipos distintos
+- **WHEN** hay un pick en Preguntar y otro en Insertar con posición derecha y se envía todo junto
+- **THEN** el evento lleva los picks con `ask` e `insert` (posición `right`)
+
+### Requirement: Enviar en cola
+Con un mensaje por elemento la lista MUST ofrecer un interruptor para enviar los picks en cola: un evento por pick, en orden, cada uno como un pick normal. Apagado (por defecto) MUST enviarse todo junto en un solo evento. Si un envío falla MUST detenerse y conservar los picks. El interruptor MUST NOT mostrarse con mensaje único.
+
+#### Scenario: Cola de tres picks
+- **WHEN** hay tres picks con mensaje, el interruptor está activo y el usuario envía
+- **THEN** el servidor recibe tres eventos sin `picks`, en el orden de los pines
+
+#### Scenario: Fallo a mitad
+- **WHEN** el segundo envío falla
+- **THEN** no se envía el tercero y los picks se conservan
+
+#### Scenario: Mensaje único
+- **WHEN** el mensaje es único
+- **THEN** no hay interruptor de enviar uno por uno

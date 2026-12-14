@@ -17,6 +17,8 @@
 }
 
 .dock-grip {
+  display: flex;
+  align-items: center;
   padding: 6px 4px;
   color: var(--pickprompt-muted);
   cursor: grab;

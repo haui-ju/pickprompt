@@ -67,7 +67,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F1.1 | Servidor endurecido | Reconexión automática del overlay, cola con identificadores y soporte para varias pestañas del navegador a la vez |
 | F1.2 | Poll endurecido | Re-armado automático, descubrimiento del servidor y manejo claro de errores para que `Monitor` no se quede mudo |
-| F1.3 | Loader optimizado | Script de 1,6 KB como máximo, `async`, que no bloquea el render y descarga el overlay solo al activarlo. En reposo solo se ve un botón pequeño: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo |
+| F1.3 | Loader optimizado | Script de 1,6 KB como máximo, `async`, que no bloquea el render y descarga el overlay solo al activarlo. Al abrir la página se muestra la barra, con el panel ya cargado. Solo si el usuario la minimiza queda un botón pequeño que respeta el tema elegido: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo; la minimización se recuerda en esa pestaña |
 | F1.4 | Overlay en Shadow DOM | Interfaz del picker aislada: no choca con Tailwind, MUI ni los estilos de la app |
 | F1.5 | Modo Pick | Al activarlo, el cursor resalta el elemento bajo el puntero con su etiqueta |
 | F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; en reposo sin observadores ni listeners globales, salvo el del teclado para el atajo de Pick |
@@ -89,6 +89,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F1.29 | Servidor apagado | El panel distingue "Servidor apagado" (rojo) de "Sin agente" (ámbar), porque se arreglan distinto, y se reconecta solo |
 | F1.30 | Pedidos en cola | Si se envía otro pedido mientras Claude trabaja, el panel lo muestra "en cola", con cuántos hay, y permite quitarlo. Los pedidos se entregan de uno en uno; el usuario puede dejar de esperar el que está en curso, para que uno sin respuesta no bloquee la cola |
 | F1.31 | Elegir debajo de una capa | Con Pick activo, `Tab` aparta lo que está encima bajo el puntero y deja elegir lo de debajo, hasta dos niveles; el siguiente `Tab` o salir de esa zona lo restaura. Lo apartado se ve punteado y la etiqueta indica el nivel. No modifica la app |
+| F1.32 | Elegir deshabilitados y sin eventos de puntero | Con Pick activo se pueden elegir los elementos deshabilitados (que el navegador no deja pulsar) y los que tienen `pointer-events: none` dentro del elemento que recibe el clic |
 
 ---
 
@@ -147,6 +148,12 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F3.9 | Estilos computados | Envía los valores reales aplicados por el navegador (color, padding, tamaño de fuente, etc.) cuando la plantilla del tipo lo pide |
 | F3.12 | Diálogo de historial | El overlay muestra el historial de cambios y permite reejecutar a mano los que fallaron. Los datos le llegan del servidor, por páginas y solo al abrir el diálogo. Al reejecutar, Claude localiza el elemento en el código actual; si ya no existe o hay varios posibles, responde con error sin cambiar nada. Al abrir una entrada se vuelve a ver la respuesta en el mismo panel, sin preguntar otra vez. Se filtra por tipo con un desplegable de selección múltiple, con una opción por cada plantilla de la carpeta, además de fallidos y búsqueda por texto. Una entrada de multi-pick aparece en el filtro de cualquiera de sus tipos |
 | F3.13 | Origen abreviado con tooltip | En la lista de picks y en la caja, el origen del elemento muestra el archivo y la línea si se encontraron; si no, las tres últimas anidaciones HTML. Al pasar el cursor sale un tooltip de ancho máximo con el camino completo como cabecera y el HTML del elemento debajo; solo hay un tooltip abierto y se cierra al perder el cursor el elemento y el propio tooltip |
+| F3.15 | El tipo sigue al mensaje | El mismo interruptor "Un mensaje por elemento" decide también el tipo: con un mensaje para todos hay un solo tipo (el más repetido entre los picks al pasar a único y, si empatan, el primero); con un mensaje por elemento hay un tipo por elemento, y al pasar a esa opción todos conservan el tipo común. Los picks nuevos heredan el tipo común. El mensaje único y el tipo único se escriben al pie de la lista, con el foco en el mensaje |
+| F3.16 | Uso del multi-pick | Al activar el multi-pick la lista de picks se abre sola. Vaciar o enviar borra también el mensaje único. La caja de un pick trae al pie los interruptores de mensaje y de tipo; con tipo único el tipo elegido vale para todos. La bandeja usa un chevron en lugar de un triángulo de texto. La lista y la caja de un pick se mueven con un asa, como la barra, y no se salen de la ventana. El asa de la barra queda centrada |
+| F3.17 | Avisos arriba a la izquierda | La tarjeta de avance y resultado de un pedido y los avisos tipo toast salen siempre en la esquina superior izquierda de la ventana. El brillo de carga se repite sin saltos. El botón de enviar también está en el pie de la lista de picks. El tooltip del origen en la lista sale a la izquierda del panel |
+| F3.18 | Tipo y posición por pick | Con un mensaje por elemento el evento lleva, en cada pick, su mensaje, tipo y posición; en la lista, un pick de tipo Insertar muestra el selector de posición. La skill explica a Claude cómo leer un evento con mensaje único |
+| F3.19 | Enviar en cola | Con un mensaje por elemento, un interruptor permite enviar los picks en cola: un evento por pick, en orden, cada uno como un pick normal (con su cola, sus marcas, su historial y su reintento). Apagado (por defecto) se envía la tanda completa en un solo evento. El botón de enviar dice "Enviar tanda completa" o "Enviar en cola" según el modo. En la lista, el campo de cada pick se ve como una caja rellena para distinguirlo del texto. Si un envío falla se detiene y se conservan los picks; solo está disponible con un mensaje por elemento |
+| F3.20 | Cargando visible en tandas y colas | En una tanda cargan a la vez todos los elementos del pedido, cada uno con su número. En una cola, el elemento que se atiende carga y los que esperan su turno se ven con el contorno punteado tenue (estado `aside`), que desaparece al llegarles el turno. Los tooltips normales se posicionan con `fixed` y se mantienen dentro de la ventana, sin cortarse con el panel |
 | F3.14 | Mensaje único o por elemento | En el multi-pick, un interruptor elige entre un solo mensaje para todos los elementos (por defecto) o un mensaje por elemento. Al pasar de por elemento a único los mensajes se unen con saltos de línea; al pasar de único a por elemento el mensaje queda en el primer elemento. Con mensaje único el evento lleva el mensaje en `prompt` y los `picks` sin texto propio |
 
 ---
@@ -173,8 +180,8 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
 | F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
-| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,6 KB gzip como máximo, panel 27 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
-| F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/` |
+| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,6 KB gzip como máximo, panel 29 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
+| F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/app/` y `project/examples/more/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |
 | F5.7 | Instalación limpia en un segundo proyecto | Verificación de que funciona fuera de Rupert |
@@ -182,6 +189,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F5.9 | Cualquier gestor de paquetes | Detecta pnpm, npm, yarn o bun por el `packageManager` y el lockfile, y la skill usa sus comandos. Instalar no exige tener pnpm (con F5.6) |
 | F5.10 | Adaptadores de fuente por framework | Vue y Nuxt, Svelte y Angular resuelven archivo y componente tras la misma interfaz que React (F1.8). Lo que no da archivo ni línea cae en la búsqueda por texto y clases |
 | F5.11 | Marcado opcional al compilar | Plugin que el usuario puede añadir a su compilador para escribir archivo y línea en cada elemento; si está, se usa antes que cualquier adaptador y da la posición exacta. Solo en desarrollo |
+| F5.12 | Entorno de desarrollo | `pnpm dev` en `project/` reconstruye el overlay al guardar y levanta el servidor, una app Next.js de pruebas (`examples/app`) y un agente simulado, sin instalar nada en otro proyecto; Playwright prueba la interfaz contra ese entorno. `examples/more/` queda fuera de git para pruebas de otros frameworks |
 
 ---
 

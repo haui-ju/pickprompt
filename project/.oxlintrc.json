@@ -7,5 +7,5 @@
     "typescript/no-explicit-any": "error",
     "typescript/consistent-type-imports": "error"
   },
-  "ignorePatterns": ["**/dist/**", "**/test-results/**"]
+  "ignorePatterns": ["**/dist/**", "**/test-results/**", "**/.next/**"]
 }

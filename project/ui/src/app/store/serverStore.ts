@@ -18,6 +18,7 @@ export const serverStore = createStore<ServerState>()((set, get) => ({
   theme: 'system',
   through: { name: 'Tab', signature: '0000Tab' },
   applyTheme: theme => {
+    localStorage['pp:theme'] = theme;
     if (theme === 'system') session.host.removeAttribute('data-theme');
     else session.host.setAttribute('data-theme', theme);
     set({ theme });

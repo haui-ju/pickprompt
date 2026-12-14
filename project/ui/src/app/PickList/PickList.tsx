@@ -1,10 +1,20 @@
+import { INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
+import { useRef, useState } from 'preact/hooks';
+
 import { Button } from '../../components/Button';
+import { DragGrip } from '../../components/DragGrip';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { IconAction } from '../../components/IconAction';
-import { Switch } from '../../components/Switch';
+import { Tooltip } from '../../components/Tooltip';
+import { toPanelStyle, type PanelPosition } from '../../drag/startPanelDrag';
 import { draftStore } from '../store/draftStore';
+import { requestStore } from '../store/requestStore';
+import { useCanSendDrafts } from '../store/useCanSendDrafts';
+import { useSendLabel } from '../store/useSendLabel';
 import { useStore } from '../store/useStore';
+import { PickOptions } from '../PickOptions';
+import { PositionPicker } from '../PositionPicker';
 import { TargetLabel } from '../TargetLabel';
 import { TypePicker } from '../TypePicker';
 
@@ -13,17 +23,22 @@ export const PickList = () => {
   const listOpen = useStore(draftStore, state => state.listOpen);
   const mode = useStore(draftStore, state => state.mode);
   const message = useStore(draftStore, state => state.message);
-  const { update, remove, setMode } = draftStore.getState();
+  const { update, remove, chooseCommonType } = draftStore.getState();
+  const canSend = useCanSendDrafts();
+  const sendLabel = useSendLabel();
+  const sendDrafts = useStore(requestStore, state => state.sendDrafts);
+  const box = useRef<HTMLDivElement>(null);
+  const [moved, setMoved] = useState<PanelPosition>();
 
-  if (!listOpen || !drafts.length) return null;
+  if (!listOpen) return null;
+
+  const sharedMessage = mode === 'single';
 
   return (
-    <div class="surface pick-list" role="dialog" aria-label="Picks">
+    <div class="surface pick-list" role="dialog" aria-label="Picks" ref={box} style={moved && toPanelStyle(moved)}>
       <header>
+        <DragGrip box={box} onMove={setMoved} />
         <strong>{drafts.length} picks</strong>
-        <Switch checked={mode === 'each'} onChange={each => setMode(each ? 'each' : 'single')}>
-          Un mensaje por elemento
-        </Switch>
         <Button
           size="icon"
           variant="ghost"
@@ -33,34 +48,58 @@ export const PickList = () => {
           <Icon name="close" />
         </Button>
       </header>
-      {mode === 'single' && (
-        <div class="pick-message">
-          <Field
-            value={message}
-            placeholder="Mensaje para todos los elementos"
-            onChange={value => draftStore.setState({ message: value })}
-          />
-        </div>
-      )}
+      {!drafts.length && <p class="pick-empty">Haz clic en los elementos de la página para añadirlos.</p>}
       <ol>
         {drafts.map((draft, index) => (
           <li key={index}>
             <b>{index + 1}</b>
             <div class="pick-fields">
-              {mode === 'each' && (
+              {!sharedMessage && (
                 <Field
                   value={draft.text}
                   placeholder="¿Qué cambiar o preguntar?"
                   onChange={text => update(index, { text })}
                 />
               )}
-              <TargetLabel target={draft.target} element={draft.element} />
-              <TypePicker chosen={draft.template} onChoose={template => update(index, { template })} />
+              <TargetLabel target={draft.target} element={draft.element} beside=".pick-list" />
+              {!sharedMessage && (
+                <TypePicker chosen={draft.template} onChoose={template => update(index, { template })} />
+              )}
+              {draft.template === INSERT_TEMPLATE && (
+                <PositionPicker value={draft.position} onChange={position => update(index, { position })} />
+              )}
             </div>
             <IconAction label={`Quitar pick ${index + 1}`} icon="close" onClick={() => remove(index)} />
           </li>
         ))}
       </ol>
+      <PickOptions />
+      {drafts.length > 0 && (
+        <footer class="pick-footer">
+          {sharedMessage && (
+            <Field
+              autoFocus
+              value={message}
+              placeholder="Mensaje"
+              onChange={value => draftStore.setState({ message: value })}
+              onSubmit={() => canSend && sendDrafts()}
+            />
+          )}
+          {sharedMessage && <TypePicker chosen={drafts[0]?.template} onChoose={chooseCommonType} />}
+          <Tooltip text={sendLabel}>
+            <Button
+              size="icon"
+              variant="solid"
+              tone="brand"
+              aria-label="Enviar picks"
+              disabled={!canSend}
+              onClick={sendDrafts}
+            >
+              <Icon name="send" />
+            </Button>
+          </Tooltip>
+        </footer>
+      )}
     </div>
   );
 };

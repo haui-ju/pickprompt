@@ -7,9 +7,10 @@ export interface FieldProps {
   placeholder: string;
   onChange: (value: string) => void;
   onSubmit?: () => void;
+  autoFocus?: boolean;
 }
 
-export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) => {
+export const Field = ({ value, placeholder, onChange, onSubmit, autoFocus }: FieldProps) => {
   const area = useRef<HTMLTextAreaElement>(null);
 
   useLayoutEffect(() => {
@@ -22,6 +23,10 @@ export const Field = ({ value, placeholder, onChange, onSubmit }: FieldProps) =>
     element.style.height = `${Math.min(height, FIELD_MAX_HEIGHT)}px`;
     element.style.overflowY = height > FIELD_MAX_HEIGHT ? 'auto' : 'hidden';
   }, [value]);
+
+  useLayoutEffect(() => {
+    if (autoFocus) area.current?.focus();
+  }, []);
 
   const submitOnEnter = (event: KeyboardEvent) => {
     if (!onSubmit || event.key !== 'Enter' || event.shiftKey || event.isComposing) return;

@@ -16,7 +16,6 @@ export const startPick = (
   { hover, cancel, through }: PickHandlers = {},
 ) => {
   const view = doc.defaultView!;
-  const unblock = blockPressEvents(view, host);
   const layers = createLayers(doc, host);
   let frame = 0;
   let point: Point = { x: 0, y: 0 };
@@ -38,6 +37,7 @@ export const startPick = (
   };
   const onClick = (event: MouseEvent) => {
     if (event.composedPath().includes(host)) return;
+    if (event.type === 'pointerup' && !(event.target as Element).matches?.(':disabled, :disabled *')) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     const target = layers.resolve({ x: event.clientX, y: event.clientY }, event.target as Element);
@@ -62,6 +62,7 @@ export const startPick = (
     frame = 0;
     doc.removeEventListener('pointermove', onMove, true);
     view.removeEventListener('click', onClick, true);
+    view.removeEventListener('pointerup', onClick, true);
     unblock();
     doc.removeEventListener('keydown', onKey, true);
     hover?.();
@@ -69,6 +70,8 @@ export const startPick = (
 
   if (hover) doc.addEventListener('pointermove', onMove, { capture: true, passive: true });
   view.addEventListener('click', onClick, true);
+  view.addEventListener('pointerup', onClick, true);
+  const unblock = blockPressEvents(view, host);
   doc.addEventListener('keydown', onKey, true);
   return stop;
 };

@@ -1,5 +1,9 @@
 .element-card {
   position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 340px;
+  max-height: 50vh;
   z-index: 2147483646;
   display: flex;
   flex-direction: column;
@@ -15,13 +19,6 @@
   right: 4px;
   width: 24px;
   height: 24px;
-}
-
-.element-card-docked {
-  right: 16px;
-  bottom: 90px;
-  width: 340px;
-  max-height: 50vh;
 }
 
 .element-card .live {

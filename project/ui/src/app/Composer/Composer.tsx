@@ -1,12 +1,14 @@
 import { INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
-import { useLayoutEffect } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
+import { DragGrip } from '../../components/DragGrip';
 import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Tooltip } from '../../components/Tooltip';
+import { toPanelStyle, type PanelPosition } from '../../drag/startPanelDrag';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
 import { AttachButtons, AttachmentChips } from '../Attachments';
@@ -17,6 +19,7 @@ import { pinHover } from '../store/pinHover';
 import { requestStore } from '../store/requestStore';
 import { selectedTemplate, templateStore } from '../store/templateStore';
 import { useStore } from '../store/useStore';
+import { PickOptions } from '../PickOptions';
 import { PositionPicker } from '../PositionPicker';
 import { TargetLabel } from '../TargetLabel';
 import { TypePicker } from '../TypePicker';
@@ -33,14 +36,17 @@ export const Composer = () => {
   const text = useStore(requestStore, state => state.text);
   const template = useStore(templateStore, state => selectedTemplate(state)?.key ?? '');
   const send = useStore(requestStore, state => state.send);
+  const position = useStore(requestStore, state => state.position);
   const result = useStore(requestStore, state => state.result);
   const rect = useElementRect(composing ? picked : undefined);
   const editing = useStore(draftStore, state => state.editing);
   const chosen = useStore(templateStore, state => state.chosen);
   const box = useDismiss(composing, closeComposer);
+  const [moved, setMoved] = useState<PanelPosition>();
 
   useLayoutEffect(() => {
     if (!composing) return;
+    setMoved(undefined);
     requestStore.getState().clearFinished();
     box.current?.querySelector('textarea')?.focus({ preventScroll: true });
   }, [composing, picked]);
@@ -58,10 +64,11 @@ export const Composer = () => {
       aria-label="Pedido"
       tabIndex={-1}
       ref={box}
-      style={placeNear(rect, view, WIDTH)}
+      style={{ ...placeNear(rect, view, WIDTH), ...(moved && toPanelStyle(moved)) }}
       onPointerEnter={editing === undefined ? undefined : pinHover.hold}
       onPointerLeave={editing === undefined ? undefined : pinHover.release}
     >
+      <DragGrip box={box} onMove={setMoved} />
       <Field
         value={text}
         placeholder={PLACEHOLDERS[template] ?? PLACEHOLDER}
@@ -80,7 +87,9 @@ export const Composer = () => {
             focusField();
           }}
         />
-        {template === INSERT_TEMPLATE && <PositionPicker />}
+        {template === INSERT_TEMPLATE && (
+          <PositionPicker value={position} onChange={value => requestStore.setState({ position: value })} />
+        )}
         <AttachButtons />
         <Tooltip text={editing === undefined ? 'Enviar' : 'Guardar pick'}>
           <Button
@@ -99,6 +108,7 @@ export const Composer = () => {
       <div class="target">
         <TargetLabel target={target} element={picked} />
       </div>
+      {editing !== undefined && <PickOptions />}
     </div>
   );
 };

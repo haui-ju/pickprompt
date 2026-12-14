@@ -59,12 +59,21 @@ const select = (element: Element) => {
 
 const pin = (element: Element) => {
   saveEditing();
+  const locating = locate(element);
   draftStore.setState(state => ({
     drafts: [
       ...state.drafts,
-      { element, target: describeElement(element), text: '', attachments: [], locating: locate(element) },
+      {
+        element,
+        target: describeElement(element),
+        text: '',
+        template: state.mode === 'single' ? state.drafts[0]?.template : undefined,
+        attachments: [],
+        locating,
+      },
     ],
   }));
+  void locating?.then(source => source && draftStore.getState().applySource(element, source));
   pickStore.setState({ composing: false });
   begin(true);
 };
@@ -94,10 +103,13 @@ export const pickStore = createStore<PickState>()((set, get) => ({
     if (get().multi) return get().cancel();
     get().cancel();
     begin(true);
+    draftStore.setState({ listOpen: true });
   },
   cancel: () => {
     get().stop?.();
-    draftStore.setState(get().multi ? { drafts: [], editing: undefined, listOpen: false } : { editing: undefined });
+    draftStore.setState(
+      get().multi ? { drafts: [], editing: undefined, listOpen: false, message: '' } : { editing: undefined },
+    );
     set({ picking: false, multi: false, composing: false, hovered: undefined });
   },
 }));
