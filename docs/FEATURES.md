@@ -7,7 +7,7 @@ El plan arranca con una **Fase 0** de alto riesgo y sigue con 5 MVPs. Cada carac
 | Principio | Qué significa |
 | --- | --- |
 | Solo desarrollo | Nada se carga ni se ejecuta en producción |
-| Rápido y ligero | Loader de 1,6 KB; el overlay se descarga bajo demanda; cero trabajo en reposo |
+| Rápido y ligero | Loader de 1,9 KB; el overlay se descarga bajo demanda; cero trabajo en reposo |
 | Solo localhost | Ninguna llamada a servicios externos y cero telemetría |
 | Cero ruido | Sin banners ni avisos en la consola |
 | Aislado | El overlay vive en Shadow DOM y no altera el DOM ni los estilos de la app |
@@ -67,7 +67,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F1.1 | Servidor endurecido | Reconexión automática del overlay, cola con identificadores y soporte para varias pestañas del navegador a la vez |
 | F1.2 | Poll endurecido | Re-armado automático, descubrimiento del servidor y manejo claro de errores para que `Monitor` no se quede mudo |
-| F1.3 | Loader optimizado | Script de 1,6 KB como máximo, `async`, que no bloquea el render y descarga el overlay solo al activarlo. Al abrir la página se muestra la barra, con el panel ya cargado. Solo si el usuario la minimiza queda un botón pequeño que respeta el tema elegido: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo; la minimización se recuerda en esa pestaña |
+| F1.3 | Loader optimizado | Script de 1,9 KB como máximo, `async`, que no bloquea el render y descarga el overlay solo al activarlo. Al abrir la página se muestra la barra, con el panel ya cargado. Solo si el usuario la minimiza queda un botón pequeño que respeta el tema elegido: se arrastra manteniendo el clic y con doble clic se abre la barra con Pick activo; la minimización se recuerda en esa pestaña |
 | F1.4 | Overlay en Shadow DOM | Interfaz del picker aislada: no choca con Tailwind, MUI ni los estilos de la app |
 | F1.5 | Modo Pick | Al activarlo, el cursor resalta el elemento bajo el puntero con su etiqueta |
 | F1.6 | Resaltado eficiente | Un único `requestAnimationFrame` mientras se apunta; en reposo sin observadores ni listeners globales, salvo el del teclado para el atajo de Pick |
@@ -165,8 +165,8 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F4.1 | Selección de texto | En Pick, arrastras sobre un texto: el pick lleva el fragmento exacto (`element.selection`) y el elemento que lo contiene; se subraya en la página y el compositor muestra `texto` y la cita. Un clic sin arrastre sigue siendo el pick del elemento |
 | F4.2 | Selección de área | Botón del dock (maqueta: «Área»): arrastras un rectángulo sobre la página para dar feedback de espaciado entre elementos; el pick lleva las medidas y los elementos que cruza (hasta 10, los exteriores), con el contenedor más pequeño como `element`. Se dibuja punteado con `W × H px`, el chip dice `área W×H` y el origen «N elementos · archivo». Esc o pulsar de nuevo el botón cancelan; el clic no llega a la página. Todo el dibujo vive en el bundle `selection` |
 | F4.3 | Pausar animaciones | Botón del dock que congela transiciones y animaciones CSS para señalar un fotograma concreto; vuelve a pulsarse para reanudar. Congela también las que ya corren y las que empiecen después, sin tocar las del panel; un toast breve avisa del estado. Vive en el bundle `pause` |
-| F4.4 | Logs opcionales | Un botón del compositor habilita adjuntar al prompt los logs de consola del navegador (solo los del cliente, nunca los del servidor). Se recogen desde que carga la página, con una memoria acotada |
-| F4.5 | Filtro de logs por prefijo | Solo se envían los logs que empiezan con el prefijo que elijas; el usuario decide qué sale |
+| F4.4 | Logs opcionales | Un botón del compositor habilita adjuntar al prompt los logs de consola del navegador (solo los del cliente, nunca los del servidor). Se recogen desde que carga la página, con una memoria acotada: el cargador parchea `console` (últimas 200 entradas de hasta 500 caracteres), única excepción a «cero trabajo en reposo». El botón del compositor muestra la fila «Logs · prefijo»; el evento lleva `logs` (hasta 50, de nivel `log`/`info`/`warn`/`error`/`debug`). Se conservan al reintentar; multi-pick queda fuera |
+| F4.5 | Filtro de logs por prefijo | Solo se envían los logs cuyo texto empieza con el prefijo que elijas (todos si está vacío); el usuario decide qué sale |
 | F4.6 | Copiar como markdown | Botón del compositor que copia el contexto como markdown para pegarlo en otra herramienta |
 | F4.7 | Editor de atajos | Los atajos ya se configuran en `shortcuts.yaml` (F1.10); aquí se pueden cambiar desde el diálogo «Atajos» de la interfaz, con «Restablecer» |
 | F4.8 | Preset de look de Rupert | Variables de CSS y tema con los tokens `rpx-*` para que el overlay luzca como el producto |
@@ -180,7 +180,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
 | F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
-| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,6 KB gzip como máximo, panel 29 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
+| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,9 KB gzip como máximo, panel 31 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
 | F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/app/` y `project/examples/more/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |

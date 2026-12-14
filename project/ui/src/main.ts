@@ -43,6 +43,7 @@ const start = (bridge: Bridge) => {
         loadBundle(bridge, 'selection')
           .then(({ readText }) => readText(document, start, end))
           .catch(() => undefined),
+      logs: () => bridge.logs,
       togglePause: () =>
         loadBundle(bridge, 'pause')
           .then(toggle => toggle())

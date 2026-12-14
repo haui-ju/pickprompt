@@ -21,6 +21,7 @@ export interface PromptEvent {
   picks?: NewEvent['picks'];
   pickResults?: PickResult[];
   attachments?: SavedAttachment[];
+  logs?: NewEvent['logs'];
   state: EventState;
   message?: string;
   blocks?: AnswerBlock[];

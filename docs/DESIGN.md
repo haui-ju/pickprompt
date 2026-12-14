@@ -9,7 +9,7 @@ Este documento manda sobre el aspecto del panel. Los valores salen de la maqueta
 | Neutro primero | Negro y blanco; el color solo marca lo principal y el estado |
 | Suave | Esquinas redondeadas, sombras amplias y transiciones cortas |
 | Aislado | Todo vive en Shadow DOM: ni hereda ni modifica los estilos de la app |
-| Ligero | Sin librerías de estilos ni de iconos; el panel no pasa de 29 KB gzip y el cargador de 1,6 KB |
+| Ligero | Sin librerías de estilos ni de iconos; el panel no pasa de 31 KB gzip y el cargador de 1,9 KB |
 
 ## Color
 

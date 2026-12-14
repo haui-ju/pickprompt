@@ -1,6 +1,7 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
+import type { LogEntry } from '@pickprompt/common/logLimits';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { PickResult } from '@pickprompt/common/pickResult';
 import { summarizePicks } from '@pickprompt/common/summarizePicks';
@@ -9,6 +10,7 @@ import type { InsertPosition } from '@pickprompt/common/insertPositions';
 import { ASK_TEMPLATE, INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
 import { createStore } from 'zustand/vanilla';
 
+import { attachedLogs } from './logStore';
 import { recoverInflight } from '../../connection/recoverInflight';
 import { addActivity, type Live } from '../LiveActivity/addActivity';
 import type { BusMessage } from './BusMessage';
@@ -44,6 +46,7 @@ export interface SentRequest {
   picks?: Draft[];
   message?: string;
   attachments?: AttachmentInput[];
+  logs?: LogEntry[];
   interrupted?: boolean;
 }
 
@@ -166,6 +169,7 @@ const sendFailure = (error: unknown) => {
 
 interface Submission {
   attachments?: AttachmentInput[];
+  logs?: LogEntry[];
   template?: string;
   position?: InsertPosition;
   retryOf?: string;
@@ -204,7 +208,7 @@ const submit = async (
   question: string,
   element: Element,
   described: PickedElement,
-  { template, position, retryOf, attachments }: Submission,
+  { template, position, retryOf, attachments, logs }: Submission,
 ) => {
   if (!question.trim() || requestStore.getState().sending) return false;
   const { thread } = threadStore.getState();
@@ -221,8 +225,9 @@ const submit = async (
       position,
       retryOf,
       attachments,
+      logs,
     });
-    track({ id, element, target, question, template, position, attachments }, previous);
+    track({ id, element, target, question, template, position, attachments, logs }, previous);
     return true;
   } catch (error) {
     requestStore.setState({ result: { status: 'failed', message: sendFailure(error) } });
@@ -317,7 +322,12 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     if (!picked || !target) return;
     const template = selectedTemplate(templateStore.getState())?.key;
     const position = template === INSERT_TEMPLATE ? get().position : undefined;
-    void submit(get().text, picked, target, { template, position, attachments: get().attachments });
+    void submit(get().text, picked, target, {
+      template,
+      position,
+      attachments: get().attachments,
+      logs: attachedLogs(),
+    });
   },
   sendDrafts: () => {
     const { mode, message, queued } = draftStore.getState();
@@ -349,6 +359,7 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
       template: request.template,
       position: request.position,
       attachments: request.attachments,
+      logs: request.logs,
       retryOf: id,
     });
   },

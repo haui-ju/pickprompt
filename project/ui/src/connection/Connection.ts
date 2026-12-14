@@ -2,6 +2,7 @@ import type { AnswerBlock } from '@pickprompt/common/answerBlock';
 import { OVERLAY_SOCKET_PATH } from '@pickprompt/common/overlaySocketPath';
 import type { InsertPosition } from '@pickprompt/common/insertPositions';
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
+import type { LogEntry } from '@pickprompt/common/logLimits';
 import type { PickRequest } from '@pickprompt/common/pickSchema';
 import type { PickResult } from '@pickprompt/common/pickResult';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
@@ -92,6 +93,7 @@ export class Connection {
       position?: InsertPosition;
       retryOf?: string;
       attachments?: AttachmentInput[];
+      logs?: LogEntry[];
     },
   ) {
     const response = await this.authorized('/events', {

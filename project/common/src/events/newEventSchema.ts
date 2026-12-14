@@ -4,6 +4,7 @@ import { INSERT_POSITIONS } from '../templates/insertPositions';
 import { MAX_ATTACHMENTS } from './attachmentLimits';
 import { attachmentSchema } from './attachmentSchema';
 import { elementSchema } from './elementSchema';
+import { logSchema } from './logSchema';
 import { MAX_PICKS, MIN_PICKS, pickSchema } from './pickSchema';
 
 export const newEventSchema = z.object({
@@ -19,6 +20,7 @@ export const newEventSchema = z.object({
   position: z.enum(INSERT_POSITIONS).optional(),
   element: elementSchema.optional(),
   attachments: z.array(attachmentSchema).max(MAX_ATTACHMENTS).optional(),
+  logs: logSchema.optional(),
   picks: z.array(pickSchema).min(MIN_PICKS).max(MAX_PICKS).optional(),
 });
 

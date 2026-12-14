@@ -1,3 +1,4 @@
+import type { LogEntry } from '@pickprompt/common/logLimits';
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 
 import type { Connection } from '../../connection/Connection';
@@ -13,6 +14,7 @@ export interface Session {
   >;
   capture: (element: Element) => Promise<Blob>;
   readSelection?: (start: Point, end: Point) => Promise<Found | undefined>;
+  logs?: () => LogEntry[];
   togglePause?: () => Promise<boolean | undefined>;
   drawArea?: (handlers: AreaHandlers) => Promise<(() => void) | undefined>;
   openHistory: () => Promise<void>;

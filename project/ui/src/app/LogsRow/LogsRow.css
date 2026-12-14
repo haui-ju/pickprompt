@@ -1,0 +1,17 @@
+.logs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 6px;
+  color: var(--pickprompt-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.logs-prefix {
+  flex: 0 0 110px;
+  height: 26px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font: 12px var(--pickprompt-font-mono);
+}

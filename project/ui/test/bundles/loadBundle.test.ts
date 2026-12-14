@@ -3,7 +3,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadBundle } from '../../src/bundles/loadBundle';
 import type { Bridge } from '../../src/loader/Bridge';
 
-const bridge = (): Bridge => ({ url: 'http://localhost:4300', key: 'k', pick: false, logo: '', minimize: () => {} });
+const bridge = (): Bridge => ({
+  url: 'http://localhost:4300',
+  key: 'k',
+  pick: false,
+  logo: '',
+  logs: [],
+  minimize: () => {},
+});
 
 const scripts = () => [...document.head.querySelectorAll('script')];
 

@@ -3,6 +3,7 @@ import { startDrag } from '../drag/startDrag';
 import { LOGO_MARKUP } from '../icons/logoMarkup';
 import { matchShortcut } from '../shortcuts/matchShortcut';
 import type { Bridge } from './Bridge';
+import { captureConsole } from './captureConsole';
 
 const MINIMIZED_KEY = 'pp:off';
 const STYLE =
@@ -38,12 +39,14 @@ const bridge: Bridge = (window.__pp = {
   key: window.__ppKey ?? '1000KeyP',
   pick: false,
   logo: LOGO_MARKUP,
+  logs: [],
   minimize: () => {
     sessionStorage[MINIMIZED_KEY] = 1;
     show();
   },
 });
 
+captureConsole(console, bridge.logs);
 button.onpointerdown = event => startDrag(event, button);
 button.ondblclick = () => activate(true);
 addEventListener(

@@ -85,8 +85,8 @@ Está evaluado y decidido:
 
 ## 7. Rendimiento
 
-- Cero trabajo en reposo: sin polling, sin `MutationObserver` ni listeners globales hasta que se necesiten.
-- El loader pesa como máximo 1,6 KB gzip y el overlay se descarga bajo demanda.
+- Cero trabajo en reposo: sin polling, sin `MutationObserver` ni listeners globales hasta que se necesiten. Única excepción, autorizada: el cargador parchea `console` para guardar los últimos mensajes en un arreglo en memoria (F4.4).
+- El loader pesa como máximo 1,9 KB gzip y el overlay se descarga bajo demanda.
 - No se añade una dependencia al overlay sin medir su peso.
 - Sin `await` en bucles cuando las operaciones son independientes.
 

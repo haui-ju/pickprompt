@@ -23,6 +23,7 @@ export class EventQueue {
       position: input.position,
       element: input.element,
       picks: input.picks,
+      logs: input.logs,
       state: 'pending',
       createdAt: now,
     };

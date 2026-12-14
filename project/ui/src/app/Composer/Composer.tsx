@@ -7,14 +7,17 @@ import { DragGrip } from '../../components/DragGrip';
 import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
+import { IconAction } from '../../components/IconAction';
 import { Tooltip } from '../../components/Tooltip';
 import { chipLabel } from '../../pick/chipLabel';
 import { toPanelStyle, type PanelPosition } from '../../drag/startPanelDrag';
 import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
 import { AttachButtons, AttachmentChips } from '../Attachments';
+import { LogsRow } from '../LogsRow';
 import { closeComposer } from '../store/closeComposer';
 import { draftStore } from '../store/draftStore';
+import { logStore } from '../store/logStore';
 import { pickStore } from '../store/pickStore';
 import { pinHover } from '../store/pinHover';
 import { requestStore } from '../store/requestStore';
@@ -33,6 +36,7 @@ const WIDTH = 420;
 export const Composer = () => {
   const composing = useStore(pickStore, state => state.composing);
   const picked = useStore(pickStore, state => state.picked);
+  const logsOn = useStore(logStore, state => state.enabled);
   const area = useStore(pickStore, state => state.box);
   const target = useStore(pickStore, state => state.target);
   const text = useStore(requestStore, state => state.text);
@@ -78,6 +82,7 @@ export const Composer = () => {
         onSubmit={editing === undefined ? send : closeComposer}
       />
       <AttachmentChips />
+      <LogsRow />
       <div class="composer-bar">
         <Chip tone="brand" variant="soft-outline">
           {editing === undefined ? chipLabel(target) : `${editing + 1} · ${chipLabel(target)}`}
@@ -93,6 +98,12 @@ export const Composer = () => {
           <PositionPicker value={position} onChange={value => requestStore.setState({ position: value })} />
         )}
         <AttachButtons />
+        <IconAction
+          label="Adjuntar logs del navegador"
+          icon="logs"
+          on={logsOn}
+          onClick={() => logStore.setState(state => ({ enabled: !state.enabled }))}
+        />
         <Tooltip text={editing === undefined ? 'Enviar' : 'Guardar pick'}>
           <Button
             size="icon"

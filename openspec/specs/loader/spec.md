@@ -7,7 +7,7 @@ Un cargador mínimo muestra la barra al abrir la página y deja un botón peque�
 ## Requirements
 
 ### Requirement: Carga del panel
-La primera descarga MUST pesar como máximo 1,6 KB gzip. El panel MUST descargarse al abrir la página, salvo que el usuario haya minimizado la barra en esa pestaña; entonces MUST NOT pedirse hasta que el usuario lo active.
+La primera descarga MUST pesar como máximo 1,9 KB gzip. El panel MUST descargarse al abrir la página, salvo que el usuario haya minimizado la barra en esa pestaña; entonces MUST NOT pedirse hasta que el usuario lo active.
 
 #### Scenario: Página recién abierta
 - **WHEN** se abre la app sin haber minimizado

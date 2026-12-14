@@ -31,6 +31,7 @@ import { endpointBlockCss } from './AnswerPanel/blocks/EndpointBlock';
 import { fileListCss } from './AnswerPanel/blocks/FileList';
 import { questionBlockCss } from './AnswerPanel/blocks/QuestionBlock';
 import { attachmentsCss } from './Attachments';
+import { logsRowCss } from './LogsRow';
 import { composerCss } from './Composer';
 import { dockCss } from './Dock';
 import { dockStatusCss } from './Dock/DockStatus';
@@ -96,4 +97,5 @@ export const STYLES = [
   pickListCss,
   pinMarksCss,
   attachmentsCss,
+  logsRowCss,
 ].join('');

@@ -1,3 +1,4 @@
+import type { LogEntry } from '@pickprompt/common/logLimits';
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 
 import type { Connection } from '../connection/Connection';
@@ -14,6 +15,7 @@ export interface Bridge {
   key: string;
   pick: boolean;
   logo: string;
+  logs: LogEntry[];
   panel?: PanelApi;
   capture?: (element: Element) => Promise<Blob>;
   pause?: () => boolean;

@@ -12,6 +12,8 @@
     "./errorCodes": "./src/protocol/errorCodes.ts",
     "./historyView": "./src/history/historyView.ts",
     "./insertPositions": "./src/templates/insertPositions.ts",
+    "./logLimits": "./src/events/logLimits.ts",
+    "./logSchema": "./src/events/logSchema.ts",
     "./newEventSchema": "./src/events/newEventSchema.ts",
     "./overlaySocketPath": "./src/protocol/overlaySocketPath.ts",
     "./pickResult": "./src/events/pickResult.ts",
