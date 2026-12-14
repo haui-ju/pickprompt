@@ -14,11 +14,13 @@
   stroke-width: 2.4;
 }
 
-.composer > .drag-grip {
+.composer > .drag-grip,
+.answer-panel > .drag-grip {
   align-self: stretch;
   padding: 2px 0;
 }
 
-.composer > .drag-grip .icon {
+.composer > .drag-grip .icon,
+.answer-panel > .drag-grip .icon {
   rotate: 90deg;
 }

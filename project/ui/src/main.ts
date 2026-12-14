@@ -1,6 +1,7 @@
 import { render, h } from 'preact';
 
 import { App, type BusMessage } from './app/App';
+import { isolateKeyboard } from './app/keyboard/isolateKeyboard';
 import { dockStore } from './app/store/dockStore';
 import { STYLES } from './app/styles';
 import { loadBundle } from './bundles/loadBundle';
@@ -20,6 +21,7 @@ const start = (bridge: Bridge) => {
   const root = document.createElement('div');
   shadow.append(root);
   document.body.append(host);
+  isolateKeyboard(host);
 
   const connection = new Connection({
     baseUrl: bridge.url,

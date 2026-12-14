@@ -13,9 +13,9 @@ export const ElementCard = () => {
   const dismiss = useStore(requestStore, state => state.dismiss);
   const answering = useStore(threadStore, state => state.thread?.open);
 
-  if (composing || answering || (!live && !result)) return null;
-
   const running = live && !live.endedAt;
+
+  if (composing || (answering && !running) || (!live && !result)) return null;
 
   return (
     <div class="surface element-card">
