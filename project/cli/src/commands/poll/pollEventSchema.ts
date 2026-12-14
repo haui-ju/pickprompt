@@ -14,5 +14,6 @@ export const pollEventSchema = z.object({
   position: newEventSchema.shape.position,
   element: newEventSchema.shape.element,
   picks: newEventSchema.shape.picks,
+  logs: newEventSchema.shape.logs,
   attachments: z.array(savedAttachmentSchema).optional(),
 });

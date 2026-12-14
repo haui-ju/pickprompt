@@ -70,6 +70,16 @@ describe('poll', () => {
     ]);
   });
 
+  it('imprime los logs del navegador adjuntos al evento', async () => {
+    env = await setup();
+    const { lines } = start();
+    await until(async () => (await (await env.api('/health')).json()).agentConnected);
+    const logs = [{ level: 'log', text: 'app: cargó' }];
+    await env.api('/events', { prompt: 'mira los logs', element: { tag: 'img' }, logs });
+    await until(() => lines.length === 1);
+    expect(JSON.parse(lines[0]).logs).toEqual(logs);
+  });
+
   it('imprime el texto, las clases y la ubicación del elemento', async () => {
     env = await setup();
     const { lines } = start();
