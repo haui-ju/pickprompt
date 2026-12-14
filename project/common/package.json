@@ -26,6 +26,8 @@
     "./serverMessage": "./src/protocol/serverMessage.ts",
     "./selectionLimits": "./src/events/selectionLimits.ts",
     "./selectionSchema": "./src/events/selectionSchema.ts",
+    "./look": "./src/preferences/look.ts",
+    "./shortcutKeys": "./src/preferences/shortcutKeys.ts",
     "./shortcut": "./src/preferences/shortcut.ts",
     "./sourceLocationSchema": "./src/element-source/sourceLocationSchema.ts",
     "./styleProperties": "./src/templates/styleProperties.ts",

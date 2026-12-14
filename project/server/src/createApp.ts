@@ -1,5 +1,4 @@
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
-import type { Shortcut } from '@pickprompt/common/shortcut';
 import { Hono } from 'hono';
 
 import { agentController } from './agent/agent.controller';
@@ -18,6 +17,8 @@ import type { EventsService } from './events/events.service';
 import { createOriginMatcher } from './http/createOriginMatcher';
 import { originCors } from './http/originCors';
 import { requireToken } from './http/requireToken';
+import { shortcutsController } from './shortcuts/shortcuts.controller';
+import type { ShortcutsService } from './shortcuts/shortcuts.service';
 import { templatesController } from './templates/templates.controller';
 import type { TemplatesService } from './templates/templates.service';
 import { uiController } from './ui/ui.controller';
@@ -33,7 +34,8 @@ interface AppDependencies {
   origins: string[];
   readTheme: () => Config['theme'];
   loaderPrefix: string;
-  through: Shortcut;
+  shortcuts: ShortcutsService;
+  readThemeCss: () => string;
   elementSource: ElementSourceService;
   editor: EditorService;
   templates: TemplatesService;
@@ -52,19 +54,29 @@ export const createApp = ({
   origins,
   readTheme,
   loaderPrefix,
-  through,
+  shortcuts,
+  readThemeCss,
   templates,
   history,
 }: AppDependencies) => {
   const app = new Hono();
   const isAllowed = createOriginMatcher(origins);
   app.use('*', originCors(isAllowed));
-  uiController(app, { token, overlayFile, isAllowed, readTheme, loaderPrefix, through });
+  uiController(app, {
+    token,
+    overlayFile,
+    isAllowed,
+    readTheme,
+    loaderPrefix,
+    shortcuts: () => shortcuts.view(),
+    readThemeCss,
+  });
   app.use('*', requireToken(token));
   eventsController(app, events);
   elementSourceController(app, elementSource);
   editorController(app, editor);
   configController(app, cwd);
+  shortcutsController(app, shortcuts);
   statusController(app, queue, agent);
   agentController(app, agent, templates);
   templatesController(app, templates);

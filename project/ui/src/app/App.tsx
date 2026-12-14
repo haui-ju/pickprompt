@@ -6,6 +6,7 @@ import { Dock } from './Dock';
 import { ElementCard } from './ElementCard';
 import { ElementMark } from './ElementMark';
 import { HoverHighlight } from './HoverHighlight';
+import { useShortcutKeys } from './keyboard/useShortcutKeys';
 import { PickList } from './PickList';
 import { PinMarks } from './PinMarks';
 import { SlotMark } from './SlotMark';
@@ -33,6 +34,8 @@ export const App = ({
   readSelection,
   drawArea,
   logs,
+  setPickKey,
+  openShortcuts,
   copyMarkdown,
   togglePause,
   openHistory,
@@ -48,6 +51,8 @@ export const App = ({
       readSelection,
       drawArea,
       logs,
+      setPickKey,
+      openShortcuts,
       copyMarkdown,
       togglePause,
       openHistory,
@@ -59,6 +64,7 @@ export const App = ({
 
   useLayoutEffect(() => subscribe(requestStore.getState().receive), []);
   useEffect(() => () => pickStore.getState().stop?.(), []);
+  useShortcutKeys();
 
   if (!open) return null;
 

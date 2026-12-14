@@ -39,7 +39,14 @@ describe('orígenes del servidor', () => {
     expect(await allowed.json()).toEqual({
       token: server.token,
       theme: 'dark',
-      shortcuts: { through: { name: 'Tab', signature: '0000Tab' } },
+      shortcuts: {
+        pick: { name: 'Alt+P', signature: '1000KeyP' },
+        through: { name: 'Tab', signature: '0000Tab' },
+        area: { name: 'Alt+S', signature: '1000KeyS' },
+        pause: { name: 'Alt+A', signature: '1000KeyA' },
+        markdown: { name: 'Alt+M', signature: '1000KeyM' },
+      },
+      themeCss: '',
     });
 
     const rejected = await handshake('http://localhost:3000');

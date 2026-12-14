@@ -1,3 +1,4 @@
+import type { ShortcutsView } from '@pickprompt/common/shortcutKeys';
 import type { LogEntry } from '@pickprompt/common/logLimits';
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 
@@ -25,6 +26,7 @@ export interface Bridge {
   dialogs?: {
     history: (connection: Connection) => void;
     preview: (attachment: AttachmentInput) => void;
+    shortcuts: (connection: Connection, current: ShortcutsView, onChange: (shortcuts: ShortcutsView) => void) => void;
   };
   minimize: () => void;
 }

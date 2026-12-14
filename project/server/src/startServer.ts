@@ -17,9 +17,9 @@ import { interruptStale } from './history/lifecycle/interruptStale';
 import { scheduleRetention } from './history/lifecycle/scheduleRetention';
 import { EventQueue } from './events/queue/EventQueue';
 import { EventsService } from './events/events.service';
-import { readShortcuts } from './shortcuts/readShortcuts';
+import { ShortcutsService } from './shortcuts/shortcuts.service';
 import { DEFAULT_PICK } from './shortcuts/shortcutsSchema';
-import { shortcutSignature } from './shortcuts/shortcutSignature';
+import { readThemeCss } from './theme/readThemeCss';
 import { TemplatesService } from './templates/templates.service';
 import { UiService } from './ui/ui.service';
 import { removeSession } from './session/removeSession';
@@ -45,8 +45,9 @@ export const startServer = async ({
   launch = launchEditor,
 }: ServerOptions) => {
   const config = readConfig(cwd);
-  const { pick, through } = readShortcuts(cwd);
-  const loaderPrefix = pick === DEFAULT_PICK ? '' : `window.__ppKey=${JSON.stringify(shortcutSignature(pick))};`;
+  const shortcuts = new ShortcutsService(cwd);
+  const { name: pick, signature } = shortcuts.view().pick;
+  const loaderPrefix = pick === DEFAULT_PICK ? '' : `window.__ppKey=${JSON.stringify(signature)};`;
   const listed = createOriginMatcher(config.origins.filter(origin => origin !== '*'));
   const isReadable = (origin: string) => isLocalOrigin(origin) || listed(origin);
   const queue = new EventQueue();
@@ -84,7 +85,8 @@ export const startServer = async ({
     origins: config.origins,
     readTheme: () => readConfig(cwd).theme,
     loaderPrefix,
-    through: { name: through, signature: shortcutSignature(through)! },
+    shortcuts,
+    readThemeCss: () => readThemeCss(cwd, readConfig(cwd).look),
   });
   const server = createAdaptorServer({ fetch: app.fetch, overrideGlobalObjects: false }) as Server;
   server.on('upgrade', (req, socket, head) => ui.upgrade(req, socket, head));

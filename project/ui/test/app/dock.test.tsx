@@ -9,6 +9,7 @@ const minimize = vi.fn();
 const sendEvent = vi.fn();
 const openHistory = vi.fn();
 const togglePause = vi.fn();
+const openShortcuts = vi.fn();
 
 const mount = () =>
   render(
@@ -16,6 +17,7 @@ const mount = () =>
       host={document.getElementById('host')!}
       capture={vi.fn()}
       togglePause={togglePause}
+      openShortcuts={openShortcuts}
       openHistory={openHistory}
       preview={vi.fn()}
       connection={{
@@ -50,6 +52,25 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe('barra y caja', () => {
+  it('el botón Atajos abre el diálogo de atajos', () => {
+    mount();
+    act(() => screen.getByRole('button', { name: 'Atajos' }).click());
+    expect(openShortcuts).toHaveBeenCalledTimes(1);
+  });
+
+  it('el atajo de pausa actúa con la barra abierta y no dentro de un diálogo', () => {
+    togglePause.mockClear().mockResolvedValue(true);
+    mount();
+    const press = (target: EventTarget) =>
+      target.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', altKey: true, bubbles: true, composed: true }));
+    const dialog = document.body.appendChild(document.createElement('div'));
+    dialog.setAttribute('role', 'dialog');
+    act(() => void press(dialog));
+    expect(togglePause).not.toHaveBeenCalled();
+    act(() => void press(window));
+    expect(togglePause).toHaveBeenCalledTimes(1);
+  });
+
   it('el botón de pausa alterna entre pausar y reanudar según lo que responde la página', async () => {
     togglePause.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
     mount();

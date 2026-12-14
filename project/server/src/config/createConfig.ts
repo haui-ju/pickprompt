@@ -21,6 +21,7 @@ export const createConfig = (cwd: string, { port, origins }: InitialConfig = {})
     ' Preferencias de pickprompt. Se comparte por git.',
     ' origins: direcciones de la app; * como puerto permite cualquiera. Un "*" solo permite cualquier web.',
     ' theme: system, light o dark.',
+    ' look: default o rupert (colores del producto). Un tema propio va en .pickprompt/theme.css.',
     ' deliverQueued: true guarda lo enviado sin agente y lo ejecuta después.',
     ' history.retentionDays: días que se conserva el historial; null no borra nunca.',
   ].join('\n');

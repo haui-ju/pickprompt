@@ -52,7 +52,11 @@ button.ondblclick = () => activate(true);
 addEventListener(
   'keydown',
   event => {
-    if (!matchShortcut(event, bridge.key)) return;
+    if (
+      !matchShortcut(event, bridge.key) ||
+      event.composedPath().some(node => (node as Element).getAttribute?.('role') == 'dialog')
+    )
+      return;
     event.preventDefault();
     if (!button.isConnected && bridge.panel) return bridge.panel.toggle();
     activate(true);

@@ -1,17 +1,11 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 
-import { pickpromptDir } from '../files/pickpromptDir';
 import { shortcutsPath } from './shortcutsPath';
-import { DEFAULT_PICK } from './shortcutsSchema';
-
-const CONTENT = `# Atajos de pickprompt. Se comparte por git. Enter envía y Esc cierra: son fijos.
-pick: ${DEFAULT_PICK} # enciende y apaga Pick
-through: Tab # con Pick activo, aparta lo que cubre; hasta dos niveles
-`;
+import { DEFAULT_SHORTCUTS } from './shortcutsSchema';
+import { writeShortcuts } from './writeShortcuts';
 
 export const createShortcuts = (cwd: string) => {
   if (existsSync(shortcutsPath(cwd))) return false;
-  mkdirSync(pickpromptDir(cwd), { recursive: true });
-  writeFileSync(shortcutsPath(cwd), CONTENT);
+  writeShortcuts(cwd, DEFAULT_SHORTCUTS);
   return true;
 };

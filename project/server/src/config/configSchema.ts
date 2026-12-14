@@ -1,3 +1,4 @@
+import { LOOKS } from '@pickprompt/common/look';
 import { THEMES } from '@pickprompt/common/theme';
 import { z } from 'zod';
 
@@ -12,6 +13,7 @@ export const configSchema = z.object({
     .array(z.string().regex(ORIGIN_PATTERN, 'usa esquema://host:puerto, con * solo como puerto o como valor completo'))
     .default(DEFAULT_ORIGINS),
   theme: z.enum(THEMES).default('system'),
+  look: z.enum(LOOKS).default('default'),
   deliverQueued: z.boolean().default(false),
   history: z
     .object({ retentionDays: z.number().int().positive().nullable().default(null) })

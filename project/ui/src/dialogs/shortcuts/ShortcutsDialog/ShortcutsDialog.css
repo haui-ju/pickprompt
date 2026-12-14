@@ -1,0 +1,45 @@
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+}
+
+.shortcut-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--pickprompt-border);
+}
+
+.shortcut-key {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.shortcut-key:hover {
+  background: var(--pickprompt-raised);
+}
+
+.shortcut-key.recording {
+  padding: 2px 8px;
+  color: var(--pickprompt-accent);
+  box-shadow: inset 0 0 0 1px var(--pickprompt-accent);
+  font-size: 12px;
+}
+
+.shortcut-problem {
+  flex-basis: 100%;
+  color: var(--pickprompt-error-text);
+}
+
+.shortcuts-footer {
+  margin: 0;
+  padding-top: 10px;
+  color: var(--pickprompt-muted);
+}

@@ -3,6 +3,7 @@ import { render, h } from 'preact';
 import { App, type BusMessage } from './app/App';
 import { isolateKeyboard } from './app/keyboard/isolateKeyboard';
 import { dockStore } from './app/store/dockStore';
+import { serverStore } from './app/store/serverStore';
 import { STYLES } from './app/styles';
 import { loadBundle } from './bundles/loadBundle';
 import { Connection } from './connection/Connection';
@@ -18,6 +19,12 @@ const start = (bridge: Bridge) => {
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(STYLES);
   shadow.adoptedStyleSheets = [sheet];
+  const themeSheet = new CSSStyleSheet();
+  const applyThemeCss = (css: string) => {
+    themeSheet.replaceSync(css);
+    if (!shadow.adoptedStyleSheets.includes(themeSheet))
+      shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, themeSheet];
+  };
   const root = document.createElement('div');
   shadow.append(root);
   document.body.append(host);
@@ -28,7 +35,8 @@ const start = (bridge: Bridge) => {
     onMessage: emit,
     onReconnected: () => emit({ type: 'reconnected' }),
     onTheme: theme => emit({ type: 'theme', theme }),
-    onShortcuts: ({ through }) => emit({ type: 'shortcuts', through }),
+    onShortcuts: shortcuts => emit({ type: 'shortcuts', shortcuts }),
+    onThemeCss: applyThemeCss,
     onRejected: origin => emit({ type: 'rejected', origin }),
     onServer: up => emit({ type: 'server', up }),
   });
@@ -44,6 +52,17 @@ const start = (bridge: Bridge) => {
           .then(({ readText }) => readText(document, start, end))
           .catch(() => undefined),
       logs: () => bridge.logs,
+      setPickKey: signature => {
+        bridge.key = signature;
+      },
+      openShortcuts: () =>
+        loadBundle(bridge, 'dialogs')
+          .then(dialogs =>
+            dialogs.shortcuts(connection, serverStore.getState().shortcuts, shortcuts =>
+              emit({ type: 'shortcuts', shortcuts }),
+            ),
+          )
+          .catch(() => undefined),
       copyMarkdown: context =>
         loadBundle(bridge, 'markdown')
           .then(copy => copy(context))

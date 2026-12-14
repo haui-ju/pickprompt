@@ -40,7 +40,7 @@ const locate = (element: Element) => {
 const layerHint = (depth: number) => {
   if (!depth) return undefined;
   const action = depth < MAX_ASIDE ? 'más abajo' : 'volver';
-  return `${depth}/${MAX_ASIDE} · ${serverStore.getState().through.name}: ${action}`;
+  return `${depth}/${MAX_ASIDE} · ${serverStore.getState().shortcuts.through.name}: ${action}`;
 };
 
 const hover = (element?: Element, aside: Element[] = []) => {
@@ -95,7 +95,7 @@ const pin = (element: Element, found?: Found) => {
 
 const begin = (multi: boolean) => {
   const { cancel } = pickStore.getState();
-  const through = serverStore.getState().through.signature;
+  const through = serverStore.getState().shortcuts.through.signature;
   const stop = startPick(document, session.host, multi ? pin : select, {
     hover,
     cancel: multi ? cancel : () => pickStore.setState({ picking: false }),

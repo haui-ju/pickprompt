@@ -15,6 +15,7 @@ import { PickTray } from '../PickTray';
 import { QueueList } from '../QueueList';
 import { dockStore } from '../store/dockStore';
 import { draftStore } from '../store/draftStore';
+import { serverStore } from '../store/serverStore';
 import { session } from '../store/session';
 import { pickStore } from '../store/pickStore';
 import { useStore } from '../store/useStore';
@@ -30,6 +31,7 @@ export const Dock = () => {
   const toggleArea = useStore(pickStore, state => state.toggleArea);
   const pinsHidden = useStore(draftStore, state => state.pinsHidden);
   const minimize = useStore(dockStore, state => state.minimize);
+  const pickKey = useStore(serverStore, state => state.shortcuts.pick.name).replace('+', ' ');
   const paused = useStore(dockStore, state => state.paused);
   const togglePause = useStore(dockStore, state => state.togglePause);
   const area = useRef<HTMLDivElement>(null);
@@ -57,7 +59,7 @@ export const Dock = () => {
         <Button variant="ghost" active={picking && !multi} aria-label="Pick" onClick={togglePick}>
           <Logo />
           <span>Pick</span>
-          <Kbd>Alt P</Kbd>
+          <Kbd>{pickKey}</Kbd>
         </Button>
         <IconAction label="Multi-pick" icon="multi" on={multi} onClick={toggleMulti} />
         <IconAction label="Área" icon="area" on={areaMode} onClick={toggleArea} />
@@ -69,6 +71,7 @@ export const Dock = () => {
           onClick={togglePause}
         />
         <IconAction label="Historial" icon="history" onClick={() => void session.openHistory()} />
+        <IconAction label="Atajos" icon="keys" onClick={() => void session.openShortcuts?.()} />
         {multi && (
           <IconAction
             label={pinsHidden ? 'Mostrar pines' : 'Ocultar pines'}

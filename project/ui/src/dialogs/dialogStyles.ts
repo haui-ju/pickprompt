@@ -6,6 +6,7 @@ import { popoverCss } from '../components/Popover';
 import { textInputCss } from '../components/TextInput';
 import { historyDialogCss } from './history/HistoryDialog';
 import { imagePreviewCss } from './preview/ImagePreview';
+import { shortcutsDialogCss } from './shortcuts/ShortcutsDialog';
 
 export const DIALOG_STYLES = [
   modalCss,
@@ -16,4 +17,5 @@ export const DIALOG_STYLES = [
   emptyStateCss,
   historyDialogCss,
   imagePreviewCss,
+  shortcutsDialogCss,
 ].join('');

@@ -16,6 +16,8 @@ export interface Session {
   capture: (element: Element) => Promise<Blob>;
   readSelection?: (start: Point, end: Point) => Promise<Found | undefined>;
   copyMarkdown?: (context: MarkdownContext) => Promise<void>;
+  setPickKey?: (signature: string) => void;
+  openShortcuts?: () => Promise<void>;
   logs?: () => LogEntry[];
   togglePause?: () => Promise<boolean | undefined>;
   drawArea?: (handlers: AreaHandlers) => Promise<(() => void) | undefined>;

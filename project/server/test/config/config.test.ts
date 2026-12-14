@@ -28,6 +28,7 @@ describe('config.yaml', () => {
       port: 4300,
       origins: ['http://localhost:*', 'http://127.0.0.1:*'],
       theme: 'system',
+      look: 'default',
       deliverQueued: false,
       history: { retentionDays: null },
     });

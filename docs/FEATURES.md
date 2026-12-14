@@ -168,9 +168,9 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | F4.4 | Logs opcionales | Un botón del compositor habilita adjuntar al prompt los logs de consola del navegador (solo los del cliente, nunca los del servidor). Se recogen desde que carga la página, con una memoria acotada: el cargador parchea `console` (últimas 200 entradas de hasta 500 caracteres), única excepción a «cero trabajo en reposo». El botón del compositor muestra la fila «Logs · prefijo»; el evento lleva `logs` (hasta 50, de nivel `log`/`info`/`warn`/`error`/`debug`). Se conservan al reintentar; multi-pick queda fuera |
 | F4.5 | Filtro de logs por prefijo | Solo se envían los logs cuyo texto empieza con el prefijo que elijas (todos si está vacío); el usuario decide qué sale |
 | F4.6 | Copiar como markdown | Botón del compositor que copia el contexto como markdown para pegarlo en otra herramienta: elemento y origen, selector, selección (texto o área), mensaje y logs adjuntos. Un toast con vista previa avisa y no envía ni cierra el compositor. Vive en el bundle `markdown` |
-| F4.7 | Editor de atajos | Los atajos ya se configuran en `shortcuts.yaml` (F1.10); aquí se pueden cambiar desde el diálogo «Atajos» de la interfaz, con «Restablecer» |
-| F4.8 | Preset de look de Rupert | Variables de CSS y tema con los tokens `rpx-*` para que el overlay luzca como el producto |
-| F4.9 | Look retemable | Cualquier proyecto puede definir su propio tema mediante variables CSS |
+| F4.7 | Editor de atajos | Los atajos ya se configuran en `shortcuts.yaml` (F1.10); aquí se pueden cambiar desde el diálogo «Atajos» del dock (Pick, Apartar capa, Área `Alt+S`, Pausa `Alt+A`, Markdown `Alt+M`; Enter y Esc son fijos): pulsas la combinación de una fila, se guarda en `shortcuts.yaml` y aplica al instante; una combinación reservada o repetida se rechaza con su motivo. «Restablecer» vuelve a los valores por defecto |
+| F4.8 | Preset de look de Rupert | Variables de CSS y tema con los tokens `rpx-*` para que el overlay luzca como el producto. Se activa con `look: rupert` en `.pickprompt/config.yaml`; usa la paleta de la maqueta hasta mapear los tokens `rpx-*` reales (un solo archivo, `looks.ts`) |
+| F4.9 | Look retemable | Cualquier proyecto puede definir su propio tema mediante variables CSS: `.pickprompt/theme.css` (hasta 20 KB) se aplica al panel tras los tokens y puede redefinir cualquier `--pickprompt-*`; también sirve `[data-pickprompt] { --pickprompt-accent: … }` desde el CSS de la página |
 
 ---
 

@@ -8,7 +8,7 @@ import type { PickResult } from '@pickprompt/common/pickResult';
 import type { PickedElement } from '@pickprompt/common/pickedElement';
 import type { RawFrame } from '@pickprompt/common/rawFrameSchema';
 import type { ServerMessage } from '@pickprompt/common/serverMessage';
-import type { Shortcut } from '@pickprompt/common/shortcut';
+import type { ShortcutKey, ShortcutsView } from '@pickprompt/common/shortcutKeys';
 import type { SourceLocation } from '@pickprompt/common/sourceLocationSchema';
 import type { TemplateSummary } from '@pickprompt/common/templateSummary';
 import type { Theme } from '@pickprompt/common/theme';
@@ -29,7 +29,8 @@ export interface ConnectionOptions {
   onMessage: (message: ServerMessage) => void;
   onReconnected?: () => void;
   onTheme?: (theme: Theme) => void;
-  onShortcuts?: (shortcuts: { through: Shortcut }) => void;
+  onShortcuts?: (shortcuts: ShortcutsView) => void;
+  onThemeCss?: (css: string) => void;
   onRejected?: (origin: string) => void;
   onServer?: (up: boolean) => void;
   fetchFn?: typeof fetch;
@@ -72,6 +73,7 @@ export class Connection {
       this.token = body.token;
       if (body.theme) this.options.onTheme?.(body.theme);
       if (body.shortcuts) this.options.onShortcuts?.(body.shortcuts);
+      if (body.themeCss) this.options.onThemeCss?.(body.themeCss);
     } catch (error) {
       if (error instanceof TypeError) this.options.onServer?.(false);
       return this.retry();
@@ -131,6 +133,18 @@ export class Connection {
   async saveTheme(theme: Theme) {
     const response = await this.authorized('/theme', { method: 'PUT', body: JSON.stringify({ theme }) });
     return response.ok;
+  }
+
+  async saveShortcuts(changes: Partial<Record<ShortcutKey, string>>) {
+    const response = await this.authorized('/shortcuts', { method: 'PUT', body: JSON.stringify(changes) });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.message);
+    return body as ShortcutsView;
+  }
+
+  async resetShortcuts() {
+    const response = await this.authorized('/shortcuts', { method: 'DELETE' });
+    return (await response.json()) as ShortcutsView;
   }
 
   async open(file: string, line?: number) {
