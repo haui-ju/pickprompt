@@ -1,6 +1,7 @@
 import type { LogEntry } from '@pickprompt/common/logLimits';
 import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
 
+import type { MarkdownContext } from '../markdown/buildMarkdown';
 import type { Connection } from '../connection/Connection';
 import type { readTextSelection } from '../selection/readTextSelection';
 import type { startArea } from '../selection/startArea';
@@ -18,6 +19,7 @@ export interface Bridge {
   logs: LogEntry[];
   panel?: PanelApi;
   capture?: (element: Element) => Promise<Blob>;
+  markdown?: (context: MarkdownContext) => Promise<void>;
   pause?: () => boolean;
   selection?: { readText: typeof readTextSelection; startArea: typeof startArea };
   dialogs?: {

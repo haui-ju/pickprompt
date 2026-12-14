@@ -44,6 +44,10 @@ const start = (bridge: Bridge) => {
           .then(({ readText }) => readText(document, start, end))
           .catch(() => undefined),
       logs: () => bridge.logs,
+      copyMarkdown: context =>
+        loadBundle(bridge, 'markdown')
+          .then(copy => copy(context))
+          .catch(() => undefined),
       togglePause: () =>
         loadBundle(bridge, 'pause')
           .then(toggle => toggle())

@@ -15,6 +15,7 @@ import { placeNear } from '../geometry/placeNear';
 import { useElementRect } from '../geometry/useElementRect';
 import { AttachButtons, AttachmentChips } from '../Attachments';
 import { LogsRow } from '../LogsRow';
+import { copyContext } from '../store/copyContext';
 import { closeComposer } from '../store/closeComposer';
 import { draftStore } from '../store/draftStore';
 import { logStore } from '../store/logStore';
@@ -98,6 +99,7 @@ export const Composer = () => {
           <PositionPicker value={position} onChange={value => requestStore.setState({ position: value })} />
         )}
         <AttachButtons />
+        <IconAction label="Copiar como markdown" icon="markdown" onClick={copyContext} />
         <IconAction
           label="Adjuntar logs del navegador"
           icon="logs"

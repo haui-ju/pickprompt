@@ -1,0 +1,6 @@
+.markdown-preview {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  font: 11px var(--pickprompt-font-mono);
+  color: var(--pickprompt-muted);
+}

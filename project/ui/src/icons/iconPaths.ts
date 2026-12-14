@@ -26,6 +26,8 @@ export const ICON_PATHS = {
   pause: 'M8 5v14M16 5v14',
   play: 'M7 4v16l13-8Z',
   logs: 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M7 9l3 3-3 3M12 15h5',
+  markdown:
+    'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M6 15V9l3 3 3-3v6M17 9v6M15 13l2 2 2-2',
   area: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4 M9 9h6v6H9Z',
   a11y: 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z M5 9h14M12 9v5M12 14l-4 6M12 14l4 6',
   bug: 'M12 7a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0v-4a4 4 0 0 1 4-4Z M12 11v8M4 9l4 2M20 9l-4 2M4 19l4-2M20 19l-4-2M9 4l2 3M15 4l-2 3',

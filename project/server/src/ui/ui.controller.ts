@@ -18,7 +18,7 @@ export interface UiControllerOptions {
   through: Shortcut;
 }
 
-const BUNDLES = ['capture', 'dialogs', 'selection', 'pause'];
+const BUNDLES = ['capture', 'dialogs', 'selection', 'pause', 'markdown'];
 
 export const uiController = (app: Hono, options: UiControllerOptions) => {
   const { token, overlayFile, isAllowed, readTheme, loaderPrefix, through } = options;
