@@ -2050,7 +2050,7 @@
         const type = pick ? pick.type : state.type;
         const box = add(`<div class="composer panel enter">
     <textarea data-grow rows="1" placeholder="${type === "Preguntar" ? "¿Qué quieres saber?" : "¿Qué quieres cambiar?"}"></textarea>
-    ${state.logs ? '<div class="logsrow">Logs · prefijo<input value="app:" aria-label="Prefijo de logs" /><small>solo cliente</small></div>' : ""}
+    ${state.logs ? '<div class="logsrow">Logs · prefijo<input value="app:" aria-label="Prefijo de logs" /><small>3 mensajes · solo cliente</small></div>' : ""}
     <div class="row"><span class="chip">${pick ? index + 1 + " · " : ""}${d.tag}</span>
     <button class="type" data-act="types">${type}${I.down}</button>
     <button class="mini ${state.logs ? "on" : ""}" data-act="logs" data-tip="Adjuntar logs del navegador" aria-pressed="${state.logs}">${I.logs}</button>
@@ -2293,7 +2293,7 @@
       ${stepsBlock(8)}
       ${explanation()}
     </div>
-    <footer><textarea data-grow rows="1" placeholder="Seguir preguntando…"></textarea><button class="send" data-act="followup">${I.send}</button></footer></div>`);
+    <footer><button class="type" data-act="types">Preguntar${I.down}</button><textarea data-grow rows="1" placeholder="Seguir preguntando…"></textarea><button class="send" data-act="followup">${I.send}</button></footer></div>`);
         const area = box.querySelector("footer textarea");
         autosize(
           area,

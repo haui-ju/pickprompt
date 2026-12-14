@@ -98,7 +98,7 @@ describe('cola e interrupción', () => {
     await send('primero');
     emit({ type: 'interrupted', id: 'a' });
     emit({ type: 'reply', id: 'a', status: 'done', message: 'al final sí' });
-    expect(screen.getByText('Hecho: al final sí')).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Respuesta' }).textContent).toContain('al final sí');
     expect(screen.queryByRole('button', { name: 'Reintentar' })).toBeNull();
   });
 

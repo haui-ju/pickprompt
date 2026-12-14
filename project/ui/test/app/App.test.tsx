@@ -97,20 +97,21 @@ describe('App', () => {
   });
 
   it.each([
-    ['done', 'Hecho: listo', 'done'],
-    ['error', 'Error: no pude', 'error'],
-  ])('muestra la respuesta %s y marca el elemento y la marca expira', async (status, label, markState) => {
-    mount();
-    await pickButton();
-    await sendPrompt();
-    const message = label.split(': ')[1];
-    act(() => handler({ type: 'reply', id: 'evt-1', status: status as 'done', message }));
-    expect(screen.getByText(label)).toBeTruthy();
-    expect(document.body.innerHTML).toContain('id="host"');
-    expect(screen.getByText(label).className).toContain(status);
-    expect(document.querySelector('.highlight-' + markState)).toBeTruthy();
-    await vi.waitFor(() => expect(document.querySelector('.highlight')).toBeNull());
-  });
+    ['done', 'listo', 'done'],
+    ['error', 'no pude', 'error'],
+  ])(
+    'muestra la respuesta %s en la ventana y marca el elemento y la marca expira',
+    async (status, message, markState) => {
+      mount();
+      await pickButton();
+      await sendPrompt();
+      act(() => handler({ type: 'reply', id: 'evt-1', status: status as 'done', message }));
+      expect(screen.getByRole('dialog', { name: 'Respuesta' }).textContent).toContain(message);
+      expect(document.body.innerHTML).toContain('id="host"');
+      expect(document.querySelector('.highlight-' + markState)).toBeTruthy();
+      await vi.waitFor(() => expect(document.querySelector('.highlight')).toBeNull());
+    },
+  );
 
   it('abre la ventana cuando un pedido de cambio recibe una respuesta', async () => {
     mount();
@@ -147,7 +148,7 @@ describe('App', () => {
     mount();
     await pickButton();
     await sendPrompt();
-    expect(screen.getByText('Hecho: al instante')).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Respuesta' }).textContent).toContain('al instante');
     expect(document.querySelector('.highlight-done')).toBeTruthy();
   });
 
@@ -207,7 +208,9 @@ describe('App', () => {
     await pickButton();
     await sendPrompt();
     await act(async () => handler({ type: 'reconnected' }));
-    await vi.waitFor(() => expect(screen.getByText('Hecho: llegó durante el corte')).toBeTruthy());
+    await vi.waitFor(() =>
+      expect(screen.getByRole('dialog', { name: 'Respuesta' }).textContent).toContain('llegó durante el corte'),
+    );
   });
 
   it('al reconectar marca interrumpido lo que el servidor ya no conoce', async () => {
@@ -226,7 +229,7 @@ describe('App', () => {
     act(() => handler({ type: 'activity', id: 'evt-1', text: 'Leyendo app/page.tsx' }));
     expect(screen.getByText('Leyendo app/page.tsx')).toBeTruthy();
     act(() => handler({ type: 'reply', id: 'evt-1', status: 'done', message: 'línea uno\nlínea dos' }));
-    expect(document.querySelector('.status')?.textContent).toBe('Hecho: línea uno\nlínea dos');
+    expect(screen.getByRole('dialog', { name: 'Respuesta' }).textContent).toContain('línea uno\nlínea dos');
   });
 
   describe('aprobación pendiente', () => {

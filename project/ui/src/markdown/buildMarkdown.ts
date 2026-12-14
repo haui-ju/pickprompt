@@ -27,6 +27,11 @@ export const buildMarkdown = ({ message, target, logs }: MarkdownContext) => {
     ...(selection ? [`- Selección: ${selection}`] : []),
     `- Mensaje: ${message.trim() || '…'}`,
   ];
-  if (logs?.length) lines.push('', '### Logs', ...logs.map(({ level, text }) => `- [${level}] ${text}`));
+  if (logs)
+    lines.push(
+      '',
+      '### Logs',
+      ...(logs.length ? logs.map(({ level, text }) => `- [${level}] ${text}`) : ['- Sin mensajes con ese prefijo']),
+    );
   return lines.join('\n');
 };

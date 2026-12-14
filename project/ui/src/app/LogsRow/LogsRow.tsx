@@ -1,10 +1,11 @@
-import { logStore } from '../store/logStore';
+import { logStore, matchingLogs } from '../store/logStore';
 import { useStore } from '../store/useStore';
 
 export const LogsRow = () => {
   const enabled = useStore(logStore, state => state.enabled);
   const prefix = useStore(logStore, state => state.prefix);
   if (!enabled) return null;
+  const count = matchingLogs(prefix).length;
   return (
     <div class="logs-row">
       Logs · prefijo
@@ -14,7 +15,7 @@ export const LogsRow = () => {
         value={prefix}
         onInput={event => logStore.setState({ prefix: (event.target as HTMLInputElement).value })}
       />
-      <small>solo cliente</small>
+      <small>{count === 1 ? '1 mensaje' : `${count} mensajes`} · solo cliente</small>
     </div>
   );
 };

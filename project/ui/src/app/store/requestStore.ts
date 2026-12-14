@@ -69,7 +69,7 @@ interface RequestState {
   earlyReplies: Map<string, Reply>;
   send: () => void;
   sendDrafts: () => void;
-  followUp: (question: string) => Promise<boolean>;
+  followUp: (question: string, template?: string) => Promise<boolean>;
   cancel: (id: string) => Promise<void>;
   giveUp: (id: string) => Promise<void>;
   retry: (id: string) => void;
@@ -132,8 +132,7 @@ const showReply = (id: string, reply: Reply) => {
   dropRequest(id);
   const { status, message = '' } = reply;
   const pickMarks = marksOf(request, reply.pickResults);
-  const inWindow = status === 'answer' || status === 'question';
-  if (inWindow || (status === 'error' && request.template === ASK_TEMPLATE)) openInThread(request);
+  if (!request.picks) openInThread(request);
   threadStore.getState().showAnswer(id, reply);
   clearTimeout(markTimer);
   requestStore.setState({
@@ -156,7 +155,7 @@ const showReply = (id: string, reply: Reply) => {
 const showInterrupted = (id: string) => {
   const request = findRequest(id);
   if (!request || request.interrupted) return;
-  if (request.template === ASK_TEMPLATE) openInThread(request);
+  if (!request.picks) openInThread(request);
   threadStore.getState().showAnswer(id, { status: 'error', message: INTERRUPTED });
   requestStore.setState(state => ({
     requests: state.requests.map(item => (item.id === id ? { ...item, interrupted: true } : item)),
@@ -202,7 +201,7 @@ const track = (sent: SentRequest, previous?: ThreadEntry) => {
   });
   pickStore.setState({ composing: false });
   if (alone || queue.active === sent.id) startLive(sent.id);
-  if (previous && previous.template === sent.template) openInThread(sent);
+  if (previous) openInThread(sent);
   const early = earlyReplies.get(sent.id);
   if (!early) return;
   earlyReplies.delete(sent.id);
@@ -341,11 +340,11 @@ export const requestStore = createStore<RequestState>()((set, get) => ({
     if (mode === 'each' && queued) return void submitQueue(drafts);
     void submitPicks(drafts, mode === 'single' ? message : undefined);
   },
-  followUp: async question => {
+  followUp: async (question, template) => {
     const { thread } = threadStore.getState();
     if (!thread) return false;
     return submit(question, thread.element, thread.target, {
-      template: thread.entries.at(-1)?.template ?? ASK_TEMPLATE,
+      template: template ?? thread.entries.at(-1)?.template ?? ASK_TEMPLATE,
       box: thread.box,
     });
   },

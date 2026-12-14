@@ -1,5 +1,5 @@
 import type { AnswerBlock } from '@pickprompt/common/answerBlock';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/preact';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { App, type BusMessage } from '../../src/app/App';
@@ -103,6 +103,17 @@ describe('preguntar', () => {
     const questions = [...document.querySelectorAll('.answer-question')].map(node => node.textContent);
     expect(questions).toEqual(['primera', 'segunda']);
     expect(screen.getByText('otra respuesta')).toBeTruthy();
+  });
+
+  it('la repregunta permite cambiar el tipo y envía el elegido', async () => {
+    await ask('primera');
+    answer('a-1');
+    const dialog = within(screen.getByRole('dialog', { name: 'Respuesta' }));
+    act(() => dialog.getByRole('button', { name: 'Preguntar' }).click());
+    await act(async () => screen.getByRole('menuitemradio', { name: 'Normal' }).click());
+    fireEvent.input(screen.getByPlaceholderText('Seguir preguntando…'), { target: { value: 'ahora cámbialo' } });
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Preguntar más' })));
+    expect(sendEvent.mock.calls[1][2]).toEqual({ template: 'standard', replyTo: 'a-1' });
   });
 
   it('se cierra con su botón y muestra el error dentro', async () => {

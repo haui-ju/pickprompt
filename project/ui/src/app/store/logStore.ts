@@ -10,7 +10,9 @@ interface LogState {
 
 export const logStore = createStore<LogState>()(() => ({ enabled: false, prefix: '' }));
 
+export const matchingLogs = (prefix: string) => filterLogs(session.logs?.() ?? [], prefix);
+
 export const attachedLogs = () => {
   const { enabled, prefix } = logStore.getState();
-  return enabled ? filterLogs(session.logs?.() ?? [], prefix) : undefined;
+  return enabled ? matchingLogs(prefix) : undefined;
 };

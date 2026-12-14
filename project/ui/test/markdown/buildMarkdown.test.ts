@@ -48,9 +48,13 @@ describe('buildMarkdown', () => {
     ]);
   });
 
-  it('sin logs no hay sección y sin mensaje queda un marcador', () => {
-    const markdown = buildMarkdown({ message: '  ', target: button, logs: [] });
+  it('sin logs adjuntos no hay sección y sin mensaje queda un marcador', () => {
+    const markdown = buildMarkdown({ message: '  ', target: button });
     expect(markdown).not.toContain('Logs');
     expect(markdown).toContain('- Mensaje: …');
+  });
+
+  it('con logs adjuntos pero sin coincidencias lo dice', () => {
+    expect(buildMarkdown({ message: 'x', target: button, logs: [] })).toContain('- Sin mensajes con ese prefijo');
   });
 });
