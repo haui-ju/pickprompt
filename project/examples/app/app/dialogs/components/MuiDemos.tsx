@@ -24,7 +24,7 @@ export const MuiDemos = () => {
       <Button id="open-mui-menu" variant="outlined" onClick={event => setMenu(event.currentTarget)}>
         MUI Menu
       </Button>
-      <Dialog open={dialog} onClose={() => setDialog(false)}>
+      <Dialog open={dialog} onClose={() => setDialog(false)} style={{ zIndex: '99999999999' }}>
         <DialogContent data-testid="content">
           <TextField data-testid="field" label="Nombre" />
           <p data-testid="target">Texto dentro del diálogo de MUI</p>
