@@ -88,3 +88,24 @@ for (const kind of DIALOGS.filter(name => name !== 'native-dialog')) {
     await expect(field).toHaveValue('hola');
   });
 }
+
+for (const kind of [...DIALOGS, ...POPOVERS, ...MENUS]) {
+  test(`${kind}: el panel queda por encima aunque la app use el z-index máximo`, async ({ page }) => {
+    await open(page, kind);
+    await page.addStyleTag({ content: 'body > :not([data-pickprompt]), dialog { z-index: 2147483647 !important }' });
+    const pick = page.locator('[data-pickprompt] button[aria-label="Pick"]');
+    const box = (await pick.boundingBox())!;
+    const onTop = await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x!, y!)?.hasAttribute('data-pickprompt'),
+      [box.x + box.width / 2, box.y + box.height / 2],
+    );
+    expect(onTop).toBe(true);
+  });
+}
+
+test('el botón minimizado queda abajo, donde lo deja su posición por defecto', async ({ page }) => {
+  await page.goto('/dialogs');
+  await minimizeDock(page);
+  const box = (await page.locator('button[title="pickprompt"]').boundingBox())!;
+  expect(page.viewportSize()!.height - (box.y + box.height)).toBeCloseTo(22, 0);
+});

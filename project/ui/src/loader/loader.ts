@@ -9,7 +9,7 @@ import { captureConsole } from './captureConsole';
 
 const MINIMIZED_KEY = 'pp:off';
 const STYLE =
-  'position:fixed;translate:-50%;z-index:999999999;width:46px;height:46px;border:0;border-radius:50%;cursor:grab;touch-action:none;background:light-dark(#fff,#1a1a1a);box-shadow:0 2px 9px #0004';
+  'translate:-50%;top:auto;margin:0;width:46px;height:46px;border:0;border-radius:50%;cursor:grab;touch-action:none;background:light-dark(#fff,#1a1a1a);box-shadow:0 2px 9px #0004';
 
 const url = new URL((document.currentScript as HTMLScriptElement).src).origin;
 const host = document.createElement('div');
@@ -17,6 +17,7 @@ const shadow = host.attachShadow({ mode: 'open' });
 const button = document.createElement('button');
 button.innerHTML = LOGO_MARKUP.replace('<svg', '<svg width=30 height=30');
 button.title = 'pickprompt';
+button.popover = 'manual';
 button.style.cssText = STYLE;
 
 const show = () => {
@@ -24,6 +25,7 @@ const show = () => {
   button.style.colorScheme = theme == 'light' || theme == 'dark' ? theme : 'light dark';
   Object.assign(button.style, toStyle(readPosition(), 46));
   shadow.append(button);
+  button.showPopover?.();
 };
 
 const activate = (pick: boolean) => {

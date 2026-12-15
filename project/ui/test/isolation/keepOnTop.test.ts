@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { followModalDialog } from '../../src/isolation/followModalDialog';
+import { keepOnTop } from '../../src/isolation/keepOnTop';
 
 const openModals = (...dialogs: Element[]) =>
   vi.spyOn(document, 'querySelectorAll').mockReturnValue(dialogs as unknown as NodeListOf<Element>);
@@ -9,11 +9,11 @@ const setup = () => {
   const dialog = document.body.appendChild(document.createElement('dialog'));
   const host = document.body.appendChild(document.createElement('div'));
   openModals();
-  followModalDialog(host);
+  keepOnTop(host);
   return { dialog, host };
 };
 
-describe('followModalDialog', () => {
+describe('keepOnTop', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     document.body.innerHTML = '';
@@ -37,5 +37,14 @@ describe('followModalDialog', () => {
     openModals();
     document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
     expect(host.parentElement).toBe(document.body);
+  });
+
+  it('sube a la capa superior para quedar sobre cualquier z-index', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    host.togglePopover = vi.fn(() => true);
+    openModals();
+    keepOnTop(host);
+    expect(host.popover).toBe('manual');
+    expect(host.togglePopover).toHaveBeenLastCalledWith(true);
   });
 });

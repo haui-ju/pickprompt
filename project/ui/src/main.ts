@@ -6,8 +6,8 @@ import { serverStore } from './app/store/serverStore';
 import { STYLES } from './app/styles';
 import { loadBundle } from './bundles/loadBundle';
 import { Connection } from './connection/Connection';
-import { followModalDialog } from './isolation/followModalDialog';
 import { isolateFromPage } from './isolation/isolateFromPage';
+import { keepOnTop } from './isolation/keepOnTop';
 import type { Bridge } from './loader/Bridge';
 
 const start = (bridge: Bridge) => {
@@ -29,8 +29,8 @@ const start = (bridge: Bridge) => {
   const root = document.createElement('div');
   shadow.append(root);
   document.body.append(host);
+  keepOnTop(host);
   isolateFromPage(host);
-  followModalDialog(host);
 
   const connection = new Connection({
     baseUrl: bridge.url,

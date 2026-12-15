@@ -6,7 +6,7 @@ Que el panel siga recibiendo clics y escritura cuando la app abre un diálogo, p
 ## Requirements
 
 ### Requirement: Panel usable sobre modales de la app
-Con un diálogo, popover o menú abierto en la app, usar el panel MUST NOT cerrarlo ni quitar el foco de los campos del panel. Los eventos de pulsación, teclado y foco del panel MUST NOT llegar a la página. El panel MUST NOT heredar `pointer-events: none` de la página. Con un `<dialog>` abierto con `showModal`, el panel MUST estar dentro de él y MUST volver al `body` al cerrarse.
+Con un diálogo, popover o menú abierto en la app, usar el panel MUST NOT cerrarlo ni quitar el foco de los campos del panel. Los eventos de pulsación, teclado y foco del panel MUST NOT llegar a la página. El panel MUST NOT heredar `pointer-events: none` de la página. El panel y el botón minimizado MUST quedar por encima de cualquier `z-index` de la app. Con un `<dialog>` abierto con `showModal`, el panel MUST estar dentro de él y MUST volver al `body` al cerrarse.
 
 #### Scenario: Elegir, escribir y enviar
 - **WHEN** hay un diálogo, popover o menú abierto y el usuario elige un elemento de dentro, escribe y envía
@@ -31,3 +31,7 @@ Con un diálogo, popover o menú abierto en la app, usar el panel MUST NOT cerra
 #### Scenario: Cierre normal
 - **WHEN** el usuario pulsa `Escape` con el foco fuera del panel y sin Pick activo
 - **THEN** la app cierra su diálogo como siempre
+
+#### Scenario: La app usa el z-index máximo
+- **WHEN** un diálogo, popover o menú de la app tiene `z-index` 2147483647 o mayor
+- **THEN** el panel se ve y recibe los clics por encima de él
