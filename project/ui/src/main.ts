@@ -1,13 +1,13 @@
 import { render, h } from 'preact';
 
 import { App, type BusMessage } from './app/App';
-import { isolateKeyboard } from './app/keyboard/isolateKeyboard';
-import { dockInModal } from './app/modal/dockInModal';
 import { dockStore } from './app/store/dockStore';
 import { serverStore } from './app/store/serverStore';
 import { STYLES } from './app/styles';
 import { loadBundle } from './bundles/loadBundle';
 import { Connection } from './connection/Connection';
+import { followModalDialog } from './isolation/followModalDialog';
+import { isolateFromPage } from './isolation/isolateFromPage';
 import type { Bridge } from './loader/Bridge';
 
 const start = (bridge: Bridge) => {
@@ -16,7 +16,6 @@ const start = (bridge: Bridge) => {
 
   const host = document.createElement('div');
   host.setAttribute('data-pickprompt', '');
-  host.style.pointerEvents = 'auto';
   const shadow = host.attachShadow({ mode: 'open' });
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(STYLES);
@@ -30,8 +29,8 @@ const start = (bridge: Bridge) => {
   const root = document.createElement('div');
   shadow.append(root);
   document.body.append(host);
-  isolateKeyboard(host);
-  dockInModal(host);
+  isolateFromPage(host);
+  followModalDialog(host);
 
   const connection = new Connection({
     baseUrl: bridge.url,

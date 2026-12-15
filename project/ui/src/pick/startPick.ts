@@ -1,5 +1,6 @@
 import { matchShortcut } from '../shortcuts/matchShortcut';
 import { blockPressEvents } from './blockPressEvents';
+import { consumeEscape } from './consumeEscape';
 import { createLayers, type Point } from './createLayers';
 import { releaseButtonFocus } from './releaseButtonFocus';
 import { swallowNextClick } from './swallowNextClick';
@@ -78,6 +79,7 @@ export const startPick = (
   const onKey = (event: KeyboardEvent) => {
     releaseButtonFocus(doc, host);
     if (event.key === 'Escape') {
+      consumeEscape(event, host);
       stop();
       return cancel?.();
     }
@@ -97,7 +99,7 @@ export const startPick = (
     view.removeEventListener('pointerdown', onPress, true);
     view.removeEventListener('pointerup', onRelease, true);
     unblock();
-    doc.removeEventListener('keydown', onKey, true);
+    view.removeEventListener('keydown', onKey, true);
     hover?.();
   };
 
@@ -107,6 +109,6 @@ export const startPick = (
   view.addEventListener('click', onClick, true);
   view.addEventListener('pointerup', onClick, true);
   const unblock = blockPressEvents(view, host);
-  doc.addEventListener('keydown', onKey, true);
+  view.addEventListener('keydown', onKey, true);
   return stop;
 };

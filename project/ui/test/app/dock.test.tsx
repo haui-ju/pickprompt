@@ -58,16 +58,20 @@ describe('barra y caja', () => {
     expect(openShortcuts).toHaveBeenCalledTimes(1);
   });
 
-  it('el atajo de pausa actúa con la barra abierta y no dentro de un diálogo', () => {
+  it('el atajo de pausa actúa en los diálogos de la app y no en los del panel', () => {
     togglePause.mockClear().mockResolvedValue(true);
     mount();
     const press = (target: EventTarget) =>
       target.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyA', altKey: true, bubbles: true, composed: true }));
-    const dialog = document.body.appendChild(document.createElement('div'));
-    dialog.setAttribute('role', 'dialog');
-    act(() => void press(dialog));
+    const panel = document.body.appendChild(document.createElement('div'));
+    panel.setAttribute('data-pickprompt', '');
+    const own = panel.attachShadow({ mode: 'open' }).appendChild(document.createElement('div'));
+    own.setAttribute('role', 'dialog');
+    act(() => void press(own));
     expect(togglePause).not.toHaveBeenCalled();
-    act(() => void press(window));
+    const page = document.body.appendChild(document.createElement('div'));
+    page.setAttribute('role', 'dialog');
+    act(() => void press(page));
     expect(togglePause).toHaveBeenCalledTimes(1);
   });
 

@@ -1,23 +1,31 @@
 ## Purpose
-Que el panel siga recibiendo clics y escritura cuando la app abre un modal que atrapa el foco o bloquea el resto de la página.
+Que el panel siga recibiendo clics y escritura cuando la app abre un diálogo, popover o menú que atrapa el foco, se cierra al pulsar fuera o bloquea el resto de la página, sin depender de la librería que lo pinte.
 
 ## ADDED Requirements
 
 ### Requirement: Panel usable sobre modales de la app
-Cuando la app tiene un modal abierto (`aria-modal="true"` o `<dialog>` abierto), el panel MUST colocarse dentro del último modal al pulsar en él y MUST volver al `body` al pulsar fuera del panel. Sin modal abierto MUST NOT moverse. El panel MUST NOT heredar `pointer-events: none` de la página.
+Con un diálogo, popover o menú abierto en la app, usar el panel MUST NOT cerrarlo ni quitar el foco de los campos del panel. Los eventos de pulsación, teclado y foco del panel MUST NOT llegar a la página. El panel MUST NOT heredar `pointer-events: none` de la página. Con un `<dialog>` abierto con `showModal`, el panel MUST estar dentro de él y MUST volver al `body` al cerrarse.
 
-#### Scenario: Pulsar el panel con un modal abierto
-- **WHEN** hay un modal abierto y el usuario pulsa en el panel
-- **THEN** el panel queda dentro del modal y el foco se mantiene en el campo que el usuario pulsó
+#### Scenario: Elegir, escribir y enviar
+- **WHEN** hay un diálogo, popover o menú abierto y el usuario elige un elemento de dentro, escribe y envía
+- **THEN** el pedido se envía y lo de la app sigue abierto
 
-#### Scenario: Pulsar fuera del panel
-- **WHEN** el panel está dentro de un modal y el usuario pulsa fuera del panel
-- **THEN** el panel vuelve a `body` antes de que la página reciba la pulsación
+#### Scenario: Escape en el panel o durante Pick
+- **WHEN** el usuario pulsa `Escape` en el panel o para cancelar un Pick
+- **THEN** se cierra solo lo de pickprompt
 
-#### Scenario: Sin modal
-- **WHEN** no hay ningún modal abierto y el usuario pulsa en el panel
-- **THEN** el panel sigue en `body`
+#### Scenario: Alt + P con el foco en un diálogo de la app
+- **WHEN** el foco está dentro de un diálogo de la app y el usuario pulsa `Alt + P`
+- **THEN** se activa Pick
 
-#### Scenario: Página con pointer-events none
-- **WHEN** `body` tiene `pointer-events: none`
-- **THEN** el panel sigue recibiendo clics
+#### Scenario: Botón minimizado
+- **WHEN** hay un diálogo sin `showModal` abierto y el usuario hace doble clic en el botón minimizado
+- **THEN** se abre la barra y el diálogo sigue abierto
+
+#### Scenario: La app recupera el foco
+- **WHEN** el usuario vuelve del panel a un campo del diálogo
+- **THEN** puede escribir en él
+
+#### Scenario: Cierre normal
+- **WHEN** el usuario pulsa `Escape` con el foco fuera del panel y sin Pick activo
+- **THEN** la app cierra su diálogo como siempre

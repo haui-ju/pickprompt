@@ -6,8 +6,7 @@ Los comandos se ejecutan en la raíz del proyecto donde se hizo `init`. Escríbe
 
 ## Paso 0: dónde está la sesión
 
-Comprueba que la carpeta actual tiene `.pickprompt/`. Si la tiene, sigue. Si no, búscala hacia abajo, sin entrar en `node_modules`: `find . -name .pickprompt -type d -not -path '*/node_modules/*' -maxdepth 4`. Con un resultado, di en qué carpeta está y pide al usuario que abra la sesión de Claude Code allí; no ejecutes ningún comando de pickprompt desde esta carpeta, porque pnpm no encuentra el binario fuera de la app. Con varios, lista las rutas y pide elegir. Sin ninguno, di que falta `/pickprompt init`.
-
+Antes de ejecutar nada, sigue [session.md](session.md).
 
 ## Sin texto
 

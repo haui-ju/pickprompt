@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Sesión abierta en la app de un monorepo
-Los subcomandos `live`, `stop` y `history` MUST comprobar primero que la carpeta actual contiene `.pickprompt/`. Si no la contiene, MUST buscarla hacia abajo, decir en qué carpeta está y pedir al usuario que abra la sesión allí, sin ejecutar ningún comando de pickprompt. Con varias apps, MUST listarlas. `init` MUST escribir las reglas de permiso en el `.claude/settings.local.json` de la app y cerrar indicando la carpeta donde abrir la sesión.
+Los subcomandos `live`, `stop`, `history` y `remove` MUST comprobar primero que la carpeta actual contiene `.pickprompt/`. Si no la contiene, MUST buscarla hacia abajo, decir en qué carpeta está y pedir al usuario que abra la sesión allí, sin ejecutar ningún comando de pickprompt. Con varias apps, MUST listarlas. `init` MUST escribir las reglas de permiso en el `.claude/settings.local.json` de la app y cerrar indicando la carpeta donde abrir la sesión.
 
 #### Scenario: Sesión en la raíz del monorepo
 - **WHEN** el usuario ejecuta `/pickprompt live` desde la raíz del repo y `.pickprompt/` está en `apps/shell`

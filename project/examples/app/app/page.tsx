@@ -12,6 +12,7 @@ export default function Page() {
           <a href="#forms">Formulario</a>
           <a href="#lists">Listas</a>
           <a href="#stats">Datos</a>
+          <a href="/dialogs">Diálogos</a>
         </nav>
       </header>
       <section id="hero">

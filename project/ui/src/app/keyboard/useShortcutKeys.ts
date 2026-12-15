@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks';
 
+import { isInOwnDialog } from '../../shortcuts/isInOwnDialog';
 import { matchShortcut } from '../../shortcuts/matchShortcut';
 import { copyContext } from '../store/copyContext';
 import { dockStore } from '../store/dockStore';
@@ -14,14 +15,11 @@ const ACTIONS = {
 
 const names = Object.keys(ACTIONS) as Array<keyof typeof ACTIONS>;
 
-const insideDialog = (event: Event) =>
-  event.composedPath().some(node => (node as Element).getAttribute?.('role') === 'dialog');
-
 /** Runs the area, pause and markdown actions when their configured shortcut is pressed with the bar open. */
 export const useShortcutKeys = () =>
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (!dockStore.getState().open || insideDialog(event)) return;
+      if (!dockStore.getState().open || isInOwnDialog(event)) return;
       const { shortcuts } = serverStore.getState();
       const name = names.find(item => matchShortcut(event, shortcuts[item].signature));
       if (!name) return;

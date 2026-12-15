@@ -1,6 +1,8 @@
 import { readPosition, toStyle } from '../drag/position';
 import { startDrag } from '../drag/startDrag';
 import { LOGO_MARKUP } from '../icons/logoMarkup';
+import { stopAtHost } from '../isolation/stopAtHost';
+import { isInOwnDialog } from '../shortcuts/isInOwnDialog';
 import { matchShortcut } from '../shortcuts/matchShortcut';
 import type { Bridge } from './Bridge';
 import { captureConsole } from './captureConsole';
@@ -52,11 +54,7 @@ button.ondblclick = () => activate(true);
 addEventListener(
   'keydown',
   event => {
-    if (
-      !matchShortcut(event, bridge.key) ||
-      event.composedPath().some(node => (node as Element).getAttribute?.('role') == 'dialog')
-    )
-      return;
+    if (!matchShortcut(event, bridge.key) || isInOwnDialog(event)) return;
     event.preventDefault();
     if (!button.isConnected && bridge.panel) return bridge.panel.toggle();
     activate(true);
@@ -64,6 +62,7 @@ addEventListener(
   true,
 );
 
+stopAtHost(host, ['pointerdown', 'mousedown', 'click']);
 document.body.append(host);
 if (sessionStorage[MINIMIZED_KEY]) show();
 else activate(false);

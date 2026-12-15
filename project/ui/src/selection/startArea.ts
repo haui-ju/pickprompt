@@ -1,4 +1,5 @@
 import { blockPressEvents } from '../pick/blockPressEvents';
+import { consumeEscape } from '../pick/consumeEscape';
 import type { Point } from '../pick/createLayers';
 import type { Measurable } from '../pick/rectOf';
 import { releaseButtonFocus } from '../pick/releaseButtonFocus';
@@ -57,6 +58,7 @@ export const startArea = (doc: Document, host: Element, { draw, done, cancel }: 
   const onKey = (event: KeyboardEvent) => {
     releaseButtonFocus(doc, host);
     if (event.key !== 'Escape') return;
+    consumeEscape(event, host);
     stop();
     cancel();
   };
@@ -65,7 +67,7 @@ export const startArea = (doc: Document, host: Element, { draw, done, cancel }: 
     view.removeEventListener('pointermove', onMove, true);
     view.removeEventListener('pointerup', onRelease, true);
     view.removeEventListener('click', onClick, true);
-    doc.removeEventListener('keydown', onKey, true);
+    view.removeEventListener('keydown', onKey, true);
     unblock();
   };
 
@@ -73,7 +75,7 @@ export const startArea = (doc: Document, host: Element, { draw, done, cancel }: 
   view.addEventListener('pointermove', onMove, true);
   view.addEventListener('pointerup', onRelease, true);
   view.addEventListener('click', onClick, true);
-  doc.addEventListener('keydown', onKey, true);
+  view.addEventListener('keydown', onKey, true);
   const unblock = blockPressEvents(view, host);
   return stop;
 };

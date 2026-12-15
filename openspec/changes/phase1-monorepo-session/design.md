@@ -22,12 +22,17 @@
 - **Búsqueda hacia abajo en la skill**: instrucciones en `live.md`, `stop.md` e `history.md` con un `find` acotado (sin `node_modules`). Se escribe una sola vez en el texto compartido que cada archivo enlaza, para no duplicar el bloque tres veces.
 - **Permisos en la app**: `init.md` paso 5 pasa de `<raíz>/.claude/settings.local.json` a `<app>/.claude/…`, porque la sesión se abre en la app.
 
-- **Panel dentro del modal (F1.33).** El panel ya usa `z-index: 2147483647`; el fallo es que MUI `TrapFocus` comprueba cada 50 ms que `document.activeElement` esté dentro de su raíz y, si no, devuelve el foco al modal, y marca el resto de la página como `aria-hidden`. Radix hace algo parecido y además pone `pointer-events: none` en `body`, que el panel hereda; `<dialog>.showModal()` deja inerte todo lo de fuera. Se descartó detener `focusin` en el panel (el intervalo de MUI no depende del evento) y observar el DOM para detectar modales (trabajo en reposo prohibido). Se elige `dockInModal(host)`: en `pointerdown` sobre el panel, si hay un `[aria-modal="true"]` o `dialog[open]`, el panel se mueve dentro del último; mientras está dentro, un `pointerdown` en `document` fuera del panel lo devuelve a `body`. El `pointerdown` ocurre antes del foco, así que el campo ya está dentro de la trampa al recibirlo. Además el panel fija `pointer-events: auto` para cortar la herencia de Radix.
+- **Panel aislado de la página (F1.33).** El panel ya usa `z-index: 2147483647`; el fallo es que la app ve sus eventos y los trata como "fuera". `isolateFromPage(host)` detiene en el panel las pulsaciones, teclas y scroll; oculta a la página sus `focusin` y `focusout` (y el `focusout` de un campo de la app hacia el panel) con un listener de captura en `window`; y marca como atendido el `Escape` pulsado en él. El cargador hace lo mismo con el botón minimizado. No depende de ninguna librería ni de sus atributos. Se descartó mover el panel dentro de cada modal: exige reconocer cada librería (Radix no pone `aria-modal`), Radix lo cerraba igual porque calcula "fuera" con la ruta original del clic, y el `transform` de shadcn descolocaría el panel.
+- **`<dialog>.showModal()`.** El navegador deja inerte todo lo de fuera, así que aquí no basta aislar: `followModalDialog(host)` mueve el panel dentro cuando el diálogo se abre (evento `toggle`) y lo devuelve a `body` al cerrarse. Sin `MutationObserver` ni polling.
+- **Atajos.** `Alt + P` y los demás solo se ignoran dentro de los diálogos propios de pickprompt, no dentro de los de la app.
+- **`Escape` durante Pick.** Pick y Área lo consumen en captura de `window`, para que no cierre el diálogo de la app.
 
 ## Risks / Trade-offs
 
-- [Si el modal se cierra por código con el panel dentro, el panel se va con él] → el panel solo está dentro entre una pulsación en él y la siguiente fuera; el cierre habitual (clic, Escape) ocurre fuera del panel y lo devuelve antes.
-- [Un ancestro del modal con `transform` cambiaría el `position: fixed` del panel] → MUI Dialog no lo usa en el elemento con `aria-modal`; se vigila en la prueba manual con Rupert.
+- [La app no se entera de que un campo suyo perdió el foco hacia el panel] → no valida ni cierra nada mientras se usa pickprompt, que es lo que se busca.
+- [Una librería que escuche "clic fuera" en fase de captura no se puede aislar] → MUI, Radix y shadcn no lo hacen; se revisa si aparece un caso.
+- [Si la app quita un `<dialog>` modal sin cerrarlo, el panel se va con él] → vuelve con la siguiente pulsación.
+- [Un `<dialog>` con `transform` cambia el `position: fixed` del panel] → el diálogo nativo no lo trae por defecto.
 - [El usuario ya tiene la sesión en la raíz y los permisos antiguos allí] → no se migran; el aviso de `init` indica la carpeta nueva.
 - [La búsqueda hacia abajo es instrucción de texto, no código] → se valida a mano en un monorepo de ejemplo (`project/examples/more/`, fuera de git).
 - [Un monorepo sin `pnpm-workspace.yaml` ni `workspaces`] → no se detecta y no hay aviso; es el comportamiento actual y la detección por framework llega en F5.8.
