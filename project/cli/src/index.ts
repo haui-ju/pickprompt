@@ -47,7 +47,7 @@ cli
   .option('--env <NOMBRE=valor>', 'Condición de desarrollo; por defecto NODE_ENV=development')
   .option('--manual', 'No toca el layout: muestra la línea para que la pongas tú')
   .action((dir = '.', options) => {
-    const { changed, tag } = init(resolve(cwd, dir), {
+    const { changed, tag, sessionHint } = init(resolve(cwd, dir), {
       port: options.port === undefined ? undefined : Number(options.port),
       origins: options.origin === undefined ? undefined : [options.origin].flat(),
       condition: options.env === undefined ? undefined : parseCondition(options.env),
@@ -55,6 +55,7 @@ cli
     });
     if (options.manual) console.log(`Añade esta línea dentro de <body> en tu layout:\n${tag}`);
     console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
+    if (sessionHint) console.log(sessionHint);
   });
 
 cli.command('remove [dir]', 'Deshace lo que hizo init').action((dir = '.') => {

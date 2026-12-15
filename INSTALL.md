@@ -1,6 +1,6 @@
 # Instalar pickprompt
 
-Requisitos por ahora: una app Next con App Router, pnpm y Claude Code. El soporte para otros frameworks y gestores está planificado (F5.8 y F5.9).
+Requisitos por ahora: una app Next con App Router, pnpm y Claude Code. En un monorepo, abre la sesión de Claude Code dentro de la carpeta de la app, no en la raíz del repo. El soporte para otros frameworks y gestores está planificado (F5.8 y F5.9).
 
 ## Para personas
 

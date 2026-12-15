@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 import { createConfig, type InitialConfig } from '@pickprompt/server/createConfig';
 import { createShortcuts } from '@pickprompt/server/createShortcuts';
@@ -9,6 +9,7 @@ import { readConfig } from '@pickprompt/server/readConfig';
 import { CliError } from '../client/CliError';
 import { buildOverlayTag, type DevCondition } from './buildOverlayTag';
 import { findLayout, LAYOUTS } from './findLayout';
+import { findWorkspaceRoot } from './findWorkspaceRoot';
 import { ignorePickpromptFiles } from './ignorePickpromptFiles';
 import { insertOverlayTag } from './insertOverlayTag';
 
@@ -16,6 +17,14 @@ export interface InitOptions extends InitialConfig {
   condition?: DevCondition;
   manual?: boolean;
 }
+
+const readIfExists = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
+
+const buildSessionHint = (root: string) => {
+  const workspaceRoot = findWorkspaceRoot(root, readIfExists);
+  if (!workspaceRoot) return undefined;
+  return `Abre la sesión de Claude Code en ${relative(workspaceRoot, root)}`;
+};
 
 const manualHint = (reason: string, tag: string) =>
   `${reason}. No se cambió el layout. Añade esta línea dentro de <body> en tu layout:\n${tag}`;
@@ -47,5 +56,5 @@ export const init = (root: string, { port, origins, condition, manual }: InitOpt
     writeFileSync(gitignorePath, gitignore);
     changed.push('.gitignore');
   }
-  return { changed, tag };
+  return { changed, tag, sessionHint: buildSessionHint(root) };
 };

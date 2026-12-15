@@ -4,7 +4,11 @@ Esta sesión es el agente que escucha. Cada evento es un prompt del usuario envi
 
 Los comandos se ejecutan en la raíz del proyecto donde se hizo `init`: allí está `.pickprompt/`, que es como `poll` y `reply` encuentran el servidor.
 
-Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo con otros: los permisos de la skill solo reconocen el comando exacto, y con un prefijo el usuario tendría que aprobar cada respuesta. Si la sesión no está en la raíz, haz un `cd` aparte antes de empezar.
+Ejecuta cada comando tal cual está escrito, sin anteponer `cd` ni encadenarlo con otros: los permisos de la skill solo reconocen el comando exacto, y con un prefijo el usuario tendría que aprobar cada respuesta. Si la sesión no está en esa carpeta, aplica el paso 0 y termina.
+
+## Paso 0: dónde está la sesión
+
+Comprueba que la carpeta actual tiene `.pickprompt/`. Si la tiene, sigue. Si no, búscala hacia abajo, sin entrar en `node_modules`: `find . -name .pickprompt -type d -not -path '*/node_modules/*' -maxdepth 4`. Con un resultado, di en qué carpeta está y pide al usuario que abra la sesión de Claude Code allí; no ejecutes ningún comando de pickprompt desde esta carpeta, porque pnpm no encuentra el binario fuera de la app. Con varios, lista las rutas y pide elegir. Sin ninguno, di que falta `/pickprompt init`.
 
 ## Arranque
 

@@ -118,4 +118,15 @@ describe('ignorePickpromptFiles', () => {
   it('no cambia nada si ya están', () => {
     expect(ignorePickpromptFiles(IGNORED)).toBeUndefined();
   });
+
+  it('avisa en qué carpeta abrir la sesión cuando la app está en un monorepo', () => {
+    write('pnpm-workspace.yaml', 'packages:\n  - apps/*\n');
+    write('apps/shell/app/layout.tsx', LAYOUT);
+    expect(init(join(root, 'apps/shell')).sessionHint).toBe('Abre la sesión de Claude Code en apps/shell');
+  });
+
+  it('no avisa cuando la app no está en un monorepo', () => {
+    write('app/layout.tsx', LAYOUT);
+    expect(init(root).sessionHint).toBeUndefined();
+  });
 });

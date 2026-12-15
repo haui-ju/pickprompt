@@ -4,6 +4,11 @@ Consulta y limpia el historial de pedidos. Cada pedido queda en `.pickprompt/his
 
 Los comandos se ejecutan en la raíz del proyecto donde se hizo `init`. Escríbelos tal cual, sin `cd` previo ni encadenados.
 
+## Paso 0: dónde está la sesión
+
+Comprueba que la carpeta actual tiene `.pickprompt/`. Si la tiene, sigue. Si no, búscala hacia abajo, sin entrar en `node_modules`: `find . -name .pickprompt -type d -not -path '*/node_modules/*' -maxdepth 4`. Con un resultado, di en qué carpeta está y pide al usuario que abra la sesión de Claude Code allí; no ejecutes ningún comando de pickprompt desde esta carpeta, porque pnpm no encuentra el binario fuera de la app. Con varios, lista las rutas y pide elegir. Sin ninguno, di que falta `/pickprompt init`.
+
+
 ## Sin texto
 
 Si el argumento es solo `history`, responde con esta tabla y no ejecutes nada:

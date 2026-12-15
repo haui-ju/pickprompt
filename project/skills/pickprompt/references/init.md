@@ -77,7 +77,7 @@ Si la instalación o `init` fallan, muestra el error tal cual y termina. Cuando 
 
 ## 5. Permisos
 
-Solo si respondió `Sí`: añade estas reglas a `permissions.allow` de `<raíz>/.claude/settings.local.json`, sin quitar nada de lo que haya.
+Solo si respondió `Sí`: añade estas reglas a `permissions.allow` de `<raíz>/.claude/settings.local.json`, donde `<raíz>` es la carpeta de la app (en un monorepo, la app y no la raíz del repo), porque la sesión se abre allí, sin quitar nada de lo que haya.
 
 ```json
 [
@@ -94,8 +94,10 @@ Solo si respondió `Sí`: añade estas reglas a `permissions.allow` de `<raíz>/
 
 Resume qué archivos cambiaron y dile, con la ruta real:
 
-1. En una terminal, en la raíz: `pnpm dev`
-2. En una sesión de Claude Code abierta en la raíz: `/pickprompt live`
+1. En una terminal, en la raíz de la app: `pnpm dev`
+2. En una sesión de Claude Code abierta en la carpeta de la app: `/pickprompt live`
+
+Si `init` imprimió `Abre la sesión de Claude Code en <ruta>`, la app está en un monorepo: díselo con esa ruta, porque desde la raíz del repo `pnpm exec pickprompt` no encuentra el binario.
 
 Dile que `pnpm exec pickprompt check` comprueba la instalación y falla si el script del overlay aparece en un build de producción (también `--build <carpeta>`).
 
