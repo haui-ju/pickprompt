@@ -8,6 +8,7 @@ Aplican a todo el código de `project/`. Si una regla estorba, se avisa al usuar
 - El código se explica con nombres claros y funciones pequeñas.
 - Únicas líneas permitidas: directivas de herramientas (`// @ts-expect-error`, `// oxlint-disable…`) y solo cuando no hay alternativa.
 - La documentación va en `docs/` y en un JSDoc breve sobre la API pública de cada paquete, nunca en el cuerpo del código.
+- Tampoco hay logs: `console.*` solo aparece en `cli/src/index.ts`, que es la raíz de composición del CLI. Los comandos reciben su salida por parámetro, sin valor por defecto.
 
 ## 2. Archivos `index.ts`
 
@@ -18,7 +19,9 @@ Aplican a todo el código de `project/`. Si una regla estorba, se avisa al usuar
 ## 3. Organización
 
 - Carpetas por responsabilidad, no archivos sueltos acumulados.
-- Un símbolo principal por archivo, con el nombre del archivo igual al del símbolo.
+- Un símbolo principal por archivo, con el nombre del archivo igual al del símbolo (excepción: el `index.tsx` de una carpeta de componente, que es el componente). Símbolo principal es una función, clase, schema o componente; los tipos y las constantes en `MAYUSCULAS_CON_GUION_BAJO` no cuentan, así que un schema puede exportar su tipo derivado y sus límites. Un export que usan otros módulos con otro propósito, o un segundo schema, va en su archivo.
+- Un export lo importa otro archivo; si solo se usa dentro del suyo, no se exporta. Cada subpath de `exports` tiene un consumidor.
+- Límites entre paquetes: `common` no importa de otro paquete; `server` importa de `common` por subpath; `cli` de `common` y `server` por subpath; `ui` no importa de `server` ni de `cli`. Nadie importa por ruta relativa archivos de otro paquete.
 - `project/common/` es la única carpeta compartida entre paquetes y solo admite lo que usan dos o más; dentro se agrupa por tema (`events/`, `protocol/`, `element-source/`).
 
 ### Estructura por carpetas
@@ -28,17 +31,26 @@ Aplican a todo el código de `project/`. Si una regla estorba, se avisa al usuar
 - La subcarpeta se nombra por lo que hace (`reader/`, `queue/`, `translators/`), nunca `utils/`, `helpers/` ni `misc/`.
 - En la raíz de un módulo quedan solo sus entradas: en el servidor, el controlador y el servicio; en el panel, la función que usa el resto.
 - Un contrato va junto a sus implementaciones: `translators/PositionTranslator.ts` con `translators/sourceMapTranslator.ts`.
-- Cada componente del panel es una carpeta con su código, su CSS y un `index.ts`. Lo que comparten los componentes va en `components/common/`.
-- No se repite el nombre del paquete dentro de él (`ui/src/app/`, no `ui/src/ui/`).
+- Cada componente del panel es una carpeta cuyo `index.tsx` es el componente, con su CSS al lado; un componente que solo usa su padre va dentro de la carpeta del padre. Lo que comparten los componentes va en `components/common/` o en `components-app/common/`, cada uno con un `index.ts`.
+- No se repite el nombre del paquete dentro de él (`ui/src/global-store/`, no `ui/src/ui/`).
 - `test/` repite las carpetas de `src/`.
 
 ### Panel: componentes y estado
 
-- El estado compartido vive en `ui/src/app/store/`: un store de `zustand/vanilla` por tema, en su archivo, sin slices ni contexto.
+- El estado compartido vive en `ui/src/global-store/`, con una carpeta por tema: un store de `zustand/vanilla` por archivo, sin slices ni contexto. El store guarda estado y solo las acciones que no hacen más que asignarlo; lo que mueve más de un store (enviar, responder, seleccionar) son funciones de un símbolo por archivo en su carpeta.
 - Cada pieza de pantalla lee solo lo que usa con `useStore(store, selector)`; no se pasan datos a través de componentes que no los necesitan.
-- Lo simple se escribe directo con `store.setState`; solo hay una acción cuando hace algo más que asignar.
-- Las piezas genéricas de `components/` reciben propiedades y no conocen el store.
+- Lo simple se escribe directo con `store.setState`. El estado no conoce las pantallas: `global-store` importa solo de `global-store` y de `lib`, y un gancho genérico que enlaza un store con un componente (`useStore`) vive en `lib/store`.
+- Las piezas genéricas de `components/` reciben propiedades y no conocen el store ni los componentes de la aplicación. Los componentes propios de la aplicación (Dock, Composer, los diálogos…) viven en `ui/src/components-app/`.
 - `App` solo monta el store y junta las piezas; no tiene lógica de negocio.
+- El `index.tsx` de un componente importa su CSS y lo registra con `registerStyles` (`lib/styles`); no hay otra lista de hojas de estilo. El panel las adopta una vez, con las variables y la base primero, y los bundles bajo demanda solo añaden lo que el panel no tenía.
+- Capas: `components` importa solo de `components` y `lib`; `global-store` de `global-store` y `lib`; `components-app` de `components-app`, `components`, `global-store` y `lib`.
+
+### Panel: librerías y entradas
+
+- Lo que no conoce la pantalla ni los stores y es una caja negra vive en `ui/src/lib/<nombre>/`, una carpeta por librería, con nombre en inglés.
+- El `index.ts` (o `index.tsx`) de cada librería es su única salida y reexporta solo lo que se usa fuera de ella. Fuera de la librería se importa por su `index`, nunca un archivo interno; solo las pruebas de la propia librería (`ui/test/lib/<nombre>/`) importan sus archivos.
+- Una librería solo importa de otras librerías y de paquetes, nunca de `components`, `components-app` ni de un store, y no forma ciclos con otra.
+- Los puntos de entrada de los bundles viven juntos en `ui/src/entries/`, un archivo por bundle.
 
 ### Servidor: controlador y servicio
 
@@ -120,3 +132,16 @@ Está evaluado y decidido:
 ## 12. Git
 
 - El usuario maneja git. Claude no ejecuta commits, ramas ni push.
+
+## 13. Qué comprueba cada herramienta
+
+| Regla | Herramienta |
+| --- | --- |
+| `no-console`, límites entre paquetes, `no-nested-ternary`, `max-depth`, `any`, `import type` | `pnpm lint` (oxlint, `.oxlintrc.json`) |
+| Sin comentarios, un símbolo principal por archivo, exports con consumidor, subpaths con consumidor | `pnpm test` (`project/architecture/`) |
+| Importar una librería de `ui` solo por su `index`, capas de `ui` (`lib`, `components`, `global-store`, `components-app`), `index` mínimos, carpeta de librería o de componente con `index`, CSS de cada componente registrado | `pnpm test` (`project/architecture/`) |
+| Ciclos entre librerías de `ui` y `console.*` en `ui/src` | `pnpm lint` (`import/no-cycle`, `no-console`) |
+| Formato | `pnpm format:check` |
+| Archivos agrupados por carpeta, controlador y servicio, cajas negras | Revisión a mano |
+
+Las reglas de la prueba de arquitectura cubren `common`, `server`, `cli` y, de `ui`, `lib/`, `entries/`, `components/`, `components-app/` y `global-store/`, y comprueban que `ui/src/app` no exista.

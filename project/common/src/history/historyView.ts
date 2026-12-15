@@ -1,5 +1,5 @@
 import type { AnswerBlock } from '../answer/AnswerBlock';
-import type { SavedAttachment } from '../events/attachmentSchema';
+import type { SavedAttachment } from '../events/savedAttachmentSchema';
 
 export interface HistorySummary {
   id: string;
@@ -18,7 +18,7 @@ export interface HistoryPageView {
   total: number;
 }
 
-export interface HistoryExchangeView {
+interface HistoryExchangeView {
   id: string;
   prompt: string;
   state: string;

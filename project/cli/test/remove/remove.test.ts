@@ -4,7 +4,6 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { serveWarnings } from '../../src/commands/serveWarnings';
 import { init } from '../../src/init/init';
 import { remove } from '../../src/remove/remove';
 
@@ -45,16 +44,5 @@ describe('remove', () => {
 
   it('sin nada que quitar no cambia nada', () => {
     expect(remove(root)).toEqual({ changed: [], warnings: [] });
-  });
-});
-
-describe('avisos de serve', () => {
-  it('avisa de "*" y de un puerto distinto en el layout', () => {
-    write('app/layout.tsx', '<body>{children}</body>\n');
-    init(root, { port: 4302 });
-    expect(serveWarnings(root, 4302, ['http://localhost:*'])).toEqual([]);
-    const warnings = serveWarnings(root, 4300, ['*']);
-    expect(warnings).toHaveLength(2);
-    expect(warnings[1]).toContain('4302');
   });
 });

@@ -1,4 +1,4 @@
-import type { IconName } from '../../icons/iconPaths';
+import type { IconName } from '../../lib/icons';
 
 export interface ToneStyle {
   className: string;

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import type { LocalReader } from './LocalReader';
 
-export interface LocalReaderOptions {
+interface LocalReaderOptions {
   root: string;
   fetchFn: typeof fetch;
   signal: AbortSignal;

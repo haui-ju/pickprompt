@@ -3,9 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { Button } from '../../src/components/Button';
 import { Logo } from '../../src/components/Logo';
-import { LOGO_MARKUP } from '../../src/icons/logoMarkup';
+import { LOGO_MARKUP } from '../../src/lib/icons';
 import { Notice } from '../../src/components/Notice';
-import { Panel } from '../../src/components/Panel';
 
 afterEach(() => cleanup());
 
@@ -34,12 +33,8 @@ describe('componentes', () => {
     expect(button.hasAttribute('aria-pressed')).toBe(false);
   });
 
-  it('Notice y Panel muestran su contenido', () => {
-    render(
-      <Panel>
-        <Notice tone="warning">Sin agente conectado</Notice>
-      </Panel>,
-    );
+  it('Notice muestra su contenido', () => {
+    render(<Notice tone="warning">Sin agente conectado</Notice>);
     expect(screen.getByRole('status').textContent).toBe('Sin agente conectado');
   });
 

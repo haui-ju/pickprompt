@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "scripts": {
     "build": "tsup",
     "gallery": "tsup --config tsup.gallery.config.ts",

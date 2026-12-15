@@ -2,8 +2,8 @@ import { LOOKS } from '@pickprompt/common/look';
 import { THEMES } from '@pickprompt/common/theme';
 import { z } from 'zod';
 
-export const DEFAULT_PORT = 4300;
-export const DEFAULT_ORIGINS = ['http://localhost:*', 'http://127.0.0.1:*'];
+const DEFAULT_PORT = 4300;
+const DEFAULT_ORIGINS = ['http://localhost:*', 'http://127.0.0.1:*'];
 
 const ORIGIN_PATTERN = /^(\*|https?:\/\/[^\s:/*]+(:(\d+|\*))?)$/;
 

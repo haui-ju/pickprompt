@@ -13,7 +13,7 @@ import { findWorkspaceRoot } from './findWorkspaceRoot';
 import { ignorePickpromptFiles } from './ignorePickpromptFiles';
 import { insertOverlayTag } from './insertOverlayTag';
 
-export interface InitOptions extends InitialConfig {
+interface InitOptions extends InitialConfig {
   condition?: DevCondition;
   manual?: boolean;
 }

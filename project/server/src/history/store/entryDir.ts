@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { folderStamp } from './formatStamp';
+import { folderStamp } from './folderStamp';
 import { historyDir } from './historyDir';
 
 export const entryDir = (cwd: string, entry: { id: string; createdAt: number }) =>

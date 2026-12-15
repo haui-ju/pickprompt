@@ -1,7 +1,7 @@
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import type { Hono } from 'hono';
 import { ConfigError } from '../config/ConfigError';
-import { shortcutsChangesSchema } from './shortcutsSchema';
+import { shortcutsChangesSchema } from './schema/shortcutsChangesSchema';
 import type { ShortcutsService } from './shortcuts.service';
 
 export const shortcutsController = (app: Hono, service: ShortcutsService) => {

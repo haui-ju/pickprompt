@@ -1,11 +1,11 @@
 import type { AnswerBlock } from '../answer/AnswerBlock';
 import type { InsertPosition } from '../templates/insertPositions';
-import type { SavedAttachment } from './attachmentSchema';
+import type { SavedAttachment } from './savedAttachmentSchema';
 import type { NewEvent } from './newEventSchema';
 import type { PickResult } from './pickResult';
 import type { ReplyStatus } from './replyStatus';
 
-export type EventState = 'pending' | 'delivered' | 'interrupted' | ReplyStatus;
+type EventState = 'pending' | 'delivered' | 'interrupted' | ReplyStatus;
 
 export interface PromptEvent {
   id: string;

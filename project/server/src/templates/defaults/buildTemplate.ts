@@ -1,4 +1,4 @@
-export interface TemplateDefinition {
+interface TemplateDefinition {
   name: string;
   icon: string;
   order: number;

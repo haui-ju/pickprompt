@@ -1,11 +1,152 @@
 {
-  "plugins": ["typescript"],
-  "categories": { "correctness": "error" },
+  "plugins": ["typescript", "import"],
+  "categories": {
+    "correctness": "error"
+  },
   "rules": {
     "no-nested-ternary": "error",
     "max-depth": ["error", 2],
     "typescript/no-explicit-any": "error",
     "typescript/consistent-type-imports": "error"
   },
-  "ignorePatterns": ["**/dist/**", "**/test-results/**", "**/.next/**"]
+  "ignorePatterns": ["**/dist/**", "**/test-results/**", "**/.next/**"],
+  "overrides": [
+    {
+      "files": ["common/src/**", "server/src/**", "cli/src/**"],
+      "rules": {
+        "no-console": "error"
+      }
+    },
+    {
+      "files": ["cli/src/index.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["common/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@pickprompt/server",
+                "message": "importa por subpath"
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@pickprompt/**"],
+                "message": "common no puede importar de ese paquete"
+              },
+              {
+                "group": ["**/common/src/**", "**/server/src/**", "**/cli/src/**", "**/ui/src/**"],
+                "message": "no importes por ruta relativa archivos de otro paquete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["server/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@pickprompt/common",
+                "message": "importa por subpath"
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@pickprompt/cli", "@pickprompt/ui", "@pickprompt/cli/*", "@pickprompt/ui/*"],
+                "message": "server no puede importar de ese paquete"
+              },
+              {
+                "group": ["**/common/src/**", "**/server/src/**", "**/cli/src/**", "**/ui/src/**"],
+                "message": "no importes por ruta relativa archivos de otro paquete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["cli/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@pickprompt/common",
+                "message": "importa por subpath"
+              },
+              {
+                "name": "@pickprompt/server",
+                "message": "importa por subpath"
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@pickprompt/ui", "@pickprompt/ui/*"],
+                "message": "cli no puede importar de ese paquete"
+              },
+              {
+                "group": ["**/common/src/**", "**/server/src/**", "**/cli/src/**", "**/ui/src/**"],
+                "message": "no importes por ruta relativa archivos de otro paquete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ui/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@pickprompt/common",
+                "message": "importa por subpath"
+              },
+              {
+                "name": "@pickprompt/server",
+                "message": "importa por subpath"
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@pickprompt/server", "@pickprompt/cli", "@pickprompt/server/*", "@pickprompt/cli/*"],
+                "message": "ui no puede importar de ese paquete"
+              },
+              {
+                "group": ["**/common/src/**", "**/server/src/**", "**/cli/src/**", "**/ui/src/**"],
+                "message": "no importes por ruta relativa archivos de otro paquete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["ui/src/lib/**"],
+      "plugins": ["import"],
+      "rules": {
+        "import/no-cycle": "error"
+      }
+    },
+    {
+      "files": ["ui/src/**"],
+      "rules": {
+        "no-console": "error"
+      }
+    }
+  ]
 }

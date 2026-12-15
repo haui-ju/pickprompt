@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "strict": false, "alwaysStrict": false },
-  "include": ["src/loader"]
+  "include": ["src/entries/loader.ts"]
 }

@@ -3,7 +3,7 @@ import { rmSync } from 'node:fs';
 import { readEntries, type StoredEntry } from '../store/readEntries';
 import { selectExpired } from './selectExpired';
 
-export interface ClearOptions {
+interface ClearOptions {
   olderThanDays?: number;
   all?: boolean;
   dryRun?: boolean;

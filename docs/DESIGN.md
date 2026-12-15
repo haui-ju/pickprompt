@@ -9,7 +9,7 @@ Este documento manda sobre el aspecto del panel. Los valores salen de la maqueta
 | Neutro primero | Negro y blanco; el color solo marca lo principal y el estado |
 | Suave | Esquinas redondeadas, sombras amplias y transiciones cortas |
 | Aislado | Todo vive en Shadow DOM: ni hereda ni modifica los estilos de la app |
-| Ligero | Sin librerías de estilos ni de iconos; el panel no pasa de 31 KB gzip y el cargador de 1,9 KB |
+| Ligero | Sin librerías de estilos ni de iconos; el panel no pasa de 31,1 KB gzip y el cargador de 1,9 KB |
 
 ## Color
 
@@ -101,7 +101,7 @@ Con `prefers-reduced-motion` no hay animaciones.
 
 ## Componentes
 
-Cada componente es una carpeta en `project/ui/src/components/` con su código, su CSS y un `index.ts` que exporta ambos. El CSS entra en el bundle cuando una pantalla lo usa, añadiéndolo a `app/styles.ts`. Lo común está en `components/common/`: tonos y variantes, `surface` (cajas flotantes), `control` (entradas) y el cierre con `Esc` y clic fuera.
+Cada componente es una carpeta en `project/ui/src/components/` cuyo `index.tsx` es el componente, con su CSS al lado. Al importarlo registra su CSS (`registerStyles`), de modo que el panel adopta los estilos de los componentes que usa sin ninguna lista aparte. Los componentes propios de la aplicación (Dock, Composer, los diálogos…) siguen la misma regla en `project/ui/src/components-app/`. Lo común está en `components/common/`: tonos y variantes, `surface` (cajas flotantes), `control` (entradas) y el cierre con `Esc` y clic fuera.
 
 Para verlos todos en claro y oscuro: `pnpm --filter @pickprompt/ui gallery` y abrir `project/ui/gallery/index.html`.
 
@@ -113,7 +113,6 @@ Para verlos todos en claro y oscuro: `pnpm --filter @pickprompt/ui gallery` y ab
 | `TextInput` | Una línea | Necesita nombre |
 | `Checkbox` | Marcar | Casilla nativa |
 | `MultiSelect` | Varias opciones | No se cierra al marcar |
-| `Panel` | Caja flotante principal | Esquina inferior derecha |
 | `Card` | Caja con borde | Cabecera opcional |
 | `Modal` | Diálogo | Retiene el foco y lo devuelve al cerrar |
 | `Popover` | Caja junto a su botón | Arriba o abajo; no esquiva los bordes de la ventana |

@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { COMMON_FILE, DEFAULT_TEMPLATES } from '../defaults/defaultTemplates';
-import { parseTemplate, readBody, type Template } from './parseTemplate';
+import { parseTemplate, type Template } from './parseTemplate';
+import { readBody } from './readBody';
 import { templatesDir } from './templatesDir';
 
 const readFiles = (dir: string): Record<string, string> => {

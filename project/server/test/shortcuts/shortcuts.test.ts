@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { createShortcuts } from '../../src/shortcuts/createShortcuts';
-import { readShortcuts } from '../../src/shortcuts/readShortcuts';
-import { shortcutSignature } from '../../src/shortcuts/shortcutSignature';
-import { DEFAULT_SHORTCUTS } from '../../src/shortcuts/shortcutsSchema';
+import { readShortcuts } from '../../src/shortcuts/file/readShortcuts';
+import { shortcutSignature } from '../../src/shortcuts/schema/shortcutSignature';
+import { DEFAULT_SHORTCUTS } from '../../src/shortcuts/schema/defaultShortcuts';
 import { startServer } from '../../src/startServer';
 
 let cwd: string;

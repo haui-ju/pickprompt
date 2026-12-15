@@ -5,14 +5,14 @@ import { formatStamp } from '../store/formatStamp';
 import type { StoredEntry } from '../store/readEntries';
 import { haystack } from './haystack';
 
-export interface HistoryFilters {
+interface HistoryFilters {
   status?: HistoryState;
   text?: string;
   since?: string;
   limit: number;
 }
 
-export interface HistoryLine {
+interface HistoryLine {
   id: string;
   date: string;
   time: string;

@@ -29,7 +29,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Aislado | Shadow DOM: sin relayout ni choque de estilos |
 | Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
 
-Metas medibles (Playwright): loader 1,9 KB gzip como máximo, panel 31 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
+Metas medibles (Playwright): loader 1,9 KB gzip como máximo, panel 31,1 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
 ## Estructura del repo
 
@@ -61,7 +61,7 @@ Dentro de `project/`:
 | Monorepo | pnpm workspaces | Igual que Rupert; instalación rápida y estricta |
 | Build | tsup (esbuild) | ESM, CJS y bundle del overlay sin configuración |
 | Overlay UI | Preact + Shadow DOM | ~4 KB; estilo aislado; sin depender de React |
-| Estado del overlay | Un store de `zustand/vanilla` por tema en `ui/src/app/store/` | Con `create()` haría falta `preact/compat`: 4 KB más |
+| Estado del overlay | Un store de `zustand/vanilla` por archivo, una carpeta por tema, en `ui/src/global-store/` | Con `create()` haría falta `preact/compat`: 4 KB más |
 | Estilos del overlay | CSS propio con variables; tema claro y oscuro con el mismo degradado de azul, violeta, fucsia y rosa | Control total del look; retemable con los tokens de cada proyecto |
 | Servidor | Hono con `@hono/node-server` + `ws`, en módulos de controlador y servicio | Ligero y con helper de SSE; tiempo real con el panel |
 | Poll para Claude | Script Node, un JSON por línea | Lo que `Monitor` entiende |
@@ -107,7 +107,7 @@ Un pedido no caduca. `AgentService` da por presente al agente 15 s después de p
 ## De un elemento a su archivo
 
 ```
-ui/src/element-source/        QUIÉN pintó el elemento (navegador, menos de 1 KB)
+ui/src/lib/element-source/    QUIÉN pintó el elemento (navegador, menos de 1 KB)
 server/src/element-source/    DÓNDE está en el código (servidor, POST /locate)
 common/src/                   rawFrameSchema y sourceLocationSchema: lo único que comparten
 ```
@@ -119,14 +119,14 @@ common/src/                   rawFrameSchema y sourceLocationSchema: lo único q
 | Next con Webpack | Servicio `__nextjs_original-stack-frames` de Next |
 | Sin React o sin datos | Claude busca por texto y clases |
 
-**Añadir un framework** es crear `ui/src/element-source/frameworks/<nombre>Adapter.ts` (cumple `frameworks/FrameworkAdapter`: síncrono, sin red, devuelve `undefined` si el elemento no es suyo) y apuntarlo en `collectFrames.ts`. **Añadir un compilador** es crear `server/src/element-source/translators/<nombre>Translator.ts` (cumple `translators/PositionTranslator`) y apuntarlo en `element-source.service.ts`; lee solo a través de `reader/LocalReader`, que limita a archivos del proyecto y direcciones locales.
+**Añadir un framework** es crear `ui/src/lib/element-source/frameworks/<nombre>Adapter.ts` (cumple `frameworks/FrameworkAdapter`: síncrono, sin red, devuelve `undefined` si el elemento no es suyo) y apuntarlo en `collectFrames.ts`. **Añadir un compilador** es crear `server/src/element-source/translators/<nombre>Translator.ts` (cumple `translators/PositionTranslator`) y apuntarlo en `element-source.service.ts`; lee solo a través de `reader/LocalReader`, que limita a archivos del proyecto y direcciones locales.
 
 La comprobación con apps reales está en `project/examples/more/basic/test/frameworks.spec.ts` (local), con `PICKPROMPT_FRAMEWORKS=1`.
 
 ## De la respuesta de Claude a la ventana
 
 ```
-reply answer (Markdown)  ->  server/src/answer/parseAnswer  ->  bloques  ->  ui/src/app/AnswerPanel
+reply answer (Markdown)  ->  server/src/answer/parseAnswer  ->  bloques  ->  ui/src/components-app/AnswerPanel
 ```
 
 El análisis vive en el servidor para que el panel no cargue una librería de Markdown. Los bloques están en `common/src/answer/AnswerBlock.ts` y la forma de escribirlos en `skills/pickprompt/references/live.md`. Un archivo de la respuesta se abre con `POST /open` y `launch-editor`; la variable `LAUNCH_EDITOR` elige el editor.

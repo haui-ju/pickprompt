@@ -2,6 +2,7 @@ packages:
   - common
   - server
   - cli
+  - architecture
   - ui
   - examples/app
   - examples/more/basic

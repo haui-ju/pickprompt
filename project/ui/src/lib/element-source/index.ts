@@ -1,0 +1,1 @@
+export { collectFrames } from './collectFrames';

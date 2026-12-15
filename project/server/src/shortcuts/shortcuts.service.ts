@@ -1,10 +1,11 @@
 import { SHORTCUT_KEYS, type ShortcutsView } from '@pickprompt/common/shortcutKeys';
 
 import { ConfigError } from '../config/ConfigError';
-import { readShortcuts } from './readShortcuts';
-import { shortcutSignature } from './shortcutSignature';
-import { DEFAULT_SHORTCUTS, shortcutsSchema, type Shortcuts } from './shortcutsSchema';
-import { writeShortcuts } from './writeShortcuts';
+import { readShortcuts } from './file/readShortcuts';
+import { shortcutSignature } from './schema/shortcutSignature';
+import { DEFAULT_SHORTCUTS } from './schema/defaultShortcuts';
+import { shortcutsSchema, type Shortcuts } from './schema/shortcutsSchema';
+import { writeShortcuts } from './file/writeShortcuts';
 
 export class ShortcutsService {
   private shortcuts: Shortcuts;

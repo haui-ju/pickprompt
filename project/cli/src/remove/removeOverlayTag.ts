@@ -2,7 +2,7 @@ import { OVERLAY_TAG } from '../init/overlayTagPattern';
 
 const TAG_LINE = new RegExp(`^[ \\t]*${OVERLAY_TAG.source}\\n`, 'm');
 
-export type Removal = { status: 'removed'; source: string } | { status: 'absent' } | { status: 'modified' };
+type Removal = { status: 'removed'; source: string } | { status: 'absent' } | { status: 'modified' };
 
 export const removeOverlayTag = (layout: string): Removal => {
   if (!layout.includes('/overlay.js')) return { status: 'absent' };

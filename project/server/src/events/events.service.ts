@@ -1,5 +1,5 @@
 import type { Activity } from '@pickprompt/common/activity';
-import type { SavedAttachment } from '@pickprompt/common/attachmentSchema';
+import type { SavedAttachment } from '@pickprompt/common/savedAttachmentSchema';
 import { newEventSchema, type NewEvent } from '@pickprompt/common/newEventSchema';
 import type { PromptEvent } from '@pickprompt/common/promptEvent';
 import type { ReplyBody } from '@pickprompt/common/replySchema';

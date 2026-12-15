@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sendActivity } from '../../../src/commands/activity/activity';
+import { sendActivity } from '../../../src/commands/activity/sendActivity';
 import { toActivity } from '../../../src/commands/activity/toActivity';
 
 const hook = (extra: object) => ({ hook_event_name: 'PreToolUse', cwd: '/app', ...extra });

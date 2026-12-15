@@ -1,7 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 
-import type { AttachmentInput, SavedAttachment } from '@pickprompt/common/attachmentSchema';
+import type { AttachmentInput } from '@pickprompt/common/attachmentSchema';
+import type { SavedAttachment } from '@pickprompt/common/savedAttachmentSchema';
 
 const MAX_NAME = 80;
 const UNSAFE = /[^\w.-]/g;

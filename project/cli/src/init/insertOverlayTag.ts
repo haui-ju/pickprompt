@@ -1,4 +1,4 @@
-export type Insertion = { status: 'inserted'; source: string } | { status: 'present' } | { status: 'unsupported' };
+type Insertion = { status: 'inserted'; source: string } | { status: 'present' } | { status: 'unsupported' };
 
 export const insertOverlayTag = (layout: string, tag: string): Insertion => {
   if (layout.includes('/overlay.js')) return { status: 'present' };

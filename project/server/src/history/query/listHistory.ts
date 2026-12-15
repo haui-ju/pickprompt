@@ -12,7 +12,7 @@ export interface HistoryPage {
   limit: number;
 }
 
-export const typesOf = (entry: HistoryEntry) => [
+const typesOf = (entry: HistoryEntry) => [
   ...new Set([entry.template, ...(entry.picks ?? []).flatMap(pick => pick.template ?? [])]),
 ];
 

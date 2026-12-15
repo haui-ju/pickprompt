@@ -1,6 +1,6 @@
 import { dirname, join } from 'node:path';
 
-export type ReadFile = (path: string) => string | undefined;
+type ReadFile = (path: string) => string | undefined;
 
 const declaresWorkspaces = (readFile: ReadFile, dir: string) => {
   if (readFile(join(dir, 'pnpm-workspace.yaml')) !== undefined) return true;

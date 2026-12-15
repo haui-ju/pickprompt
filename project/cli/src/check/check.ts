@@ -4,7 +4,7 @@ import { checkGitignore } from './checks/checkGitignore';
 import { checkLayout } from './checks/checkLayout';
 import { checkPackage } from './checks/checkPackage';
 
-export interface CheckOptions {
+interface CheckOptions {
   builds?: string[];
 }
 

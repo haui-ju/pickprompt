@@ -3,6 +3,8 @@ import { TEMPLATE_ICONS } from '@pickprompt/common/templateIcons';
 import { parse } from 'yaml';
 import { z } from 'zod';
 
+import { FRONT_MATTER, readBody } from './readBody';
+
 const headerSchema = z.object({
   name: z.string().trim().min(1),
   icon: z.enum(TEMPLATE_ICONS).catch('edit'),
@@ -14,10 +16,6 @@ const headerSchema = z.object({
     .optional()
     .transform(resolveStyleProperties),
 });
-
-const FRONT_MATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
-
-export const readBody = (source: string) => (FRONT_MATTER.exec(source)?.[2] ?? source).trim();
 
 const parseYaml = (text: string): unknown => {
   try {

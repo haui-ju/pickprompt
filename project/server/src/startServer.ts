@@ -18,14 +18,14 @@ import { scheduleRetention } from './history/lifecycle/scheduleRetention';
 import { EventQueue } from './events/queue/EventQueue';
 import { EventsService } from './events/events.service';
 import { ShortcutsService } from './shortcuts/shortcuts.service';
-import { DEFAULT_PICK } from './shortcuts/shortcutsSchema';
+import { DEFAULT_PICK } from './shortcuts/schema/defaultShortcuts';
 import { readThemeCss } from './theme/readThemeCss';
 import { TemplatesService } from './templates/templates.service';
 import { UiService } from './ui/ui.service';
 import { removeSession } from './session/removeSession';
 import { writeSession } from './session/writeSession';
 
-export interface ServerOptions {
+interface ServerOptions {
   cwd: string;
   port?: number;
   graceMs?: number;

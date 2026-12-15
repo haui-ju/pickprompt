@@ -31,11 +31,11 @@ const shared = {
 };
 
 export default defineConfig([
-  { ...shared, entry: { overlay: 'src/loader/loader.ts' }, tsconfig: 'tsconfig.loader.json' },
-  { ...shared, entry: { app: 'src/main.ts' }, esbuildPlugins: [minifiedCss] },
-  { ...shared, entry: { capture: 'src/capture/capture.ts' } },
-  { ...shared, entry: { markdown: 'src/markdown/markdown.ts' }, esbuildPlugins: [minifiedCss] },
-  { ...shared, entry: { pause: 'src/pause/pause.ts' }, esbuildPlugins: [minifiedCss] },
-  { ...shared, entry: { selection: 'src/selection/selection.ts' } },
-  { ...shared, entry: { dialogs: 'src/dialogs/dialogs.ts' }, esbuildPlugins: [minifiedCss] },
+  { ...shared, entry: { overlay: 'src/entries/loader.ts' }, tsconfig: 'tsconfig.loader.json' },
+  { ...shared, entry: { app: 'src/entries/panel.ts' }, esbuildPlugins: [minifiedCss] },
+  { ...shared, entry: { capture: 'src/entries/capture.ts' } },
+  { ...shared, entry: { markdown: 'src/entries/markdown.ts' }, esbuildPlugins: [minifiedCss] },
+  { ...shared, entry: { pause: 'src/entries/pause.ts' }, esbuildPlugins: [minifiedCss] },
+  { ...shared, entry: { selection: 'src/entries/selection.ts' } },
+  { ...shared, entry: { dialogs: 'src/entries/dialogs.ts' }, esbuildPlugins: [minifiedCss] },
 ]);

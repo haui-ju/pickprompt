@@ -1,4 +1,4 @@
-import { savedAttachmentSchema } from '@pickprompt/common/attachmentSchema';
+import { savedAttachmentSchema } from '@pickprompt/common/savedAttachmentSchema';
 import { newEventSchema } from '@pickprompt/common/newEventSchema';
 import { z } from 'zod';
 

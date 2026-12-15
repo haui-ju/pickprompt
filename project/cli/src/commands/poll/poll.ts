@@ -1,13 +1,14 @@
 import { ERROR_CODES } from '@pickprompt/common/errorCodes';
 import { readSession, type Session } from '@pickprompt/server/readSession';
 
+import type { Output } from '../../client/Output';
 import { request } from '../../client/request';
 import { consumeEvents } from './consumeEvents';
 
 interface PollOptions {
   cwd: string;
   takeover?: boolean;
-  out?: (line: string) => void;
+  out: Output;
   signal?: AbortSignal;
   backoffMs?: number;
   giveUpMs?: number;
@@ -16,7 +17,7 @@ interface PollOptions {
 interface Connection {
   session: Session;
   takeover: boolean;
-  out: (line: string) => void;
+  out: Output;
   signal?: AbortSignal;
   onConnected: () => void;
 }
@@ -33,14 +34,7 @@ const listenOnce = async ({ session, takeover, out, signal, onConnected }: Conne
   return 'closed';
 };
 
-export const poll = async ({
-  cwd,
-  takeover,
-  out = console.log,
-  signal,
-  backoffMs = 500,
-  giveUpMs = 30_000,
-}: PollOptions) => {
+export const poll = async ({ cwd, takeover, out, signal, backoffMs = 500, giveUpMs = 30_000 }: PollOptions) => {
   let attempt = 0;
   let firstConnection = true;
   let downSince: number | undefined;

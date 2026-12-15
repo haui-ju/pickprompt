@@ -8,9 +8,9 @@ import { activity } from './commands/activity/activity';
 import { history } from './commands/history/history';
 import { historyClear } from './commands/history/historyClear';
 import { poll } from './commands/poll/poll';
-import { reply } from './commands/reply';
-import { serve } from './commands/serve';
-import { stats } from './commands/stats';
+import { reply } from './commands/reply/reply';
+import { serve } from './commands/serve/serve';
+import { stats } from './commands/stats/stats';
 import { check } from './check/check';
 import { init } from './init/init';
 import { parseCondition } from './init/parseCondition';
@@ -19,13 +19,13 @@ import { remove } from './remove/remove';
 const cwd = process.cwd();
 const cli = cac('pickprompt');
 
-cli.command('serve', 'Arranca el servidor local').action(() => serve(cwd));
+cli.command('serve', 'Arranca el servidor local').action(() => serve(cwd, { out: console.log, warn: console.warn }));
 
 cli
   .command('poll', 'Imprime un evento por línea para Monitor')
   .option('--takeover', 'Reemplaza al oyente actual')
   .action(async options => {
-    process.exitCode = await poll({ cwd, takeover: !!options.takeover });
+    process.exitCode = await poll({ cwd, takeover: !!options.takeover, out: console.log });
   });
 
 cli
@@ -74,8 +74,8 @@ cli
   .option('--all', 'Con clear: borra todo')
   .option('--dry-run', 'Con clear: cuenta sin borrar')
   .action((action, options) => {
-    if (action === undefined) return history(cwd, options);
-    if (action === 'clear') return historyClear(cwd, options, Date.now());
+    if (action === undefined) return history(cwd, options, console.log);
+    if (action === 'clear') return historyClear(cwd, options, Date.now(), console.log);
     throw new CliError(`Acción desconocida "${action}". Usa: clear`);
   });
 

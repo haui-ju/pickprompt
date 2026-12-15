@@ -1,1 +1,0 @@
-export { HoverHighlight } from './HoverHighlight';

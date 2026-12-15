@@ -9,7 +9,7 @@ import type { Context, Hono } from 'hono';
 import { corsHeaders } from '../http/corsHeaders';
 import type { createOriginMatcher } from '../http/createOriginMatcher';
 
-export interface UiControllerOptions {
+interface UiControllerOptions {
   token: string;
   overlayFile: string;
   isAllowed: ReturnType<typeof createOriginMatcher>;
