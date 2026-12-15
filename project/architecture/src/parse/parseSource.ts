@@ -54,8 +54,9 @@ const exportsOf = (node: Node, source: string): SourceExport[] => {
   return names.map(name => ({ name, kind: isType ? 'type' : 'value', line }));
 };
 
-/** Reads the comments and the top-level exports of a TypeScript source, hiding the parser behind plain data. */
-export const parseSource = (source: string, filename = 'file.ts'): ParsedSource => {
+const parsed = new Map<string, ParsedSource>();
+
+const parse = (source: string, filename: string): ParsedSource => {
   const { program, comments } = parseSync(filename, source);
   const statements = program.body as unknown as Node[];
   const exportStatements = statements.filter(node => node.type.startsWith('Export'));
@@ -72,4 +73,14 @@ export const parseSource = (source: string, filename = 'file.ts'): ParsedSource 
     exports: exportStatements.flatMap(node => exportsOf(node, source)),
     imports: importStatements.map(node => ({ specifier: node.source!.value, line: lineOf(source, node.start) })),
   };
+};
+
+/** Reads the comments, imports and top-level exports of a TypeScript source, hiding the parser behind plain data; each file is parsed once. */
+export const parseSource = (source: string, filename = 'file.ts'): ParsedSource => {
+  const key = `${filename}\0${source}`;
+  const known = parsed.get(key);
+  if (known) return known;
+  const result = parse(source, filename);
+  parsed.set(key, result);
+  return result;
 };

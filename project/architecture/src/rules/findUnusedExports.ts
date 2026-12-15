@@ -1,3 +1,4 @@
+import { identifiersOf } from '../parse/identifiersOf';
 import { parseSource } from '../parse/parseSource';
 import type { Violation } from '../Violation';
 
@@ -7,9 +8,6 @@ export interface SourceFile {
 }
 
 const RULE = 'unused-export';
-const IDENTIFIER = /[A-Za-z_$][\w$]*/g;
-
-const identifiersOf = (source: string) => new Set(source.match(IDENTIFIER));
 
 /** Lists the exports of the checked files that no other file in `all` mentions by name. */
 export const findUnusedExports = (checked: SourceFile[], all: SourceFile[]): Violation[] => {
