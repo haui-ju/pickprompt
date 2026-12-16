@@ -1,12 +1,13 @@
-import { OVERLAY_TAG } from '../init/overlayTagPattern';
+import { MODULE_TAG, OVERLAY_TAG } from '../init/overlayTagPattern';
 
-const TAG_LINE = new RegExp(`^[ \\t]*${OVERLAY_TAG.source}\\n`, 'm');
+const PATTERNS = [OVERLAY_TAG, MODULE_TAG];
 
 type Removal = { status: 'removed'; source: string } | { status: 'absent' } | { status: 'modified' };
 
-export const removeOverlayTag = (layout: string): Removal => {
-  if (!layout.includes('/overlay.js')) return { status: 'absent' };
-  if (!OVERLAY_TAG.test(layout)) return { status: 'modified' };
-  const pattern = TAG_LINE.test(layout) ? TAG_LINE : OVERLAY_TAG;
-  return { status: 'removed', source: layout.replace(pattern, '') };
+export const removeOverlayTag = (source: string): Removal => {
+  if (!source.includes('/overlay.js')) return { status: 'absent' };
+  const tag = PATTERNS.find(pattern => pattern.test(source));
+  if (!tag) return { status: 'modified' };
+  const line = new RegExp(`^[ \\t]*${tag.source}\\n`, 'm');
+  return { status: 'removed', source: source.replace(line.test(source) ? line : tag, '') };
 };

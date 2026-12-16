@@ -77,7 +77,7 @@ describe('check: instalación', () => {
     write('.gitignore', 'node_modules\n');
     expect(failing()).toHaveLength(2);
     rmSync(join(root, 'app'), { recursive: true });
-    expect(failing().some(line => line.includes('No encontré app/layout.tsx'))).toBe(true);
+    expect(failing().some(line => line.includes('No reconocí el framework'))).toBe(true);
   });
 });
 

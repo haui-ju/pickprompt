@@ -5,6 +5,7 @@ import { cac } from 'cac';
 
 import { CliError } from './client/CliError';
 import { activity } from './commands/activity/activity';
+import { detect } from './commands/detect/detect';
 import { history } from './commands/history/history';
 import { historyClear } from './commands/history/historyClear';
 import { poll } from './commands/poll/poll';
@@ -41,22 +42,27 @@ cli.command('stats', 'Muestra las métricas del ciclo').action(async () => {
 });
 
 cli
-  .command('init [dir]', 'Prepara un proyecto Next para usar pickprompt')
+  .command('init [dir]', 'Prepara una app para usar pickprompt')
   .option('--port <port>', 'Puerto del servidor')
   .option('--origin <origin>', 'Dirección de la app; se puede repetir')
-  .option('--env <NOMBRE=valor>', 'Condición de desarrollo; por defecto NODE_ENV=development')
-  .option('--manual', 'No toca el layout: muestra la línea para que la pongas tú')
+  .option('--env <NOMBRE=valor>', 'Condición de desarrollo; por defecto la del framework')
+  .option('--manual', 'No toca el código: muestra la línea para que la pongas tú')
   .action((dir = '.', options) => {
-    const { changed, tag, sessionHint } = init(resolve(cwd, dir), {
+    const { changed, tag, place, sessionHint } = init(resolve(cwd, dir), {
       port: options.port === undefined ? undefined : Number(options.port),
       origins: options.origin === undefined ? undefined : [options.origin].flat(),
       condition: options.env === undefined ? undefined : parseCondition(options.env),
       manual: !!options.manual,
     });
-    if (options.manual) console.log(`Añade esta línea dentro de <body> en tu layout:\n${tag}`);
+    if (options.manual) console.log(`${place}:\n${tag}`);
     console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
     if (sessionHint) console.log(sessionHint);
   });
+
+cli
+  .command('detect [dir]', 'Dice qué apps reconoce, qué archivo cambiaría y el gestor de paquetes')
+  .option('--json', 'Devuelve el resultado en JSON')
+  .action((dir = '.', options) => detect(resolve(cwd, dir), console.log, !!options.json));
 
 cli.command('remove [dir]', 'Deshace lo que hizo init').action((dir = '.') => {
   const { changed, warnings } = remove(resolve(cwd, dir));

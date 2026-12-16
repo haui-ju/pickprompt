@@ -7,8 +7,13 @@ import { createTemplates } from '@pickprompt/server/createTemplates';
 import { readConfig } from '@pickprompt/server/readConfig';
 
 import { CliError } from '../client/CliError';
-import { buildOverlayTag, type DevCondition } from './buildOverlayTag';
-import { findLayout, LAYOUTS } from './findLayout';
+import { detectProject } from '../project/detectProject';
+import { detectTarget } from '../project/detectTarget';
+import { findEntry } from '../project/findEntry';
+import type { InstallTarget } from '../project/InstallTarget';
+import { appendModuleLine } from './appendModuleLine';
+import type { DevCondition } from './buildOverlayTag';
+import { buildSnippet } from './buildSnippet';
 import { findWorkspaceRoot } from './findWorkspaceRoot';
 import { ignorePickpromptFiles } from './ignorePickpromptFiles';
 import { insertOverlayTag } from './insertOverlayTag';
@@ -26,25 +31,44 @@ const buildSessionHint = (root: string) => {
   return `Abre la sesión de Claude Code en ${relative(workspaceRoot, root)}`;
 };
 
-const manualHint = (reason: string, tag: string) =>
-  `${reason}. No se cambió el layout. Añade esta línea dentro de <body> en tu layout:\n${tag}`;
+const PLACES = {
+  'jsx-body': 'Añade esta línea dentro de <body> en tu layout',
+  module: 'Añade esta línea en el archivo de entrada de tu app',
+  manual: 'Añade esta línea en el código que arranca en el navegador',
+};
 
-const insertIntoLayout = (root: string, tag: string) => {
-  const layout = findLayout(root);
-  if (!layout) throw new CliError(manualHint(`No encontré ${LAYOUTS.join(' ni ')} en ${root}`, tag));
+const manualHint = (reason: string, place: string, tag: string) =>
+  `${reason}. No se cambió el código. ${place}:\n${tag}`;
 
-  const insertion = insertOverlayTag(readFileSync(join(root, layout), 'utf8'), tag);
-  if (insertion.status === 'unsupported') throw new CliError(manualHint(`${layout} no tiene </body>`, tag));
+const chooseApp = (root: string) => {
+  const apps = detectProject(root).apps.filter(app => app.dir !== '.');
+  if (!apps.length) return undefined;
+  const listed = apps.map(app => `${app.dir} (${app.name})`).join(', ');
+  return `Es un monorepo. Indica la app: pickprompt init <carpeta>. Apps: ${listed}`;
+};
+
+const insert = (root: string, target: InstallTarget | undefined, tag: string, place: string) => {
+  const fail = (reason: string) => new CliError(manualHint(reason, place, tag));
+  if (!target) throw new CliError(chooseApp(root) ?? manualHint(`No reconocí el proyecto en ${root}`, place, tag));
+  if (target.form === 'manual') throw fail(`${target.name} todavía no se prepara solo`);
+  const entry = findEntry(root, target);
+  if (!entry) throw fail(`No encontré el archivo de entrada de ${target.name} en ${root}`);
+
+  const source = readFileSync(join(root, entry), 'utf8');
+  const insertion = target.form === 'module' ? appendModuleLine(source, tag) : insertOverlayTag(source, tag);
+  if (insertion.status === 'unsupported') throw fail(`${entry} no tiene </body>`);
   if (insertion.status !== 'inserted') return undefined;
-  writeFileSync(join(root, layout), insertion.source);
-  return layout;
+  writeFileSync(join(root, entry), insertion.source);
+  return entry;
 };
 
 export const init = (root: string, { port, origins, condition, manual }: InitOptions = {}) => {
-  const tag = buildOverlayTag(port ?? readConfig(root).port, condition);
+  const target = detectTarget(root);
+  const tag = buildSnippet(target, port ?? readConfig(root).port, condition);
+  const place = PLACES[target?.form ?? 'jsx-body'];
   const changed: string[] = [];
-  const layout = !manual && insertIntoLayout(root, tag);
-  if (layout) changed.push(layout);
+  const entry = !manual && insert(root, target, tag, place);
+  if (entry) changed.push(entry);
   if (createConfig(root, { port, origins })) changed.push('.pickprompt/config.yaml');
   if (createShortcuts(root)) changed.push('.pickprompt/shortcuts.yaml');
   if (createTemplates(root)) changed.push('.pickprompt/templates/');
@@ -56,5 +80,5 @@ export const init = (root: string, { port, origins, condition, manual }: InitOpt
     writeFileSync(gitignorePath, gitignore);
     changed.push('.gitignore');
   }
-  return { changed, tag, sessionHint: buildSessionHint(root) };
+  return { changed, tag, place, sessionHint: buildSessionHint(root) };
 };

@@ -23,7 +23,7 @@ Si el argumento es solo `history`, responde con esta tabla y no ejecutes nada:
 
 ## Buscar
 
-Traduce la frase a opciones de `pnpm exec pickprompt history` y ejecútalo:
+Traduce la frase a opciones de `npx --no-install pickprompt history` y ejecútalo:
 
 | Opción | Qué filtra |
 | --- | --- |
@@ -40,7 +40,7 @@ Sin resultados, dilo en una frase.
 
 ## Borrar
 
-1. Cuenta antes: `pnpm exec pickprompt history clear --older-than <días> --dry-run`, o `--all --dry-run` si pidió borrar todo.
+1. Cuenta antes: `npx --no-install pickprompt history clear --older-than <días> --dry-run`, o `--all --dry-run` si pidió borrar todo.
 2. Dile cuántas entradas se borrarán y pregunta si las borras. Espera su respuesta; sin un "sí" claro no borres.
 3. Si confirma, repite el mismo comando sin `--dry-run`.
 4. Confirma en una línea cuántas se borraron.

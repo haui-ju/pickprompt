@@ -3,9 +3,10 @@ import { join } from 'node:path';
 
 import { readTemplates } from '@pickprompt/server/readTemplates';
 
-import { findLayout } from '../../init/findLayout';
+import { detectTarget } from '../../project/detectTarget';
+import { findEntry } from '../../project/findEntry';
 
-const LAYOUT_PORT = /localhost:(\d+)\/overlay\.js/;
+const WRITTEN_PORT = /localhost:(\d+)\/overlay\.js/;
 
 export const serveWarnings = (cwd: string, port: number, origins: string[]) => {
   const warnings: string[] = [];
@@ -14,10 +15,11 @@ export const serveWarnings = (cwd: string, port: number, origins: string[]) => {
       'Aviso: origins contiene "*": cualquier web abierta en tu navegador puede pedir cambios en tu código.',
     );
   }
-  const layout = findLayout(cwd);
-  const written = layout && LAYOUT_PORT.exec(readFileSync(join(cwd, layout), 'utf8'))?.[1];
+  const target = detectTarget(cwd);
+  const entry = target && findEntry(cwd, target);
+  const written = entry && WRITTEN_PORT.exec(readFileSync(join(cwd, entry), 'utf8'))?.[1];
   if (written && Number(written) !== port) {
-    warnings.push(`Aviso: ${layout} carga el puerto ${written} y el servidor usa el ${port}.`);
+    warnings.push(`Aviso: ${entry} carga el puerto ${written} y el servidor usa el ${port}.`);
   }
   readTemplates(cwd).broken.forEach(file =>
     warnings.push(`Aviso: no pude leer la cabecera de .pickprompt/templates/${file}: ese tipo no se ofrece.`),

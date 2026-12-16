@@ -12,13 +12,13 @@ Antes de ejecutar nada, sigue [session.md](session.md).
 
 ## Arranque
 
-1. Comprueba si ya hay servidor: `pnpm exec pickprompt stats`. Si imprime las métricas, está en marcha: no arranques otro.
-2. Si no lo hay, arráncalo con Bash en segundo plano (`run_in_background: true`): `pnpm exec pickprompt serve`. Vuelve a ejecutar `stats` hasta que responda. Si `serve` termina con error, muéstralo y para aquí.
+1. Comprueba si ya hay servidor: `npx --no-install pickprompt stats`. Si imprime las métricas, está en marcha: no arranques otro.
+2. Si no lo hay, arráncalo con Bash en segundo plano (`run_in_background: true`): `npx --no-install pickprompt serve`. Vuelve a ejecutar `stats` hasta que responda. Si `serve` termina con error, muéstralo y para aquí.
 3. Arma la escucha con la herramienta `Monitor`, nunca con un Bash en primer plano:
-   - `command`: `pnpm exec pickprompt poll`
+   - `command`: `npx --no-install pickprompt poll`
    - `description`: `pickprompt event`
    - `timeout_ms`: `1800000`
-4. Confirma en una línea que estás escuchando y recuerda que la app se levanta aparte con `pnpm dev`.
+4. Confirma en una línea que estás escuchando y recuerda que la app se levanta aparte con el script `dev` de la app.
 5. Si el `Monitor` expira o termina mientras la sesión siga activa, vuelve a armarlo sin preguntar. Los eventos que llegaron en el hueco se entregan al reconectar.
 
 ## Eventos
@@ -70,12 +70,12 @@ Los pedidos llegan de uno en uno: el siguiente no llega hasta que respondes el a
 | `question` | Falta un dato que no está en el código: no lo inventes, pregunta |
 | `error` | No se pudo: di el motivo corto |
 
-Una frase va como argumento: `pnpm exec pickprompt reply <id> done "<qué cambió>"`. Escríbela entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
+Una frase va como argumento: `npx --no-install pickprompt reply <id> done "<qué cambió>"`. Escríbela entre comillas dobles y sin `$`, comillas internas ni acentos graves, para que la shell no lo interprete.
 
 Con varias líneas, con `done` o con `answer`, usa la entrada estándar y no repitas el texto en el chat: el usuario lo lee en la página.
 
 ```bash
-pnpm exec pickprompt reply <id> done --stdin <<'RESPUESTA'
+npx --no-install pickprompt reply <id> done --stdin <<'RESPUESTA'
 Cambié el texto del botón.
 
 ## Archivos
@@ -95,7 +95,7 @@ Si el evento trae `picks`, el usuario eligió varios elementos y los envió junt
 3. Responde una sola vez con `reply` y, en el mensaje, un bloque `picks` con una línea por pick: `N estado | qué hiciste`, con estado `done`, `error` o `answer`. Un pick que no pudiste hacer va en `error` con el motivo corto y no frena a los demás.
 
 ````bash
-pnpm exec pickprompt reply <id> done --stdin <<'RESPUESTA'
+npx --no-install pickprompt reply <id> done --stdin <<'RESPUESTA'
 Hice dos de tres cambios.
 
 ```picks
@@ -128,7 +128,7 @@ Sin `model`, haz el trabajo tú: es lo más rápido.
 Cuando `rules` pida una estructura, cada parte se escribe así:
 
 ```bash
-pnpm exec pickprompt reply <id> answer --stdin <<'RESPUESTA'
+npx --no-install pickprompt reply <id> answer --stdin <<'RESPUESTA'
 ## Total de la estadía
 
 > Es el total por 2 noches, con impuestos.
@@ -170,7 +170,7 @@ Dentro del texto solo se ven la **negrita** y el `código`.
 Con `question` el pedido se cierra y no esperas respuesta: el usuario contesta desde la página y llega como un pedido nuevo con `replyTo`. Pregunta solo cuando el dato no está en el código y no se puede deducir; el mensaje es un único bloque `question`:
 
 ````bash
-pnpm exec pickprompt reply <id> question --stdin <<'RESPUESTA'
+npx --no-install pickprompt reply <id> question --stdin <<'RESPUESTA'
 ```question
 No encontré de dónde sale el descuento. ¿Cómo lo muestro?
 - Calcularlo con las tarifas | usa lib/pricing.ts
@@ -184,7 +184,7 @@ Una o dos frases y de 2 a 4 opciones `- opción | qué hará`; la primera es la 
 
 ## Líneas de error del poll
 
-- `{"type":"error","code":"agent_already_listening"}`: otra sesión ya escucha este proyecto. Díselo al usuario y ofrece `pnpm exec pickprompt poll --takeover` solo si lo confirma.
+- `{"type":"error","code":"agent_already_listening"}`: otra sesión ya escucha este proyecto. Díselo al usuario y ofrece `npx --no-install pickprompt poll --takeover` solo si lo confirma.
 - `{"type":"error","code":"server_unavailable"}`: el servidor no está en marcha, o `poll` lo perdió y no volvió en 30 s. Repite los pasos 2 y 3 del arranque.
 
 ## Reglas

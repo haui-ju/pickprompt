@@ -1,22 +1,24 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { findLayout } from '../init/findLayout';
+import { detectTarget } from '../project/detectTarget';
+import { findEntry } from '../project/findEntry';
 import { removeOverlayTag } from './removeOverlayTag';
 import { unignorePickpromptFiles } from './unignorePickpromptFiles';
 
 export const remove = (root: string) => {
   const changed: string[] = [];
   const warnings: string[] = [];
-  const layout = findLayout(root);
-  if (layout) {
-    const removal = removeOverlayTag(readFileSync(join(root, layout), 'utf8'));
+  const target = detectTarget(root);
+  const entry = target && findEntry(root, target);
+  if (entry) {
+    const removal = removeOverlayTag(readFileSync(join(root, entry), 'utf8'));
     if (removal.status === 'removed') {
-      writeFileSync(join(root, layout), removal.source);
-      changed.push(layout);
+      writeFileSync(join(root, entry), removal.source);
+      changed.push(entry);
     }
     if (removal.status === 'modified')
-      warnings.push(`${layout} carga overlay.js con una línea cambiada: quítala a mano`);
+      warnings.push(`${entry} carga overlay.js con una línea cambiada: quítala a mano`);
   }
 
   const gitignorePath = join(root, '.gitignore');

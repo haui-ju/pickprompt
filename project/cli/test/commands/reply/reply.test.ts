@@ -36,6 +36,6 @@ it('falla indicando cómo arrancar el servidor cuando está apagado', async () =
   env = await setup();
   const id = await create();
   await env.server.close();
-  await expect(reply(env.cwd, id, 'done')).rejects.toThrow('pnpm exec pickprompt serve');
+  await expect(reply(env.cwd, id, 'done')).rejects.toThrow('npx --no-install pickprompt serve');
   await env.restart();
 });

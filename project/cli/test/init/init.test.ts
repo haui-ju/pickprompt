@@ -89,6 +89,7 @@ describe('init', () => {
     expect(init(root, { manual: true })).toEqual({
       changed: ['.pickprompt/config.yaml', '.pickprompt/shortcuts.yaml', '.pickprompt/templates/', '.gitignore'],
       tag: TAG,
+      place: 'Añade esta línea dentro de <body> en tu layout',
     });
     expect(read('app/layout.tsx')).toBe(LAYOUT);
   });

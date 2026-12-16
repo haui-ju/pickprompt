@@ -1,30 +1,30 @@
 ---
 name: pickprompt
 description: >-
-  pickprompt, el picker visual solo para desarrollo: instala pickprompt en un proyecto Next, levanta el
+  pickprompt, el picker visual solo para desarrollo: instala pickprompt en una app web, levanta el
   servidor y escucha los prompts que llegan desde el navegador, consulta su historial, lo apaga y lo
   desinstala. Usar cuando el usuario escriba /pickprompt, /pickprompt init, /pickprompt live,
   /pickprompt history, /pickprompt stop o /pickprompt remove.
 argument-hint: '[init|live|history|stop|remove]'
-allowed-tools: Bash(pnpm exec pickprompt serve), Bash(pnpm exec pickprompt stats), Bash(pnpm exec pickprompt poll*), Bash(pnpm exec pickprompt reply*), Bash(pnpm exec pickprompt history*)
+allowed-tools: Bash(npx --no-install pickprompt serve), Bash(npx --no-install pickprompt stats), Bash(npx --no-install pickprompt poll*), Bash(npx --no-install pickprompt reply*), Bash(npx --no-install pickprompt history*)
 disable-model-invocation: true
 hooks:
   PreToolUse:
     - matcher: 'Read|Grep|Glob|Edit|Write|Bash|Agent|Task'
       hooks:
         - type: command
-          command: pnpm exec pickprompt activity
+          command: npx --no-install pickprompt activity
           async: true
   PermissionRequest:
     - hooks:
         - type: command
-          command: pnpm exec pickprompt activity
+          command: npx --no-install pickprompt activity
           async: true
   Notification:
     - matcher: 'permission_prompt'
       hooks:
         - type: command
-          command: pnpm exec pickprompt activity
+          command: npx --no-install pickprompt activity
           async: true
 ---
 

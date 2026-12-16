@@ -143,7 +143,7 @@ Por skill:
 npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code
 ```
 
-y luego `/pickprompt init`. Solo Next con App Router y pnpm en la fase 0.
+y luego `/pickprompt init`. Next y Vite se preparan solos; en otros frameworks `init` imprime la línea para añadirla a mano.
 
 `pickprompt init` añade dentro de `<body>` una sola línea, solo en desarrollo:
 
