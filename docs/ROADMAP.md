@@ -174,7 +174,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 11 | `fase3-tipo-sigue-al-mensaje-y-cola` | F3.15, F3.19 | Archivado; prueba manual en el cierre del MVP |
 | 12 | `fase3-uso-real-y-aislamiento` | F3.20 | Archivado; prueba manual en el cierre del MVP |
 | 13 | `fase3-hilo-de-la-tanda` | F3.19, F3.21 | Archivado; prueba manual en el cierre del MVP |
-| 14 | `fase3-popups-arrastrables` | F3.22 | En curso |
+| 14 | `fase3-popups-arrastrables` | F3.22 | Archivado; prueba manual en el cierre del MVP |
 
 ---
 
@@ -220,7 +220,19 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 
 **Criterio de salida:** Playwright verde con las metas de rendimiento (cargador de 1,9 KB gzip como máximo, panel de 31,3 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
 
-**Changes sugeridos:** `fase5-modo-puente-y-primitivos`, `fase5-rendimiento-y-e2e`, `fase5-documentacion-y-publicacion`, `fase5-frameworks-y-gestores`, `fase5-adaptadores-de-fuente`.
+**Changes, en este orden.** Primero las funciones; las pruebas y la publicación, al final.
+
+| # | Etapa | Change | Features | Estado |
+| --- | --- | --- | --- | --- |
+| — | Base | `fase5-entorno-de-desarrollo` | F5.12 | Archivado |
+| 1 | Funciones | `fase5-frameworks-y-gestores` | F5.8, F5.9 | Propuesta |
+| 2 | Funciones | `fase5-adaptadores-de-fuente` | F5.10, F5.11 | Propuesta |
+| 3 | Funciones | `fase5-modo-puente-y-primitivos` | F5.1, F5.2 | Propuesta |
+| 4 | Pruebas | `fase5-rendimiento-y-e2e` | F5.3, F5.4 | Propuesta |
+| 5 | Pruebas | `fase5-validacion-final` | Pruebas manuales de las fases 2 y 3 | Propuesta |
+| 6 | Publicación | `fase5-documentacion-y-publicacion` | F5.5, F5.6, F5.7 | Propuesta |
+
+Las pruebas manuales pendientes de las fases 2 y 3 se hacen en el change 5: es la excepción a «una fase a la vez», decidida el 2026-12-15. Cada change tiene su propuesta; sus specs, diseño y tareas se escriben cuando le llega el turno.
 
 ---
 

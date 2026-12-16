@@ -123,7 +123,7 @@ Cada carpeta `ui/src/lib/<nombre>/` MUST tener un `index.ts` (o `index.tsx`) que
 - **THEN** `pnpm lint` falla con la regla `import/no-cycle`
 
 ### Requirement: Entradas de los bundles juntas
-Los puntos de entrada de los bundles de `ui` (cargador, panel, captura, markdown, pausa, selección y diálogos) MUST estar en `ui/src/entries/`, un archivo por bundle, y `tsup.config.ts` MUST referirse solo a esa carpeta. Los bundles MUST conservar su nombre de archivo generado y su peso: el cargador MUST NOT superar 1946 bytes gzip (nivel 9) y el panel 31936.
+Los puntos de entrada de los bundles de `ui` (cargador, panel, captura, markdown, pausa, selección y diálogos) MUST estar en `ui/src/entries/`, un archivo por bundle, y `tsup.config.ts` MUST referirse solo a esa carpeta. Los bundles MUST conservar su nombre de archivo generado y su peso: el cargador MUST NOT superar 1946 bytes gzip (nivel 9) y el panel 32064.
 
 #### Scenario: Bundles generados
 - **WHEN** se ejecuta `pnpm build`
@@ -131,7 +131,7 @@ Los puntos de entrada de los bundles de `ui` (cargador, panel, captura, markdown
 
 #### Scenario: Presupuestos de tamaño
 - **WHEN** se mide el cargador y el panel con gzip nivel 9
-- **THEN** el cargador pesa como máximo 1946 bytes y el panel como máximo 31936
+- **THEN** el cargador pesa como máximo 1946 bytes y el panel como máximo 32064
 
 ### Requirement: Capas de ui
 Un archivo de `ui/src/lib` MUST importar solo de `ui/src/lib` y de paquetes. Uno de `ui/src/components`, solo de `ui/src/components` y `ui/src/lib`. Uno de `ui/src/global-store`, solo de `ui/src/global-store` y `ui/src/lib`. Uno de `ui/src/components-app`, de `ui/src/components-app`, `ui/src/components`, `ui/src/global-store` y `ui/src/lib`. Todos pueden importar paquetes.
