@@ -12,16 +12,15 @@
 
 **Tabla de destinos.** Cada entrada: `id`, nombre, cómo reconocerla (dependencias y archivos), archivos candidatos, forma de inserción, condición y carpetas de build. El orden va de lo específico a lo general. Añadir un framework es añadir una entrada y su prueba; `init`, `remove`, `check` y `detect` no cambian.
 
-**Cuatro formas de inserción**, compartidas por las entradas:
+**Tres formas de inserción**, compartidas por las entradas:
 
 | Forma | Qué hace | Destinos |
 | --- | --- | --- |
-| `jsx-body` | La línea actual antes de `</body>` | Next, React Router y Remix, Qwik, Astro (su sintaxis es casi igual) |
-| `module` | Una línea al final del archivo de entrada que crea el `script` si es desarrollo | Vite y Laravel con Vite, CRA, Vue CLI, webpack, Parcel, Gatsby, SolidStart, SvelteKit, Angular |
-| `file` | Crea un archivo propio; `remove` lo borra si no se tocó | Nuxt (`plugins/pickprompt.client.ts`), SvelteKit y Gatsby si no existe su archivo de cliente |
-| `html` | Un `script` con guarda de `localhost` | HTML plano |
+| `jsx-body` | Línea JSX antes de `</body>` | Next, React Router y Remix, Qwik, Astro (con `is:inline`) |
+| `module` | Línea al final del archivo de entrada; si el destino declara un archivo propio y no existe, lo crea y `remove` lo borra | Vite, webpack, Parcel, CRA, Vue CLI, Angular, SolidStart, Gatsby, SvelteKit, Nuxt |
+| `html` | `<script>` con guarda de `localhost` | HTML plano |
 
-Cada inserción es una sola línea o un archivo entero, así `remove` y `check` la reconocen exacta, como hoy. Se descarta un plugin de Vite: obliga a editar la configuración y no cubre Nuxt, SvelteKit ni lo que no es Vite.
+Cada inserción es una sola línea, así `remove` y `check` la reconocen. Se descarta un plugin de Vite: obliga a editar la configuración y no cubre Nuxt, SvelteKit ni lo que no es Vite.
 
 **Condición por destino.** `import.meta.env.DEV` (Vite, Astro, SvelteKit), `import.meta.dev` (Nuxt), `process.env.NODE_ENV` (webpack), `ngDevMode` (Angular). La condición propia del usuario la sustituye.
 
@@ -35,7 +34,7 @@ Cada inserción es una sola línea o un archivo entero, así `remove` y `check` 
 
 ## Risks / Trade-offs
 
-- [Que la condición no se elimine en algún build (sobre todo Angular)] → cada forma se comprueba construyendo una app real y buscando `overlay.js`; si no se elimina, ese destino queda en «añádela a mano».
+- [Que la condición no se elimine en algún build] → comprobado con builds reales de Next, Vite, Nuxt, SvelteKit, Astro, Angular, React Router, webpack y Parcel. Create React App, Vue CLI, Gatsby, Qwik y SolidStart quedan sin build real.
 - [HTML plano deja la línea en el archivo publicado] → la guarda de `localhost` evita cargarla y `init` lo avisa.
 - [Muchos destinos y pocas apps de prueba] → pruebas unitarias con proyectos mínimos para todos, y build real para Next, Vite, Nuxt, SvelteKit, Astro y Angular.
 - [npm, yarn y bun necesitan pnpm para instalar desde GitHub] → la skill lo comprueba y lo dice; se resuelve al publicar.

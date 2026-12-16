@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { buildOverlayTag } from '../../src/init/buildOverlayTag';
+import { buildSnippet } from '../../src/init/buildSnippet';
 import { ignorePickpromptFiles } from '../../src/init/ignorePickpromptFiles';
 import { init } from '../../src/init/init';
 import { parseCondition } from '../../src/init/parseCondition';
@@ -17,7 +17,7 @@ const LAYOUT = `export default function Layout({ children }) {
   );
 }
 `;
-const TAG = buildOverlayTag(4300);
+const TAG = buildSnippet(undefined, 4300);
 const IGNORED = '.pickprompt/session.json\n.pickprompt/history/\n.pickprompt/hooks.log\n';
 
 let root: string;

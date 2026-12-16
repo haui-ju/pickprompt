@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -46,10 +46,13 @@ describe('detección', () => {
     ['solidstart', ['@solidjs/start', 'vite']],
     ['gatsby', ['gatsby']],
     ['angular', ['@angular/core']],
-  ])('reconoce %s y no lo confunde con Vite', (target, dependencies) => {
+    ['create-react-app', ['react-scripts', 'webpack']],
+    ['vue-cli', ['@vue/cli-service', 'webpack']],
+    ['parcel', ['parcel']],
+    ['webpack', ['webpack']],
+  ])('reconoce %s aunque traiga otro empaquetador', (target, dependencies) => {
     manifest('.', dependencies);
-    write('src/main.ts', ENTRY);
-    expect(targets()).toEqual([['.', target, undefined]]);
+    expect(detectProject(root).apps.map(app => app.target)).toEqual([target]);
   });
 
   it('distingue los dos routers de Next por su archivo', () => {
@@ -147,10 +150,69 @@ describe('app Vite', () => {
   });
 });
 
-describe('framework sin preparación automática', () => {
-  it('muestra la línea y no cambia nada', () => {
-    manifest('.', ['nuxt']);
-    expect(() => init(root)).toThrow('Nuxt todavía no se prepara solo');
-    expect(() => read('.gitignore')).toThrow();
+const PAGE = '<html>\n  <body>\n    <button>ok</button>\n  </body>\n</html>\n';
+
+describe.each([
+  ['nuxt', ['nuxt'], {}, 'plugins/pickprompt.client.ts', 'if (import.meta.dev)'],
+  ['nuxt 4', ['nuxt'], { 'app/app.vue': '' }, 'app/plugins/pickprompt.client.ts', 'if (import.meta.dev)'],
+  ['sveltekit', ['@sveltejs/kit'], {}, 'src/hooks.client.js', 'if (import.meta.env.DEV)'],
+  [
+    'sveltekit con hooks',
+    ['@sveltejs/kit'],
+    { 'src/hooks.client.ts': ENTRY },
+    'src/hooks.client.ts',
+    'if (import.meta.env.DEV)',
+  ],
+  ['astro', ['astro'], { 'src/layouts/Base.astro': PAGE }, 'src/layouts/Base.astro', '<script is:inline async'],
+  ['react-router', ['@react-router/dev'], { 'app/root.tsx': PAGE }, 'app/root.tsx', '{import.meta.env.DEV && <script'],
+  ['qwik', ['@builder.io/qwik'], { 'src/root.tsx': PAGE }, 'src/root.tsx', '{import.meta.env.DEV && <script'],
+  [
+    'solidstart',
+    ['@solidjs/start'],
+    { 'src/entry-client.tsx': ENTRY },
+    'src/entry-client.tsx',
+    'if (import.meta.env.DEV)',
+  ],
+  ['gatsby', ['gatsby'], {}, 'gatsby-browser.js', 'if (process.env.NODE_ENV'],
+  [
+    'angular',
+    ['@angular/core'],
+    { 'src/main.ts': ENTRY },
+    'src/main.ts',
+    "if (typeof ngDevMode === 'undefined' || ngDevMode)",
+  ],
+  ['create-react-app', ['react-scripts'], { 'src/index.js': ENTRY }, 'src/index.js', 'if (process.env.NODE_ENV'],
+  ['vue-cli', ['@vue/cli-service'], { 'src/main.js': ENTRY }, 'src/main.js', 'if (process.env.NODE_ENV'],
+  [
+    'parcel',
+    ['parcel'],
+    { 'src/index.html': HTML, 'src/src/boot.ts': ENTRY },
+    'src/src/boot.ts',
+    'if (process.env.NODE_ENV',
+  ],
+  ['webpack', ['webpack'], { 'src/index.js': ENTRY }, 'src/index.js', 'if (process.env.NODE_ENV'],
+  ['html', [], { 'index.html': PAGE }, 'index.html', "<script>if (['localhost', '127.0.0.1']"],
+])('instalación en %s', (_, dependencies, files, entry, expected) => {
+  const original = () => Object.entries(files).map(([path]) => [path, existsSync(join(root, path)) && read(path)]);
+
+  it('init carga el overlay, check pasa y remove lo deja igual', () => {
+    manifest('.', [...dependencies, 'pickprompt']);
+    Object.entries(files).forEach(([path, content]) => write(path, content as string));
+    const before = original();
+    expect(init(root).changed).toContain(entry);
+    expect(read(entry)).toContain(expected);
+    expect(init(root).changed).toEqual([]);
+    expect(check(root).ok).toBe(true);
+    remove(root);
+    expect(original()).toEqual(before);
+    expect(existsSync(join(root, entry))).toBe(entry in files);
+  });
+});
+
+describe('condición propia', () => {
+  it('Angular no la admite y lo dice', () => {
+    manifest('.', ['@angular/core']);
+    write('src/main.ts', ENTRY);
+    expect(() => init(root, { condition: parseCondition('APP=local') })).toThrow('no admite una condición propia');
   });
 });

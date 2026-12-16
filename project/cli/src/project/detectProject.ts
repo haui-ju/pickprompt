@@ -13,7 +13,7 @@ export const detectProject = (root: string) => {
     const path = join(root, dir);
     const target = detectTarget(path, dir === '.' ? [] : shared);
     if (!target) return [];
-    return [{ dir, target: target.id, name: target.name, form: target.form, file: findEntry(path, target) }];
+    return [{ dir, target: target.id, name: target.name, file: findEntry(path, target) }];
   });
   return { packageManager: detectPackageManager(root), apps };
 };

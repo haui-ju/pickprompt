@@ -143,7 +143,7 @@ Por skill:
 npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code
 ```
 
-y luego `/pickprompt init`. Next y Vite se preparan solos; en otros frameworks `init` imprime la línea para añadirla a mano.
+y luego `/pickprompt init`. `init` prepara los frameworks de F5.8 a partir de una tabla (`cli/src/project/installTargets.ts`): añadir uno es añadir una entrada.
 
 `pickprompt init` añade dentro de `<body>` una sola línea, solo en desarrollo:
 

@@ -6,13 +6,16 @@ Instala pickprompt en una app web y la prepara. No ejecutes comandos de git. El 
 
 Este paso es obligatorio. Sin un "sí" explícito del usuario no se instala ni se cambia nada.
 
-No adivines el framework ni el gestor. Si `npx --no-install pickprompt detect --json` responde desde la carpeta actual, úsalo. Si el paquete aún no está instalado, lee solo los `package.json` y los lockfiles (sin entrar en `node_modules`) y busca apps web: dependen de `next` o de `vite`, o tienen `vite.config`. Después de instalar, confirma con `detect` que la app es la que dijo el usuario.
+No adivines el framework ni el gestor. Si `npx --no-install pickprompt detect --json` responde desde la carpeta actual, úsalo. Si el paquete aún no está instalado, lee solo los `package.json` y los lockfiles (sin entrar en `node_modules`) y busca apps web: dependen de un framework o empaquetador de la tabla, o son una carpeta con `index.html`. Después de instalar, confirma con `detect` que la app es la que dijo el usuario.
 
 | Proyecto | Qué hace `init` |
 | --- | --- |
-| Next (App Router o Pages Router con `_document`) | Añade la línea antes de `</body>` |
-| Vite (vanilla, React, Vue, Svelte, Solid, Preact, Lit, Laravel) | Añade la línea al final del archivo de entrada |
-| Nuxt, SvelteKit, Astro, React Router, Remix, Qwik, SolidStart, Gatsby, Angular y otros | Todavía no lo prepara solo: imprime la línea para añadirla a mano |
+| Next, React Router, Remix, Qwik, Astro | Añade la línea antes de `</body>` en el layout o la raíz |
+| Vite (también Laravel), webpack, Parcel, Create React App, Vue CLI, Angular, SolidStart | Añade la línea al final del archivo de entrada |
+| Nuxt, SvelteKit, Gatsby | Usa el plugin o archivo de cliente, y lo crea si no existe |
+| HTML plano | Añade un `<script>` que solo carga en `localhost`; la línea queda en el archivo publicado: díselo al usuario antes de confirmar |
+
+Angular y HTML plano no admiten una condición propia: no pases `--env`.
 
 Pregunta con `AskUserQuestion` (si no la tienes, con una tabla). La pregunta tiene que leerse de un vistazo: solo lo que el usuario puede decidir. Nada de listas de archivos, avisos ni explicaciones; lo que cambió se cuenta al terminar.
 

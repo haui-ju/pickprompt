@@ -9,13 +9,19 @@
 
 ## 2. Segunda tanda: resto de destinos
 
-- [ ] 2.1 Destinos `module`: Create React App, Vue CLI, webpack, Parcel, Gatsby, SolidStart, SvelteKit y Angular, con sus carpetas de build en `check`. Verificación: `init` y `remove` por destino.
-- [ ] 2.2 Destinos `jsx-body`: React Router, Remix, Qwik y Astro. Verificación: `init` y `remove` por destino.
-- [ ] 2.3 Formas `file` (Nuxt) y `html` (HTML plano). Verificación: `remove` borra solo lo que `init` creó.
-- [ ] 2.4 Construir para producción apps reales de Nuxt, SvelteKit, Astro y Angular. Verificación: ningún build contiene `overlay.js`; el que no lo cumpla queda «a mano».
+- [x] 2.1 Destinos `module`: Create React App, Vue CLI, webpack, Parcel, Gatsby, SolidStart, SvelteKit y Angular, con sus carpetas de build en `check`. Verificación: `init` y `remove` por destino.
+- [x] 2.2 Destinos `jsx-body`: React Router, Remix, Qwik y Astro. Verificación: `init` y `remove` por destino.
+- [x] 2.3 Formas `file` (Nuxt) y `html` (HTML plano). Verificación: `remove` borra solo lo que `init` creó.
+- [x] 2.4 Construir para producción apps reales de Nuxt, SvelteKit, Astro y Angular. Verificación: ningún build contiene `overlay.js`; el que no lo cumpla queda «a mano».
 
 ## 3. Cierre
 
-- [ ] 3.1 Enviar un pedido en una app Nuxt. Verificación: la respuesta se ve en la página.
-- [ ] 3.2 Actualizar `INSTALL.md`, `README.md` y `docs/SOLUTIONS.md` con todos los destinos. Verificación: coinciden con la tabla.
-- [ ] 3.3 Pasar `pnpm build`, `typecheck`, `lint`, `format:check`, `pnpm test` y los e2e. Verificación: sin fallos nuevos.
+- [x] 3.1 Enviar un pedido en una app Nuxt. Verificación: la respuesta se ve en la página.
+- [x] 3.2 Actualizar `INSTALL.md`, `README.md` y `docs/SOLUTIONS.md` con todos los destinos. Verificación: coinciden con la tabla.
+- [x] 3.3 Pasar `pnpm build`, `typecheck`, `lint`, `format:check`, `pnpm test` y los e2e. Verificación: sin fallos nuevos.
+
+## Pendiente de validar por el usuario
+
+- Un recorrido en un proyecto real propio.
+- Create React App, Vue CLI, Gatsby, Qwik y SolidStart: probados con proyectos mínimos de prueba unitaria, no con apps reales.
+- Laravel, Nx, yarn y bun: sin app real.

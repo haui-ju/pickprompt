@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 
 import { createConfig, type InitialConfig } from '@pickprompt/server/createConfig';
 import { createShortcuts } from '@pickprompt/server/createShortcuts';
@@ -12,8 +12,8 @@ import { detectTarget } from '../project/detectTarget';
 import { findEntry } from '../project/findEntry';
 import type { InstallTarget } from '../project/InstallTarget';
 import { appendModuleLine } from './appendModuleLine';
-import type { DevCondition } from './buildOverlayTag';
 import { buildSnippet } from './buildSnippet';
+import type { DevCondition } from './DevCondition';
 import { findWorkspaceRoot } from './findWorkspaceRoot';
 import { ignorePickpromptFiles } from './ignorePickpromptFiles';
 import { insertOverlayTag } from './insertOverlayTag';
@@ -34,7 +34,7 @@ const buildSessionHint = (root: string) => {
 const PLACES = {
   'jsx-body': 'Añade esta línea dentro de <body> en tu layout',
   module: 'Añade esta línea en el archivo de entrada de tu app',
-  manual: 'Añade esta línea en el código que arranca en el navegador',
+  html: 'Añade esta línea dentro de <body> en tu página',
 };
 
 const manualHint = (reason: string, place: string, tag: string) =>
@@ -47,12 +47,23 @@ const chooseApp = (root: string) => {
   return `Es un monorepo. Indica la app: pickprompt init <carpeta>. Apps: ${listed}`;
 };
 
+const createEntry = (root: string, { create, stub }: InstallTarget, tag: string) => {
+  if (!create) return undefined;
+  const path = create.find(option => existsSync(join(root, dirname(dirname(option))))) ?? create.at(-1)!;
+  mkdirSync(dirname(join(root, path)), { recursive: true });
+  writeFileSync(join(root, path), `${tag}\n${stub ? `${stub}\n` : ''}`);
+  return path;
+};
+
 const insert = (root: string, target: InstallTarget | undefined, tag: string, place: string) => {
   const fail = (reason: string) => new CliError(manualHint(reason, place, tag));
   if (!target) throw new CliError(chooseApp(root) ?? manualHint(`No reconocí el proyecto en ${root}`, place, tag));
-  if (target.form === 'manual') throw fail(`${target.name} todavía no se prepara solo`);
   const entry = findEntry(root, target);
-  if (!entry) throw fail(`No encontré el archivo de entrada de ${target.name} en ${root}`);
+  if (!entry) {
+    const created = createEntry(root, target, tag);
+    if (created) return created;
+    throw fail(`No encontré el archivo de entrada de ${target.name} en ${root}`);
+  }
 
   const source = readFileSync(join(root, entry), 'utf8');
   const insertion = target.form === 'module' ? appendModuleLine(source, tag) : insertOverlayTag(source, tag);
@@ -80,5 +91,5 @@ export const init = (root: string, { port, origins, condition, manual }: InitOpt
     writeFileSync(gitignorePath, gitignore);
     changed.push('.gitignore');
   }
-  return { changed, tag, place, sessionHint: buildSessionHint(root) };
+  return { changed, tag, place, warning: entry ? target?.warning : undefined, sessionHint: buildSessionHint(root) };
 };

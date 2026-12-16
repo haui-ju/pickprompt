@@ -48,7 +48,7 @@ cli
   .option('--env <NOMBRE=valor>', 'Condición de desarrollo; por defecto la del framework')
   .option('--manual', 'No toca el código: muestra la línea para que la pongas tú')
   .action((dir = '.', options) => {
-    const { changed, tag, place, sessionHint } = init(resolve(cwd, dir), {
+    const { changed, tag, place, warning, sessionHint } = init(resolve(cwd, dir), {
       port: options.port === undefined ? undefined : Number(options.port),
       origins: options.origin === undefined ? undefined : [options.origin].flat(),
       condition: options.env === undefined ? undefined : parseCondition(options.env),
@@ -56,6 +56,7 @@ cli
     });
     if (options.manual) console.log(`${place}:\n${tag}`);
     console.log(changed.length ? `Archivos cambiados: ${changed.join(', ')}` : 'Nada que cambiar: ya estaba preparado');
+    if (warning) console.warn(warning);
     if (sessionHint) console.log(sessionHint);
   });
 

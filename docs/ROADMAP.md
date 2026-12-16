@@ -225,7 +225,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | # | Etapa | Change | Features | Estado |
 | --- | --- | --- | --- | --- |
 | — | Base | `fase5-entorno-de-desarrollo` | F5.12 | Archivado |
-| 1 | Funciones | `fase5-frameworks-y-gestores` | F5.8, F5.9 | Planificado, sin aplicar |
+| 1 | Funciones | `fase5-frameworks-y-gestores` | F5.8, F5.9 | Aplicado; pendiente de validar por el usuario |
 | 2 | Funciones | `fase5-adaptadores-de-fuente` | F5.10, F5.11 | Propuesta |
 | 3 | Funciones | `fase5-modo-puente-y-primitivos` | F5.1, F5.2 | Propuesta |
 | 4 | Pruebas | `fase5-rendimiento-y-e2e` | F5.3, F5.4 | Propuesta |

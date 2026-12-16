@@ -1,5 +1,5 @@
 import { CliError } from '../client/CliError';
-import type { DevCondition } from './buildOverlayTag';
+import type { DevCondition } from './DevCondition';
 
 const CONDITION = /^([A-Za-z_]\w*)=(.+)$/;
 
