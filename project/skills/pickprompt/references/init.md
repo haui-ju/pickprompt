@@ -117,4 +117,6 @@ Si `init` imprimió `Abre la sesión de Claude Code en <ruta>`, la app está en 
 
 Dile que `npx --no-install pickprompt check` comprueba la instalación y falla si el script del overlay aparece en un build de producción (también `--build <carpeta>`).
 
+Si la app usa Vite con React, Vue, Solid o Preact, dile que puede tener la línea exacta de cada elemento añadiendo el plugin opcional en `vite.config`: `import pickprompt from 'pickprompt/vite'` y `plugins: [pickprompt(), …]`, antes del plugin del framework. Solo actúa en desarrollo. No lo añadas tú. No lo ofrezcas con renderizadores propios como react-three-fiber.
+
 Añade que puede cambiar las reglas o crear un tipo con un `.md` en `.pickprompt/templates/`.

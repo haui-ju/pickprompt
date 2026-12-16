@@ -8,12 +8,14 @@
   },
   "files": [
     "project/cli/dist",
+    "project/cli/types",
     "project/ui/dist"
   ],
   "scripts": {
     "prepare": "cd project && pnpm install --frozen-lockfile --filter '!@pickprompt/example-basic' && pnpm build"
   },
   "dependencies": {
+    "@babel/parser": "8.1.8",
     "@hono/node-server": "2.1.11",
     "cac": "7.1.1",
     "hono": "5.0.1",
@@ -22,5 +24,12 @@
     "ws": "8.23.2",
     "yaml": "2.9.1",
     "zod": "4.6.7"
+  },
+  "exports": {
+    "./vite": {
+      "types": "./project/cli/types/vite.d.ts",
+      "default": "./project/cli/dist/vite/pickprompt.js"
+    },
+    "./package.json": "./package.json"
   }
 }

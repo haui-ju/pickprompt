@@ -19,13 +19,9 @@ Ninguna.
 
 ### Modified Capabilities
 
-- `element-source`: adaptadores y marcado al compilar.
+- `source-location`: adaptadores de Vue, Svelte y Angular, y marcado al compilar.
 
 ## Impact
 
-`ui/src/lib/element-source/`, `server/src/element-source/` y apps de prueba por framework.
-
-## Por decidir antes de las specs
-
-- Para qué compiladores se hace el plugin (Vite, webpack, SWC).
-- Si los adaptadores van en el panel o se cargan bajo demanda: el panel tiene 22 bytes libres (32042 de 32064).
+- `ui/src/lib/element-source/`, `cli/src/vite/` (entrada `pickprompt/vite`), `package.json` de la raíz (`exports` y `@babel/parser`), skill e `INSTALL.md`.
+- Peso: el panel tiene 22 bytes libres. Se mide al terminar y se pregunta antes de subir el límite.

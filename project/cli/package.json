@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@babel/parser": "8.1.8",
     "@hono/node-server": "2.1.11",
     "@pickprompt/common": "workspace:*",
     "@pickprompt/server": "workspace:*",
@@ -22,5 +23,8 @@
     "ws": "8.23.2",
     "yaml": "2.9.1",
     "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@vue/compiler-sfc": "3.5.47"
   }
 }

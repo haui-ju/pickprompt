@@ -117,7 +117,11 @@ common/src/                   rawFrameSchema y sourceLocationSchema: lo único q
 | React 18 | `_debugSource`, directo |
 | Vite y Next con Turbopack | Source map, por HTTP o en disco |
 | Next con Webpack | Servicio `__nextjs_original-stack-frames` de Next |
-| Sin React o sin datos | Claude busca por texto y clases |
+| Vue y Nuxt | Archivo del componente |
+| Svelte y SvelteKit | Archivo y línea |
+| Angular | Archivo del componente |
+| Con el plugin `pickprompt/vite` | Línea exacta del elemento, antes que cualquier adaptador |
+| Sin framework reconocido o sin datos | Claude busca por texto y clases |
 
 **Añadir un framework** es crear `ui/src/lib/element-source/frameworks/<nombre>Adapter.ts` (cumple `frameworks/FrameworkAdapter`: síncrono, sin red, devuelve `undefined` si el elemento no es suyo) y apuntarlo en `collectFrames.ts`. **Añadir un compilador** es crear `server/src/element-source/translators/<nombre>Translator.ts` (cumple `translators/PositionTranslator`) y apuntarlo en `element-source.service.ts`; lee solo a través de `reader/LocalReader`, que limita a archivos del proyecto y direcciones locales.
 

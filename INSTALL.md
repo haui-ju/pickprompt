@@ -1,6 +1,6 @@
 # Instalar pickprompt
 
-Requisitos: una app web (Next, Vite, Nuxt, SvelteKit, Astro, Angular, React Router, Remix, Qwik, SolidStart, Gatsby, Create React App, Vue CLI, webpack, Parcel o HTML plano) y Claude Code. Sirve con pnpm, npm, yarn o bun, pero pnpm debe estar instalado en la máquina porque el paquete se compila con él. En un monorepo, abre la sesión de Claude Code dentro de la carpeta de la app, no en la raíz del repo. `pickprompt detect` dice qué reconoce; en lo que no reconoce, `pickprompt init` imprime la línea para añadirla a mano. El archivo y la línea del elemento solo se resuelven con React; en el resto Claude busca por texto y clases (F5.10).
+Requisitos: una app web (Next, Vite, Nuxt, SvelteKit, Astro, Angular, React Router, Remix, Qwik, SolidStart, Gatsby, Create React App, Vue CLI, webpack, Parcel o HTML plano) y Claude Code. Sirve con pnpm, npm, yarn o bun, pero pnpm debe estar instalado en la máquina porque el paquete se compila con él. En un monorepo, abre la sesión de Claude Code dentro de la carpeta de la app, no en la raíz del repo. `pickprompt detect` dice qué reconoce; en lo que no reconoce, `pickprompt init` imprime la línea para añadirla a mano. El archivo y la línea del elemento se resuelven solos en React y Svelte, y el archivo en Vue, Nuxt y Angular. Con Vite se puede tener además la línea exacta con el plugin opcional `pickprompt/vite` (`plugins: [pickprompt(), …]`, solo en desarrollo).
 
 ## Para personas
 
