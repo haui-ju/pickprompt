@@ -15,5 +15,6 @@ export const retryRequest = (id: string) => {
     logs: request.logs,
     box: request.box,
     retryOf: id,
+    queued: request.queued,
   });
 };

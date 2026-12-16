@@ -19,4 +19,5 @@ export interface SentRequest {
   attachments?: AttachmentInput[];
   logs?: LogEntry[];
   interrupted?: boolean;
+  queued?: boolean;
 }

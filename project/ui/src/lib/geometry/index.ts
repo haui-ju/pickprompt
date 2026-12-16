@@ -1,3 +1,4 @@
+export { boundsOf } from './boundsOf';
 export type { Measurable } from './Measurable';
 export { placeNear } from './placeNear';
 export type { Point } from './Point';

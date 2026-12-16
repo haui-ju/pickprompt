@@ -11,4 +11,5 @@ export interface Submission {
   position?: InsertPosition;
   retryOf?: string;
   box?: Measurable;
+  queued?: boolean;
 }

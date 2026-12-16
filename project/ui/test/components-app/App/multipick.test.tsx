@@ -210,9 +210,91 @@ describe('multi-pick', () => {
         ],
       }),
     );
-    expect(screen.getByText('Parcial: Uno falló')).toBeTruthy();
+    expect(within(screen.getByRole('dialog', { name: 'Respuesta' })).getByText('Uno falló')).toBeTruthy();
     expect(document.querySelectorAll('.highlight-done .highlight-label')).toHaveLength(1);
     expect(document.querySelector('.highlight-error .highlight-label')?.textContent).toBe('2');
+  });
+});
+
+describe('respuesta del multi-pick', () => {
+  const answer = () => screen.queryByRole('dialog', { name: 'Respuesta' });
+  const replyTo = (id: string, message: string) =>
+    act(async () => handler({ type: 'reply', id, status: 'done', message }));
+
+  const sendBatch = async () => {
+    await mountMulti(['uno', 'dos']);
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo');
+    await press('Enviar tanda completa');
+    await waitFor(() => expect(sendPicks).toHaveBeenCalled());
+  };
+
+  const sendQueue = async () => {
+    draftStore.setState({ queued: true });
+    sendEvent.mockReset().mockResolvedValueOnce('cola-1').mockResolvedValueOnce('cola-2');
+    await mountMulti(['uno', 'dos']);
+    await writePick(1, 'primero');
+    await writePick(2, 'segundo');
+    await press('Enviar en cola');
+    await waitFor(() => expect(sendEvent).toHaveBeenCalledTimes(2));
+  };
+
+  it('la tanda responde en la ventana de respuesta, con seguir preguntando y sus marcas', async () => {
+    await sendBatch();
+    await act(async () =>
+      handler({
+        type: 'reply',
+        id: 'multi-1',
+        status: 'done',
+        message: 'Hechos los dos',
+        pickResults: [
+          { index: 1, status: 'done' },
+          { index: 2, status: 'done' },
+        ],
+      }),
+    );
+    expect(within(answer()!).getByText('Hechos los dos')).toBeTruthy();
+    expect(within(answer()!).getByPlaceholderText('Seguir preguntando…')).toBeTruthy();
+    expect(document.querySelectorAll('.highlight-done .highlight-label')).toHaveLength(2);
+  });
+
+  it('seguir preguntando tras una tanda encadena el pedido a ella, sobre el primer pick', async () => {
+    await sendBatch();
+    await replyTo('multi-1', 'Hechos los dos');
+    sendEvent.mockReset().mockResolvedValue('follow-1');
+    const input = within(answer()!).getByPlaceholderText('Seguir preguntando…');
+    fireEvent.input(input, { target: { value: '¿y el borde?' } });
+    await press('Preguntar más');
+    await waitFor(() => expect(sendEvent).toHaveBeenCalled());
+    const [prompt, target, options] = sendEvent.mock.calls[0];
+    expect([prompt, target.tag, options.replyTo]).toEqual(['¿y el borde?', 'button', 'multi-1']);
+    await replyTo('follow-1', 'El borde también');
+    expect(within(answer()!).getByText('Hechos los dos')).toBeTruthy();
+    expect(within(answer()!).getByText('El borde también')).toBeTruthy();
+  });
+
+  it('una tanda interrumpida lo dice en la ventana de respuesta', async () => {
+    await sendBatch();
+    await act(async () => handler({ type: 'interrupted', id: 'multi-1' }));
+    expect(within(answer()!).getByText('Pedido interrumpido')).toBeTruthy();
+  });
+
+  it('en la cola cada respuesta se ve en la tarjeta, sin ventana de respuesta', async () => {
+    await sendQueue();
+    await replyTo('cola-1', 'Listo el primero');
+    expect(screen.getByText('Hecho: Listo el primero')).toBeTruthy();
+    expect(answer()).toBeNull();
+  });
+
+  it('reintentar un pedido interrumpido de la cola sigue sin abrir la ventana de respuesta', async () => {
+    await sendQueue();
+    await act(async () => handler({ type: 'interrupted', id: 'cola-1' }));
+    sendEvent.mockReset().mockResolvedValue('cola-3');
+    await press('Reintentar');
+    await waitFor(() => expect(sendEvent).toHaveBeenCalled());
+    await replyTo('cola-3', 'Ahora sí');
+    expect(screen.getByText('Hecho: Ahora sí')).toBeTruthy();
+    expect(answer()).toBeNull();
   });
 });
 

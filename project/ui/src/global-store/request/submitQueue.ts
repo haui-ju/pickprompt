@@ -5,7 +5,7 @@ import { submitPicks } from './submitPicks';
 
 export const submitQueue = async (drafts: Draft[]) => {
   for (const [index, draft] of drafts.entries()) {
-    if (await submitPicks([draft], undefined, undefined, false)) continue;
+    if (await submitPicks([draft], undefined, undefined, true)) continue;
     if (index) {
       outcomeStore.setState(({ result }) => ({
         result: result && { ...result, message: `${result.message} (se enviaron ${index} de ${drafts.length})` },

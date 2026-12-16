@@ -87,7 +87,7 @@ El overlay MUST usar el tema claro u oscuro que pida el sistema operativo, sin m
 - **THEN** el panel se muestra con los colores del tema oscuro
 
 ### Requirement: Presupuesto de peso
-El cargador MUST pesar como máximo 1,9 KB gzip y el panel como máximo 31,1 KB gzip (31808 bytes).
+El cargador MUST pesar como máximo 1,9 KB gzip y el panel como máximo 31,2 KB gzip (31936 bytes).
 
 #### Scenario: Compilación
 - **WHEN** se compila el overlay

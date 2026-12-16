@@ -11,7 +11,7 @@ const INTERRUPTED = 'Pedido interrumpido';
 export const showInterrupted = (id: string) => {
   const request = findRequest(id);
   if (!request || request.interrupted) return;
-  if (!request.picks) openInThread(request);
+  if (!request.queued) openInThread(request);
   threadStore.getState().showAnswer(id, { status: 'error', message: INTERRUPTED });
   requestStore.setState(state => ({
     requests: state.requests.map(item => (item.id === id ? { ...item, interrupted: true } : item)),

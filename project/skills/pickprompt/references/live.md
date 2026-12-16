@@ -27,6 +27,8 @@ Línea de prompt: `{"type":"prompt","id":"…","prompt":"…","template":"standa
 
 `page` es la ruta donde estaba el usuario. Con `replyTo`, es la continuación del pedido con ese `id`: si ese pedido terminó en `question`, el `prompt` es la respuesta del usuario a tu pregunta.
 
+Si no recuerdas el pedido de ese `replyTo` (por ejemplo, porque la sesión se limpió), busca el `id` en `.pickprompt/history/*/entry.json` y lee esa entrada antes de responder: los seguimientos se guardan en la entrada del pedido original, así que el nombre de la carpeta no basta. Si lo recuerdas, no leas el historial.
+
 `model` solo viene si la plantilla del tipo lo define: ve a [Delegar según el modelo](#delegar-según-el-modelo).
 
 `position` solo viene si el usuario la eligió en un pedido de Insertar: `top`, `bottom`, `left`, `right` o `center`, respecto al elemento. Si falta, deduce el lugar de lo escrito.

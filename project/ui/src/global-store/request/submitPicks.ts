@@ -8,7 +8,7 @@ import { runSending } from './runSending';
 import { trackRequest } from './trackRequest';
 import { waitForSource } from './waitForSource';
 
-export const submitPicks = async (picks: Draft[], message?: string, retryOf?: string, finish = true) => {
+export const submitPicks = async (picks: Draft[], message?: string, retryOf?: string, queued?: boolean) => {
   if (!picks.length || requestStore.getState().sending) return false;
   return runSending(async () => {
     const targets = await Promise.all(
@@ -26,7 +26,7 @@ export const submitPicks = async (picks: Draft[], message?: string, retryOf?: st
           retryOf,
           attachments,
         });
-    if (finish) finishSend();
+    if (!queued) finishSend();
     trackRequest({
       id,
       element: picks[0].element,
@@ -35,6 +35,7 @@ export const submitPicks = async (picks: Draft[], message?: string, retryOf?: st
       picks: multi ? picks : undefined,
       message,
       attachments,
+      queued,
     });
   });
 };

@@ -14,7 +14,7 @@ export const submitRequest = async (
   question: string,
   element: Element,
   described: PickedElement,
-  { template, position, retryOf, attachments, logs, box }: Submission,
+  { template, position, retryOf, attachments, logs, box, queued }: Submission,
 ) => {
   if (!question.trim() || requestStore.getState().sending) return false;
   const { thread } = threadStore.getState();
@@ -30,6 +30,6 @@ export const submitRequest = async (
       attachments,
       logs,
     });
-    trackRequest({ id, element, box, target, question, template, position, attachments, logs }, previous);
+    trackRequest({ id, element, box, target, question, template, position, attachments, logs, queued }, previous);
   });
 };
