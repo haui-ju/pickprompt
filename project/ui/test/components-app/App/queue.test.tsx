@@ -123,3 +123,37 @@ describe('cola e interrupción', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 });
+
+describe('tarjeta movible', () => {
+  const card = () => document.querySelector<HTMLElement>('.element-card')!;
+  const moveCard = () =>
+    act(async () => {
+      const grip = card().querySelector('.drag-grip')!;
+      fireEvent.pointerDown(grip, { clientX: 0, clientY: 0, pointerId: 1 });
+      fireEvent.pointerMove(grip, { clientX: 60, clientY: 40, pointerId: 1 });
+    });
+
+  it('se mueve mientras procesa y el resultado sale donde se dejó', async () => {
+    await mount();
+    await send('primero');
+    emit({ type: 'queue', active: 'a', waiting: [] });
+    await moveCard();
+    expect(card().style.left).toBe('60px');
+    emit({ type: 'reply', id: 'a', status: 'done', message: 'hecho' });
+    expect(card()).toBeNull();
+    await press('Cerrar');
+    expect(card().textContent).toContain('hecho');
+    expect(card().style.left).toBe('60px');
+  });
+
+  it('movida se sigue pudiendo descartar', async () => {
+    await mount();
+    await send('primero');
+    emit({ type: 'queue', active: 'a', waiting: [] });
+    emit({ type: 'interrupted', id: 'a' });
+    await press('Cerrar');
+    await moveCard();
+    await press('Descartar');
+    expect(card()).toBeNull();
+  });
+});

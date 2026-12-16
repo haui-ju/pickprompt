@@ -1,4 +1,5 @@
 import { Button } from '../../components/Button';
+import { DraggablePopup } from '../../components/DraggablePopup';
 import { Icon } from '../../components/Icon';
 import { placeNear } from '../../lib/geometry';
 import { useElementRect } from '../common';
@@ -26,11 +27,14 @@ export const ElementCard = () => {
 
   const running = live && !live.endedAt;
 
-  if (composing || (answering && !running) || (!live && !result)) return null;
+  const hidden = composing || (answering && !running) || (!live && !result);
 
   return (
-    <div
+    <DraggablePopup
+      open={!hidden}
+      resetKey={target}
       class="surface element-card"
+      maxHeight="50vh"
       style={
         rect && {
           top: 'auto',
@@ -44,6 +48,6 @@ export const ElementCard = () => {
           <Icon name="close" />
         </Button>
       )}
-    </div>
+    </DraggablePopup>
   );
 };

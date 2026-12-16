@@ -2,7 +2,6 @@ import type { PanelPosition } from './PanelPosition';
 
 const EDGE = 8;
 
-/** Moves a fixed panel with the pointer, keeping it inside the window, and reports each new position. */
 export const startPanelDrag = (start: PointerEvent, box: HTMLElement, onMove: (position: PanelPosition) => void) => {
   const handle = start.currentTarget as HTMLElement;
   const { left, top, width, height } = box.getBoundingClientRect();

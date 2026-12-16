@@ -4,6 +4,7 @@ import { useState } from 'preact/hooks';
 import { Badge } from '../src/components/Badge';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
+import { DraggablePopup } from '../src/components/DraggablePopup';
 import { Checkbox } from '../src/components/Checkbox';
 import { Chip } from '../src/components/Chip';
 import { CodeBlock } from '../src/components/CodeBlock';
@@ -92,6 +93,9 @@ export const Gallery = () => {
       </Section>
       <Section title="Contenedores">
         <Card header="Card">Contenido de la tarjeta</Card>
+        <DraggablePopup class="surface" header={<strong>Popup arrastrable</strong>}>
+          Contenido del popup
+        </DraggablePopup>
         <Popover label="Ayuda" trigger="Abrir popover">
           Contenido del popover
         </Popover>

@@ -1,13 +1,11 @@
 import { INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
-import { useRef, useState } from 'preact/hooks';
 
 import { Button } from '../../components/Button';
-import { DragGrip } from '../../components/DragGrip';
+import { DraggablePopup } from '../../components/DraggablePopup';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { IconAction } from '../../components/IconAction';
 import { Tooltip } from '../../components/Tooltip';
-import { type PanelPosition, toPanelStyle } from '../../lib/drag';
 import { draftStore } from '../../global-store/draft/draftStore';
 import { useCanSendDrafts } from '../../global-store/draft/useCanSendDrafts';
 import { useSendLabel } from '../../global-store/draft/useSendLabel';
@@ -30,27 +28,28 @@ export const PickList = () => {
   const { update, remove, chooseCommonType } = draftStore.getState();
   const canSend = useCanSendDrafts();
   const sendLabel = useSendLabel();
-  const box = useRef<HTMLDivElement>(null);
-  const [moved, setMoved] = useState<PanelPosition>();
-
-  if (!listOpen) return null;
-
   const sharedMessage = mode === 'single';
 
   return (
-    <div class="surface pick-list" role="dialog" aria-label="Picks" ref={box} style={moved && toPanelStyle(moved)}>
-      <header>
-        <DragGrip box={box} onMove={setMoved} />
-        <strong>{drafts.length} picks</strong>
-        <Button
-          size="icon"
-          variant="ghost"
-          aria-label="Cerrar lista"
-          onClick={() => draftStore.setState({ listOpen: false })}
-        >
-          <Icon name="close" />
-        </Button>
-      </header>
+    <DraggablePopup
+      open={listOpen}
+      class="surface pick-list"
+      role="dialog"
+      aria-label="Picks"
+      header={
+        <>
+          <strong>{drafts.length} picks</strong>
+          <Button
+            size="icon"
+            variant="ghost"
+            aria-label="Cerrar lista"
+            onClick={() => draftStore.setState({ listOpen: false })}
+          >
+            <Icon name="close" />
+          </Button>
+        </>
+      }
+    >
       {!drafts.length && <p class="pick-empty">Haz clic en los elementos de la página para añadirlos.</p>}
       <ol>
         {drafts.map((draft, index) => (
@@ -103,6 +102,6 @@ export const PickList = () => {
           </Tooltip>
         </footer>
       )}
-    </div>
+    </DraggablePopup>
   );
 };

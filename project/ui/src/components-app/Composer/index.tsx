@@ -1,16 +1,15 @@
 import { INSERT_TEMPLATE } from '@pickprompt/common/templateSummary';
-import { useLayoutEffect, useState } from 'preact/hooks';
+import { useLayoutEffect } from 'preact/hooks';
 
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
-import { DragGrip } from '../../components/DragGrip';
+import { DraggablePopup } from '../../components/DraggablePopup';
 import { useDismiss } from '../../components/common';
 import { Field } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { IconAction } from '../../components/IconAction';
 import { Tooltip } from '../../components/Tooltip';
 import { chipLabel } from '../../lib/pick';
-import { type PanelPosition, toPanelStyle } from '../../lib/drag';
 import { placeNear } from '../../lib/geometry';
 import { useElementRect } from '../common';
 import { AttachButtons } from '../AttachButtons';
@@ -57,11 +56,9 @@ export const Composer = () => {
   const editing = useStore(draftStore, state => state.editing);
   const chosen = useStore(templateStore, state => state.chosen);
   const box = useDismiss(composing, closeComposer);
-  const [moved, setMoved] = useState<PanelPosition>();
 
   useLayoutEffect(() => {
     if (!composing) return;
-    setMoved(undefined);
     clearFinished();
     box.current?.querySelector('textarea')?.focus({ preventScroll: true });
   }, [composing, picked]);
@@ -73,17 +70,17 @@ export const Composer = () => {
   const problem = result?.status === 'failed' || result?.status === 'sending';
 
   return (
-    <div
+    <DraggablePopup
+      resetKey={picked}
       class="surface composer"
       role="group"
       aria-label="Pedido"
       tabIndex={-1}
-      ref={box}
-      style={{ ...placeNear(rect, view, WIDTH), ...(moved && toPanelStyle(moved)) }}
+      boxRef={box}
+      style={placeNear(rect, view, WIDTH)}
       onPointerEnter={editing === undefined ? undefined : pinHover.hold}
       onPointerLeave={editing === undefined ? undefined : pinHover.release}
     >
-      <DragGrip box={box} onMove={setMoved} />
       <Field
         value={text}
         placeholder={PLACEHOLDERS[template] ?? PLACEHOLDER}
@@ -132,6 +129,6 @@ export const Composer = () => {
         <TargetLabel target={target} element={picked} />
       </div>
       {editing !== undefined && <PickOptions />}
-    </div>
+    </DraggablePopup>
   );
 };

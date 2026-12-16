@@ -15,12 +15,14 @@
 }
 
 .composer > .drag-grip,
-.answer-panel > .drag-grip {
+.answer-panel > .drag-grip,
+.element-card > .drag-grip {
   align-self: stretch;
   padding: 2px 0;
 }
 
 .composer > .drag-grip .icon,
-.answer-panel > .drag-grip .icon {
+.answer-panel > .drag-grip .icon,
+.element-card > .drag-grip .icon {
   rotate: 90deg;
 }

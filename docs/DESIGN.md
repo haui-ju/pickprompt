@@ -135,6 +135,8 @@ Para verlos todos en claro y oscuro: `pnpm --filter @pickprompt/ui gallery` y ab
 | `Icon` | Icono en línea | Nombres en `icons/iconPaths.ts` |
 | `Logo` | El logo | No se recolorea |
 
+Para que un popup se arrastre se usa `DraggablePopup` (`components/`): caja flotante con su asa, que recibe el contenido y dónde anclarse. Por dentro usa `useDrag` (`lib/drag`), que dada la referencia de la caja devuelve su posición y lo que se le pone al asa. La barra y el botón minimizado usan `startDrag`, porque recuerdan su sitio y el cargador no tiene Preact.
+
 ## Estados del panel
 
 Sin agente (ámbar), servidor apagado (rojo), enviado, trabajando (con actividad y segundos), hecho (verde), respuesta, error (rojo). Los de aprobación pendiente, interrumpido y en cola están dibujados en la maqueta y llegan con sus características.

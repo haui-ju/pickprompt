@@ -174,6 +174,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 11 | `fase3-tipo-sigue-al-mensaje-y-cola` | F3.15, F3.19 | Archivado; prueba manual en el cierre del MVP |
 | 12 | `fase3-uso-real-y-aislamiento` | F3.20 | Archivado; prueba manual en el cierre del MVP |
 | 13 | `fase3-hilo-de-la-tanda` | F3.19, F3.21 | Archivado; prueba manual en el cierre del MVP |
+| 14 | `fase3-popups-arrastrables` | F3.22 | En curso |
 
 ---
 
