@@ -24,7 +24,7 @@
 
 ## Risks / Trade-offs
 
-- [El panel supera 31936] → se mide al terminar y se pregunta antes de subir el límite, con la cifra.
+- [El panel pesa 32042] → límite subido de 31936 a 32064 con la aprobación del usuario.
 - [`lib/drag` exporta un hook y el cargador importa la librería] → comprobar con la prueba de peso que `preact/hooks` no entra en `overlay.js`.
 - [El botón «Descartar» se solapa con el asa] → el botón queda por encima; se comprueba en el navegador en claro y oscuro.
 - [En una cola la tarjeta vuelve a su sitio con cada pick] → es la regla de «cambia lo que acompaña»; si estorba, se cambia el `resetKey` de la tarjeta.

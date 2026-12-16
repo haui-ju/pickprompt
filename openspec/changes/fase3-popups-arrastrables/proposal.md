@@ -22,10 +22,11 @@ Ninguna.
 ### Modified Capabilities
 
 - `ui-components`: se añade el popup arrastrable.
-- `overlay-roundtrip`: la tarjeta de avance y resultado se puede mover.
+- `overlay-roundtrip`: la tarjeta de avance y resultado se puede mover; límite del panel 32064.
+- `ui-components` y `code-architecture`: límite del panel 32064.
 
 ## Impact
 
 - `ui/src/lib/drag/`, `ui/src/components/DraggablePopup/` y `DragGrip/`, y `ElementCard`, `Composer`, `PickList` y `AnswerPanel` en `ui/src/components-app/`.
-- Peso: el panel tiene 13 bytes libres (31923 de 31936). Si el resultado lo supera, se mide y se pregunta antes de subir el límite.
+- Peso: el panel pasa de 31923 a 32042 bytes; el usuario aprobó subir el límite de 31936 a 32064.
 - Sin cambios en `server`, `cli`, `common` ni en los eventos.

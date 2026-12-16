@@ -183,7 +183,7 @@ Parte de lo validado en la fase 0: endurece la comunicación y agrega el resolve
 | --- | --- | --- |
 | F5.1 | Modo puente | El overlay entrega los eventos a cualquier agente que lea el poll; el primero y principal sigue siendo Claude |
 | F5.2 | Primitivos reutilizables | Exporta las piezas internas (detección de elemento, resolución de fuente) como librería para crear otros looks |
-| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,9 KB gzip como máximo, panel 31,2 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
+| F5.3 | Presupuesto de rendimiento en CI | Pruebas automáticas: loader 1,9 KB gzip como máximo, panel 31,3 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps |
 | F5.4 | Pruebas E2E | Playwright cubre Pick, prompt, multi-pick, adjuntos y estados visuales sobre `project/examples/app/` y `project/examples/more/` |
 | F5.5 | Documentación | README, protocolo de eventos, guía de instalación y de atajos |
 | F5.6 | Publicación en npm | El paquete se publica ya compilado, con versión fija y hash de integridad, con Changesets y GitHub Actions: se instala sin compilar ni autorizar scripts |

@@ -16,4 +16,4 @@
 
 - [x] 4.1 Hacer que `startDrag` use el mismo núcleo y medir `overlay.js`; si pasa de 1946 bytes, dejarlo como estaba. Verificación: las pruebas de posición pasan y la barra y el botón minimizado se mueven y recuerdan su sitio.
 - [x] 4.2 Actualizar `docs/DESIGN.md` (sección Componentes). Verificación: nombra `useDrag` y `DraggablePopup`.
-- [ ] 4.3 Pasar `pnpm build`, `typecheck`, `lint`, `format:check`, `pnpm test` y los e2e de `examples/more/basic` y `examples/app` con el agente simulado. Verificación: sin fallos nuevos, cargador 1946 como máximo y panel 31936 como máximo.
+- [x] 4.3 Pasar `pnpm build`, `typecheck`, `lint`, `format:check`, `pnpm test` y los e2e de `examples/more/basic` y `examples/app` con el agente simulado. Verificación: sin fallos nuevos, cargador 1946 como máximo y panel 32064 como máximo.
