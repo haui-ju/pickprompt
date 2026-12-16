@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { startFakeAgent } from '../test/support/startFakeAgent.ts';
+import { startFakeAgent, type AgentEvent } from '../test/support/startFakeAgent.ts';
 
 const SESSION_FILE = join(import.meta.dirname, '../.pickprompt/session.json');
 const WORKING_DELAY_MS = 2500;
@@ -32,11 +32,14 @@ const readLiveSession = (): Session | undefined => {
   }
 };
 
-const respond = async (prompt: string) => {
+const picksBlock = (picks: unknown[] = []) =>
+  picks.length ? `\n\n\`\`\`picks\n${picks.map((_, index) => `${index + 1} done | simulado`).join('\n')}\n\`\`\`` : '';
+
+const respond = async (prompt: string, { picks }: AgentEvent) => {
   await wait(WORKING_DELAY_MS);
   if (prompt.includes('?')) return { status: 'answer' as const, message: `Respuesta simulada a: ${prompt}` };
   if (prompt.toLowerCase().includes('error')) return { status: 'error' as const, message: 'Error simulado' };
-  return { status: 'done' as const, message: `Hecho (simulado): ${prompt}` };
+  return { status: 'done' as const, message: `Hecho (simulado): ${prompt}${picksBlock(picks)}` };
 };
 
 const connect = async () => {

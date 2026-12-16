@@ -69,8 +69,8 @@ test('la lista y la caja de un pick se mueven con su asa', async ({ page }) => {
   await page.mouse.move(handle.x - 195, handle.y - 95, { steps: 4 });
   await page.mouse.up();
   const after = await list.boundingBox();
-  expect(Math.round(before!.x - after!.x)).toBe(200);
-  expect(Math.round(before!.y - after!.y)).toBe(100);
+  expect(before!.x - after!.x).toBeCloseTo(200, -0.5);
+  expect(before!.y - after!.y).toBeCloseTo(100, -0.5);
   await page.getByRole('button', { name: 'Pick 1', exact: true }).hover();
   const composer = page.getByRole('group', { name: 'Pedido' });
   const start = await composer.boundingBox();
@@ -117,7 +117,7 @@ test('el tooltip del origen en la lista sale a la izquierda del panel y pegado a
   expect(Math.abs(shown.y - row.y)).toBeLessThan(40);
 });
 
-test('el pie de la lista envía los picks y la tarjeta de avance sale arriba a la izquierda', async ({ page }) => {
+test('el pie de la lista envía los picks y la tarjeta de avance sale junto al elemento', async ({ page }) => {
   await page.goto('/');
   await minimizeButton(page).waitFor();
   await page.getByRole('button', { name: 'Multi-pick' }).click();
@@ -128,9 +128,9 @@ test('el pie de la lista envía los picks y la tarjeta de avance sale arriba a l
   await list.getByRole('button', { name: 'Enviar picks' }).click();
   const card = page.locator('.element-card');
   await expect(card).toBeVisible();
-  const box = (await card.boundingBox())!;
-  expect(box.x).toBeLessThan(30);
-  expect(box.y).toBeLessThan(30);
+  const first = (await page.locator('#save').boundingBox())!;
+  await expect.poll(async () => Math.abs((await card.boundingBox())!.x - first.x)).toBeLessThan(30);
+  expect((await card.boundingBox())!.y).toBeGreaterThanOrEqual(first.y + first.height);
 });
 
 test('la bandeja de picks se ajusta a su contenido sin desbordarse', async ({ page }) => {

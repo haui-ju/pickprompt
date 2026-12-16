@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:server": "node dev/writeDevConfig.ts && pickprompt serve",
+    "dev:server": "node dev/writeDevConfig.ts && node ../../cli/dist/index.js serve",
     "dev:agent": "node dev/startDevAgent.ts",
     "dev:web": "next dev -p 3100",
     "test": "playwright test",

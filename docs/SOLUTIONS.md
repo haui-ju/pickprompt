@@ -31,6 +31,8 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 
 Metas medibles (Playwright): loader 1,9 KB gzip como máximo, panel 31,7 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
+Las comprueba el CI (`.github/workflows/ci.yml`) en cada push y pull request, junto con compilación, tipos, lint, formato, pruebas unitarias y los e2e de `project/examples/app`. `project/examples/more/` está fuera de git y solo corre en local.
+
 ## Estructura del repo
 
 | Carpeta | Contenido |

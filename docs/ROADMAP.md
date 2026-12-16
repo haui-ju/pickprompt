@@ -228,7 +228,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 1 | Funciones | `fase5-frameworks-y-gestores` | F5.8, F5.9 | Aplicado; pendiente de validar por el usuario |
 | 2 | Funciones | `fase5-adaptadores-de-fuente` | F5.10, F5.11 | Aplicado; pendiente de validar por el usuario |
 | 3 | Funciones | `fase5-modo-puente-y-primitivos` | F5.1, F5.2 | Aplicado; pendiente de validar por el usuario |
-| 4 | Pruebas | `fase5-rendimiento-y-e2e` | F5.3, F5.4 | Propuesta |
+| 4 | Pruebas | `fase5-rendimiento-y-e2e` | F5.3, F5.4 | Aplicado; el CI se comprueba al subir los cambios |
 | 5 | Pruebas | `fase5-validacion-final` | Pruebas manuales de las fases 2 y 3 | Propuesta |
 | 6 | Publicación | `fase5-documentacion-y-publicacion` | F5.5, F5.6, F5.7 | Propuesta |
 

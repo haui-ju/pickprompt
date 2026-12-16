@@ -20,13 +20,9 @@ Ninguna.
 
 ### Modified Capabilities
 
-- `dev-environment` y `overlay-roundtrip`: presupuesto y e2e en CI.
+- `dev-environment`: presupuesto de rendimiento, cobertura e2e y CI.
+- `pick-ui`: el texto de la tarjeta de avance se alinea con `panel-validation` (junto al elemento).
 
 ## Impact
 
-Pruebas, `.github/workflows/` y los arreglos que pidan los e2e.
-
-## Por decidir antes de las specs
-
-- El CI (GitHub Actions) solo se comprueba cuando tú subas los cambios; git lo manejas tú.
-- `examples/more/` está fuera de git según F5.12: hay que decidir qué e2e corren en CI.
+`project/examples/app/test/`, su agente simulado y su script `dev:server` (un clon nuevo no tenía el binario enlazado), `.github/workflows/ci.yml`, `ui/src/lib/page-input/swallowNextClick.ts` y `docs/`. `project/examples/more/` está fuera de git: lo que vigila el CI vive en `examples/app`.

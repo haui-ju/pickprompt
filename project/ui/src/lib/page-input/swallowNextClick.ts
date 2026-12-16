@@ -6,5 +6,5 @@ export const swallowNextClick = (view: Window) => {
     event.stopImmediatePropagation();
   };
   view.addEventListener('click', swallow, { capture: true, once: true });
-  setTimeout(() => view.removeEventListener('click', swallow, true), SWALLOW_MS);
+  view.setTimeout(() => view.removeEventListener('click', swallow, true), SWALLOW_MS);
 };
