@@ -15,7 +15,9 @@
     "./readEntries": "./src/history/store/readEntries.ts",
     "./searchHistory": "./src/history/query/searchHistory.ts",
     "./clearHistory": "./src/history/query/clearHistory.ts",
-    "./historyEntry": "./src/history/entry/HistoryEntry.ts"
+    "./historyEntry": "./src/history/entry/HistoryEntry.ts",
+    "./elementSource": "./src/element-source/element-source.service.ts",
+    "./isLocalOrigin": "./src/http/isLocalOrigin.ts"
   },
   "scripts": {
     "build": "tsup",

@@ -71,7 +71,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | Bloque | Resultado |
 | --- | --- |
 | Robustez | Servidor con reconexión y cola con identificadores (F1.1); poll que no se queda mudo (F1.2) |
-| Rendimiento | Cargador de 1,9 KB como máximo y panel bajo demanda, de 31,3 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
+| Rendimiento | Cargador de 1,9 KB como máximo y panel bajo demanda, de 31,7 KB como máximo (F1.3); resaltado con un solo `requestAnimationFrame` (F1.6) |
 | Aislamiento | Overlay en Shadow DOM (F1.4) |
 | Pick y envío | Pick con etiqueta y barra de prompt (F1.5, F1.7) |
 | Contexto | Resolver de ruta y componente propio más cercano, saltando librerías (F1.8); doble estrategia de fuente con respaldo por búsqueda (F1.9) |
@@ -101,7 +101,7 @@ Saldada con `phase1-code-cleanup`: servidor con Hono, código compartido en `pro
 | 7 | `phase1-clean-backend` | Limpieza de `common`, `server` y `cli` y prueba de arquitectura (sin IDs: deuda técnica) | Archivado |
 | 8 | `phase1-ui-lib` | Librerías de `ui` en `lib/` con su `index` y puntos de entrada en `entries/` (sin IDs: deuda técnica) | Archivado |
 | 9 | `phase1-ui-components` | `components-app/`, componente como carpeta con `index.tsx` y CSS que se registra solo (sin IDs: deuda técnica) | Archivado |
-| 10 | `phase1-ui-stores` | Estado global en `global-store/`, `requestStore` partido por temas y panel hasta 31,3 KB (sin IDs: deuda técnica) | Archivado |
+| 10 | `phase1-ui-stores` | Estado global en `global-store/`, `requestStore` partido por temas y panel hasta 31,7 KB (sin IDs: deuda técnica) | Archivado |
 
 El change 3 empieza con una prueba corta en Next, con componentes de servidor y de cliente, porque es lo más incierto de la fase. Puede hacerse mientras se revisa la maqueta.
 
@@ -218,7 +218,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | Fuente | Adaptadores para Vue, Nuxt, Svelte y Angular (F5.10); marcado opcional al compilar (F5.11) |
 | Verificación | Instalación limpia en un segundo proyecto (F5.7) |
 
-**Criterio de salida:** Playwright verde con las metas de rendimiento (cargador de 1,9 KB gzip como máximo, panel de 31,3 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
+**Criterio de salida:** Playwright verde con las metas de rendimiento (cargador de 1,9 KB gzip como máximo, panel de 31,7 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps); instalación limpia en un proyecto que no sea Rupert.
 
 **Changes, en este orden.** Primero las funciones; las pruebas y la publicación, al final.
 
@@ -226,8 +226,8 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | --- | --- | --- | --- | --- |
 | — | Base | `fase5-entorno-de-desarrollo` | F5.12 | Archivado |
 | 1 | Funciones | `fase5-frameworks-y-gestores` | F5.8, F5.9 | Aplicado; pendiente de validar por el usuario |
-| 2 | Funciones | `fase5-adaptadores-de-fuente` | F5.10, F5.11 | Propuesta |
-| 3 | Funciones | `fase5-modo-puente-y-primitivos` | F5.1, F5.2 | Propuesta |
+| 2 | Funciones | `fase5-adaptadores-de-fuente` | F5.10, F5.11 | Aplicado; pendiente de validar por el usuario |
+| 3 | Funciones | `fase5-modo-puente-y-primitivos` | F5.1, F5.2 | Aplicado; pendiente de validar por el usuario |
 | 4 | Pruebas | `fase5-rendimiento-y-e2e` | F5.3, F5.4 | Propuesta |
 | 5 | Pruebas | `fase5-validacion-final` | Pruebas manuales de las fases 2 y 3 | Propuesta |
 | 6 | Publicación | `fase5-documentacion-y-publicacion` | F5.5, F5.6, F5.7 | Propuesta |

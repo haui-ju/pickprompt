@@ -15,17 +15,12 @@ Orden: 3 de 6. Último de funciones, para exportar piezas ya estables.
 
 ### New Capabilities
 
-- `bridge-mode`: contrato del poll para otros agentes.
+- `bridge-mode`: ejecutar otro agente por cada pedido y exportar las piezas como librería.
 
 ### Modified Capabilities
 
-- `agent-channel`: un agente que no es Claude puede escuchar y responder.
+Ninguna: `poll` y `reply` no cambian.
 
 ## Impact
 
-`cli/src/commands/poll/`, `common/` y la documentación del protocolo.
-
-## Por decidir antes de las specs
-
-- Qué agente se usa para validar el modo puente.
-- Si F5.2 entra en la v1 o pasa al backlog.
+`cli/src/commands/bridge/`, `cli/src/library/`, `ui/src/entries/primitives.ts`, `exports` del `package.json` de la raíz y `docs/PROTOCOL.md`. Sin cambios en el panel.

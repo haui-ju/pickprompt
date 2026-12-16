@@ -11,4 +11,4 @@
 ## 3. Cierre
 
 - [x] 3.1 Actualizar la skill, `INSTALL.md` y `docs/SOLUTIONS.md`. Verificación: nombran los frameworks y el plugin.
-- [ ] 3.2 Pasar `pnpm build`, `typecheck`, `lint`, `format:check`, `pnpm test` y los e2e, y medir el panel. Verificación: sin fallos nuevos; límite confirmado.
+- [x] 3.2 Pasar `pnpm build`, `typecheck`, `lint`, `format:check`, `pnpm test` y los e2e, y medir el panel. Verificación: sin fallos nuevos; límite confirmado.

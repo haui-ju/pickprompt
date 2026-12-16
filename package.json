@@ -30,6 +30,14 @@
       "types": "./project/cli/types/vite.d.ts",
       "default": "./project/cli/dist/vite/pickprompt.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./primitives": {
+      "types": "./project/cli/types/primitives.d.ts",
+      "default": "./project/ui/dist/primitives.js"
+    },
+    "./source": {
+      "types": "./project/cli/types/source.d.ts",
+      "default": "./project/cli/dist/library/locateSource.js"
+    }
   }
 }

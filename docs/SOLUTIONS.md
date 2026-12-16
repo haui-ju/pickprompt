@@ -29,7 +29,7 @@ Nació de las limitaciones del modo live de Impeccable. Se escribe desde cero (M
 | Aislado | Shadow DOM: sin relayout ni choque de estilos |
 | Cero impacto en producción | La app no importa nada del paquete; `pickprompt check` falla en CI si el script aparece en un build de producción |
 
-Metas medibles (Playwright): loader 1,9 KB gzip como máximo, panel 31,3 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
+Metas medibles (Playwright): loader 1,9 KB gzip como máximo, panel 31,7 KB gzip como máximo, 0 ms de long task en reposo, resaltado a 60 fps.
 
 ## Estructura del repo
 

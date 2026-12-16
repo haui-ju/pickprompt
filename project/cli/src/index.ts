@@ -5,6 +5,7 @@ import { cac } from 'cac';
 
 import { CliError } from './client/CliError';
 import { activity } from './commands/activity/activity';
+import { bridge } from './commands/bridge/bridge';
 import { detect } from './commands/detect/detect';
 import { history } from './commands/history/history';
 import { historyClear } from './commands/history/historyClear';
@@ -27,6 +28,14 @@ cli
   .option('--takeover', 'Reemplaza al oyente actual')
   .action(async options => {
     process.exitCode = await poll({ cwd, takeover: !!options.takeover, out: console.log });
+  });
+
+cli
+  .command('bridge', 'Escucha y ejecuta otro agente por cada pedido: bridge -- <comando>')
+  .option('--takeover', 'Reemplaza al oyente actual')
+  .action(async options => {
+    const command: string[] = options['--'];
+    process.exitCode = await bridge({ cwd, command, takeover: !!options.takeover, out: console.log });
   });
 
 cli

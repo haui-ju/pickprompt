@@ -33,6 +33,7 @@ const shared = {
 export default defineConfig([
   { ...shared, entry: { overlay: 'src/entries/loader.ts' }, tsconfig: 'tsconfig.loader.json' },
   { ...shared, entry: { app: 'src/entries/panel.ts' }, esbuildPlugins: [minifiedCss] },
+  { ...shared, format: ['esm' as const], entry: { primitives: 'src/entries/primitives.ts' } },
   { ...shared, entry: { capture: 'src/entries/capture.ts' } },
   { ...shared, entry: { markdown: 'src/entries/markdown.ts' }, esbuildPlugins: [minifiedCss] },
   { ...shared, entry: { pause: 'src/entries/pause.ts' }, esbuildPlugins: [minifiedCss] },

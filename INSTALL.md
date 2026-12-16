@@ -14,6 +14,8 @@ O a mano, instalando la skill y ejecutando `/pickprompt init` en una sesión nue
 npx skills add haui-ju/pickprompt --skill pickprompt -a claude-code
 ```
 
+Para usar otro agente en lugar de Claude Code, mira [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
 ## Instrucciones para agentes
 
 Si te piden instalar pickprompt en un proyecto:

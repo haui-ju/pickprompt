@@ -20,8 +20,9 @@ Ninguna.
 ### Modified Capabilities
 
 - `source-location`: adaptadores de Vue, Svelte y Angular, y marcado al compilar.
+- `ui-components`, `code-architecture` y `overlay-roundtrip`: límite del panel 32448.
 
 ## Impact
 
 - `ui/src/lib/element-source/`, `cli/src/vite/` (entrada `pickprompt/vite`), `package.json` de la raíz (`exports` y `@babel/parser`), skill e `INSTALL.md`.
-- Peso: el panel tiene 22 bytes libres. Se mide al terminar y se pregunta antes de subir el límite.
+- Peso: el panel pasa de 32042 a 32417 bytes; el usuario aprobó subir el límite de 32064 a 32448.
