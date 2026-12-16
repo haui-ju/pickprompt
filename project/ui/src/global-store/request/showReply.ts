@@ -28,7 +28,7 @@ export const showReply = (id: string, reply: Reply) => {
   const outcome = outcomeStore.getState();
   dropRequest(id);
   const { status, message = '' } = reply;
-  const pickMarks = marksOf(request, reply.pickResults);
+  const pickMarks = marksOf(request, status, reply.pickResults);
   if (!request.queued) openInThread(request);
   threadStore.getState().showAnswer(id, reply);
   clearTimeout(outcome.markTimer);

@@ -229,7 +229,7 @@ Buena parte se adelantó al MVP 1 (edición directa, preguntar con respuesta con
 | 2 | Funciones | `fase5-adaptadores-de-fuente` | F5.10, F5.11 | Aplicado; pendiente de validar por el usuario |
 | 3 | Funciones | `fase5-modo-puente-y-primitivos` | F5.1, F5.2 | Aplicado; pendiente de validar por el usuario |
 | 4 | Pruebas | `fase5-rendimiento-y-e2e` | F5.3, F5.4 | Aplicado; el CI se comprueba al subir los cambios |
-| 5 | Pruebas | `fase5-validacion-final` | Pruebas manuales de las fases 2 y 3 | Propuesta |
+| 5 | Pruebas | `fase5-validacion-final` | Pruebas manuales de las fases 2 y 3 | Guion en `VALIDATION.md`; faltan las pruebas del usuario |
 | 6 | Publicación | `fase5-documentacion-y-publicacion` | F5.5, F5.6, F5.7 | Propuesta |
 
 Las pruebas manuales pendientes de las fases 2 y 3 se hacen en el change 5: es la excepción a «una fase a la vez», decidida el 2026-12-15. Cada change tiene su propuesta; sus specs, diseño y tareas se escriben cuando le llega el turno.

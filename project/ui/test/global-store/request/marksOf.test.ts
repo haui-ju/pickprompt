@@ -8,17 +8,18 @@ const request = (picks?: SentRequest['picks']) => ({ id: 'r', picks }) as unknow
 
 describe('marksOf', () => {
   it('un pedido sin picks no lleva marcas', () => {
-    expect(marksOf(request(), [{ index: 1, status: 'done' }])).toBeUndefined();
+    expect(marksOf(request(), 'done', [{ index: 1, status: 'done' }])).toBeUndefined();
   });
 
-  it('sin resultados no lleva marcas', () => {
-    expect(marksOf(request([pick()]), [])).toBeUndefined();
-    expect(marksOf(request([pick()]))).toBeUndefined();
+  it('sin resultados cada pick toma el estado de la respuesta', () => {
+    const picks = [pick(), pick()];
+    expect(marksOf(request(picks), 'done')?.map(mark => mark.state)).toEqual(['done', 'done']);
+    expect(marksOf(request(picks), 'error', [])?.map(mark => mark.state)).toEqual(['error', 'error']);
   });
 
   it('numera cada pick y marca como error solo el que falló', () => {
     const picks = [pick(), pick(), pick()];
-    const marks = marksOf(request(picks), [
+    const marks = marksOf(request(picks), 'partial', [
       { index: 1, status: 'done' },
       { index: 2, status: 'error' },
     ]);

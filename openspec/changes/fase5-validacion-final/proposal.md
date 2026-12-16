@@ -6,9 +6,10 @@ Las fases 2 y 3 tienen pruebas manuales pendientes, anotadas en el roadmap como 
 
 - Un guion de prueba manual: historial, hooks y modelo por plantilla, validación de `check`, actividad en vivo, multi-pick, adjuntos, capturas, diálogo de historial y popups.
 - El usuario lo recorre; lo que falle se corrige aquí.
+- Se corrigen dos fallos vistos al preparar las pruebas: una tanda respondida sin bloque `picks` solo marcaba el primer elemento, y la tarjeta de una tanda aparecía arriba a la izquierda mientras se enviaba.
 - Cerrar en el roadmap las fases 2 y 3.
 
-No añade funciones; se archiva sin specs si no sale ningún cambio de comportamiento.
+No añade funciones.
 
 Features: ninguna nueva; cierra los criterios de salida de las fases 2 y 3.
 
@@ -22,12 +23,9 @@ Ninguna.
 
 ### Modified Capabilities
 
-Ninguna.
+- `multi-pick`: tanda respondida sin bloque de picks.
+- `overlay-roundtrip`: la tarjeta acompaña al elemento desde el envío.
 
 ## Impact
 
-`docs/` y las correcciones que salgan.
-
-## Por decidir antes de las specs
-
-- En qué proyecto real se hace el recorrido (Rupert u otro).
+`ui/src/global-store/request/`, `docs/VALIDATION.md` y las correcciones que salgan de las pruebas.

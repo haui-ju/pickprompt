@@ -20,7 +20,7 @@ export const submitRequest = async (
   const { thread } = threadStore.getState();
   const { locating } = pickStore.getState();
   const previous = thread?.element === element && thread.box === box ? thread.entries.at(-1) : undefined;
-  return runSending(async () => {
+  return runSending(box ?? element, async () => {
     const target = completeTarget(described, element, template, locating && (await waitForSource(locating)));
     const id = await session.connection.sendEvent(question, target, {
       template,

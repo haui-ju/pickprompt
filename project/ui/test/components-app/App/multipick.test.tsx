@@ -239,6 +239,17 @@ describe('respuesta del multi-pick', () => {
     await waitFor(() => expect(sendEvent).toHaveBeenCalledTimes(2));
   };
 
+  it('sin bloque de picks marca todos con el estado de la respuesta', async () => {
+    await mountMulti(['uno', 'dos']);
+    await act(async () => draftStore.setState({ mode: 'single', message: 'ambos' }));
+    await press('Enviar picks');
+    await waitFor(() => expect(sendPicks).toHaveBeenCalled());
+    await act(async () => handler({ type: 'reply', id: 'multi-1', status: 'error', message: 'no pude' }));
+    expect([...document.querySelectorAll('.highlight-error .highlight-label')].map(label => label.textContent)).toEqual(
+      ['1', '2'],
+    );
+  });
+
   it('la tanda responde en la ventana de respuesta, con seguir preguntando y sus marcas', async () => {
     await sendBatch();
     await act(async () =>

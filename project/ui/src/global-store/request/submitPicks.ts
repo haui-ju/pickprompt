@@ -10,7 +10,7 @@ import { waitForSource } from './waitForSource';
 
 export const submitPicks = async (picks: Draft[], message?: string, retryOf?: string, queued?: boolean) => {
   if (!picks.length || requestStore.getState().sending) return false;
-  return runSending(async () => {
+  return runSending(picks[0].element, async () => {
     const targets = await Promise.all(
       picks.map(async ({ element, target, template, locating }) =>
         completeTarget(target, element, template, locating && (await waitForSource(locating))),
